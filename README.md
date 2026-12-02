@@ -272,7 +272,7 @@ Paper ledger files: `predictions.csv` (every decision), `signals.csv` (ENTER/SEL
   same features and probabilities as Python. On 60 real windows the largest difference was 1×10⁻¹⁶.
 - **Kalshi quotes** are read directly when Kalshi allows browser requests; otherwise the page says so and shows
   "pay up to" prices to compare with the Kalshi app.
-- **News & sentiment:** recent BTC headlines (CryptoCompare) scored bullish/bearish with a transparent word list,
+- **News & sentiment:** recent BTC headlines (CryptoCompare, GDELT or Google News, whichever responds) scored bullish/bearish with a transparent word list,
   plus the Crypto Fear & Greed Index and a fast-market alert on volatility spikes. **Context only.** No
   historical news data was available to test whether it helps 15-minute calls, so it never changes the signal.
   The monitor logs it every 15 minutes (`monitor/news_log.csv`) so it can be tested later.

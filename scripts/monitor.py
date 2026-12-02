@@ -10,7 +10,8 @@ For every settled KXBTC15M window since the last run:
 Only models whose training ended at least a day before a window are used for it
 (out-of-sample by construction).
 
-Writes monitor/ledger.csv (append-only) and docs/live.json (site feed).
+Writes monitor/ledger.csv (append-only) and docs/live.json (site feed), and logs news mood
+(CryptoCompare -> GDELT -> Google News RSS; Fear & Greed) to monitor/news_log.csv.
 Read-only: no orders, no credentials.
 
   python scripts/monitor.py                                   # incremental (cron)

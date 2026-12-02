@@ -62,6 +62,24 @@ def headline_score(t: str) -> int:
     return 1 if p and not n else -1 if n and not p else 0
 
 
+def parse_rss(xml_text: str) -> list[dict]:
+    """Google News RSS -> [{title, url, source, t (unix s)}], newest first."""
+    import xml.etree.ElementTree as ET
+    from email.utils import parsedate_to_datetime
+    out = []
+    for it in ET.fromstring(xml_text).iter("item"):
+        title = (it.findtext("title") or "").strip()
+        src = (it.findtext("source") or "").strip()
+        if src and title.endswith(" - " + src):
+            title = title[: -len(src) - 3]
+        try:
+            t = parsedate_to_datetime(it.findtext("pubDate")).timestamp()
+        except Exception:
+            continue
+        out.append(dict(title=title, url=it.findtext("link"), source=src, t=t, score=headline_score(title)))
+    return sorted(out, key=lambda h: -h["t"])
+
+
 def news_snapshot(session=None) -> dict:
     """Public CryptoCompare headlines + alternative.me Fear & Greed. Fails soft."""
     import time
@@ -86,6 +104,16 @@ def news_snapshot(session=None) -> dict:
             src = "gdelt" if items else None
         except Exception as e:
             errs.append("gdelt: " + repr(e)[:80])
+    if not items:
+        try:
+            r = s.get("https://news.google.com/rss/search", timeout=15,
+                      params={"q": "bitcoin OR btc when:1d", "hl": "en-US", "gl": "US", "ceid": "US:en"})
+            heads = parse_rss(r.text)
+            items = [(h["title"], h["t"]) for h in heads]
+            snap["headlines"] = heads[:20]
+            src = "google_news" if items else None
+        except Exception as e:
+            errs.append("google_news: " + repr(e)[:80])
     items = [(t, ts) for t, ts in items if now - ts < 6 * 3600]
     w = np.array([np.exp(-(now - ts) / 7200) for _, ts in items])
     sc = np.array([headline_score(t) for t, _ in items])

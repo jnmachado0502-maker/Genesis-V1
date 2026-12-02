@@ -375,6 +375,8 @@
       const items = (js.articles || []).map(a => ({title: a.title, url: a.url, src: a.domain, t: Date.parse(iso(a.seendate)), s: scoreTitle(a.title)}));
       if (items.length) S.news = items;
     } catch (e) { /* no news source reachable */ }
+    if (!S.news && S.monitorNews && S.monitorNews.length)  // headlines collected server-side by the monitor
+      S.news = S.monitorNews.map(h => ({title: h.title, url: h.url, src: h.source, t: h.t * 1000, s: h.score}));
     try {
       const f = await getJSON("https://api.alternative.me/fng/?limit=1", 9000);
       const d = f.data[0]; $("fngVal").textContent = d.value; $("fngVal").title = d.value_classification;
@@ -405,6 +407,8 @@
     let js = null;
     for (const u of [REPO_RAW + "live.json?" + Date.now(), "live.json"]) { try { js = await getJSON(u); break; } catch (e) { /* next */ } }
     window.GenesisApp && window.GenesisApp.liveDaily(js);
+    if (js && js.news && js.news.headlines) { const had = !!S.monitorNews; S.monitorNews = js.news.headlines; if (!had && !S.news) loadNews(); }
+    if (js && js.news && js.news.fng != null && $("fngVal").textContent === "n/a") $("fngVal").textContent = js.news.fng;
     const box = $("monBox");
     if (!js || !js.windows) { box.innerHTML = '<span class="fine">The monitor hasn\'t posted results yet. It runs every 15 minutes on GitHub.</span>'; return; }
     const s = js.scores || {}, tr = (js.trades || {}).edge2 || {}, d = s.model_minus_kalshi_logloss;
