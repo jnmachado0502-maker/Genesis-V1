@@ -236,15 +236,33 @@ you created yourself.
 Paper ledger files: `predictions.csv` (every decision), `signals.csv` (ENTER/SELL),
 `settlements.csv` (official outcome and paper P&L), `retrain.csv`, `microstructure.csv`, `errors.csv`.
 
+## Website
+
+A dashboard lives in `docs/` and is served by GitHub Pages at
+**https://jnmachado0502-maker.github.io/Genesis-V1/**. To turn it on (once): in the repo, go to
+**Settings → Pages → Build and deployment → Source: Deploy from a branch → `main` / `/docs` → Save**.
+
+It shows the 2026 test results, monthly profit, exit-rule comparison, calibration, the model
+search, and the latest paper-trading signals. Until you run the live paper trader, the
+signals table shows the replay sample and is labeled as such.
+
+To put **live** signals on the site, run this next to the paper trader on your computer:
+```bash
+bash scripts/publish_site.sh --loop     # rebuilds docs/data.json from paper/ and pushes every 15 min
+```
+The charts are plain SVG with no external libraries.
+
 ## Layout
 
 ```
 btc15m/      settlement, data, features, models, validation, backtest, exits,
              pipeline, live (Kalshi public + microstructure), paper, retrain
 scripts/     fetch_data, run_experiments, run_holdout, run_exit_study,
-             monthly_breakdown, train_model, paper_trade
+             monthly_breakdown, train_model, paper_trade,
+             build_site, publish_site.sh
 tests/       settlement & fees, causality, walk-forward, exits, Kalshi parsing,
              paper replay, no-order-code guard
 results/     dev/ holdout/ exits/ paper_replay/   (generated; see above)
+docs/        GitHub Pages dashboard (index.html, charts.js, app.js, data.json)
 AUDIT_v7.md  what was wrong with v7 and how it was fixed
 ```

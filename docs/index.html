@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genesis V1 · BTC 15-minute model</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23257de0'/><path d='M3 11l3-4 3 2 4-5' stroke='white' stroke-width='1.6' fill='none'/></svg>">
+<style>
+:root{
+  color-scheme:light;
+  --page:#f9f9f9; --surface:#ffffff; --ink:#191919; --ink2:#666666;
+  --grid:#e7e7e7; --axis:#c2c2c2; --border:rgba(11,11,11,.10);
+  --s1:#257de0; --s2:#f47230; --pos:#257de0; --neg:#ec4647; --ref:#9a9a9a;
+  --warn:#fbb315; --good-text:#006c10; --bad-text:#c22f30;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme:dark;
+    --page:#0b0b0b; --surface:#191919; --ink:#efefef; --ink2:#9c9c9c;
+    --grid:#303030; --axis:#474747; --border:rgba(255,255,255,.10);
+    --s1:#338ced; --s2:#e76624; --pos:#338ced; --neg:#eb6263; --ref:#6d6d6d;
+    --good-text:#53c556; --bad-text:#eb6263;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:20px 16px 60px}
+header h1{font-size:24px;margin:0 0 2px;letter-spacing:-.01em}
+header p{margin:0;color:var(--ink2);font-size:14px}
+.banner{display:flex;gap:10px;align-items:flex-start;margin:16px 0;padding:12px 14px;border-radius:10px;
+  background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--warn)}
+.banner svg{flex:none;margin-top:2px}
+.banner b{display:block}
+.grid{display:grid;gap:12px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(160px,1fr));margin:12px 0 4px}
+.tile{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px}
+.tile .label{color:var(--ink2);font-size:13px}
+.tile .value{font-size:26px;font-weight:650;margin:2px 0}
+.tile .sub{color:var(--ink2);font-size:12.5px}
+.up{color:var(--good-text)} .down{color:var(--bad-text)}
+section{margin-top:22px}
+h2{font-size:17px;margin:0 0 4px}
+.desc{color:var(--ink2);font-size:13.5px;margin:0 0 10px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px}
+.two{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.chart{position:relative;height:260px}
+.chart > div{width:100%;height:100%}
+.tip{position:absolute;pointer-events:none;background:var(--surface);color:var(--ink);border:1px solid var(--axis);border-radius:8px;padding:7px 9px;font-size:12.5px;line-height:1.35;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.12);display:none;z-index:5}
+.ctitle{font-size:12.5px;fill:var(--ink2)}
+.legend{display:flex;gap:14px;font-size:12.5px;color:var(--ink2);margin-bottom:4px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.chart.tall{height:340px}
+details{margin-top:10px}
+summary{cursor:pointer;color:var(--ink2);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:6px 8px;border-bottom:1px solid var(--grid);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--ink2);font-weight:600}
+.scroll{overflow-x:auto}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid var(--border)}
+.pill.up{background:color-mix(in srgb,var(--pos) 14%,transparent);color:var(--ink)}
+.pill.down{background:color-mix(in srgb,var(--neg) 14%,transparent);color:var(--ink)}
+.note{color:var(--ink2);font-size:12.5px}
+footer{margin-top:30px;color:var(--ink2);font-size:12.5px}
+a{color:var(--s1)}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Genesis V1</h1>
+  <p>Kalshi BTC 15-minute "Up or Down" (KXBTC15M) · research &amp; paper testing only · no real-money trading</p>
+</header>
+
+<div class="banner" role="status" id="banner">
+  <svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2l9 16H1z" fill="var(--warn)"/><path d="M10 8v4.5M10 14.6v.4" stroke="#0b0b0b" stroke-width="2" stroke-linecap="round"/></svg>
+  <div><b>Status: edge fading</b><span id="bannerText">Loading…</span></div>
+</div>
+
+<div class="grid kpis" id="kpis"></div>
+
+<section>
+  <h2>Latest signals</h2>
+  <p class="desc" id="sigDesc"></p>
+  <div class="card scroll"><table id="sigTable"></table></div>
+</section>
+
+<section>
+  <h2>Hypothetical profit by month (2026 test year)</h2>
+  <p class="desc">One contract per 15-minute window, bought at a stand-in ask (0.5¢ half-spread) with Kalshi's taker fee. Not Kalshi's real order book.</p>
+  <div class="grid two">
+    <div class="card"><div class="chart"><div id="monthly" role="img" aria-label="Monthly hypothetical profit"></div></div></div>
+    <div class="card"><div class="chart"><div id="cumulative" role="img" aria-label="Cumulative hypothetical profit"></div></div></div>
+  </div>
+  <details><summary>Table view</summary><div class="scroll"><table id="monthlyTable"></table></div></details>
+</section>
+
+<section>
+  <h2>Directional accuracy at the window open</h2>
+  <p class="desc">How often the model called UP/DOWN correctly at minute 0, compared with the calibrated random-walk baseline.</p>
+  <div class="card"><div class="chart"><div id="acc" role="img" aria-label="Monthly accuracy at open"></div></div></div>
+</section>
+
+<section>
+  <h2>When to sell: exit rules compared</h2>
+  <p class="desc">Same entries, different exits. "Sell at 80¢" = sell once your side's bid reaches 80¢. Rules were chosen on Jul–Dec 2025 and checked on 2026.</p>
+  <div class="card"><div class="chart tall"><div id="exits" role="img" aria-label="Exit rule profit 2026"></div></div></div>
+  <details><summary>Table view</summary><div class="scroll"><table id="exitTable"></table></div></details>
+</section>
+
+<section class="grid two">
+  <div>
+    <h2>Are the probabilities honest?</h2>
+    <p class="desc">When the model says 70%, does YES happen about 70% of the time? Dots on the dashed line = well calibrated.</p>
+    <div class="card"><div class="chart"><div id="calib" role="img" aria-label="Calibration"></div></div></div>
+  </div>
+  <div>
+    <h2>2026 test-year scorecard</h2>
+    <p class="desc">Lower log loss and Brier are better. Accuracy at minutes 0, 5 and 10 into the window.</p>
+    <div class="card scroll"><table id="holdoutTable"></table></div>
+  </div>
+</section>
+
+<section>
+  <h2>Model search (2023–2025 walk-forward)</h2>
+  <p class="desc" id="lbDesc"></p>
+  <div class="card scroll"><table id="lbTable"></table></div>
+</section>
+
+<section>
+  <h2>How it works</h2>
+  <div class="card">
+    <p style="margin-top:0">Kalshi pays YES if the 60-second average of the CF Benchmarks BRTI index before the window closes is <b>at least</b> the 60-second average before it opened. The model uses only data available at the decision time: distance to the target price, momentum, volatility, volume flow, support/resistance, rejections and failed breakouts.</p>
+    <p><b>Entry:</b> buy UP (YES) or DOWN (NO) at minute 0, 5 or 10 when the model's probability beats the ask by more than Kalshi's fee. <b>Exit:</b> hold to settlement, except sell if the bid is worth more than the model thinks the contract is.</p>
+    <p class="note" style="margin-bottom:0"><b>Limitations:</b> trained on Bitstamp prices (one of the exchanges in BRTI), not BRTI itself. No historical Kalshi prices were available, so every profit figure uses a stand-in market. Real Kalshi traders may already price this edge. Order-book, liquidation and funding data are logged live but not yet used.</p>
+  </div>
+</section>
+
+<footer>
+  <span id="gen"></span> · <a href="https://github.com/jnmachado0502-maker/Genesis-V1">Source &amp; full write-up on GitHub</a>
+</footer>
+</main>
+
+<script src="charts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
