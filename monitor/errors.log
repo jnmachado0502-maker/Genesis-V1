@@ -1,0 +1,11 @@
+--- 2026-12-02 23:58:56.808405+00:00
+Traceback (most recent call last):
+  File "/home/runner/work/Genesis-V1/Genesis-V1/scripts/monitor.py", line 269, in <module>
+    main()
+    ~~~~^^
+  File "/home/runner/work/Genesis-V1/Genesis-V1/scripts/monitor.py", line 246, in main
+    m = get_minutes(first, end, a.mirror)
+  File "/home/runner/work/Genesis-V1/Genesis-V1/scripts/monitor.py", line 72, in get_minutes
+    raise RuntimeError("no candle source available")
+RuntimeError: no candle source available
+
