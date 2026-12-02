@@ -1,0 +1,20 @@
+{
+  "best_raw": "hgb_all_h1_exp",
+  "selected_1se": "hgb_all_h1_exp",
+  "n_configs": 109,
+  "n_ok": 109,
+  "n_failed": 0,
+  "dev_rows": 391578,
+  "oof_rows": 293514,
+  "folds": [
+    "2023-01-01",
+    "2023-07-01",
+    "2024-01-01",
+    "2024-07-01",
+    "2025-01-01",
+    "2025-07-01"
+  ],
+  "reference": "baseline_cal2",
+  "configs_beating_ref_ci": 99,
+  "configs_beating_ref_point": 104
+}

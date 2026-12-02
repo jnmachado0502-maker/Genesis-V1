@@ -1,0 +1,140 @@
+"""Read-only live market data: Kalshi public markets + optional microstructure.
+
+There are deliberately NO authenticated endpoints, NO API keys and NO order
+endpoints anywhere in this package. Everything here is an unauthenticated GET.
+
+Untested against the live endpoints in the build environment (its network
+blocked these hosts); parsing is covered by fixture tests. Field names follow
+the Kalshi v2 public API as observed on 2026-12-02 (`*_dollars` price strings).
+"""
+from __future__ import annotations
+
+import datetime as dt
+import re
+import time
+
+import pandas as pd
+
+KALSHI = "https://api.elections.kalshi.com/trade-api/v2"
+SERIES = "KXBTC15M"
+
+
+def _f(x):
+    try:
+        return float(x)
+    except (TypeError, ValueError):
+        return None
+
+
+def parse_market(m: dict) -> dict:
+    """Normalize one Kalshi market object (prices in dollars, 0-1)."""
+    def price(name):
+        v = _f(m.get(f"{name}_dollars"))
+        if v is None and m.get(name) is not None:  # older cent-denominated fields
+            v = _f(m.get(name)) / 100.0
+        return v
+
+    strike = _f(m.get("floor_strike"))
+    if strike is None:
+        mt = re.search(r"\$([\d,]+(?:\.\d+)?)", str(m.get("yes_sub_title", "")))
+        strike = float(mt.group(1).replace(",", "")) if mt else None
+    return dict(
+        ticker=m.get("ticker"), status=m.get("status"),
+        open_time=pd.Timestamp(m["open_time"]) if m.get("open_time") else None,
+        close_time=pd.Timestamp(m["close_time"]) if m.get("close_time") else None,
+        yes_bid=price("yes_bid"), yes_ask=price("yes_ask"), no_bid=price("no_bid"), no_ask=price("no_ask"),
+        last=price("last_price"), strike=strike, result=(m.get("result") or None),
+        expiration_value=_f(m.get("expiration_value")),
+    )
+
+
+class KalshiPublic:
+    def __init__(self, session=None, base=KALSHI):
+        import requests
+        self.s, self.base = session or requests.Session(), base
+
+    def _get(self, path, params=None):
+        for i in range(4):
+            try:
+                r = self.s.get(f"{self.base}{path}", params=params, timeout=10)
+                r.raise_for_status()
+                return r.json()
+            except Exception:
+                if i == 3:
+                    raise
+                time.sleep(1.5 * 2 ** i)
+
+    def open_markets(self) -> list[dict]:
+        js = self._get("/markets", {"series_ticker": SERIES, "status": "open", "limit": 50})
+        return [parse_market(m) for m in js.get("markets", [])]
+
+    def current_market(self, now=None):
+        now = pd.Timestamp(now or dt.datetime.now(dt.timezone.utc))
+        live = [m for m in self.open_markets() if m["open_time"] is not None and m["open_time"] <= now < m["close_time"]]
+        return min(live, key=lambda m: m["close_time"]) if live else None
+
+    def market(self, ticker) -> dict:
+        return parse_market(self._get(f"/markets/{ticker}")["market"])
+
+
+class Microstructure:
+    """Optional order-book imbalance, funding, open interest and liquidations.
+    Each probe fails soft (returns None) so the paper loop never stops on it.
+    These are logged for FUTURE training; the shipped models do not use them,
+    because no historical source for them was available."""
+
+    def __init__(self, session=None):
+        import requests
+        self.s = session or requests.Session()
+
+    def _get(self, url, params=None):
+        try:
+            r = self.s.get(url, params=params, timeout=8)
+            r.raise_for_status()
+            return r.json()
+        except Exception:
+            return None
+
+    def coinbase_book_imbalance(self, depth_bps=10.0):
+        js = self._get("https://api.exchange.coinbase.com/products/BTC-USD/book", {"level": 2})
+        if not js or not js.get("bids") or not js.get("asks"):
+            return None
+        bids = [(float(p), float(q)) for p, q, *_ in js["bids"]]
+        asks = [(float(p), float(q)) for p, q, *_ in js["asks"]]
+        mid = (bids[0][0] + asks[0][0]) / 2
+        lo, hi = mid * (1 - depth_bps / 1e4), mid * (1 + depth_bps / 1e4)
+        b = sum(q for p, q in bids if p >= lo)
+        a = sum(q for p, q in asks if p <= hi)
+        return dict(cb_mid=mid, cb_spread_bps=(asks[0][0] - bids[0][0]) / mid * 1e4,
+                    cb_imbalance=(b - a) / (b + a) if b + a > 0 else 0.0, cb_depth_btc=b + a)
+
+    def okx_derivatives(self):
+        out = {}
+        fr = self._get("https://www.okx.com/api/v5/public/funding-rate", {"instId": "BTC-USDT-SWAP"})
+        if fr and fr.get("data"):
+            out["okx_funding"] = _f(fr["data"][0].get("fundingRate"))
+        oi = self._get("https://www.okx.com/api/v5/public/open-interest", {"instType": "SWAP", "instId": "BTC-USDT-SWAP"})
+        if oi and oi.get("data"):
+            out["okx_oi_btc"] = _f(oi["data"][0].get("oiCcy"))
+        liq = self._get("https://www.okx.com/api/v5/public/liquidation-orders",
+                        {"instType": "SWAP", "uly": "BTC-USDT", "state": "filled", "limit": 100})
+        if liq and liq.get("data"):
+            cutoff = (time.time() - 300) * 1000
+            longs = shorts = 0.0
+            for blk in liq["data"]:
+                for d in blk.get("details", []):
+                    if _f(d.get("ts")) and float(d["ts"]) >= cutoff:
+                        sz = _f(d.get("sz")) or 0.0
+                        if d.get("posSide") == "long" or d.get("side") == "sell":
+                            longs += sz
+                        else:
+                            shorts += sz
+            out.update(okx_liq_long_5m=longs, okx_liq_short_5m=shorts)
+        return out or None
+
+    def snapshot(self) -> dict:
+        snap = {"ts": pd.Timestamp.now(tz="UTC")}
+        for part in (self.coinbase_book_imbalance(), self.okx_derivatives()):
+            if part:
+                snap.update(part)
+        return snap

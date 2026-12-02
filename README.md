@@ -1,0 +1,250 @@
+# btc15m-kalshi (v8)
+
+A research and **paper-testing** toolkit for Kalshi's 15-minute Bitcoin market,
+**KXBTC15M**: "BTC price up in next 15 mins?".
+
+> **No real-money trading.** The repository contains no code that places, changes
+> or cancels orders, and none that handles API keys. A test (`tests/test_live_and_paper.py::test_no_order_or_credential_code`)
+> fails the build if any order or credential code appears.
+
+## Bottom line (as of 2026-12-02)
+
+1. **The model has a real but small edge in *probability accuracy*.** It was tested on
+   all of 2026 (Jan 1 to Dec 2, 31,973 windows), which was never used for development.
+   The selected model (gradient-boosted trees on all features) beat the strongest
+   baseline in **11 of 12 months**. Log loss improved by 0.0040 (95% CI 0.0032 to 0.0050).
+   Directional accuracy at the window open was **54.0% vs 53.2%**.
+2. **That edge is fading.** It was strongest in Jan to Aug 2026. From September on, the
+   *hypothetical* profit after Kalshi fees was about zero ($−8, $+4, $−1 per month on
+   1-contract trades), and the November accuracy gain was a fifth of January's.
+3. **The profit numbers are against a stand-in market, not Kalshi's real order book.**
+   No historical Kalshi prices were available. A profit against the stand-in is
+   necessary for a real edge, but not sufficient. Kalshi traders see the official index
+   and order flow, and may already price everything this model knows.
+4. **Fixed take-profit targets (sell at 70/75/80¢) lose money.** They raise the win rate
+   but cut profit (details below). Holding to settlement, or selling only when the bid
+   beats the model's own value, did best.
+5. **Recommendation:** run the paper trader against live Kalshi quotes for several weeks
+   before drawing any conclusion. Do not trade real money on these results.
+
+## What the market actually settles on
+
+Kalshi resolves a window YES if the **60-second average of the CF Benchmarks BRTI index
+before the window closes is at least the 60-second average before it opened**. Values
+are rounded to the cent, ties resolve YES, and missing index data resolves NO. The
+target price is the previous window's final average.
+
+We do not have historical BRTI, so the label uses a proxy. One-minute Bitstamp bars
+stand in for the index (Bitstamp is one of BRTI's constituent exchanges):
+`strike = OHLC4(bar T−1)` and `final = OHLC4(bar T+14)`. See `btc15m/settlement.py`.
+Fee model: taker fee `0.07 × P × (1−P)` per contract, rounded up to the cent (exact
+fees are also tested). Resting orders pay no fee on this series, but fills are not
+guaranteed, so taker fills are assumed throughout.
+
+## Data
+
+- **Historical:** 2,587,356 consecutive one-minute Bitstamp BTC/USD bars, 2022-01-01 to
+  2026-12-02 18:35 UTC, from the public GitHub mirror `ff137/bitstamp-btcusd-minute-data`.
+  Missing minutes in the mirror are flat zero-volume candles. These are flagged as
+  `stale` (0.3% of 2026 minutes, 1–4% in earlier years). Windows whose strike or final
+  bar is stale, or with more than 3 stale bars, are excluded (about 6%).
+- **Live (on your machine):** public REST candles (Bitstamp by default to match training;
+  Coinbase and Kraken also available) and Kalshi's public market endpoint for quotes,
+  target prices and official results.
+- **Order-book imbalance, liquidations and funding:** no free historical source was
+  reachable, so the models do **not** use them. The paper trader can log them going
+  forward (`--micro`: Coinbase book imbalance, OKX funding, open interest and
+  liquidations) so they can be tested once months of history exist.
+
+## Features (all causal; `btc15m/features.py`)
+
+A row is a (window, decision minute k) pair with k ∈ {0, 5, 10}: at the open, 5 minutes
+in, and 10 minutes in. It uses only bars that have completed by then.
+
+| Group | Features |
+|---|---|
+| base | distance of price to strike in volatility units (`z`), its random-walk probability logit, bar-average distance, k |
+| momentum | 1–1440-minute returns, EMA gap, previous one and four windows' moves, path inside the window so far |
+| volatility | EWMA, realized and Parkinson volatility, short/long volatility ratio, hour of day, weekend |
+| flow | relative volume, close-location-weighted volume flow, stale-bar share |
+| levels | distance to 15/60/240/1440-minute support and resistance, position in range, number of level touches, single-bar **rejections** (pierce a level and close back inside), **breakouts** and **failed breakouts**, candle wicks and body, distance to $1,000 round numbers |
+
+## Method
+
+- **Development:** 2022 to 2025. **Walk-forward:** six 6-month test folds, 2023-01 to 2025-12.
+  Each fold trains on a trailing window (6 months, 12 months or expanding) that ends
+  **one day before** the test block (embargo). The test folds never overlap.
+- **109 configurations, 0 failures:** 3 baselines, 45 logistic regressions, 46 gradient-boosted
+  tree models (sklearn `HistGradientBoostingClassifier`, the same histogram algorithm
+  as LightGBM) and 15 ensembles (mean, logit-mean, and walk-forward stacking). Variants
+  cover 6 feature sets, regularization, monotone constraints, in-window calibration,
+  per-minute models and training-window length.
+- **Primary reference:** `baseline_cal2`, the random-walk probability recalibrated per
+  minute and including the de-noised bar-average price. An improvement only counts if
+  it beats this.
+- **Selection:** lowest walk-forward log loss, then a **1-standard-error rule** toward
+  the simplest model (day-block bootstrap). Selected: `hgb_all_h1_exp`.
+- **Holdout:** all of 2026, evaluated **once** under a protocol written beforehand.
+  The model was retrained at the start of each month on all data up to one day before.
+  A lock file (`results/holdout/HOLDOUT_LOCK.json`) records the run.
+- **Leakage tests:** perturbing future prices and volumes leaves every earlier feature
+  unchanged; the live single-row path equals the batch path (and matched to 5×10⁻⁶ on
+  real data); the walk-forward embargo is asserted.
+
+## Results
+
+### Development (walk-forward 2023–2025, 293,514 out-of-sample rows)
+
+| | log loss | vs baseline_cal2 (95% CI) | folds won |
+|---|---|---|---|
+| baseline_rw (raw random walk) | 0.55386 | +0.00059 | 0/6 |
+| baseline_cal2 (reference) | 0.55327 | — | — |
+| best logistic (`lr_levels_C1.0`) | 0.55002 | −0.00324 (−0.00377, −0.00274) | 6/6 |
+| best ensemble (`ens_stack_all`) | 0.54956 | −0.00371 (−0.00423, −0.00324) | 6/6 |
+| **selected `hgb_all_h1_exp`** | **0.54933** | **−0.00394 (−0.00450, −0.00342)** | **6/6** |
+
+- 99 of 109 configurations beat the reference with a CI entirely below zero. The win
+  is broad, not one lucky configuration.
+- Best by feature set: all 0.54933, levels 0.54980, momentum 0.54981, volatility 0.55086,
+  flow 0.55144, base 0.55170. **Support/resistance/rejection features and momentum each
+  carry most of the gain.** Volume flow adds little.
+- Where the signal comes from: at the window open it is mostly **short-term mean
+  reversion**. The prior 30–240 minutes' move predicts the next window *against* the
+  move (correlation about −0.05). That correlation weakened from −0.057 (2022) to −0.028
+  (2025), an early sign of the decay seen in 2026.
+
+### Holdout (2026-01-01 to 2026-12-02, 95,919 rows, monthly retraining)
+
+| | log loss | Brier | accuracy | ECE | acc at k=0 / 5 / 10 |
+|---|---|---|---|---|---|
+| baseline_cal2 | 0.54647 | 0.18702 | 68.90% | 0.013 | 53.2 / 70.8 / 82.7% |
+| **hgb_all_h1_exp** | **0.54244** | **0.18601** | **69.17%** | **0.010** | **54.0 / 70.7 / 82.8%** |
+
+Improvement −0.00403 (95% CI −0.00501, −0.00315), better in 11 of 12 months. A model
+trained once at the start of 2026 and never retrained did almost as well (−0.00388).
+
+**Hypothetical PnL** (1 contract per window, buy at the stand-in ask, Kalshi taker fee
+rounded up, 0.5¢ half-spread):
+
+| entry threshold | trades | per trade | total (95% CI) |
+|---|---|---|---|
+| any positive edge | 20,984 | +1.69¢ | +$355 (+$224, +$477) |
+| edge > 2¢ | 7,735 | +3.10¢ | +$240 (+$165, +$318) |
+
+With a 1¢ half-spread: +$308 and +$184. **Month by month** (`results/holdout/monthly_breakdown.csv`):
+Jan +$90, Feb +$41, Mar +$69, Apr +$26, May +$35, Jun +$21, Jul +$33, Aug +$44,
+**Sep −$8, Oct +$4, Nov −$1**.
+
+Caution on these dollars: against a *weaker* stand-in market (the raw random walk), even
+the 2-parameter calibrated baseline "earns" +$236. Hypothetical profit depends heavily on
+what the market is assumed to know.
+
+### Entry and exit rules (`results/exits/`)
+
+Entry: buy UP (YES) or DOWN (NO) at the first decision minute where the model's
+probability beats the ask by more than the fee. Exit rules were chosen on Jul–Dec 2025
+and confirmed on 2026 (any-edge entries):
+
+| exit rule | 2025 H2 (selection) | 2026 (confirmation) | 2026 win rate |
+|---|---|---|---|
+| hold to settlement | +$201 | +$355 | 54.9% |
+| sell at 70¢ | −$390 | −$446 | 58.2% |
+| sell at 75¢ | −$312 | −$337 | 58.1% |
+| sell at 80¢ | −$194 | −$154 | 58.2% |
+| sell at 85¢ | −$87 | +$23 | 57.9% |
+| sell at 90¢ | −$1 | +$130 | 57.1% |
+| stop-loss at 30¢ | +$40 | −$202 | 44.9% |
+| any take-profit + 30¢ stop | all negative | all negative | — |
+| **model exit (chosen)** | **+$216** | **+$358** | 54.9% |
+
+Take-profit targets *feel* better (more winning trades) but lose money. Each one gives
+up the full $1 payout on contracts that would have won, and pays a second fee and
+spread. When the market's price is a fair probability, a fixed target changes the
+spread of outcomes, not the average. The chosen rule sells only when the bid, after the
+fee, is worth more than the model thinks the contract is worth. That happened on about
+4% of trades.
+
+### Paper-trader replay on real data
+
+A model trained only through 2026-11-28 was replayed minute by minute on 2026-11-29 to
+2026-12-02, through the exact live code path. See `results/paper_replay/` and the
+numbers in `RESULTS_REPLAY.md`. This is an operational test: 3.8 days is far too short
+to measure an edge.
+
+## Failed or negative experiments (kept on purpose)
+
+- **Ensembles did not help:** no mean, logit-mean or stacked ensemble beat the best
+  single model.
+- **Recent-only training is worse:** 6-month windows lost about 30% of the gain
+  (gradient-boosted trees −0.00277 vs −0.00394 expanding).
+- **Calibration wrappers and monotone constraints** did not beat the plain model.
+- **The de-noised baseline was no better than the plain calibrated baseline**
+  (0.55327 vs 0.55323). It is still the reference, as declared before testing.
+- **Fixed take-profits and stop-losses all reduced profit** (above).
+- **XGBoost and LightGBM were *not* run.** The build environment had no package
+  network access, so they could not be installed. The grid adds them automatically when
+  `pip install -r requirements-optional.txt` succeeds. The sklearn histogram GBDT used
+  here is the same algorithm family as LightGBM.
+- **v7's experiment runner crashed** on current pandas (see `AUDIT_v7.md`).
+- **Two bugs were found by tests and fixed during the build:** the strike was stored in
+  float32 (15 of 487k labels changed), and the live path dropped the minute-0 decision.
+  The live model-exit check also used a stale probability; the replay caught it.
+
+## Limitations
+
+- **Proxy label.** Bitstamp OHLC4 is not BRTI. Near-tie windows can resolve differently.
+  Live, the paper trader uses Kalshi's actual target price and official result.
+- **No historical Kalshi prices.** All profit figures use a stand-in market. The
+  real book may be tighter, or already price the mean reversion.
+- **Fills** are assumed at the quoted ask or bid, one contract at a time. Size and
+  queue position are not modeled.
+- **Regime decay.** The edge shrank through 2025 and late 2026. Weekly retraining and
+  the kill switch (stop paper-entering when recent unseen performance is worse than
+  baseline) are there for that.
+- **Only three decision minutes** (0, 5, 10) were modeled. Exit checks use the
+  stand-in price every minute.
+- Results were produced in Python 3.13, scikit-learn 1.9.1 and pandas 3.0.5.
+
+## Usage
+
+```bash
+pip install -r requirements.txt            # optional: -r requirements-optional.txt
+python -m pytest -q                        # 16 tests
+
+# 1. data (git + github.com)
+python scripts/fetch_data.py --source github --since 2022-01-01 --out data/btcusd_1m.csv.gz
+
+# 2. research (about 25 min on 2 CPU cores), then the one-time holdout and the exit study
+python scripts/run_experiments.py --csv data/btcusd_1m.csv.gz --rows data/rows.pkl --out results/dev
+python scripts/run_holdout.py --rows data/rows.pkl --dev results/dev --out results/holdout
+python scripts/run_exit_study.py --csv data/btcusd_1m.csv.gz --paths data/rows_allk.pkl \
+    --dev results/dev --holdout results/holdout --out results/exits
+python scripts/monthly_breakdown.py --holdout results/holdout
+
+# 3. train through today
+python scripts/train_model.py --csv data/btcusd_1m.csv.gz --config hgb_all_h1_exp --out models/champion.joblib
+
+# 4. live paper testing (your machine; Ctrl-C to stop). Prints ENTER / SELL signals.
+python scripts/paper_trade.py --artifact models/champion.joblib --source bitstamp --kalshi \
+    --ledger paper/ --retrain-csv github:data/mirror           # add --micro to log order-book data
+python scripts/paper_trade.py --summarize paper/
+```
+
+`models/champion.joblib` (trained through 2026-12-01) is included. Load only joblib files
+you created yourself.
+
+Paper ledger files: `predictions.csv` (every decision), `signals.csv` (ENTER/SELL),
+`settlements.csv` (official outcome and paper P&L), `retrain.csv`, `microstructure.csv`, `errors.csv`.
+
+## Layout
+
+```
+btc15m/      settlement, data, features, models, validation, backtest, exits,
+             pipeline, live (Kalshi public + microstructure), paper, retrain
+scripts/     fetch_data, run_experiments, run_holdout, run_exit_study,
+             monthly_breakdown, train_model, paper_trade
+tests/       settlement & fees, causality, walk-forward, exits, Kalshi parsing,
+             paper replay, no-order-code guard
+results/     dev/ holdout/ exits/ paper_replay/   (generated; see above)
+AUDIT_v7.md  what was wrong with v7 and how it was fixed
+```

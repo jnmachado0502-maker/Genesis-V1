@@ -1,0 +1,4 @@
+# Optional model backends. Added to the experiment grid automatically when importable.
+# NOT installed in the environment that produced results/ (no package network access there).
+xgboost>=2.0
+lightgbm>=4.0

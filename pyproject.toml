@@ -1,0 +1,13 @@
+[project]
+name = "btc15m"
+version = "8.0.0"
+description = "Research and paper-testing toolkit for Kalshi KXBTC15M (BTC 15-minute up/down). No order execution."
+requires-python = ">=3.10"
+dependencies = ["numpy>=2.0", "pandas>=2.2", "scipy>=1.13", "scikit-learn>=1.5", "joblib>=1.4", "requests>=2.31", "matplotlib>=3.8"]
+
+[project.optional-dependencies]
+boost = ["xgboost>=2.0", "lightgbm>=4.0"]
+test = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

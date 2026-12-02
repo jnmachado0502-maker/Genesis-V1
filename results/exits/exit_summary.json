@@ -1,0 +1,31 @@
+{
+  "model": "hgb_all_h1_exp",
+  "dev_period": [
+    "2025-07-01 00:00:00+00:00",
+    "2026-01-01 00:00:00+00:00"
+  ],
+  "holdout_period": [
+    "2026-01-01 00:00:00+00:00",
+    "2026-12-02 18:30:00+00:00"
+  ],
+  "chosen_on_dev": {
+    "rule": "model_exit",
+    "min_edge": 0.0
+  },
+  "recommendation": "see holdout row",
+  "holdout_result_of_chosen": {
+    "rule": "model_exit",
+    "min_edge": 0.0,
+    "trades": 20984,
+    "trade_rate": 0.6563037562943734,
+    "total_pnl": 357.7999999999995,
+    "pnl_per_trade": 0.017051086542127312,
+    "win_rate": 0.5492279832253145,
+    "early_exit_rate": 0.0423179565383149,
+    "avg_entry": 0.5137047274113611,
+    "total_pnl_ci95": [
+      227.8627499999995,
+      487.08824999999945
+    ]
+  }
+}
