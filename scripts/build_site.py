@@ -87,6 +87,12 @@ def main():
                        for r in lb[lb.family.str.startswith("baseline")].itertuples()],
     )
 
+    fu_path = R / "dev" / "followup_recency_weighting.csv"
+    if fu_path.exists():
+        fu = pd.read_csv(fu_path).set_index("name")
+        base_gain = -float(fu.loc[model, "d_vs_ref"]) if model in fu.index else None
+        data["followups"] = [dict(label=f"recency weighting, half-life {n.split('_hl')[1]} days", gain=-float(r.d_vs_ref), base_gain=base_gain)
+                             for n, r in fu.iterrows() if "_hl" in n]
     led = pathlib.Path(a.ledger) if a.ledger else (ROOT / "paper" if (ROOT / "paper" / "predictions.csv").exists()
                                                     else R / "paper_replay")
     sig, src = [], "none"

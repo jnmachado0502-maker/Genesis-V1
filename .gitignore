@@ -4,11 +4,14 @@ __pycache__/
 data/*
 !data/.gitkeep
 models/*
-!models/champion.joblib
-!models/champion.json
 paper/
 paper_*/
 results/dev/oof/
 *.pkl
 *.joblib
 .venv/
+!models/champion.joblib
+!models/champion.json
+!models/backfill_2026-11.joblib
+!models/backfill_2026-11.json
+!models/live_calibration.json

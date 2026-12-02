@@ -76,6 +76,67 @@ class KalshiPublic:
     def market(self, ticker) -> dict:
         return parse_market(self._get(f"/markets/{ticker}")["market"])
 
+    # ---- history (read-only) ------------------------------------------------
+    def cutoff(self):
+        """Markets settled before this are only served by /historical endpoints."""
+        try:
+            js = self._get("/historical/cutoff")
+            v = js.get("market_settled_ts")
+            return pd.Timestamp(v) if isinstance(v, str) else pd.Timestamp(int(v), unit="s", tz="UTC")
+        except Exception:
+            return None
+
+    def markets_closing(self, start, end, historical=False) -> list[dict]:
+        """All KXBTC15M markets closing in [start, end) (raw objects, paginated)."""
+        path = "/historical/markets" if historical else "/markets"
+        params = {"series_ticker": SERIES, "min_close_ts": int(pd.Timestamp(start).timestamp()),
+                  "max_close_ts": int(pd.Timestamp(end).timestamp()), "limit": 1000}
+        out, cursor = [], None
+        for _ in range(100):
+            if cursor:
+                params["cursor"] = cursor
+            js = self._get(path, params)
+            out += js.get("markets", [])
+            cursor = js.get("cursor")
+            if not cursor:
+                break
+            time.sleep(0.1)
+        return out
+
+    def candles(self, ticker, start, end, historical=False) -> list[dict]:
+        """1-minute yes bid/ask candlesticks for one market."""
+        path = f"/historical/markets/{ticker}/candlesticks" if historical else f"/series/{SERIES}/markets/{ticker}/candlesticks"
+        js = self._get(path, {"start_ts": int(pd.Timestamp(start).timestamp()), "end_ts": int(pd.Timestamp(end).timestamp()),
+                              "period_interval": 1})
+        return js.get("candlesticks", [])
+
+
+def quote_at(candles: list[dict], ts, use_open=False) -> dict:
+    """Best yes bid/ask as of time `ts` from 1-minute candlesticks: the close of the
+    last candle ending at or before ts. With use_open (decision at the very open,
+    no candle ended yet) the OPEN of the first candle is used, i.e. the first quote."""
+    ts = int(pd.Timestamp(ts).timestamp())
+    def px(c, side, which):
+        v = (c.get(side) or {}).get(f"{which}_dollars")
+        if v is None and (c.get(side) or {}).get(which) is not None:
+            v = c[side][which] / 100.0
+        return _f(v)
+    cs = sorted(candles, key=lambda c: c["end_period_ts"])
+    if use_open:
+        c = next((c for c in cs if c["end_period_ts"] > ts), None)
+        if c is None:
+            return {}
+        bid, ask = px(c, "yes_bid", "open"), px(c, "yes_ask", "open")
+    else:
+        prior = [c for c in cs if c["end_period_ts"] <= ts]
+        if not prior:
+            return {}
+        c = prior[-1]
+        bid, ask = px(c, "yes_bid", "close"), px(c, "yes_ask", "close")
+    if bid is None or ask is None or not (0 < ask <= 1) or not (0 <= bid < 1):
+        return {}
+    return dict(yes_bid=bid, yes_ask=ask, no_bid=round(1 - ask, 4), no_ask=round(1 - bid, 4))
+
 
 class Microstructure:
     """Optional order-book imbalance, funding, open interest and liquidations.

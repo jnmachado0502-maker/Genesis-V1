@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02 21:31:04+00:00",
+ "generated": "2026-12-02 22:24:45+00:00",
  "model": "hgb_all_h1_exp",
  "reference": "baseline_cal2",
  "holdout_period": [
@@ -1259,6 +1259,23 @@
    "log_loss": 0.553858,
    "gain": -0.00059,
    "folds": 0
+  }
+ ],
+ "followups": [
+  {
+   "label": "recency weighting, half-life 365 days",
+   "gain": 0.003935,
+   "base_gain": 0.003942
+  },
+  {
+   "label": "recency weighting, half-life 180 days",
+   "gain": 0.003847,
+   "base_gain": 0.003942
+  },
+  {
+   "label": "recency weighting, half-life 90 days",
+   "gain": 0.003326,
+   "base_gain": 0.003942
   }
  ],
  "paper_summary": {

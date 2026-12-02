@@ -1,0 +1,268 @@
+"""Score the model against REAL Kalshi prices and official results.
+
+For every settled KXBTC15M window since the last run:
+  * rebuild the model's inputs from Bitstamp one-minute candles, using only bars
+    completed by each decision minute (k = 0, 5, 10) and Kalshi's official target price;
+  * read Kalshi's actual best bid/ask at those minutes (public 1-minute candlesticks);
+  * record the model's probability, the market's mid, the paper decision
+    (buy UP/DOWN if the model beats the real ask by more than the fee + edge),
+    model-exit at later minutes on the real bid, and P&L on the official result.
+Only models whose training ended at least a day before a window are used for it
+(out-of-sample by construction).
+
+Writes monitor/ledger.csv (append-only) and docs/live.json (site feed).
+Read-only: no orders, no credentials.
+
+  python scripts/monitor.py                                   # incremental (cron)
+  python scripts/monitor.py --backfill-start 2026-11-02 --mirror data/mirror
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import pathlib
+import sys
+import time
+import traceback
+
+import numpy as np
+import pandas as pd
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from btc15m import data, features, live, livecal, retrain, validation as V  # noqa: E402
+from btc15m.settlement import taker_fee  # noqa: E402
+
+KS = (0, 5, 10)
+LEDGER = ROOT / "monitor" / "ledger.csv"
+EMBARGO = pd.Timedelta("1D")
+
+
+def load_models(paths):
+    arts = []
+    for p in paths:
+        p = ROOT / p
+        if p.exists():
+            a = retrain.load(p)
+            a["_path"] = str(p.relative_to(ROOT))
+            arts.append(a)
+    arts.sort(key=lambda a: pd.Timestamp(a["train_end"]), reverse=True)
+    return arts
+
+
+def pick_model(arts, T):
+    for a in arts:  # newest first; only out-of-sample for this window
+        if T >= pd.Timestamp(a["train_end"]) + EMBARGO:
+            return a
+    return None
+
+
+def get_minutes(start, end, mirror):
+    need = int((end - start) / pd.Timedelta(minutes=1)) + features.WARMUP + 200
+    frames = []
+    if mirror:
+        frames.append(data.fetch_github_mirror(mirror, since=str((start - pd.Timedelta(days=3)).date())))
+    try:
+        frames.append(data.BitstampSource().recent(minutes=min(need, 1000 * 12) if not mirror else 1600))
+    except Exception as e:
+        print("bitstamp REST failed:", e, flush=True)
+    if not frames:
+        raise RuntimeError("no candle source available")
+    m = pd.concat(frames)
+    m = m[~m.index.duplicated(keep="last")].sort_index()
+    return data.normalize(m.drop(columns="stale").reset_index(names="timestamp"))
+
+
+def decide(p, q, min_edge):
+    if not q:
+        return "", None, None
+    ya, na = q["yes_ask"], q["no_ask"]
+    fy, fn = taker_fee(ya), taker_fee(na)
+    ev_y, ev_n = p - ya - fy, (1 - p) - na - fn
+    if ev_y > min_edge and ev_y >= ev_n:
+        return "UP", ya, fy
+    if ev_n > min_edge:
+        return "DOWN", na, fn
+    return "", None, None
+
+
+def process(markets, m, arts, kalshi, cal=None):
+    recs = []
+    by_T = {}
+    for mk in markets:
+        pm = live.parse_market(mk)
+        if pm["result"] not in ("yes", "no") or pm["close_time"] is None:
+            continue
+        T = pm["close_time"] - pd.Timedelta(minutes=15)
+        by_T[T] = (mk, pm)
+    if not by_T:
+        return recs
+    strikes = pd.Series({T: pm["strike"] for T, (_, pm) in by_T.items() if pm["strike"]}, dtype=float)
+    rows = features.build_rows(m, features.minute_features(m), ks=KS, strike_override=strikes)
+    rows = rows[rows["window"].isin(list(by_T))].reset_index(drop=True)
+    for T, g in rows.groupby("window"):
+        mk, pm = by_T[T]
+        art = pick_model(arts, T)
+        if art is None:
+            continue
+        g = g.sort_values("k_int").reset_index(drop=True)
+        p_raw = art["model"].predict(g)
+        p = livecal.apply(cal, p_raw)  # learned correction, only if it was adopted
+        pb = art["baseline"].predict(g)
+        try:
+            cs = kalshi.candles(pm["ticker"], T - pd.Timedelta(minutes=1), T + pd.Timedelta(minutes=15), historical=mk.get("_historical", False))
+        except Exception as e:
+            print("candles failed", pm["ticker"], e, flush=True)
+            cs = []
+        time.sleep(0.06)
+        outcome = 1 if pm["result"] == "yes" else 0
+        quotes = {int(k): live.quote_at(cs, T + pd.Timedelta(minutes=int(k)), use_open=(int(k) == 0)) for k in g["k_int"]}
+        for policy, edge in (("edge2", 0.02), ("edge0", 0.0)):
+            pos = None
+            for i, r in g.iterrows():
+                k, q = int(r["k_int"]), quotes[int(r["k_int"])]
+                pi = float(p[i])
+                if pos is None:
+                    side, price, fee = decide(pi, q, edge)
+                    if side:
+                        pos = dict(side=side, price=price, fee=fee, k=k, exit_px=None, exit_fee=0.0, exit_k=None)
+                elif pos["exit_px"] is None and q:
+                    bid = q["yes_bid"] if pos["side"] == "UP" else q["no_bid"]
+                    sf = taker_fee(bid) if bid else 0.0
+                    mine = pi if pos["side"] == "UP" else 1 - pi
+                    if bid and bid - sf > mine:
+                        pos.update(exit_px=bid, exit_fee=sf, exit_k=k)
+            if pos:
+                win = (pos["side"] == "UP") == (outcome == 1)
+                pay = pos["exit_px"] if pos["exit_px"] is not None else float(win)
+                pos["pnl"] = round(pay - pos["exit_fee"] - pos["price"] - pos["fee"], 4)
+            for i, r in g.iterrows():
+                k = int(r["k_int"])
+                q = quotes[k]
+                if policy == "edge2":
+                    recs.append(dict(
+                        window=str(T), k=k, ticker=pm["ticker"], model=art["name"], model_file=art["_path"],
+                        strike_kalshi=pm["strike"], final_kalshi=pm["expiration_value"], result=outcome,
+                        proxy_label=int(r["y"]) if pd.notna(r["y"]) else "", p_model=round(float(p_raw[i]), 6),
+                        p_live=round(float(p[i]), 6),
+                        p_baseline=round(float(pb[i]), 6), yes_bid=q.get("yes_bid"), yes_ask=q.get("yes_ask"),
+                        kalshi_mid=round((q["yes_bid"] + q["yes_ask"]) / 2, 4) if q else None))
+            if pos:
+                tag = "" if policy == "edge2" else "0"
+                for rec in recs[-len(g):]:
+                    if rec["k"] == pos["k"]:
+                        rec.update({f"side{tag}": pos["side"], f"price{tag}": pos["price"], f"fee{tag}": pos["fee"],
+                                    f"exit_k{tag}": pos["exit_k"], f"exit_px{tag}": pos["exit_px"], f"pnl{tag}": pos["pnl"]})
+    return recs
+
+
+def summarize(led: pd.DataFrame) -> dict:
+    if led.empty:
+        return dict(windows=0)
+    led = led.copy()
+    led["window"] = pd.to_datetime(led["window"], utc=True)
+    y = led["result"].to_numpy(float)
+    q = led[led["kalshi_mid"].notna()]
+    sc = {}
+    if len(q):
+        yq = q["result"].to_numpy(float)
+        for name, col in (("model", "p_model"), ("kalshi", "kalshi_mid"), ("baseline", "p_baseline")):
+            sc[name] = V.metrics(yq, q[col].to_numpy(float).clip(0.005, 0.995))
+        for k in KS:
+            s = q[q.k == k]
+            if len(s):
+                ys = s["result"].to_numpy(float)
+                sc[f"k{k}"] = {n: V.metrics(ys, s[c].to_numpy(float).clip(0.005, 0.995))["log_loss"]
+                               for n, c in (("model", "p_model"), ("kalshi", "kalshi_mid"), ("baseline", "p_baseline"))}
+        d = V.block_bootstrap_diff(V.log_loss_vec(yq, q.p_model.to_numpy(float).clip(.005, .995)),
+                                   V.log_loss_vec(yq, q.kalshi_mid.to_numpy(float).clip(.005, .995)),
+                                   q["window"].dt.floor("D").to_numpy(), reps=1000)
+        sc["model_minus_kalshi_logloss"] = d
+    trades = {}
+    for tag, nm in (("", "edge2"), ("0", "edge0")):
+        col = f"pnl{tag}"
+        if col in led:
+            t = led[led[col].notna()]
+            trades[nm] = dict(n=int(len(t)), pnl=float(t[col].sum()), per_trade=float(t[col].mean()) if len(t) else None,
+                              win_rate=float((t[col] > 0).mean()) if len(t) else None,
+                              early_exits=int(t[f"exit_k{tag}"].notna().sum()) if f"exit_k{tag}" in t else 0)
+    day = led.assign(d=led["window"].dt.strftime("%Y-%m-%d")).groupby("d")
+    daily = []
+    for d_, g in day:
+        row = dict(date=d_, windows=int(g.window.nunique()))
+        for tag, nm in (("", "edge2"), ("0", "edge0")):
+            if f"pnl{tag}" in g:
+                row[nm] = float(g[f"pnl{tag}"].sum())
+        daily.append(row)
+    lab = led[led.proxy_label != ""] if led.proxy_label.dtype == object else led[led.proxy_label.notna()]
+    agree = float((lab.proxy_label.astype(float) == lab.result.astype(float)).mean()) if len(lab) else None
+    last = led.sort_values(["window", "k"], ascending=[False, True]).head(60)
+    last = last.assign(window=last.window.astype(str)).replace({np.nan: None}).to_dict("records")
+    return dict(updated=str(pd.Timestamp.now(tz="UTC").floor("s")), windows=int(led.window.nunique()), rows=int(len(led)),
+                first=str(led.window.min()), last=str(led.window.max()), scores=sc, trades=trades, daily=daily,
+                proxy_label_agreement=agree, models=sorted(led.model_file.dropna().unique().tolist()), recent=last)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--models", nargs="+", default=["models/champion.joblib", "models/backfill_2026-11.joblib"])
+    ap.add_argument("--backfill-start", help="score settled windows from this date (first run)")
+    ap.add_argument("--mirror", help="clone/update the Bitstamp GitHub mirror here (needed for long backfills)")
+    ap.add_argument("--max-hours", type=float, default=36.0, help="cap per incremental run")
+    a = ap.parse_args()
+    LEDGER.parent.mkdir(exist_ok=True)
+    old = pd.read_csv(LEDGER) if LEDGER.exists() else pd.DataFrame()
+    now = pd.Timestamp.now(tz="UTC")
+    end = now - pd.Timedelta(minutes=2)
+    if a.backfill_start:
+        start = pd.Timestamp(a.backfill_start, tz="UTC")
+    elif len(old):
+        start = pd.to_datetime(old["window"], utc=True).max() + pd.Timedelta(minutes=15)
+    else:
+        start = now - pd.Timedelta(hours=6)
+    start = max(start, end - pd.Timedelta(hours=a.max_hours)) if not a.backfill_start else start
+    kalshi = live.KalshiPublic()
+    arts = load_models(a.models)
+    print(f"window closes {start} -> {end}; models: {[x['_path'] for x in arts]}", flush=True)
+
+    cutoff = kalshi.cutoff()
+    markets = []
+    if cutoff is not None and start < cutoff:
+        hist = kalshi.markets_closing(start, min(cutoff, end), historical=True)
+        for mk in hist:
+            mk["_historical"] = True
+        markets += hist
+    markets += kalshi.markets_closing(max(start, cutoff) if cutoff is not None and start < cutoff else start, end)
+    seen = set(old["ticker"]) if len(old) else set()
+    markets = [mk for mk in {mk["ticker"]: mk for mk in markets}.values() if mk["ticker"] not in seen]
+    print(f"{len(markets)} new markets (cutoff {cutoff})", flush=True)
+    if markets:
+        first = min(pd.Timestamp(mk["close_time"]) for mk in markets) - pd.Timedelta(minutes=15)
+        m = get_minutes(first, end, a.mirror)
+        cal_path = ROOT / "models" / "live_calibration.json"
+        cal = json.loads(cal_path.read_text()) if cal_path.exists() else None
+        recs = process(markets, m, arts, kalshi, cal)
+        if recs:
+            new = pd.DataFrame(recs)
+            led = pd.concat([old, new], ignore_index=True) if len(old) else new
+            led = led.drop_duplicates(["window", "k"], keep="last").sort_values(["window", "k"])
+            led.to_csv(LEDGER, index=False)
+            old = led
+            print(f"scored {new.window.nunique()} windows", flush=True)
+    snap = livecal.news_snapshot()
+    nl = ROOT / "monitor" / "news_log.csv"
+    pd.DataFrame([snap]).to_csv(nl, mode="a", header=not nl.exists(), index=False)
+    s = summarize(old)
+    s["news"] = snap
+    (ROOT / "docs" / "live.json").write_text(json.dumps(s, indent=1, default=str))
+    print(json.dumps({k: v for k, v in s.items() if k not in ("recent", "daily")}, indent=1, default=str))
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception:
+        (ROOT / "monitor").mkdir(exist_ok=True)
+        with open(ROOT / "monitor" / "errors.log", "a") as fh:
+            fh.write(f"--- {pd.Timestamp.now(tz='UTC')}\n{traceback.format_exc()}\n")
+        raise

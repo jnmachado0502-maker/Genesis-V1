@@ -127,7 +127,15 @@ class SkModel:
         self.m = self._make()
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
-            self.m.fit(df[self.cols].to_numpy(np.float32), df["y"].to_numpy())
+            kw = {}
+            hl = self.params.get("halflife_days")
+            if hl:  # recency weighting: a row's weight halves every `hl` days back from the newest row
+                age = (df["window"].max() - df["window"]).dt.total_seconds().to_numpy() / 86400.0
+                w = 0.5 ** (age / hl)
+                kw["sample_weight"] = w / w.mean()
+            if self.family == "logistic" and kw:
+                kw = {"logisticregression__sample_weight": kw["sample_weight"]}
+            self.m.fit(df[self.cols].to_numpy(np.float32), df["y"].to_numpy(), **kw)
         return self
 
     def predict(self, df):
@@ -216,6 +224,10 @@ def config_grid() -> list[dict]:
         cfgs.append(dict(name=f"lr_{fs}_C0.01_perk", family="logistic", features=fs, params=dict(C=0.01), window="12m", per_k=True))
         cfgs.append(dict(name=f"hgb_{fs}_h4_perk", family="hgb", features=fs, params=HGB_GRID["h4"], window="12m", per_k=True))
     cfgs.append(dict(name="hgb_all_h1_exp", family="hgb", features="all", params=HGB_GRID["h1"], window="expanding"))
+    # follow-up experiments added AFTER the 2026 holdout was first evaluated (see README "Follow-up")
+    for hl in (90, 180, 365):
+        cfgs.append(dict(name=f"hgb_all_h1_exp_hl{hl}", family="hgb", features="all",
+                         params={**HGB_GRID["h1"], "halflife_days": hl}, window="expanding", followup=True))
     if HAS_XGB:
         for fs in ("base", "levels", "all"):
             cfgs.append(dict(name=f"xgb_{fs}", family="xgb", features=fs, params=dict(lr=0.05, iters=300, depth=3, min_leaf=400), window="12m"))

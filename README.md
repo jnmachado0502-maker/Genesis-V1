@@ -209,7 +209,7 @@ to measure an edge.
 
 ```bash
 pip install -r requirements.txt            # optional: -r requirements-optional.txt
-python -m pytest -q                        # 16 tests
+python -m pytest -q                        # 18 tests (node needed for the browser-parity test)
 
 # 1. data (git + github.com)
 python scripts/fetch_data.py --source github --since 2022-01-01 --out data/btcusd_1m.csv.gz
@@ -230,39 +230,58 @@ python scripts/paper_trade.py --artifact models/champion.joblib --source bitstam
 python scripts/paper_trade.py --summarize paper/
 ```
 
-`models/champion.joblib` (trained through 2026-12-01) is included. Load only joblib files
+`models/champion.joblib` (trained through 2026-12-01) and `models/backfill_2026-11.joblib` (through 2026-10-31) are included. Load only joblib files
 you created yourself.
 
 Paper ledger files: `predictions.csv` (every decision), `signals.csv` (ENTER/SELL),
 `settlements.csv` (official outcome and paper P&L), `retrain.csv`, `microstructure.csv`, `errors.csv`.
 
-## Website
+## Website (live terminal)
 
-A dashboard lives in `docs/` and is served by GitHub Pages at
-**https://jnmachado0502-maker.github.io/Genesis-V1/**. To turn it on (once): in the repo, go to
-**Settings → Pages → Build and deployment → Source: Deploy from a branch → `main` / `/docs` → Save**.
+**https://jnmachado0502-maker.github.io/Genesis-V1/**: a dark/light trading terminal served by GitHub Pages from `docs/`.
 
-It shows the 2026 test results, monthly profit, exit-rule comparison, calibration, the model
-search, and the latest paper-trading signals. Until you run the live paper trader, the
-signals table shows the replay sample and is labeled as such.
+- **Every second:** live BTC trades over the Bitstamp websocket (Coinbase fallback), a candlestick chart with
+  crosshair, zoom and pan, the current window's target price, countdown, distance, and a live fair UP/DOWN chance.
+- **Minutes 0, 5 and 10:** the actual trained model runs **in the browser** (`docs/engine.js` + `docs/model.json`)
+  and says what to do in plain words: "BUY UP / BUY DOWN / NO EDGE", the most you should pay for each side,
+  and the bid at which selling early beats holding. `tests/test_engine_js.py` checks that the browser gives the
+  same features and probabilities as Python. On 60 real windows the largest difference was 1×10⁻¹⁶.
+- **Kalshi quotes** are read directly when Kalshi allows browser requests; otherwise the page says so and shows
+  "pay up to" prices to compare with the Kalshi app.
+- **News & sentiment:** recent BTC headlines (CryptoCompare) scored bullish/bearish with a transparent word list,
+  plus the Crypto Fear & Greed Index and a fast-market alert on volatility spikes. **Context only.** No
+  historical news data was available to test whether it helps 15-minute calls, so it never changes the signal.
+  The monitor logs it every 15 minutes (`monitor/news_log.csv`) so it can be tested later.
+- Session signals are tracked and settled in your browser. Charts are plain SVG with no external libraries.
 
-To put **live** signals on the site, run this next to the paper trader on your computer:
-```bash
-bash scripts/publish_site.sh --loop     # rebuilds docs/data.json from paper/ and pushes every 15 min
-```
-The charts are plain SVG with no external libraries.
+## Monitoring and self-improvement (GitHub Actions)
+
+| Workflow | When | What |
+|---|---|---|
+| `monitor.yml` | every 15 min | Scores each settled window with an out-of-sample model against **Kalshi's real bid/ask** (public 1-minute candlesticks) and the **official result**. Logs paper trades with real fees and model exits, plus news mood. Writes `monitor/ledger.csv` and `docs/live.json`. The first run backfills from 2026-11-02 using `models/backfill_2026-11.joblib` (trained through Oct 31). |
+| `retrain.yml` | Mondays | Champion/challenger refit on the newest data. Promotes only if not worse on unseen recent windows, then fits a **live confidence correction** from the monitor ledger (`btc15m/livecal.py`). The correction is adopted only if it improves *newer* windows it never saw. Re-exports `docs/model.json`. |
+| `tests.yml` | every push | 18 tests, with the pinned versions in `requirements-lock.txt` (the model pickles need the same scikit-learn). |
+
+Kill switch: if the model is worse than the baseline on recent unseen windows, it stops issuing paper signals.
+
+### Follow-up experiment (after the holdout): recency weighting, rejected
+Exponentially down-weighting old training rows (half-life 90/180/365 days), on the same 2023–2025 walk-forward:
+365 days tied the current model (gain 3.94 vs 3.94 ×10⁻³ log loss), and 180 and 90 days were worse (3.85, 3.33).
+The model is unchanged. See `results/dev/followup_recency_weighting.csv`.
 
 ## Layout
 
 ```
-btc15m/      settlement, data, features, models, validation, backtest, exits,
+btc15m/      settlement, data, features, models, validation, backtest, exits, livecal,
              pipeline, live (Kalshi public + microstructure), paper, retrain
 scripts/     fetch_data, run_experiments, run_holdout, run_exit_study,
-             monthly_breakdown, train_model, paper_trade,
-             build_site, publish_site.sh
+             monthly_breakdown, train_model, paper_trade, build_site,
+             publish_site.sh, export_model_js, monitor, weekly_retrain
 tests/       settlement & fees, causality, walk-forward, exits, Kalshi parsing,
              paper replay, no-order-code guard
 results/     dev/ holdout/ exits/ paper_replay/   (generated; see above)
-docs/        GitHub Pages dashboard (index.html, charts.js, app.js, data.json)
+docs/        live terminal: index.html, terminal.js, engine.js (model in JS), candles.js, charts.js,
+             app.js, model.json, data.json, live.json (written by the monitor)
+monitor/     ledger.csv, news_log.csv, retrain_log.jsonl (written by GitHub Actions)
 AUDIT_v7.md  what was wrong with v7 and how it was fixed
 ```
