@@ -34,6 +34,7 @@ from btc15m import data, features, live, livecal, retrain, validation as V  # no
 from btc15m.settlement import taker_fee  # noqa: E402
 
 KS = (0, 5, 10)
+ENTRY_KS = (5, 10)  # Kalshi's book is empty at the open: no fair price to enter at minute 0
 LEDGER = ROOT / "monitor" / "ledger.csv"
 EMBARGO = pd.Timedelta("1D")
 
@@ -124,11 +125,11 @@ def process(markets, m, arts, kalshi, cal=None):
             for i, r in g.iterrows():
                 k, q = int(r["k_int"]), quotes[int(r["k_int"])]
                 pi = float(p[i])
-                if pos is None:
+                if pos is None and k in ENTRY_KS:
                     side, price, fee = decide(pi, q, edge)
                     if side:
                         pos = dict(side=side, price=price, fee=fee, k=k, exit_px=None, exit_fee=0.0, exit_k=None)
-                elif pos["exit_px"] is None and q:
+                elif pos is not None and pos["exit_px"] is None and q:
                     bid = q["yes_bid"] if pos["side"] == "UP" else q["no_bid"]
                     sf = taker_fee(bid) if bid else 0.0
                     mine = pi if pos["side"] == "UP" else 1 - pi
@@ -254,7 +255,8 @@ def main():
             print(f"scored {new.window.nunique()} windows", flush=True)
     snap = livecal.news_snapshot()
     nl = ROOT / "monitor" / "news_log.csv"
-    pd.DataFrame([snap]).to_csv(nl, mode="a", header=not nl.exists(), index=False)
+    cols = ["ts", "news_n", "news_mood", "news_source", "news_error", "fng", "fng_label"]
+    pd.DataFrame([{c: snap.get(c) for c in cols}])[cols].to_csv(nl, mode="a", header=not nl.exists(), index=False)
     s = summarize(old)
     s["news"] = snap
     (ROOT / "docs" / "live.json").write_text(json.dumps(s, indent=1, default=str))

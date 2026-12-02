@@ -9,6 +9,30 @@ A research and **paper-testing** toolkit for Kalshi's 15-minute Bitcoin market,
 
 ## Bottom line (as of 2026-12-02)
 
+**Update: tested against Kalshi's real prices.** The monitor scored every window from 2026-11-02 to
+2026-12-02 (2,923 windows) with a model trained only on data before November, against Kalshi's actual
+bid/ask and official results:
+
+| | log loss (lower = better) |
+|---|---|
+| Kalshi's own price at minute 5 / 10 | **0.5702 / 0.3994** |
+| Genesis model at minute 5 / 10 | 0.5722 / 0.4061 |
+
+- **Kalshi's prices were at least as accurate as the model.** At minute 10 Kalshi was significantly better
+  (+6.7×10⁻³, 95% CI +1.8 to +11.1). Blending the model into Kalshi's price added nothing out of sample.
+- **Paper trading at Kalshi's real asks with fees** (minutes 5 and 10, 2¢ margin): **−$5.96 over 1,412
+  trades (95% CI −$35 to +$22): break-even, no edge.**
+- **Minute 0 isn't tradable.** Kalshi's book is empty at the open; the first real quote, a minute later,
+  already reflects that minute. Scored that way, minute-0 trades lost $59.78 over 2,155 trades. Entries are
+  now allowed only at minutes 5 and 10.
+- The Bitstamp settlement proxy matched Kalshi's official result in 97.8% of windows.
+
+So the edge against the stand-in market below did not survive contact with the real one. The model's
+information is already in Kalshi's prices. The monitor keeps scoring every new window, so this verdict
+updates on its own.
+
+Earlier results (stand-in market):
+
 1. **The model has a real but small edge in *probability accuracy*.** It was tested on
    all of 2026 (Jan 1 to Dec 2, 31,973 windows), which was never used for development.
    The selected model (gradient-boosted trees on all features) beat the strongest

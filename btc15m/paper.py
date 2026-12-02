@@ -125,7 +125,7 @@ class PaperTrader:
         ev_y, ev_n = p - ya - fy, (1 - p) - na - fn
         side = "YES" if (ev_y > self.min_edge and ev_y >= ev_n) else ("NO" if ev_n > self.min_edge else "")
         already = any(x.get("side") for x in self.pending.get(T, []))
-        if not self.trading_enabled or already:
+        if not self.trading_enabled or already or k == 0:  # no fair price at the open (empty book)
             side = ""
         rec = dict(time=str(now), window=str(T), k=k, ticker=(mkt or {}).get("ticker", ""), quote_source=src,
                    strike=float(row["strike"].iloc[0]), p_model=round(p, 5), p_baseline=round(p_mkt_proxy, 5),

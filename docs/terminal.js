@@ -3,7 +3,7 @@
  * guidance. Read-only: no orders, no keys. */
 (function () {
   "use strict";
-  const E = window.GenesisEngine, MIN = 60000, KS = [0, 5, 10], EDGE = 0.02;
+  const E = window.GenesisEngine, MIN = 60000, KS = [0, 5, 10], ENTRY_KS = [5, 10], EDGE = 0.02;
   const $ = id => document.getElementById(id);
   const REPO_RAW = "https://raw.githubusercontent.com/jnmachado0502-maker/Genesis-V1/main/docs/";
   const KALSHI = "https://api.elections.kalshi.com/trade-api/v2";
@@ -170,7 +170,7 @@
   function act(T, k, late) {
     const d = S.decisions[`${T}|${k}`], q = quotesFor(T, d.pb);
     const pos = S.session.find(s => s.T === T && s.side);
-    if (!pos && !late) {
+    if (!pos && !late && ENTRY_KS.includes(k)) {
       const evU = d.p - q.yes_ask - E.takerFee(q.yes_ask), evD = (1 - d.p) - q.no_ask - E.takerFee(q.no_ask);
       let side = null;
       if (evU > EDGE && evU >= evD) side = "UP"; else if (evD > EDGE) side = "DOWN";
@@ -285,7 +285,10 @@
     } else {
       const evU = d.p - q.yes_ask - E.takerFee(q.yes_ask), evD = (1 - d.p) - q.no_ask - E.takerFee(q.no_ask);
       const mU = maxPay(d.p), mD = maxPay(1 - d.p);
-      if (d.late) {
+      if (d.k === 0) {
+        box.className = "signal"; act.textContent = d.p >= 0.5 ? `Leaning UP · ${pct(d.p)}` : `Leaning DOWN · ${pct(1 - d.p)}`;
+        why.textContent = "Minute-0 read only. Kalshi's book is empty at the open, so there's no fair price yet. Entries are allowed at minutes 5 and 10.";
+      } else if (d.late) {
         box.className = "signal"; act.textContent = "Watching (joined mid-window)";
         why.textContent = `Model at minute ${d.k}: ${pct(d.p)} UP. Entries count only when computed on time.`;
       } else if (evU > EDGE || evD > EDGE) {
