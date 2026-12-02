@@ -263,7 +263,7 @@
     const ks = KS.filter(k => S.decisions[`${T}|${k}`]);
     const box = $("sigBox"), act = $("sigAct"), why = $("sigWhy"), plan = $("plan");
     const nextK = KS.find(k => tMin < k + 0.05);
-    const nextTxt = nextK != null ? `Next model check: minute ${nextK} (in ${fmtLeft(T + nextK * MIN - Date.now())}).` : `Last check done. Next window starts in ${fmtLeft(T + 15 * MIN - Date.now())}.`;
+    const nextTxt = nextK != null ? `Next model check: minute ${nextK}, at ${tLocal(T + nextK * MIN)} (in ${fmtLeft(T + nextK * MIN - Date.now())}).` : `No more checks this window. Next window opens at ${tLocal(T + 15 * MIN)} (in ${fmtLeft(T + 15 * MIN - Date.now())}).`;
     if (!ks.length) {
       box.className = "signal"; act.textContent = "Waiting for minute 0…"; why.textContent = "The model needs the target price and the first completed minute.";
       plan.innerHTML = li(1, nextTxt); $("sigAge").textContent = ""; return;
@@ -272,35 +272,52 @@
     const q = quotesFor(T, d.pb), src = q.src === "Kalshi" ? "Kalshi ask" : "stand-in quote";
     $("sigAge").textContent = `minute ${d.k} · ${S.liveCal ? "live-calibrated" : "model"} ${pct(d.p, 1)} UP`;
     const items = [];
-    if (pos) {
-      const up = pos.side === "UP", mine = up ? d.p : 1 - d.p, sa = sellAt(mine);
+    const closeAt = tLocal(T + 15 * MIN), leftTxt = fmtLeft(T + 15 * MIN - Date.now());
+    const yesNo = up => up ? "<b>Yes</b> (UP)" : "<b>No</b> (DOWN)";
+    if (pos && pos.k === d.k && pos.exit == null) {  // fresh entry: keep showing the BUY instruction until the next check
+      const up = pos.side === "UP", win = up ? d.p : 1 - d.p, lim = maxPay(win) || pos.price;
       box.className = "signal " + (up ? "up" : "down");
-      act.innerHTML = (up ? "▲ HOLD UP" : "▼ HOLD DOWN") + (pos.exit != null ? " · SOLD" : "");
-      why.textContent = `Bought ${up ? "UP (YES)" : "DOWN (NO)"} at ${cents(pos.price)} at minute ${pos.k}. Model now gives this side ${pct(mine)}.`;
-      if (pos.exit != null) items.push(`Sold at ${cents(pos.exit)} at minute ${pos.exitK}. Wait for the next window.`);
+      act.textContent = up ? "▲ BUY UP" : "▼ BUY DOWN";
+      why.textContent = `Model ${pct(win)} vs ${pos.src === "Kalshi" ? "Kalshi" : "estimated"} price ${cents(pos.price)}: about +${cents(win - pos.price - pos.fee)} expected per contract after fees.`;
+      items.push(`In Kalshi, buy ${yesNo(up)} with a <b>limit price of ${cents(lim)} or less</b>. Above ${cents(lim)}, skip it.`);
+      items.push(`If BTC ${up ? "finishes at or above" : "finishes below"} the $${fmt(pos.strike)} target at ${closeAt}: <b>+${cents(1 - pos.price - pos.fee)}</b> per contract. If not: <b>−${cents(pos.price + pos.fee)}</b>.`);
+      items.push(`<b>Hold until ${closeAt}</b> (${leftTxt} left). Sell early only if the ${up ? "Yes" : "No"} bid reaches ${cents(sellAt(win) || 0.99)}. Fixed targets like "sell at 70¢" lost money in testing.`);
+    } else if (pos) {
+      const up = pos.side === "UP", mine = up ? d.p : 1 - d.p, sa = sellAt(mine);
+      const bidNow = up ? q.yes_bid : q.no_bid, ifSold = bidNow != null ? bidNow - E.takerFee(bidNow) - pos.price - pos.fee : null;
+      box.className = "signal " + (up ? "up" : "down");
+      act.innerHTML = pos.exit != null ? `✓ SOLD ${up ? "UP" : "DOWN"}` : (up ? "▲ HOLD UP" : "▼ HOLD DOWN");
+      why.textContent = `You bought ${up ? "Yes (UP)" : "No (DOWN)"} at ${cents(pos.price)} at minute ${pos.k}. Model now gives it ${pct(mine)}.`;
+      if (pos.exit != null) items.push(`Sold at ${cents(pos.exit)} at minute ${pos.exitK}. Done for this window.`);
       else {
-        items.push(sa && sa < 0.99 ? `Sell early only if the ${up ? "UP" : "DOWN"} bid reaches <b>${cents(sa)}</b>. Above that, selling beats holding.` : "Hold to the end of the window.");
-        items.push("Otherwise hold to settlement. Fixed take-profit targets lost money in testing.");
+        items.push(`<b>Hold until ${closeAt}</b> (${leftTxt} left). Kalshi settles it automatically: $1 if right, $0 if wrong.`);
+        items.push(sa && sa < 0.99 ? `<b>Sell early only if the ${up ? "Yes" : "No"} bid reaches ${cents(sa)}.</b> At that price, selling beats holding.` : "No early exit: holding is worth more than any bid right now.");
+        if (ifSold != null) items.push(`If you sold right now at the ${q.src === "Kalshi" ? "Kalshi" : "estimated"} bid ${cents(bidNow)}: ${ifSold >= 0 ? "+" : "−"}${cents(Math.abs(ifSold))} per contract after fees. Holding to the end: +${cents(1 - pos.price - pos.fee)} if right, −${cents(pos.price + pos.fee)} if wrong.`);
       }
     } else {
       const evU = d.p - q.yes_ask - E.takerFee(q.yes_ask), evD = (1 - d.p) - q.no_ask - E.takerFee(q.no_ask);
-      const mU = maxPay(d.p), mD = maxPay(1 - d.p);
+      const mU = maxPay(d.p), mD = maxPay(1 - d.p), src = q.src === "Kalshi" ? "Kalshi" : "estimated";
       if (d.k === 0) {
         box.className = "signal"; act.textContent = d.p >= 0.5 ? `Leaning UP · ${pct(d.p)}` : `Leaning DOWN · ${pct(1 - d.p)}`;
-        why.textContent = "Minute-0 read only. Kalshi's book is empty at the open, so there's no fair price yet. Entries are allowed at minutes 5 and 10.";
+        why.textContent = "Minute-0 read only. Kalshi's book is empty at the open, so there's no fair price yet. Entries happen at minute 5 or 10.";
+        items.push(`Don't buy yet. Re-check at <b>${tLocal(T + 5 * MIN)}</b> (minute 5).`);
       } else if (d.late) {
         box.className = "signal"; act.textContent = "Watching (joined mid-window)";
-        why.textContent = `Model at minute ${d.k}: ${pct(d.p)} UP. Entries count only when computed on time.`;
+        why.textContent = `Model at minute ${d.k}: ${pct(d.p)} UP. Signals count only when computed on time; wait for the next check.`;
       } else if (evU > EDGE || evD > EDGE) {
-        const up = evU >= evD; box.className = "signal " + (up ? "up" : "down");
+        const up = evU >= evD, price = up ? q.yes_ask : q.no_ask, win = up ? d.p : 1 - d.p, fee = E.takerFee(price), lim = up ? mU : mD;
+        box.className = "signal " + (up ? "up" : "down");
         act.textContent = up ? "▲ BUY UP" : "▼ BUY DOWN";
-        why.textContent = `Model ${pct(up ? d.p : 1 - d.p)} vs ${src} ${cents(up ? q.yes_ask : q.no_ask)}.`;
+        why.textContent = `Model ${pct(win)} vs ${src} price ${cents(price)}: about +${cents(win - price - fee)} expected per contract after fees.`;
+        items.push(`In Kalshi, buy ${yesNo(up)} with a <b>limit price of ${cents(lim)} or less</b>. Above ${cents(lim)}, skip it.`);
+        items.push(`If BTC ${up ? "finishes at or above" : "finishes below"} the $${fmt(d.strike)} target at ${closeAt}: <b>+${cents(1 - price - fee)}</b> per contract. If not: <b>−${cents(price + fee)}</b>.`);
+        items.push(`<b>Hold until ${closeAt}</b>. Sell early only if the ${up ? "Yes" : "No"} bid reaches ${cents(sellAt(win) || 0.99)}. Fixed targets like "sell at 70¢" lost money in testing.`);
       } else {
-        box.className = "signal"; act.textContent = "NO EDGE · skip";
-        why.textContent = `Model ${pct(d.p)} UP vs ${src} ${cents(q.yes_ask)} — gap is smaller than Kalshi's fee + 2¢ safety margin.`;
+        box.className = "signal"; act.textContent = "NO EDGE · skip this window";
+        why.textContent = `Model ${pct(d.p)} UP vs ${src} Yes price ${cents(q.yes_ask)}. The gap is smaller than Kalshi's fee + 2¢ safety margin.`;
+        items.push(mU ? `Yes (UP) would be worth buying only at <b>${cents(mU)} or less</b>.` : "Yes (UP) isn't worth buying at any price right now.");
+        items.push(mD ? `No (DOWN) would be worth buying only at <b>${cents(mD)} or less</b>.` : "No (DOWN) isn't worth buying at any price right now.");
       }
-      items.push(mU ? `UP is worth buying only at <b>${cents(mU)} or less</b>.` : "UP is not worth buying at any price right now.");
-      items.push(mD ? `DOWN is worth buying only at <b>${cents(mD)} or less</b>.` : "DOWN is not worth buying at any price right now.");
     }
     items.push(nextTxt);
     if (S.monitor && S.monitor.n) items.push(`Real-price record: ${S.monitor.pnl >= 0 ? "+" : "−"}$${Math.abs(S.monitor.pnl).toFixed(2)} over ${S.monitor.n} paper trades at Kalshi's actual prices${S.monitor.edgeOK ? "." : ". No proven edge yet, so don't risk real money on this signal."}`);

@@ -103,6 +103,7 @@ main{max-width:1500px;margin:0 auto;padding:14px 16px 40px}
 .q > div{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:8px}
 .q .lab{font-size:11.5px;color:var(--ink2)} .q .val{font-size:17px;font-weight:700}
 .q .up{color:var(--up)} .q .down{color:var(--down)}
+.kbtn{display:block;text-align:center;margin-top:10px;padding:9px;border-radius:9px;background:var(--accent);color:#fff;font-weight:700}.kbtn:hover{text-decoration:none;filter:brightness(1.08)}
 .alert{display:flex;gap:8px;align-items:flex-start;padding:9px 11px;border-radius:9px;font-size:12.5px;margin-top:10px;background:var(--surface2);border:1px solid var(--border2)}
 .alert.hot{border-color:var(--warn)}
 .news{display:grid;gap:2px;max-height:330px;overflow:auto}
@@ -231,6 +232,8 @@ footer{max-width:1500px;margin:0 auto;padding:0 16px 30px;color:var(--ink3);font
             <div><div class="lab">DOWN (NO) bid / ask</div><div class="val down" id="kNo">—</div></div>
           </div>
           <div class="fine" id="kNote">Connecting to Kalshi…</div>
+          <a class="kbtn" href="https://kalshi.com/markets/kxbtc15m" target="_blank" rel="noopener noreferrer">Open this market on Kalshi ↗</a>
+          <div class="fine">Same market: "BTC price up in next 15 mins?" <b>Yes</b> = UP, <b>No</b> = DOWN. Kalshi's target price should match the one above.</div>
         </div>
       </div>
 
