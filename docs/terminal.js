@@ -300,6 +300,7 @@
       items.push(mD ? `DOWN is worth buying only at <b>${cents(mD)} or less</b>.` : "DOWN is not worth buying at any price right now.");
     }
     items.push(nextTxt);
+    if (S.monitor && S.monitor.n) items.push(`Real-price record: ${S.monitor.pnl >= 0 ? "+" : "−"}$${Math.abs(S.monitor.pnl).toFixed(2)} over ${S.monitor.n} paper trades at Kalshi's actual prices${S.monitor.edgeOK ? "." : ". No proven edge yet, so don't risk real money on this signal."}`);
     plan.innerHTML = items.map((t, i) => li(i + 1, t)).join("");
     // fast-market alert (volatility spike, often news-driven)
     const vr = S.volCache && S.volCache.r;
@@ -342,10 +343,18 @@
   const NEG = /\b(slip|slips|slide|slides|dip|dips|retreat|retreats|plunge|plunges|crash|crashes|drop|drops|fall|falls|slump|bear|bearish|sell-off|selloff|hack|hacked|ban|bans|outflow|outflows|liquidat|lawsuit|sues|fear|decline|declines|dump|dumps|tumble|tumbles|sink|sinks|probe|fraud|exploit|downgrade|warning)/i;
   const scoreTitle = t => { const p = POS.test(t), n = NEG.test(t); return p && !n ? 1 : n && !p ? -1 : 0; };
   async function loadNews() {
+    S.news = null;
     try {
       const js = await getJSON("https://min-api.cryptocompare.com/data/v2/news/?lang=EN&categories=BTC", 9000);
-      S.news = (js.Data || []).slice(0, 25).map(n => ({title: n.title, url: n.url, src: (n.source_info && n.source_info.name) || n.source, t: n.published_on * 1000, s: scoreTitle(n.title)}));
-    } catch (e) { S.news = null; }
+      const items = (js.Data || []).slice(0, 25).map(n => ({title: n.title, url: n.url, src: (n.source_info && n.source_info.name) || n.source, t: n.published_on * 1000, s: scoreTitle(n.title)}));
+      if (items.length) S.news = items;
+    } catch (e) { /* try the next source */ }
+    if (!S.news) try {
+      const js = await getJSON("https://api.gdeltproject.org/api/v2/doc/doc?query=" + encodeURIComponent("(bitcoin OR btc) sourcelang:english") + "&mode=ArtList&format=json&maxrecords=50&sort=DateDesc&timespan=6h", 12000);
+      const iso = d => `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6, 8)}T${d.slice(9, 11)}:${d.slice(11, 13)}:${d.slice(13, 15)}Z`;
+      const items = (js.articles || []).map(a => ({title: a.title, url: a.url, src: a.domain, t: Date.parse(iso(a.seendate)), s: scoreTitle(a.title)}));
+      if (items.length) S.news = items;
+    } catch (e) { /* no news source reachable */ }
     try {
       const f = await getJSON("https://api.alternative.me/fng/?limit=1", 9000);
       const d = f.data[0]; $("fngVal").textContent = d.value; $("fngVal").title = d.value_classification;
@@ -381,15 +390,20 @@
     const s = js.scores || {}, tr = (js.trades || {}).edge2 || {}, d = s.model_minus_kalshi_logloss;
     $("monUpd").textContent = "updated " + new Date(js.updated).toLocaleString([], {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"});
     const better = d && d.mean < 0;
-    box.innerHTML = `<div class="stat num">
+    const edgeOK = better && d.hi < 0 && (tr.pnl || 0) > 0;
+    S.monitor = {edgeOK, pnl: tr.pnl || 0, n: tr.n || 0};
+    box.innerHTML = `<div class="alert ${edgeOK ? "" : "hot"}" style="margin:0 0 10px">${edgeOK ? "✅" : "⚠️"} <span><b>Verdict so far:</b> ${edgeOK
+        ? "the model has beaten Kalshi's prices after fees."
+        : "no reliable edge over Kalshi's real prices yet. Kalshi's traders already price most of what the model sees, so treat signals as experimental."}</span></div>
+      <div class="stat num">
       <div><div class="lab">Windows scored</div><div class="val">${js.windows}</div></div>
       <div><div class="lab">Paper P&amp;L (real asks)</div><div class="val" style="color:var(--${(tr.pnl || 0) >= 0 ? "up" : "down"})">${(tr.pnl || 0) >= 0 ? "+" : "−"}$${Math.abs(tr.pnl || 0).toFixed(2)}</div></div>
       <div><div class="lab">Trades / win rate</div><div class="val">${tr.n || 0} · ${tr.win_rate != null ? pct(tr.win_rate) : "—"}</div></div></div>
-      <div class="scroll"><table><thead><tr><th>Probability quality (log loss, lower = better)</th><th>All</th><th>min 0</th><th>min 5</th><th>min 10</th></tr></thead><tbody>
+      <div class="scroll"><table><thead><tr><th>Probability quality (log loss, lower = better)</th><th>All</th><th>min 0*</th><th>min 5</th><th>min 10</th></tr></thead><tbody>
       ${["model", "kalshi", "baseline"].map(n => `<tr><td>${{model: "Genesis model", kalshi: "Kalshi market price", baseline: "Random-walk baseline"}[n]}</td><td>${s[n] ? s[n].log_loss.toFixed(4) : "—"}</td>${[0, 5, 10].map(k => `<td>${s["k" + k] ? s["k" + k][n].toFixed(4) : "—"}</td>`).join("")}</tr>`).join("")}
       </tbody></table></div>
       <div class="fine">${d ? (better ? `The model's probabilities beat Kalshi's prices by ${(-d.mean * 1000).toFixed(1)}×10⁻³ (95% CI ${(-d.hi * 1000).toFixed(1)} to ${(-d.lo * 1000).toFixed(1)}).` : `Kalshi's prices beat the model by ${(d.mean * 1000).toFixed(1)}×10⁻³ (95% CI ${(d.lo * 1000).toFixed(1)} to ${(d.hi * 1000).toFixed(1)}). The market already knows what the model knows.`) : ""}
-      Period ${String(js.first).slice(0, 10)} → ${String(js.last).slice(0, 16)} UTC. Each window is scored only by a model trained before it.</div>`;
+      Period ${String(js.first).slice(0, 10)} → ${String(js.last).slice(0, 16)} UTC. Each window is scored only by a model trained before it. *Kalshi's book is empty at the open, so minute 0 uses Kalshi's quote one minute later (this favours Kalshi).</div>`;
   }
 
   // ---------------------------------------------------------------- boot

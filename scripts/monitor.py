@@ -116,7 +116,9 @@ def process(markets, m, arts, kalshi, cal=None):
             cs = []
         time.sleep(0.06)
         outcome = 1 if pm["result"] == "yes" else 0
-        quotes = {int(k): live.quote_at(cs, T + pd.Timedelta(minutes=int(k)), use_open=(int(k) == 0)) for k in g["k_int"]}
+        # Kalshi's book is empty at the very open, so for k=0 use the quote at the end of the
+        # first minute. That quote has 1 more minute of information than the model: it favours Kalshi.
+        quotes = {int(k): live.quote_at(cs, T + pd.Timedelta(minutes=max(int(k), 1))) for k in g["k_int"]}
         for policy, edge in (("edge2", 0.02), ("edge0", 0.0)):
             pos = None
             for i, r in g.iterrows():
@@ -209,9 +211,10 @@ def main():
     ap.add_argument("--backfill-start", help="score settled windows from this date (first run)")
     ap.add_argument("--mirror", help="clone/update the Bitstamp GitHub mirror here (needed for long backfills)")
     ap.add_argument("--max-hours", type=float, default=36.0, help="cap per incremental run")
+    ap.add_argument("--rescore", action="store_true", help="discard the existing ledger and re-score from --backfill-start")
     a = ap.parse_args()
     LEDGER.parent.mkdir(exist_ok=True)
-    old = pd.read_csv(LEDGER) if LEDGER.exists() else pd.DataFrame()
+    old = pd.read_csv(LEDGER) if LEDGER.exists() and not a.rescore else pd.DataFrame()
     now = pd.Timestamp.now(tz="UTC")
     end = now - pd.Timedelta(minutes=2)
     if a.backfill_start:

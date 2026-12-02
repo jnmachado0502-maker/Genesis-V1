@@ -133,8 +133,8 @@ def quote_at(candles: list[dict], ts, use_open=False) -> dict:
             return {}
         c = prior[-1]
         bid, ask = px(c, "yes_bid", "close"), px(c, "yes_ask", "close")
-    if bid is None or ask is None or not (0 < ask <= 1) or not (0 <= bid < 1):
-        return {}
+    if bid is None or ask is None or not (0 < ask <= 1) or not (0 <= bid < 1) or ask - bid > 0.20:
+        return {}  # empty or very wide book (e.g. the first seconds after open): no usable price
     return dict(yes_bid=bid, yes_ask=ask, no_bid=round(1 - ask, 4), no_ask=round(1 - bid, 4))
 
 

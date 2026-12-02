@@ -68,15 +68,30 @@ def news_snapshot(session=None) -> dict:
     import requests
     s = session or requests.Session()
     snap = {"ts": str(pd.Timestamp.now(tz="UTC").floor("s"))}
+    items, src, errs = [], None, []
+    now = time.time()
     try:
         js = s.get("https://min-api.cryptocompare.com/data/v2/news/?lang=EN&categories=BTC", timeout=10).json()
-        now = time.time()
-        items = [(n["title"], n["published_on"]) for n in js.get("Data", []) if now - n["published_on"] < 6 * 3600]
-        w = np.array([np.exp(-(now - t) / 7200) for _, t in items])
-        sc = np.array([headline_score(t) for t, _ in items])
-        snap.update(news_n=len(items), news_mood=float((w * sc).sum() / w.sum()) if len(items) else 0.0)
+        items = [(n["title"], n["published_on"]) for n in js.get("Data", []) or []]
+        src = "cryptocompare" if items else None
+        if not items:
+            errs.append("cryptocompare: " + str(js.get("Message", "empty"))[:80])
     except Exception as e:
-        snap["news_error"] = repr(e)[:120]
+        errs.append("cryptocompare: " + repr(e)[:80])
+    if not items:
+        try:
+            js = s.get("https://api.gdeltproject.org/api/v2/doc/doc", timeout=15, params=dict(
+                query="(bitcoin OR btc) sourcelang:english", mode="ArtList", format="json", maxrecords=75, sort="DateDesc", timespan="6h")).json()
+            items = [(a["title"], pd.Timestamp(a["seendate"]).timestamp()) for a in js.get("articles", [])]
+            src = "gdelt" if items else None
+        except Exception as e:
+            errs.append("gdelt: " + repr(e)[:80])
+    items = [(t, ts) for t, ts in items if now - ts < 6 * 3600]
+    w = np.array([np.exp(-(now - ts) / 7200) for _, ts in items])
+    sc = np.array([headline_score(t) for t, _ in items])
+    snap.update(news_n=len(items), news_mood=float((w * sc).sum() / w.sum()) if len(items) else 0.0, news_source=src)
+    if errs:
+        snap["news_error"] = " | ".join(errs)[:200]
     try:
         f = s.get("https://api.alternative.me/fng/?limit=1", timeout=10).json()["data"][0]
         snap.update(fng=int(f["value"]), fng_label=f["value_classification"])
