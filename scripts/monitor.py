@@ -59,17 +59,28 @@ def pick_model(arts, T):
     return None
 
 
+SOURCE_LOG = []
+
+
 def get_minutes(start, end, mirror):
+    """Bitstamp REST, then Coinbase REST, then the Bitstamp GitHub mirror (daily)."""
     need = int((end - start) / pd.Timedelta(minutes=1)) + features.WARMUP + 200
     frames = []
     if mirror:
         frames.append(data.fetch_github_mirror(mirror, since=str((start - pd.Timedelta(days=3)).date())))
-    try:
-        frames.append(data.BitstampSource().recent(minutes=min(need, 1000 * 12) if not mirror else 1600))
-    except Exception as e:
-        print("bitstamp REST failed:", e, flush=True)
+    for name in ("bitstamp", "coinbase"):
+        try:
+            frames.append(data.SOURCES[name]().recent(minutes=1600 if mirror else min(need, 12000)))
+            SOURCE_LOG.append(name)
+            break
+        except Exception as e:
+            SOURCE_LOG.append(f"{name} failed: {e!r}"[:200])
+            print(SOURCE_LOG[-1], flush=True)
+    if not mirror and not any(s in ("bitstamp", "coinbase") for s in SOURCE_LOG):
+        frames.append(data.fetch_github_mirror(str(ROOT / "data" / "mirror"), since=str((start - pd.Timedelta(days=3)).date())))
+        SOURCE_LOG.append("github mirror (updates daily)")
     if not frames:
-        raise RuntimeError("no candle source available")
+        raise RuntimeError("no candle source available: " + "; ".join(SOURCE_LOG))
     m = pd.concat(frames)
     m = m[~m.index.duplicated(keep="last")].sort_index()
     return data.normalize(m.drop(columns="stale").reset_index(names="timestamp"))
@@ -260,6 +271,7 @@ def main():
     pd.DataFrame([{c: snap.get(c) for c in cols}])[cols].to_csv(nl, mode="a", header=not nl.exists(), index=False)
     s = summarize(old)
     s["news"] = snap
+    s["candle_sources"] = SOURCE_LOG
     (ROOT / "docs" / "live.json").write_text(json.dumps(s, indent=1, default=str))
     print(json.dumps({k: v for k, v in s.items() if k not in ("recent", "daily")}, indent=1, default=str))
 
