@@ -266,6 +266,10 @@ Paper ledger files: `predictions.csv` (every decision), `signals.csv` (ENTER/SEL
 
 - **Every second:** live BTC trades over the Bitstamp websocket (Coinbase fallback), a candlestick chart with
   crosshair, zoom and pan, the current window's target price, countdown, distance, and a live fair UP/DOWN chance.
+- **Chart overlays (toggleable):** smooth 20-bar trend curve with a smoothed slope panel ($/min, green up / red down);
+  1-hour and 4-hour ceilings and floors (highest high / lowest low of prior bars); rejection markers (price pokes
+  through a ceiling or floor and closes back inside); FB = failed breakout. A second chart tracks the chance of UP
+  through the current window: live line, Kalshi price, and the model's checks.
 - **Minutes 0, 5 and 10:** the actual trained model runs **in the browser** (`docs/engine.js` + `docs/model.json`)
   and says what to do in plain words: "BUY UP / BUY DOWN / NO EDGE", the most you should pay for each side,
   and the bid at which selling early beats holding. `tests/test_engine_js.py` checks that the browser gives the

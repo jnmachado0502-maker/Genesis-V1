@@ -82,8 +82,11 @@
   }
   function drawLiveDaily() {
     const host = $("liveDaily");
-    if (!LIVE || !LIVE.daily || !LIVE.daily.length) { host.innerHTML = '<p class="desc" style="padding:10px">The monitor hasn\'t posted real-price results yet. It runs every 15 minutes on GitHub.</p>'; return; }
+    if (!LIVE || !LIVE.daily || !LIVE.daily.length) { $("liveCum").innerHTML = ""; host.innerHTML = '<p class="desc" style="padding:10px">The monitor hasn\'t posted real-price results yet. It runs every 15 minutes on GitHub.</p>'; return; }
     const d = LIVE.daily;
+    let run = 0; const cum = d.map(x => (run += (x.edge2 || 0)));
+    window.MiniCharts.lines($("liveCum"), {labels: d.map(x => x.date), series: [{name: "Cumulative", values: cum, color: css("--pos")}],
+      title: "Cumulative paper P&L on real Kalshi prices ($)", fmt: v => (v < 0 ? "−" : "") + "$" + Math.abs(v).toFixed(0), xfmt: l => l.slice(5), maxXTicks: 6, legend: false});
     window.MiniCharts.bars(host, {labels: d.map(x => x.date.slice(5)), values: d.map(x => x.edge2 || 0), title: "Paper P&L per day on real Kalshi asks ($, 1 contract per trade)",
       fmt: v => (v < 0 ? "−" : "") + "$" + Math.abs(v).toFixed(2), tip: i => `<b>${d[i].date}</b><br>${usd(d[i].edge2 || 0, 2)} · ${d[i].windows} windows scored`});
   }

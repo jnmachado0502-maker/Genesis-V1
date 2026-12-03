@@ -14,6 +14,7 @@
       this.host = host; this.onHover = onHover;
       this.raw = []; this.tf = 1; this.count = 120; this.offset = 0; // offset = bars hidden on the right
       this.markers = []; this.strike = null; this.win = null; this.hoverI = null;
+      this.show = {trend: true, levels: true, rejections: true, slope: true};
       host.addEventListener("wheel", e => { e.preventDefault(); this.zoom(e.deltaY > 0 ? 1.15 : 1 / 1.15); }, {passive: false});
       let drag = null, pinch = null;
       host.addEventListener("pointerdown", e => { drag = {x: e.clientX, off: this.offset}; host.setPointerCapture(e.pointerId); });
@@ -39,6 +40,7 @@
     zoom(f) { this.count = Math.max(20, Math.min(600, Math.round(this.count * f))); this.render(); }
     setCount(n) { this.count = n; this.offset = 0; this.render(); }
     setTf(tf) { this.tf = tf; this.offset = 0; this.aggregate(); this.render(); }
+    toggle(name, on) { this.show[name] = on; this.render(); }
     setBars(raw) { this.raw = raw; this.aggregate(); this.render(); }
     setStrike(level, winStart, winEnd) { this.strike = level; this.win = winStart ? [winStart, winEnd] : null; }
     setMarkers(m) { this.markers = m; }
@@ -50,20 +52,45 @@
         else out.push({t, o: b.o, h: b.h, l: b.l, c: b.c, v: b.v});
       }
       this.bars = out;
+      this.overlays();
+    }
+    overlays() {
+      const B = this.bars, n = B.length, L1 = Math.max(2, Math.round(60 / this.tf)), L4 = Math.max(4, Math.round(240 / this.tf));
+      const a = 2 / (20 + 1); let e = null, num = 0, den = 0;
+      for (let i = 0; i < n; i++) { num = B[i].c + (1 - a) * num; den = 1 + (1 - a) * den; B[i].ema = num / den; }
+      for (let i = 0; i < n; i++) {
+        const b = B[i];
+        const lvl = (L) => { if (i < L) return [null, null]; let hi = -Infinity, lo = Infinity; for (let j = i - L; j < i; j++) { hi = Math.max(hi, B[j].h); lo = Math.min(lo, B[j].l); } return [hi, lo]; };
+        [b.ceil1, b.floor1] = lvl(L1); [b.ceil4, b.floor4] = lvl(L4);
+        b.rejUp = b.ceil1 != null && b.h > b.ceil1 && b.c < b.ceil1;     // poked above the ceiling, closed back below
+        b.rejDn = b.floor1 != null && b.l < b.floor1 && b.c > b.floor1;  // poked below the floor, closed back above
+        b.fbUp = false; b.fbDn = false;
+        for (let j = Math.max(0, i - 3); j < i; j++) {
+          if (B[j].ceil1 != null && B[j].c > B[j].ceil1 && b.c < B[j].ceil1) b.fbUp = true;   // broke out, then fell back
+          if (B[j].floor1 != null && B[j].c < B[j].floor1 && b.c > B[j].floor1) b.fbDn = true;
+        }
+        const k = 3, prev = i >= k ? B[i - k].ema : null;
+        b.slopeRaw = prev ? (b.ema - prev) / (k * this.tf) : 0;                    // $ per minute
+        b.slope = i ? 0.35 * b.slopeRaw + 0.65 * B[i - 1].slope : 0;                // smoothed
+      }
     }
     render() {
       const host = this.host, W = host.clientWidth, H = host.clientHeight;
       if (!W || !H || !this.bars || !this.bars.length) return;
-      const axR = 70, axB = 22, top = 8, volH = Math.round((H - axB - top) * 0.16), priceB = H - axB - volH - 6;
+      const axR = 70, axB = 22, top = 8, slopeH = this.show.slope ? Math.round((H - axB - top) * 0.17) : 0;
+      const volH = Math.round((H - axB - top) * 0.12), priceB = H - axB - volH - slopeH - 6 - (slopeH ? 8 : 0);
+      const volBottom = H - axB - slopeH - (slopeH ? 8 : 0);
       const plotW = W - axR; this.plotW = plotW;
       const n = this.bars.length, end = n - this.offset, start = Math.max(0, end - this.count);
       const vis = this.bars.slice(start, end), bw = plotW / this.count;
       let lo = Math.min(...vis.map(b => b.l)), hi = Math.max(...vis.map(b => b.h));
       if (this.strike && this.offset < 5) { lo = Math.min(lo, this.strike); hi = Math.max(hi, this.strike); }
+      const lastVis = vis[vis.length - 1];
+      if (this.show.levels && lastVis && lastVis.ceil1 != null) { hi = Math.max(hi, lastVis.ceil1); lo = Math.min(lo, lastVis.floor1); }
       const pad = (hi - lo) * 0.08 || 1; lo -= pad; hi += pad;
       const ys = v => top + (hi - v) / (hi - lo) * (priceB - top);
       const xi = i => (i - start + 0.5) * bw + (this.count - (end - start)) * bw; // right-aligned
-      const vmax = Math.max(...vis.map(b => b.v)) || 1, vy0 = H - axB;
+      const vmax = Math.max(...vis.map(b => b.v)) || 1, vy0 = volBottom;
       const up = css("--up"), dn = css("--down"), grid = css("--grid"), ink2 = css("--ink2"), surf = css("--surface");
       host.innerHTML = "";
       const svg = el("svg", {width: W, height: H}, host);
@@ -79,11 +106,12 @@
       vis.forEach((b, j) => {
         const i = start + j, x = xi(i);
         if (i % every === 0) {
-          el("line", {x1: x, x2: x, y1: top, y2: vy0, stroke: grid}, svg);
+          el("line", {x1: x, x2: x, y1: top, y2: H - axB, stroke: grid}, svg);
           const t = el("text", {x, y: H - 6, "text-anchor": "middle", "font-size": 11, fill: ink2}, svg); t.textContent = timeLbl(b.t);
         }
       });
       el("line", {x1: plotW, x2: plotW, y1: 0, y2: H - axB, stroke: css("--axis")}, svg);
+      if (slopeH) el("line", {x1: 0, x2: plotW, y1: volBottom + 4, y2: volBottom + 4, stroke: grid}, svg);
       el("line", {x1: 0, x2: plotW, y1: priceB + 3, y2: priceB + 3, stroke: grid}, svg);
       // current window shading
       if (this.win) {
@@ -104,6 +132,74 @@
         const vh = b.v / vmax * (volH - 2);
         el("rect", {x: x - cw / 2, y: vy0 - vh, width: cw, height: vh, fill: col, opacity: 0.35}, svg);
       });
+      const clipY = v => Math.max(top, Math.min(priceB, ys(v)));
+      // ceilings & floors (stair-step history + labelled current level)
+      if (this.show.levels) {
+        const step = (key, col, dash, w) => {
+          let d = "", prevY = null;
+          vis.forEach((b, j) => {
+            const v = b[key]; if (v == null) { prevY = null; return; }
+            const x = xi(start + j), y = clipY(v);
+            d += prevY == null ? `M${x - bw / 2},${y}` : `L${x - bw / 2},${prevY}L${x - bw / 2},${y}`;
+            d += `L${x + bw / 2},${y}`; prevY = y;
+          });
+          if (d) el("path", {d, fill: "none", stroke: col, "stroke-width": w, "stroke-dasharray": dash, opacity: 0.85}, svg);
+        };
+        step("ceil4", dn, "2 4", 1); step("floor4", up, "2 4", 1);
+        step("ceil1", dn, "", 1.3); step("floor1", up, "", 1.3);
+        if (lastVis && lastVis.ceil1 != null) {
+          const lab = (v, txt, col) => {
+            const y = ys(v); if (y < top + 6 || y > priceB - 4) return;
+            const w = txt.length * 6.2 + 10;
+            el("rect", {x: 6, y: y - 17, width: w, height: 15, rx: 3, fill: css("--surface"), opacity: 0.85}, svg);
+            const t = el("text", {x: 11, y: y - 6, "font-size": 10.5, "font-weight": 700, fill: col}, svg); t.textContent = txt;
+          };
+          lab(lastVis.ceil1, `Ceiling 1h ${fmtPx(lastVis.ceil1)}`, dn); lab(lastVis.floor1, `Floor 1h ${fmtPx(lastVis.floor1)}`, up);
+          if (lastVis.ceil4 != null && Math.abs(ys(lastVis.ceil4) - ys(lastVis.ceil1)) > 14) lab(lastVis.ceil4, "Ceiling 4h", dn);
+          if (lastVis.floor4 != null && Math.abs(ys(lastVis.floor4) - ys(lastVis.floor1)) > 14) lab(lastVis.floor4, "Floor 4h", up);
+        }
+      }
+      // smooth trend line (EMA 20)
+      if (this.show.trend) {
+        const pts = vis.map((b, j) => [xi(start + j), ys(b.ema)]);
+        let d = `M${pts[0][0]},${pts[0][1]}`;
+        for (let j = 1; j < pts.length; j++) { const [x0, y0] = pts[j - 1], [x1, y1] = pts[j]; d += `Q${x0},${y0} ${(x0 + x1) / 2},${(y0 + y1) / 2}`; }
+        d += `T${pts[pts.length - 1][0]},${pts[pts.length - 1][1]}`;
+        el("path", {d, fill: "none", stroke: css("--accent"), "stroke-width": 2, opacity: 0.9}, svg);
+      }
+      // rejections and failed breakouts
+      if (this.show.rejections) {
+        vis.forEach((b, j) => {
+          const x = xi(start + j);
+          if (b.rejUp) { const y = ys(b.h) - 7; el("path", {d: `M${x - 4},${y - 4}L${x},${y}L${x + 4},${y - 4}`, fill: "none", stroke: dn, "stroke-width": 2}, svg); }
+          if (b.rejDn) { const y = ys(b.l) + 7; el("path", {d: `M${x - 4},${y + 4}L${x},${y}L${x + 4},${y + 4}`, fill: "none", stroke: up, "stroke-width": 2}, svg); }
+          if ((b.fbUp || b.fbDn) && bw > 5) {
+            const y = b.fbUp ? ys(b.h) - 16 : ys(b.l) + 22;
+            const t = el("text", {x, y, "text-anchor": "middle", "font-size": 9.5, "font-weight": 800, fill: b.fbUp ? dn : up}, svg); t.textContent = "FB";
+          }
+        });
+      }
+      // slope pane: smoothed trend slope ($/min), area above/below zero
+      if (slopeH) {
+        const y0p = volBottom + 10, y1p = H - axB - 2, sv = vis.map(b => b.slope);
+        const m = Math.max(1e-9, ...sv.map(Math.abs)), sy = v => (y0p + y1p) / 2 - v / m * (y1p - y0p) / 2, zy = sy(0);
+        const pts = vis.map((b, j) => [xi(start + j), sy(b.slope)]);
+        let line = `M${pts[0][0]},${pts[0][1]}`;
+        for (let j = 1; j < pts.length; j++) { const [x0, y0] = pts[j - 1], [x1, y1] = pts[j]; line += `Q${x0},${y0} ${(x0 + x1) / 2},${(y0 + y1) / 2}`; }
+        const area = line + `L${pts[pts.length - 1][0]},${zy}L${pts[0][0]},${zy}Z`;
+        const id = "clip" + Math.random().toString(36).slice(2);
+        const defs = el("defs", {}, svg);
+        const cu = el("clipPath", {id: id + "u"}, defs); el("rect", {x: 0, y: y0p - 2, width: plotW, height: zy - y0p + 2}, cu);
+        const cd = el("clipPath", {id: id + "d"}, defs); el("rect", {x: 0, y: zy, width: plotW, height: y1p - zy + 2}, cd);
+        el("path", {d: area, fill: up, opacity: 0.22, "clip-path": `url(#${id}u)`}, svg);
+        el("path", {d: area, fill: dn, opacity: 0.22, "clip-path": `url(#${id}d)`}, svg);
+        el("path", {d: line, fill: "none", stroke: up, "stroke-width": 1.6, "clip-path": `url(#${id}u)`}, svg);
+        el("path", {d: line, fill: "none", stroke: dn, "stroke-width": 1.6, "clip-path": `url(#${id}d)`}, svg);
+        el("line", {x1: 0, x2: plotW, y1: zy, y2: zy, stroke: css("--axis")}, svg);
+        const cur = sv[sv.length - 1];
+        const t = el("text", {x: 6, y: y0p + 10, "font-size": 10.5, "font-weight": 700, fill: cur >= 0 ? up : dn}, svg);
+        t.textContent = `Trend slope ${cur >= 0 ? "+" : "−"}$${Math.abs(cur).toFixed(2)}/min ${cur >= 0 ? "↗" : "↘"}`;
+      }
       // target line
       if (this.strike) {
         const y = ys(this.strike);
@@ -112,7 +208,7 @@
           const ly = this.offset === 0 ? ys(this.bars[n - 1].c) : -99;
           const ty = Math.abs(y - ly) < 19 ? (y <= ly ? ly - 19 : ly + 19) : y;  // keep both price tags readable
           tag(svg, plotW, ty, fmtPx(this.strike), css("--warn"), "#0b0b0b");
-          const t = el("text", {x: 8, y: y - 6, "font-size": 11, fill: css("--warn"), "font-weight": 600}, svg); t.textContent = "Target";
+          const t = el("text", {x: plotW - 8, y: y + 14, "text-anchor": "end", "font-size": 11, fill: css("--warn"), "font-weight": 700}, svg); t.textContent = "Target";
         }
       }
       // markers
@@ -137,7 +233,7 @@
         const i = Math.max(start, Math.min(end - 1, Math.round((this.hoverX - (this.count - (end - start)) * bw) / bw - 0.5 + start)));
         hb = this.bars[i];
         const x = xi(i), cr = css("--cross");
-        el("line", {x1: x, x2: x, y1: top, y2: vy0, stroke: cr, "stroke-dasharray": "3 3"}, svg);
+        el("line", {x1: x, x2: x, y1: top, y2: H - axB, stroke: cr, "stroke-dasharray": "3 3"}, svg);
         if (this.hoverY > top && this.hoverY < priceB) {
           el("line", {x1: 0, x2: plotW, y1: this.hoverY, y2: this.hoverY, stroke: cr, "stroke-dasharray": "3 3"}, svg);
           tag(svg, plotW, this.hoverY, fmtPx(hi - (this.hoverY - top) / (priceB - top) * (hi - lo)), css("--surface2"), css("--ink"));
@@ -151,4 +247,44 @@
     }
   }
   window.CandleChart = CandleChart;
+
+  /** "Chance of UP" through the current 15-minute window: live fair value (every second),
+   *  Kalshi mid when available, and the model's checks at minutes 0/5/10. */
+  function probChart(host, {live = [], kalshi = [], model = [], nowMin = 0}) {
+    const W = host.clientWidth, H = host.clientHeight;
+    if (!W || !H) return;
+    host.innerHTML = "";
+    const svg = el("svg", {width: W, height: H}, host);
+    const L = 40, R = 12, T = 22, Bm = 22, xs = m => L + m / 15 * (W - L - R), ys = p => T + (1 - p) * (H - T - Bm);
+    const grid = css("--grid"), ink2 = css("--ink2");
+    [0, 0.25, 0.5, 0.75, 1].forEach(p => {
+      el("line", {x1: L, x2: W - R, y1: ys(p), y2: ys(p), stroke: p === 0.5 ? css("--axis") : grid, "stroke-dasharray": p === 0.5 ? "4 4" : ""}, svg);
+      const t = el("text", {x: L - 6, y: ys(p) + 4, "text-anchor": "end", "font-size": 11, fill: ink2}, svg); t.textContent = Math.round(p * 100) + "%";
+    });
+    [0, 5, 10, 14, 15].forEach(m => {
+      el("line", {x1: xs(m), x2: xs(m), y1: T, y2: H - Bm, stroke: grid}, svg);
+      const t = el("text", {x: xs(m), y: H - 6, "text-anchor": "middle", "font-size": 11, fill: ink2}, svg); t.textContent = m === 15 ? "close" : `m${m}`;
+    });
+    el("rect", {x: xs(14), y: T, width: xs(15) - xs(14), height: H - T - Bm, fill: css("--warn"), opacity: 0.07}, svg);
+    const path = (pts, col, w, dash) => {
+      if (pts.length < 2) return;
+      el("path", {d: pts.map((p, i) => `${i ? "L" : "M"}${xs(p[0]).toFixed(1)},${ys(p[1]).toFixed(1)}`).join(""), fill: "none", stroke: col, "stroke-width": w, "stroke-dasharray": dash || "", "stroke-linejoin": "round"}, svg);
+    };
+    path(kalshi, css("--s2"), 2, "5 3");
+    path(live, css("--accent"), 2);
+    model.forEach(m => {
+      el("circle", {cx: xs(m.k), cy: ys(m.p), r: 5.5, fill: css("--ink"), stroke: css("--surface"), "stroke-width": 2}, svg);
+      const t = el("text", {x: xs(m.k) + 8, y: ys(m.p) - 7, "font-size": 11, "font-weight": 700, fill: css("--ink")}, svg); t.textContent = `model ${Math.round(m.p * 100)}%`;
+    });
+    if (nowMin <= 15) el("line", {x1: xs(nowMin), x2: xs(nowMin), y1: T, y2: H - Bm, stroke: css("--cross"), "stroke-dasharray": "2 3"}, svg);
+    const lg = [["Live fair chance", css("--accent"), ""], ["Kalshi price", css("--s2"), "5 3"], ["Model check", css("--ink"), "dot"]];
+    let x = L;
+    lg.forEach(([name, col, dash]) => {
+      if (dash === "dot") el("circle", {cx: x + 5, cy: 9, r: 4, fill: col}, svg);
+      else el("line", {x1: x, x2: x + 14, y1: 9, y2: 9, stroke: col, "stroke-width": 2, "stroke-dasharray": dash}, svg);
+      const t = el("text", {x: x + 18, y: 13, "font-size": 11.5, fill: ink2}, svg); t.textContent = name;
+      x += 24 + name.length * 6.6;
+    });
+  }
+  window.probChart = probChart;
 })();

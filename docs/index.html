@@ -70,8 +70,8 @@ main{max-width:1500px;margin:0 auto;padding:14px 16px 40px}
 .seg button[aria-pressed="true"]{background:var(--hover);color:var(--ink)}
 .legend{min-width:0;font-size:12px;color:var(--ink2);margin-left:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .legend b{color:var(--ink);font-weight:600}
-#chart{height:540px;position:relative;touch-action:none;user-select:none;-webkit-user-select:none}
-@media (max-width:1020px){#chart{height:400px}}
+#chart{height:620px;position:relative;touch-action:none;user-select:none;-webkit-user-select:none}
+@media (max-width:1020px){#chart{height:460px}}
 #chart svg{display:block}
 .chartnote{padding:6px 12px 10px;color:var(--ink3);font-size:11.5px}
 .win-head{display:flex;justify-content:space-between;align-items:baseline}
@@ -114,14 +114,15 @@ main{max-width:1500px;margin:0 auto;padding:14px 16px 40px}
 .sent .big{font-size:24px;font-weight:750}
 .meter{flex:1;height:8px;border-radius:99px;background:linear-gradient(90deg,var(--down),var(--surface2) 50%,var(--up));position:relative}
 .meter i{position:absolute;top:-4px;width:3px;height:16px;border-radius:2px;background:var(--ink);transform:translateX(-50%)}
-.grid{display:grid;gap:12px}
-.kpis{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.grid{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+.grid > *{min-width:0}
+.grid.kpis{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
 .tile{padding:14px}
 .tile .label{color:var(--ink2);font-size:12.5px}
 .tile .value{font-size:26px;font-weight:750;margin:3px 0}
 .tile .sub{color:var(--ink2);font-size:12px}
 .down-t{color:var(--bad-text)}
-.two{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.grid.two{grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))}
 .chartbox{position:relative;height:270px}
 .chartbox.tall{height:360px}
 .chartbox > div{width:100%;height:100%}
@@ -178,10 +179,19 @@ footer{max-width:1500px;margin:0 auto;padding:0 16px 30px;color:var(--ink3);font
         <div class="chartbar">
           <div class="seg" id="tfSeg" aria-label="Candle size"><button data-tf="1" aria-pressed="true">1m</button><button data-tf="5" aria-pressed="false">5m</button><button data-tf="15" aria-pressed="false">15m</button></div>
           <div class="seg" id="rangeSeg" aria-label="Zoom"><button data-bars="60" aria-pressed="false">1H</button><button data-bars="120" aria-pressed="true">2H</button><button data-bars="240" aria-pressed="false">4H</button></div>
+          <div class="seg" id="ovSeg" aria-label="Chart overlays"><button data-ov="trend" aria-pressed="true">Trend</button><button data-ov="levels" aria-pressed="true">Ceiling/Floor</button><button data-ov="rejections" aria-pressed="true">Rejections</button><button data-ov="slope" aria-pressed="true">Slope</button></div>
           <div class="legend num" id="ohlc">Loading candles…</div>
         </div>
         <div id="chart" aria-label="BTC/USD candlestick chart with the current target price and model signals"></div>
-        <div class="chartnote">Drag to pan · scroll or pinch to zoom · double-click to reset · dashed line = this window's target price · ▲ BUY UP / ▼ BUY DOWN = model signals · hollow candle = up, filled = down</div>
+        <div class="chartnote"><b style="color:var(--accent)">Blue curve</b> = smooth trend (20-bar average), slope shown in the bottom panel ·
+          <b style="color:var(--down)">Ceiling</b> / <b style="color:var(--up)">Floor</b> = highest high / lowest low of the last hour (dotted: 4 hours) ·
+          <b style="color:var(--down)">⌄</b> price poked above the ceiling and got rejected · <b style="color:var(--up)">⌃</b> rejected at the floor · <b>FB</b> = failed breakout ·
+          yellow dashed = this window's target · ▲▼ = model signals · hollow candle = up, filled = down · drag to pan, scroll/pinch to zoom, double-click to reset</div>
+      </div>
+      <div class="panel">
+        <div class="ph">This window: chance BTC finishes UP <span class="sub" id="probSub"></span></div>
+        <div class="pb"><div id="probChart" style="height:230px" role="img" aria-label="Chance of UP through the current window"></div>
+          <div class="fine">Above 50% = the target is more likely to be beaten. The live line moves every second; the shaded last minute is the averaging period Kalshi settles on.</div></div>
       </div>
       <div class="grid two">
         <div class="panel">
@@ -257,7 +267,10 @@ footer{max-width:1500px;margin:0 auto;padding:0 16px 30px;color:var(--ink3);font
   <div class="grid kpis" id="kpis"></div>
   <h2>Real Kalshi prices, day by day</h2>
   <p class="desc">Paper P&amp;L buying at Kalshi's actual ask with its taker fee, settled on the official result. Updated every 15 minutes by the monitor.</p>
-  <div class="panel pb"><div class="chartbox"><div id="liveDaily" role="img" aria-label="Daily paper profit on real Kalshi prices"></div></div></div>
+  <div class="grid two">
+    <div class="panel pb"><div class="chartbox"><div id="liveDaily" role="img" aria-label="Daily paper profit on real Kalshi prices"></div></div></div>
+    <div class="panel pb"><div class="chartbox"><div id="liveCum" role="img" aria-label="Cumulative paper profit on real Kalshi prices"></div></div></div>
+  </div>
   <h2>2026 test year (stand-in market)</h2>
   <p class="desc">One contract per window at a stand-in ask (0.5¢ half-spread) plus Kalshi's taker fee. Kalshi's historical order book wasn't available for this test.</p>
   <div class="grid two">

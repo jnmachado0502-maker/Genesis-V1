@@ -10,7 +10,7 @@
   const S = {
     model: null, B: null, forming: null, source: null, lastMsg: 0, ws: null, wsTries: 0,
     price: null, prevPrice: null, kalshi: null, kalshiOK: null, kalshiErr: 0,
-    decisions: {}, strikes: {}, finalSamples: [], session: loadSession(), news: [], liveCal: null,
+    decisions: {}, strikes: {}, finalSamples: [], session: loadSession(), news: [], liveCal: null, prob: {}, lastProbSample: 0,
   };
   const fmt = v => v == null || isNaN(v) ? "—" : v.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
   const cents = p => p == null ? "—" : Math.round(p * 100) + "¢";
@@ -242,6 +242,15 @@
       const fair = E.liveFair(price, strike, vol, tMin, fa);
       $("gUp").textContent = `UP ${pct(fair)}`; $("gDn").textContent = `${pct(1 - fair)} DOWN`;
       $("gBarU").style.width = (fair * 100) + "%"; $("gBarD").style.width = ((1 - fair) * 100) + "%";
+      const P = S.prob[T] || (S.prob = {[T]: {live: [], kalshi: []}})[T];
+      if (now - S.lastProbSample >= 2000) {
+        S.lastProbSample = now; P.live.push([tMin, fair]);
+        const k = S.kalshi;
+        if (k && k.open === T && k.yes_bid != null && k.yes_ask != null && k.yes_ask - k.yes_bid <= 0.2) P.kalshi.push([tMin, (k.yes_bid + k.yes_ask) / 2]);
+      }
+      const model = KS.map(x => S.decisions[`${T}|${x}`]).filter(Boolean).map(d => ({k: d.k, p: d.p}));
+      window.probChart($("probChart"), {live: P.live, kalshi: P.kalshi, model, nowMin: tMin});
+      $("probSub").textContent = `now ${pct(fair)} · target $${fmt(strike)}`;
     }
     renderSignal(T, tMin);
     renderKalshi(T);
@@ -440,6 +449,7 @@
       $("ohlc").innerHTML = `${new Date(b.t).toLocaleString([], {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"})} &nbsp; O <b>${fp(b.o)}</b> H <b>${fp(b.h)}</b> L <b>${fp(b.l)}</b> C <b style="color:${col}">${fp(b.c)}</b> <span style="color:${col}">${ch >= 0 ? "+" : ""}${fp(ch)}</span> &nbsp; Vol <b>${fv(b.v)}</b>`;
     }});
     document.querySelectorAll("#tfSeg button").forEach(b => b.onclick = () => { document.querySelectorAll("#tfSeg button").forEach(x => x.setAttribute("aria-pressed", x === b)); chart.setTf(+b.dataset.tf); });
+    document.querySelectorAll("#ovSeg button").forEach(b => b.onclick = () => { const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", on); chart.toggle(b.dataset.ov, on); });
     document.querySelectorAll("#rangeSeg button").forEach(b => b.onclick = () => { document.querySelectorAll("#rangeSeg button").forEach(x => x.setAttribute("aria-pressed", x === b)); chart.setCount(+b.dataset.bars); });
     chart.count = 120;
     try { S.model = await getJSON("model.json"); } catch (e) { $("sigAct").textContent = "Model file failed to load."; return; }
