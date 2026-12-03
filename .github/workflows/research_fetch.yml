@@ -1,5 +1,6 @@
 name: research-fetch
-# Manual: download recent 1-minute candles from several exchanges for offline research (artifact only, nothing committed).
+# Manual: download recent 1-minute candles from several exchanges for offline research.
+# Pushed to the separate `research-data` branch so main stays small.
 on:
   workflow_dispatch:
     inputs:
@@ -7,7 +8,7 @@ on:
         description: "minutes of history"
         default: "50000"
 permissions:
-  contents: read
+  contents: write
 jobs:
   fetch:
     runs-on: ubuntu-latest
@@ -23,5 +24,10 @@ jobs:
             python scripts/fetch_data.py --source $s --minutes ${{ inputs.minutes }} --out out/$s.csv.gz || echo "$s failed"
           done
           ls -la out
-      - uses: actions/upload-artifact@v4
-        with: {name: candles, path: out/, retention-days: 7}
+      - name: push to research-data branch
+        run: |
+          git config user.name "genesis-bot"; git config user.email "genesis-bot@users.noreply.github.com"
+          git checkout --orphan research-data
+          git rm -rq --cached . ; mkdir -p research; mv out/* research/
+          git add research; git commit -qm "research candles $(date -u +%FT%H:%MZ)"
+          git push -f origin research-data
