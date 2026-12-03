@@ -7,10 +7,11 @@
   const $ = id => document.getElementById(id);
   const REPO_RAW = "https://raw.githubusercontent.com/jnmachado0502-maker/Genesis-V1/main/docs/";
   const KALSHI = "https://api.elections.kalshi.com/trade-api/v2";
+  const PRO = "https://pro.kalshi.com/fifteen/KXBTC15M";
   const S = {
     model: null, B: null, forming: null, source: null, lastMsg: 0, ws: null, wsTries: 0,
     price: null, prevPrice: null, kalshi: null, kalshiOK: null, kalshiErr: 0,
-    decisions: {}, strikes: {}, finalSamples: [], session: loadSession(), news: [], liveCal: null, prob: {}, lastProbSample: 0, sec: [], checks: loadChecks(), myPos: loadMyPos(), posState: null,
+    decisions: {}, strikes: {}, finalSamples: [], session: loadSession(), news: [], liveCal: null, prob: {}, lastProbSample: 0, sec: [], checks: loadChecks(), myPos: loadMyPos(), posState: null, manualQ: null,
   };
   const fmt = v => v == null || isNaN(v) ? "—" : v.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
   const cents = p => p == null ? "—" : Math.round(p * 100) + "¢";
@@ -171,6 +172,12 @@
   function quotesFor(T, pFair) {
     const k = S.kalshi;
     if (k && k.open === T && k.yes_ask && k.no_ask && k.yes_ask > 0 && k.no_ask > 0) return {...k, src: "Kalshi"};
+    const m = S.manualQ && S.manualQ.T === T ? S.manualQ : null;
+    if (m) {  // prices the user typed from Kalshi Pro. On Kalshi, Yes bid = 1 - No ask and No bid = 1 - Yes ask (one order book)
+      const est = quotesFor(-1, pFair);
+      return {yes_ask: m.yes ?? est.yes_ask, no_ask: m.no ?? est.no_ask, yes_bid: m.no != null ? +(1 - m.no).toFixed(2) : est.yes_bid,
+              no_bid: m.yes != null ? +(1 - m.yes).toFixed(2) : est.no_bid, src: "Kalshi", manual: true, at: m.at};
+    }
     const up = x => Math.min(0.99, Math.max(0.01, Math.ceil((x + 0.005) * 100 - 1e-9) / 100));
     const dn = x => Math.min(0.99, Math.max(0.01, Math.floor((x - 0.005) * 100 + 1e-9) / 100));
     return {yes_ask: up(pFair), no_ask: up(1 - pFair), yes_bid: dn(pFair), no_bid: dn(1 - pFair), src: "stand-in"};
@@ -353,7 +360,7 @@
       box.className = "signal " + (up ? "up" : "down");
       act.textContent = up ? "▲ ENTER UP (buy Yes)" : "▼ ENTER DOWN (buy No)";
       why.textContent = `Model gives ${up ? "UP" : "DOWN"} ${pct(win)} vs ${pos.src === "Kalshi" ? "Kalshi" : "estimated"} price ${cents(pos.price)}: about +${cents(win - pos.price - pos.fee)} expected per contract after fees.`;
-      items.push(`In Kalshi, buy ${yesNo(up)} with a <b>limit price of ${cents(lim)} or less</b>. Above ${cents(lim)}, skip it.`);
+      items.push(`In <a href="${PRO}" target="_blank" rel="noopener noreferrer">Kalshi Pro</a>, buy ${yesNo(up)} with a <b>limit price of ${cents(lim)} or less</b>. Above ${cents(lim)}, skip it.`);
       items.push(`If BTC ${up ? "finishes at or above" : "finishes below"} the $${fmt(pos.strike)} target at ${closeAt}: <b>+${cents(1 - pos.price - pos.fee)}</b> per contract. If not: <b>−${cents(pos.price + pos.fee)}</b>.`);
       items.push(`<b>Hold until ${closeAt}</b> (${leftTxt} left). Sell early only if the ${up ? "Yes" : "No"} bid reaches ${cents(sellAt(win) || 0.99)}. Fixed targets like "sell at 70¢" lost money in testing.`);
     } else if (pos) {
@@ -370,7 +377,7 @@
       }
     } else {
       const evU = d.p - q.yes_ask - E.takerFee(q.yes_ask), evD = (1 - d.p) - q.no_ask - E.takerFee(q.no_ask);
-      const mU = maxPay(d.p), mD = maxPay(1 - d.p), src = q.src === "Kalshi" ? "Kalshi" : "estimated";
+      const mU = maxPay(d.p), mD = maxPay(1 - d.p), src = q.manual ? "Kalshi Pro (typed)" : q.src === "Kalshi" ? "Kalshi" : "estimated";
       if (d.k === 0) {
         box.className = "signal"; act.textContent = `⏳ WAIT · decide at ${tLocal(T + 5 * MIN)}`;
         why.textContent = "Don't enter UP or DOWN yet. At the open Kalshi has no fair price, so entries are decided at minute 5 (and 10).";
@@ -384,15 +391,16 @@
         box.className = "signal " + (up ? "up" : "down");
         act.textContent = up ? "▲ ENTER UP (buy Yes)" : "▼ ENTER DOWN (buy No)";
         why.textContent = `Model gives ${up ? "UP" : "DOWN"} ${pct(win)} vs ${src} price ${cents(price)}: about +${cents(win - price - fee)} expected per contract after fees.`;
-        items.push(`In Kalshi, buy ${yesNo(up)} with a <b>limit price of ${cents(lim)} or less</b>. Above ${cents(lim)}, skip it.`);
+        items.push(`In <a href="${PRO}" target="_blank" rel="noopener noreferrer">Kalshi Pro</a>, buy ${yesNo(up)} with a <b>limit price of ${cents(lim)} or less</b>. Above ${cents(lim)}, skip it.`);
         items.push(`If BTC ${up ? "finishes at or above" : "finishes below"} the $${fmt(d.strike)} target at ${closeAt}: <b>+${cents(1 - price - fee)}</b> per contract. If not: <b>−${cents(price + fee)}</b>.`);
         items.push(`<b>Hold until ${closeAt}</b>. Sell early only if the ${up ? "Yes" : "No"} bid reaches ${cents(sellAt(win) || 0.99)}. Fixed targets like "sell at 70¢" lost money in testing.`);
       } else {
         box.className = "signal"; const nk = ENTRY_KS.find(x => x > d.k);
         act.textContent = nk ? `⏸ DON'T ENTER yet · re-check ${tLocal(T + nk * MIN)}` : "⏸ DON'T ENTER this window";
-        why.textContent = `Neither side is cheap enough. Model: UP ${pct(d.p)} / DOWN ${pct(1 - d.p)} vs Kalshi Yes ${cents(q.yes_ask)} / No ${cents(q.no_ask)}. The difference is smaller than Kalshi's fee + 2¢ safety margin.`;
+        why.textContent = `Neither side is cheap enough. Model: UP ${pct(d.p)} / DOWN ${pct(1 - d.p)} vs ${src} Yes ${cents(q.yes_ask)} / No ${cents(q.no_ask)}. The difference is smaller than Kalshi's fee + 2¢ safety margin.`;
         items.push(mU ? `Yes (UP) would be worth buying only at <b>${cents(mU)} or less</b>.` : "Yes (UP) isn't worth buying at any price right now.");
         items.push(mD ? `No (DOWN) would be worth buying only at <b>${cents(mD)} or less</b>.` : "No (DOWN) isn't worth buying at any price right now.");
+        if (q.src !== "Kalshi") items.push(`These are estimated prices. Type Kalshi Pro's real Yes/No prices in the Kalshi panel for an exact call.`);
       }
     }
     items.unshift(`<b>Best estimate now (minute ${d.k}${d.k === 8 ? ", the main check" : ""}):</b> UP ${pct(d.p)} · DOWN ${pct(1 - d.p)}`);
@@ -413,11 +421,18 @@
       $("kYes").textContent = `${cents(k.yes_bid)} / ${cents(k.yes_ask)}`;
       $("kNo").textContent = `${cents(k.no_bid)} / ${cents(k.no_ask)}`;
       $("kTicker").textContent = k.ticker; $("kNote").textContent = "Live public quotes, refreshed every few seconds.";
+    } else if (S.manualQ && S.manualQ.T === T) {
+      const dl = KS.map(x => S.decisions[`${T}|${x}`]).filter(Boolean).pop(), q = quotesFor(T, dl ? dl.pb : (S._fair || 0.5)), age = Date.now() - S.manualQ.at;
+      $("kYes").textContent = `${cents(q.yes_bid)} / ${cents(q.yes_ask)}`;
+      $("kNo").textContent = `${cents(q.no_bid)} / ${cents(q.no_ask)}`;
+      $("kTicker").textContent = "typed from Kalshi Pro";
+      $("kNote").innerHTML = `Typed ${fmtLeft(age)} ago.${age > 60000 ? " <b>Prices move fast. Re-type them if Kalshi changed.</b>" : ""} Bids are worked out from the asks (Yes bid = 100¢ − No ask).`;
     } else {
+      if (S.manualQ && S.manualQ.T !== T) { S.manualQ = null; ["kInYes", "kInNo"].forEach(id => { $(id).value = ""; }); }
       const d = KS.map(x => S.decisions[`${T}|${x}`]).filter(Boolean).pop();
       $("kYes").textContent = "—"; $("kNo").textContent = "—"; $("kTicker").textContent = "";
       $("kNote").innerHTML = S.kalshiOK === false
-        ? "Kalshi doesn't allow this page to read its prices directly. Compare the \"pay up to\" prices above with the Kalshi app." + (d ? ` Stand-in fair price: UP ${cents(d.pb)}.` : "")
+        ? "Kalshi doesn't let this page read its prices directly. Type them in below for an exact call, or compare with the \"worth buying at\" prices above." + (d ? ` Stand-in fair price: UP ${cents(d.pb)}.` : "")
         : "Looking for the open market…";
     }
   }
@@ -573,6 +588,22 @@
     });
   }
 
+  function bindKalshiInput() {
+    const read = id => { const v = $(id).value.trim(); if (!v) return null; const c = Math.round(+v); return c >= 1 && c <= 99 ? c / 100 : NaN; };
+    const use = () => {
+      const yes = read("kInYes"), no = read("kInNo");
+      if (Number.isNaN(yes) || Number.isNaN(no)) { toast("Prices must be whole cents from 1 to 99"); return; }
+      if (yes == null && no == null) { toast("Type at least one price (Yes or No) from Kalshi Pro"); return; }
+      if (yes != null && no != null && yes + no < 1) { toast("Yes + No asks add up to under 100¢. Check you typed the asks, not the bids"); return; }
+      S.manualQ = {T: winStart(Date.now()), yes, no, at: Date.now()};
+      toast(`Using Kalshi Pro prices: Yes ${yes != null ? Math.round(yes * 100) + "¢" : "est."} / No ${no != null ? Math.round(no * 100) + "¢" : "est."}`);
+      tick();
+    };
+    $("kInUse").onclick = use;
+    ["kInYes", "kInNo"].forEach(id => $(id).addEventListener("keydown", e => { if (e.key === "Enter") use(); }));
+    $("kInClear").onclick = () => { S.manualQ = null; $("kInYes").value = ""; $("kInNo").value = ""; tick(); };
+  }
+
   // crossing alerts for the user's own horizontal lines
   let lastPx = null;
   function checkCrossings(px) {
@@ -660,6 +691,7 @@
   // ---------------------------------------------------------------- boot
   let booted = false;
   async function boot() {
+    if (!$("kInUse").dataset.bound) { $("kInUse").dataset.bound = "1"; bindKalshiInput(); }
     if (!$("posBody").dataset.form) { $("posBody").dataset.form = $("posBody").innerHTML; $("posBody").dataset.mode = "form"; bindPosForm(); }
     if (booted) { if (await loadHistory()) { connectWS(); setInterval(tick, 1000); tick(); setInterval(pollKalshi, 4000); setInterval(pollTicker, 5000); setInterval(() => { settle().then(settleChecks); renderSession(); }, 5000); } else setTimeout(boot, 30000); return; }
     booted = true;

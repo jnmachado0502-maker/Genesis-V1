@@ -113,6 +113,7 @@ main{max-width:1500px;margin:0 auto;padding:14px 16px 40px}
 .posform{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .posbtn{border:1px solid var(--border2);background:var(--surface2);border-radius:9px;padding:8px 10px;font-weight:700;cursor:pointer}
 .posbtn.up{color:var(--up)} .posbtn.down{color:var(--down)} .posbtn:hover{background:var(--hover)}
+.kin{margin-top:10px;padding:10px;border:1px solid var(--border2);border-radius:9px;background:var(--surface2)}.kinrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}.kinrow label{font-size:13px;color:var(--ink2)}.cin{width:58px;margin:0 3px;padding:6px;border-radius:7px;border:1px solid var(--border2);background:var(--surface);color:var(--ink);font:inherit}
 #posPrice{width:56px;margin:0 3px;padding:6px;border-radius:7px;border:1px solid var(--border2);background:var(--surface2);color:var(--ink);font:inherit}
 .posstatus{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .posstatus .big{font-size:22px;font-weight:800}
@@ -280,7 +281,18 @@ footer{max-width:1500px;margin:0 auto;padding:0 16px 30px;color:var(--ink3);font
             <div><div class="lab">DOWN (NO) bid / ask</div><div class="val down" id="kNo">—</div></div>
           </div>
           <div class="fine" id="kNote">Connecting to Kalshi…</div>
-          <a class="kbtn" href="https://kalshi.com/markets/kxbtc15m" target="_blank" rel="noopener noreferrer">Open this market on Kalshi ↗</a>
+          <div class="kin">
+            <div class="lab">Type the prices from Kalshi Pro (the ask = what you'd pay)</div>
+            <div class="kinrow">
+              <label>Yes <input id="kInYes" class="cin" type="number" min="1" max="99" step="1" inputmode="numeric" placeholder="—" aria-label="Kalshi Yes ask in cents">¢</label>
+              <label>No <input id="kInNo" class="cin" type="number" min="1" max="99" step="1" inputmode="numeric" placeholder="—" aria-label="Kalshi No ask in cents">¢</label>
+              <button class="posbtn" id="kInUse" type="button">Use prices</button>
+              <button class="linkbtn" id="kInClear" type="button" style="margin:0">clear</button>
+            </div>
+            <div class="fine" id="kInNote">The What to do box then decides ENTER UP / ENTER DOWN / DON'T ENTER on Kalshi's real prices, not estimates.</div>
+          </div>
+          <a class="kbtn" href="https://pro.kalshi.com/fifteen/KXBTC15M" target="_blank" rel="noopener noreferrer">Open in Kalshi Pro ↗</a>
+          <div class="fine" style="text-align:center"><a href="https://kalshi.com/markets/kxbtc15m" target="_blank" rel="noopener noreferrer">or the regular Kalshi site ↗</a></div>
           <div class="fine">Same market: "BTC price up in next 15 mins?" <b>Yes</b> = UP, <b>No</b> = DOWN. Kalshi's target price should match the one above.</div>
         </div>
       </div>
