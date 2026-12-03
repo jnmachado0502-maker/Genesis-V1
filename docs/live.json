@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03 09:04:57+00:00",
+ "updated": "2026-12-03 09:19:44+00:00",
  "windows": 2976,
  "rows": 8954,
  "first": "2026-11-01 23:45:00+00:00",
@@ -2018,21 +2018,49 @@
   }
  ],
  "news": {
-  "ts": "2026-12-03 09:04:39+00:00",
+  "ts": "2026-12-03 09:19:32+00:00",
   "headlines": [
+   {
+    "title": "Bitcoin Near $58,700: Why ETF Inflows Didn\u2019t Stop the Slide Before Jobs Data",
+    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxORGh3TDlYWU1MR3VTMUZfRF80MlpJT1pKVFRLd1pld2NLUUlvYTg0OWtyMzVrYVFqM2tPdlgwMEhpQkZkU0VOUDRMOWtQZHhFVTdIT2xvWllTci1LZW1NT1lieHIyY3AxV2pZNEZjNXpEbVFCWXpWQmpDOVM3c2xEcFF1SmZVZGNZV1RidHZMRVhZUDg2QVptNHNubGNrUE5sTFBoR1dYUVZiMHMz?oc=5",
+    "source": "Around Prague",
+    "t": 1796289012.0,
+    "score": 0
+   },
+   {
+    "title": "Four 'Satoshi-era' wallets move 50 BTC each after nearly 17 years",
+    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxONnBuV28wZWZtaVYzNUx2ODF0Q29JVTlqdUVSTXl5dVNuWFlNNm04dTgwcTlUTndaejlkRnJDd0NrZ0ZhUjBLWml6RE5Yc3FYc2tSVnlxRkRiY24zZlhPNm8xRW1LX19pSE83cXZYa2JwQTQtRHYwejlIb0pOWjNLcC1XZjNKc0FiLWhMakY2YUNJWVFhNmdMbE1GRkFaa1hGNFZOeEJrR2RMUEk?oc=5",
+    "source": "CoinDesk",
+    "t": 1796288821.0,
+    "score": 0
+   },
+   {
+    "title": "The Truth Behind the $6.2 Billion Outflow from Bitcoin ETFs: 40% Attributed to Basis Trade Unwinding",
+    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQYkh6YnUwU2VTVVB6U0RyS1M2YUdzdGlGMThFQkZQVUY4QWlKTnEzT2pSbWxSR01BVmphS3IxUWtnWk9aNjVIckRTS3NYS1hJSkZFOUV0aTh2clptZWNhR0NQTXpTQWZ1UEdiRThpWEJNSWVMQmU3Q1hSMDVpUEViQVYyUUo5empoODBjeWJDelBYa0xaMDZSelMwcnl4dw?oc=5",
+    "source": "Moomoo",
+    "t": 1796288816.0,
+    "score": -1
+   },
+   {
+    "title": "AI Mathematical Breakthrough Triggers Crypto Crisis: Ethereum Restructuring and Bitcoin's Dilemma",
+    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQTklLMXpDb1M2WGk1aXFzeTFySmtFakVCdFQzdmZmTTY2ZHNFRjhmQkdvWFpPbFpJamx1S0VMVzZVekd5Y2lYWE03dTk2M0ZJazRhUWFCOHVqT1NPLVM0b2M0aHJGc0ltdk1zczZ6ZURqbklRNmVHcTR5VHhFX3lVVWxDNTA1cFBYVnB6azlFZGd5R09IdUpSUENNenJJcFlvTGtYQ3lsUVcwMExmT0dnNmRVbUVTTXVwM2dUY3M5aWtpSHhubGx6czFB?oc=5",
+    "source": "Moomoo",
+    "t": 1796288764.0,
+    "score": 0
+   },
+   {
+    "title": "Bitcoin Plunges Below $56K, but the Bigger Problem Is Elsewhere",
+    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQY3lKcEdCN1FuWlhnc1A5V1BzOFBuRkpBUW9pbUdvaFlOOVYzSWlia2xjWnV4OGRFc3dSeS1tTUowRVhyMlZZanlyd3V6UDhvWC1sbHU4aHdmSjNrNWE2VVZldlF5b2JzWl80VXF4OWJLLXFnTi04QV9DZlBiN242bjdlS3FySUR5UGV1NzcxSVE?oc=5",
+    "source": "CryptoPotato",
+    "t": 1796288700.0,
+    "score": -1
+   },
    {
     "title": "AI Cryptography Warning Sends Bitcoin Down to $56,000",
     "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOYUU5RzRORFR6NU9XdUZUWVpIajFJc0FZdm5Mdk5HR1Bkb280NWdNR1lnY1k3YUkzaWFNdUpzQVN2SGR4QjdVbGxpTjBhTW5OWUNyS1V5OW9YbGlLeFdzR1p4b2ZPNmhpd3piSWhOUVI2RUFkVGFEOUZJRXZsZDlPeklB?oc=5",
     "source": "www.trendingtopics.eu",
     "t": 1796288244.0,
     "score": -1
-   },
-   {
-    "title": "Four 'Satoshi-era' wallets move 50 BTC each after nearly 17 years",
-    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxONnBuV28wZWZtaVYzNUx2ODF0Q29JVTlqdUVSTXl5dVNuWFlNNm04dTgwcTlUTndaejlkRnJDd0NrZ0ZhUjBLWml6RE5Yc3FYc2tSVnlxRkRiY24zZlhPNm8xRW1LX19pSE83cXZYa2JwQTQtRHYwejlIb0pOWjNLcC1XZjNKc0FiLWhMakY2YUNJWVFhNmdMbE1GRkFaa1hGNFZOeEJrR2RMUEk?oc=5",
-    "source": "CoinDesk",
-    "t": 1796288187.0,
-    "score": 0
    },
    {
     "title": "Could Bitcoin Ultimately Go to Zero? AI-Fueled Security Fears Rattle Crypto",
@@ -2063,10 +2091,10 @@
     "score": 1
    },
    {
-    "title": "Cloudflare CEO\u2019s Single Comment Wiped Out $53 Billion: The \u201cCulprit\u201d Behind Bitcoin\u2019s Sharp Plunge Today?",
-    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOOF9TMUZQTlZqX3htdTVJZ1JDRHlPNU5IZVVTcnBLTDdWX2p6Wm9nTV9XNHNxeWQ4YTJUNV82NlBhMnZUX09aTFF0bkZqU29zd19FanVieGtGdE5FbDhPMUVzaDMxR0F0WVNsNWRZOXhMUlNRb2s4TVJWWVJMSWJENC0yOGlvT2ZSWDN2WW9nemd6Zw?oc=5",
-    "source": "\u6df1\u6f6eTechFlow",
-    "t": 1796285881.0,
+    "title": "Bitcoin drifts toward $56,000 as crypto selloff deepens (BTC-USD:Cryptocurrency)",
+    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQcG1UY3U0emtING9hUjd4TDU5THpJNV9EUUtlbEVKNmJ1eEg2ekxfUFBmZlNTWkxQQTVwTGZ4cnJKZ2tYTnlIVmtXMHhfLS1OYXB0SGRISzQ1RjV6akhvWjVWZWZIcGdHMm5DYVdGRlJ0UG1vZjRtTWZDWklJSmhYT0E0WGlJTXU4RXh0SFZXaWtibVM4c2c?oc=5",
+    "source": "Seeking Alpha",
+    "t": 1796285691.0,
     "score": -1
    },
    {
@@ -2082,13 +2110,6 @@
     "source": "Bloomberg.com",
     "t": 1796285641.0,
     "score": -1
-   },
-   {
-    "title": "Arthur Hayes: The Positive Divergence of Bitcoin and Gold from Stocks May Signal a Cryptocurrency Buying Opportunity",
-    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBTNndPZ2FpZDdaNzdKUGlzc1FkLV9yWUFxSURRVGJQa3pYcEM5bnZtclIya1YxbHdLR0Z3TUJBTFdoamdyMllUN25SVUgtS1RWMk5NRDVhZjA?oc=5",
-    "source": "Cryptonews.net",
-    "t": 1796285628.0,
-    "score": 0
    },
    {
     "title": "American Bitcoin to receive up to $460M from Hut 8 in site-exit deal",
@@ -2126,13 +2147,6 @@
     "score": -1
    },
    {
-    "title": "Bitcoin Drops Below $57,000: From Crypto Panic to Unusual On-Chain Activity, Recap of Today's Market Bearish Factors",
-    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE93NjlqYjVKN2pDcHNGUnVsQkN4Q1pWMkhGU0pvOFpyUjV3Z1lVdm5KRlVFY1ZZWDl1amZrT045b3dSTlJMeFhULVVkWkZoWFdXa0dEUGtkNTVlQ19TSFlFSjNpNmx0VHVKZlVCRTFR?oc=5",
-    "source": "\u6df1\u6f6eTechFlow",
-    "t": 1796284558.0,
-    "score": -1
-   },
-   {
     "title": "Bitcoin Falls Below $57,000 Amid Quantum Threat Concerns",
     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNSURQR1lyRDdpMll3NGM3Tk1BU2RwVDlET2U5R0cwT3NJOU8wMTNvSW82ak5lNDJEbV9GM0ZrQTFxWExDeFR5TDgtNXpiMm5OTHBxVWVTZ2NqZUFwWnFXdW1qRXZFZWlfOVptc1ZpQzMteUNEQzZDTmM1TFNSR2NwX2VkenI?oc=5",
     "source": "ForkLog",
@@ -2145,26 +2159,12 @@
     "source": "Forbes",
     "t": 1796284353.0,
     "score": -1
-   },
-   {
-    "title": "Can Quantum Computers Steal Bitcoin?",
-    "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPaUgtX2xJUVE4ZzU5WjNiRzFZelJDaFlQMm9TbjYxM1dOQi1WcjNaZ09YX09XcnJfcmhfek5udWZvcmNuMGQyc0pCYUxKNWUyNno1Y1JJLU9hZWM3ekVvNkk5NG5YQVhnMGtQTS05THE4LURkR0syUkthWE1rcjFzStIBhgFBVV95cUxNV3lUTWNmd0RPemdXNWtKUDVVanowNWk5b3gyMm9yUjlMdEQ4X014SFlIRzR0a2lXWHlDNGtXeW5mQ2ttSGsxMVJTNmRzT3RXXy1RS19Yc01GUk9CeEZpT2hjTW11RmhRRFpRVTdPdWVqZ0VrNGM0Uk5aaXZHSGpEYjdvOUpjQQ?oc=5",
-    "source": "Coinpedia",
-    "t": 1796283442.0,
-    "score": 0
-   },
-   {
-    "title": "Crypto market loses $20B as Bitcoin price crashes to $56K amid AI security fears",
-    "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1lNElKbkk0bi14dC1kNjdnU3QzbEZvWUM3d09UOHd6b3B5V1hxT3ljbjhzbHJJUkd2aFd6MTZoV0NUVEFvZlVuQnZSOTRyYm8zT2l4NG1MV2xlekh1WFNXUGdpQlV3OUlsTFhzME9rVHhseUV6cGlqMW9EN0oxamc?oc=5",
-    "source": "Crypto News",
-    "t": 1796283420.0,
-    "score": -1
    }
   ],
-  "news_n": 68,
-  "news_mood": -0.5097478408214873,
+  "news_n": 67,
+  "news_mood": -0.49499504857259674,
   "news_source": "google_news",
-  "news_error": "cryptocompare: empty",
+  "news_error": "cryptocompare: empty | gdelt: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
   "fng": 13,
   "fng_label": "Extreme Fear"
  },
