@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03 08:19:50+00:00",
+ "updated": "2026-12-03 08:34:58+00:00",
  "windows": 2976,
  "rows": 8954,
  "first": "2026-11-01 23:45:00+00:00",
@@ -2018,7 +2018,7 @@
   }
  ],
  "news": {
-  "ts": "2026-12-03 08:19:37+00:00",
+  "ts": "2026-12-03 08:34:45+00:00",
   "headlines": [
    {
     "title": "Bitcoin drifts toward $56,000 as crypto selloff deepens (BTC-USD:Cryptocurrency)",
@@ -2028,11 +2028,18 @@
     "score": -1
    },
    {
-    "title": "Arthur Hayes: The Positive Divergence of Bitcoin and Gold from Stocks May Signal a Cryptocurrency Buying Opportunity",
-    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBTNndPZ2FpZDdaNzdKUGlzc1FkLV9yWUFxSURRVGJQa3pYcEM5bnZtclIya1YxbHdLR0Z3TUJBTFdoamdyMllUN25SVUgtS1RWMk5NRDVhZjA?oc=5",
-    "source": "Cryptonews.net",
-    "t": 1796285628.0,
-    "score": 0
+    "title": "Bitcoin drifts toward $56,000 as crypto selloff deepens",
+    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPVlJyWUNRZm5IY1dFTnhrOXE4WHF4SjNpVnJ6WjdfTnYydE12QjBDbElncU1HUHJQWmlaa3hUU1pGT1hJRk1QWUg0N2s5bEVpTFpZZXJkYTdtZFBxdXVBQ2xVN2k5V3JQVTF6TXVxeTYwd0FPNDFwVHMxQmg1N1E0VEJNdTdiaDZZLXdteTlkbDJnRDBQNUFLZ3NmMU9YbkFQVFgyS0ZhVXFON2hSbHM0ZHdBaEhyRFJT?oc=5",
+    "source": "TradingView",
+    "t": 1796285691.0,
+    "score": -1
+   },
+   {
+    "title": "Bitcoin Falls Toward $56,000 as Crypto Remains Under Pressure",
+    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQZTNKZnNHcVlvSjRhQkNPSWpQSzRlQTlkNlQ2enpJRW5mcXNXRnNjdVBoaHA1ME9mMG8wcVVmd05abXlPeEoyRnFBN0VfNjNMZ3hVTzhabFAtdXF4T1Z4T2xUWXZsUnlScm5EXzVyRjZrSHpRWXljZGtHd2tDMTJFNXRNX0tkaTNubWppUGZjN3AzaENqLWtFakJfaXZ0ZmxidnlDZ1k5NGQwdUZtaFc2RA?oc=5",
+    "source": "Bloomberg.com",
+    "t": 1796285641.0,
+    "score": -1
    },
    {
     "title": "American Bitcoin to receive up to $460M from Hut 8 in site-exit deal",
@@ -2056,34 +2063,6 @@
     "score": -1
    },
    {
-    "title": "Wrapped Bitcoin to NZD (WBTC/NZD) Today | 1 WBTC to NZD Live Rate & Calculator",
-    "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBza0VaeHhFRi1GRjM0Z3k1TXhXSGY1WjF0bnNpRHpoWWhZcV9VWF84bjZPTzJSUnlXSFhiM3lxemNla0doSllIMWFKS0R2OU9UTXJPSGNTbGdMUVBCZkJ4VjZSVEoyQQ?oc=5",
-    "source": "Binance",
-    "t": 1796285128.0,
-    "score": 0
-   },
-   {
-    "title": "Wrapped Bitcoin to EUR (WBTC/EUR) Today | 1 WBTC to EUR Live Rate & Calculator",
-    "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE0wQTZ4TjFvX0hraGM1ZFlPSlVPV3YybWdLdmZBcDlkMERaY0lYNVNhRkx3VVV5SUdmaVVNa0RPc3c5YnNocmlxQXNyOTBKcWdWVlNGMmdXTFNwM3AzY0FJSjRBYTFLUQ?oc=5",
-    "source": "Binance",
-    "t": 1796285125.0,
-    "score": 0
-   },
-   {
-    "title": "Wrapped Bitcoin to VND (WBTC/VND) Today | 1 WBTC to VND Live Rate & Calculator",
-    "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1qeVl6NzFEQ2VocW9lT21ueV8xZmxzemdlLUZDWWh4blpxZ1V1Z2h6cm9qYWN6WFpCUTBOOTlzZkNESVRXbHRPRUp3VU1jeEJZa2lsczhFVWJRdDk0d2dZVE1Ub1BCUQ?oc=5",
-    "source": "Binance",
-    "t": 1796285124.0,
-    "score": 0
-   },
-   {
-    "title": "Wrapped Bitcoin to THB (WBTC/THB) Today | 1 WBTC to THB Live Rate & Calculator",
-    "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBLcGZ6OTNwSkNyaUUtMnZadEg4dDhDZ0hXdFhXNmhxeDllMVNOUS1mT2Z5R2JOdTl6VEJzMVZ0OXdpalh0Yy0tRWExUkRfNkZoY25BRlM1eTZFVXBhcl9KZ2JjMHNGUQ?oc=5",
-    "source": "Binance",
-    "t": 1796285115.0,
-    "score": 0
-   },
-   {
     "title": "Bitcoin (BTC) under pressure as U.S. issues AI cryptography warning. A deep dive",
     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQcjFLYWVIWVQ0RkliMFdMaDhXcExWN0tjU3FvUV9UNWptMVRkQS0yRGlDRjNyQk10VUpXRUdwdThHSnpLdU1jdUY0TmdsNnZDTUVxa3p0dEJOR2I3ZDc0eDFXX29mck0xYnRBRDZLT25CLVJmMEd5NjcwV2w4UEgzWDVFYl9EYWZhazVqNW1ySEtXenJDampzWUdnUkFuOGNhRjRaU3FCRWxFMEt1S1pUMzhNcnFyTzhq?oc=5",
     "source": "CoinDesk",
@@ -2098,13 +2077,6 @@
     "score": -1
    },
    {
-    "title": "Bitcoin Drops Below $57,000: From Crypto Panic to Unusual On-Chain Activity, Recap of Today's Market Bearish Factors",
-    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE93NjlqYjVKN2pDcHNGUnVsQkN4Q1pWMkhGU0pvOFpyUjV3Z1lVdm5KRlVFY1ZZWDl1amZrT045b3dSTlJMeFhULVVkWkZoWFdXa0dEUGtkNTVlQ19TSFlFSjNpNmx0VHVKZlVCRTFR?oc=5",
-    "source": "\u6df1\u6f6eTechFlow",
-    "t": 1796284558.0,
-    "score": -1
-   },
-   {
     "title": "\u2018Significant Threat\u2019\u2014Panic Suddenly Sweeps Bitcoin And Crypto As Elon Musk Issues \u2018Very Important\u2019 NSA Update Warning",
     "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxNN00zRW9ISW5iWDl2YWdGV1pzODNidVlyWEZzeC16cTNyalh3dG1lMkxENEFBRXl2cm5ra2sweldoeURjTGJXblQ0LU5UNW5XZF83dkNsaWNEeDRUU0RYNS04dFgyN0hseENoc3o1QjhFUllNMnd2UDRsZjYtX1lWajNSbDNpYW41S1hoR3VPbjVEcG42Q3JibkRJQ2I2UkNoM1B6cWNoTFllRUpPZVU1SlNTVXk4WDVJcVAxaEdYQXBoMnJmZHhkRU1LakY4OVJHcW5CQm9SQ2xqa1p0SGZaamZDT1JxNnkySnVUWFo4R1FMcXpUQjlEekJwdURpZw?oc=5",
     "source": "Forbes",
@@ -2113,9 +2085,9 @@
    },
    {
     "title": "Can Quantum Computers Steal Bitcoin?",
-    "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPaUgtX2xJUVE4ZzU5WjNiRzFZelJDaFlQMm9TbjYxM1dOQi1WcjNaZ09YX09XcnJfcmhfek5udWZvcmNuMGQyc0pCYUxKNWUyNno1Y1JJLU9hZWM3ekVvNkk5NG5YQVhnMGtQTS05THE4LURkR0syUkthWE1rcjFzStIBhgFBVV95cUxNV3lUTWNmd0RPemdXNWtKUDVVanowNWk5b3gyMm9yUjlMdEQ4X014SFlIRzR0a2lXWHlDNGtXeW5mQ2ttSGsxMVJTNmRzT3RXXy1RS19Yc01GUk9CeEZpT2hjTW11RmhRRFpRVTdPdWVqZ0VrNGM0Uk5aaXZHSGpEYjdvOUpjQQ?oc=5",
+    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNV3lUTWNmd0RPemdXNWtKUDVVanowNWk5b3gyMm9yUjlMdEQ4X014SFlIRzR0a2lXWHlDNGtXeW5mQ2ttSGsxMVJTNmRzT3RXXy1RS19Yc01GUk9CeEZpT2hjTW11RmhRRFpRVTdPdWVqZ0VrNGM0Uk5aaXZHSGpEYjdvOUpjQdIBhgFBVV95cUxNV3lUTWNmd0RPemdXNWtKUDVVanowNWk5b3gyMm9yUjlMdEQ4X014SFlIRzR0a2lXWHlDNGtXeW5mQ2ttSGsxMVJTNmRzT3RXXy1RS19Yc01GUk9CeEZpT2hjTW11RmhRRFpRVTdPdWVqZ0VrNGM0Uk5aaXZHSGpEYjdvOUpjQQ?oc=5",
     "source": "Coinpedia",
-    "t": 1796283442.0,
+    "t": 1796283658.0,
     "score": 0
    },
    {
@@ -2133,13 +2105,6 @@
     "score": -1
    },
    {
-    "title": "Elliptic Curve Cryptography Breakout : 8 Tech Giants Push for Urgent Encryption Upgrade",
-    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNTTc3Q2FET1k2V0J3alE4dDlKb0JuTUl5M3RsbTVhS2ttU3YyelNjMDBsNHF2OUFMN0VKMnhDTnFjeXlDQzM3alFBM3FXOGpQbzctbko2Qm9qVXZhclJnOGNvaHoybnJRclJJR1FwRVhYNkRZMm1nZVYxSTVxVHpWZks4UGp6aWVzNHVFOWYyV1RKOXJvRUtQcUU2MmM1NFVoNlctcG15LXU0N05taDRicGpJQ2ppcnlxZ3fSAb8BQVVfeXFMUGIyYmE0V3FHTjFhR2J4MHdibU5SNEZwN2lwR05JeVFDc2RZWFlUQngwWjlrNUM4STNpVjNXd2UwcFBLb25ZSHhDUkNjZUNmczlweDE5VGdFUFVqV3Y2dm5BRWhXeGxpQUNRRlU5Y2VyX3lWTVd3QnZXZFpuaDBiRjRBYzY2Y3JETjAyR2xBYlVuNXNrTUdzVU1zLVlpb015eTZSSlRra2RvQTNYaV9CZmZtVm1hVU81ZXFjdUlkazg?oc=5",
-    "source": "Coinpedia",
-    "t": 1796283231.0,
-    "score": 1
-   },
-   {
     "title": "Malaysia's First Spot Bitcoin ETF Debuts on Thin Trading",
     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNNXZOVVpiV19fbDlqakJOd3Q2R0REcDJTY1gwZHVKUmljYldjaGhFangyaUk1Y0RIUmNHeF9lRVhOdklKZ0lpNEtNeVBoR1E0T3B0QWVVZ0NVQWlEVTMxdXdGalNyTWctamVmUWRxbkNIeW1NbDdRcEhpR3FpanhvbThlVWYxZHNYbFpVSUhLbnVLOXNGVHc?oc=5",
     "source": "Blockhead",
@@ -2147,22 +2112,57 @@
     "score": 0
    },
    {
-    "title": "Bitcoin down 5% amid cryptography fears",
-    "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOQkZFbW4tazFheWU0a0NlRmtoRG5qcFU5Y0l2bFRWeHVrYXVXa2dlajBudVN3SkFCUzB0TGp5aEF4UDVpcFhUQVlScHVuVkdseTVDNjZlSWN6ZVNUVFpwemV0WUVvNmpGZVlKY2c1RWJvNTZMWmNycGltdk1VNmFOUkxBTmkxVk43U1BR?oc=5",
-    "source": "Breakingthenews.net",
-    "t": 1796283120.0,
-    "score": -1
-   },
-   {
     "title": "Is Bitcoin at risk as AI breakthroughs trigger urgent US cryptography warnings?",
     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNdnJCQWtuWU8wYVJCNkhseDRweGgxLUJ6VmNwZ0dzQVFidG1RRnVSNVZwQjVUUEROLVYtYU1QSmhyTmg2MzNzTmhXckdJTFJxRXpIb19Zc1VSSmFsMl9GakV3WDRGbnFJOU4taWNYWjBRN2pybmZMQlg1WVd1cHYwSnZLVVhWUFBoOUhCSjhXZllONTJ6MmRsblB5aHByZE54?oc=5",
     "source": "Crypto News",
     "t": 1796282820.0,
     "score": -1
+   },
+   {
+    "title": "\u2018Nobody Is Buying\u2019: Bitcoin Crashes to $56,000 as Whales and Spot ETFs Pull Back",
+    "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQZTNBdXowa3BfSjR3eUN1cG1xRlNTa3ZwdDVDNTFPUzBlQVh3akltWXRBTVdjbXdWZ0t5RDh1R2Y3WWkzanhTVjhpM3FJNUNoMmxJUDdGbW50eWVfOUo5WEZMN3U3azk3QkVSREZXbGtzajFWVHlibUQ4WXliTF9faWFJQ3dMNXBPMkNJYkRvTzJqaHF5MnJBLU00U284cjJxN2dfbWVvMk5QRGRXSHZSSnlJWHlPMl9iUUZVSDNxaE1wakRtR2U5OFp2RUc1QlZobjZF?oc=5",
+    "source": "Benzinga",
+    "t": 1796282810.0,
+    "score": -1
+   },
+   {
+    "title": "Bitcoin falls under $57,000 on quantum fears, renewed 50bps Fed hike talk",
+    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBOOC1ncUg2OHFVaGhqUXhLbUFPdlUtREd5NWRjS0d1XzVQai1HNkhlY3BEeVRqUlJ1OWFycXdpVmM0ejlpQkFHWHduTUYzTkU2cm53c3JuTTk?oc=5",
+    "source": "Cryptonews.net",
+    "t": 1796282361.0,
+    "score": -1
+   },
+   {
+    "title": "Connecting Excellence doubles in size with first deal as Bitcoin holdings top 81 BTC",
+    "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxONktBNDdyN2JkdVduUk1CZXdWZXdqYlA4Vy1xQmdfa1FyNHZ3QjVhRlYxYkRNNFI0ZlZjcFNKTnQ5cWpGMFk1UmhUQnlHa2EwM3k2QXJrbk1TbnNULXpNOW1KUEZoV1hCMUNIY25BaC01QUxUX3RzVFQyb094ZzdNWXdFZ1pqdzRvYVJSb3RLUDJIZ1BqUGNwUUFfd0NtZkZGSjFXYmtzVko3a194bVdFZ09lQzBwbmVxX28tMW9tYkIxS2VHUDJyUVpvTy1RREs0cFBvWjRZdWgxMmZYLThuVUhfeEFlUW1FTFI0?oc=5",
+    "source": "Proactive financial news",
+    "t": 1796282100.0,
+    "score": 0
+   },
+   {
+    "title": "December 3, 2026: BTC price at 2 AM CST on Dec 3, 2026 Crypto Prediction Market",
+    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNSlBtcnZaT0VnbkhjY21tMVREVWk2SnphMEZaSHNrSkx5Z1RQdUV2WWFWOWFYYXJrWW15V3VWRG1veHV1V2FLNV9tbEhDWnhrdUZTZ0o5M01Rb1JxWFJQUzFXWkZ6ZHpUYTNneXBJTHBYcXpTR2thampaelN5SWJ0T1lLQlJhU05JdVNUV3M2Z21mS3plOUF3WXRicDhVTHAxZE9naGp6enc0N3VpX2c?oc=5",
+    "source": "Robinhood",
+    "t": 1796281696.0,
+    "score": 0
+   },
+   {
+    "title": "Bitcoin Falls to $56K as Fed Rate-Hike Bets Return and Trump Media Pledges Coins to Offshore Lender",
+    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1pUXJ0bE1WRHFlamdRRFpCRG5wdW02ZUQtRDlsRW52YUtGT0FvdGZOZW0tNkNBRC02QUNqZ09YR0diZnI0d1BaUzBiRnpXczJXYk5SNkVaRVBSbmk5RndMTmtjRTZ1UklGRDBoXzJJdjB5Y0ZuV2c?oc=5",
+    "source": "BigGo Finance",
+    "t": 1796281560.0,
+    "score": -1
+   },
+   {
+    "title": "Halogen Shariah Bitcoin ETF debuts as Bursa Malaysia's most traded ETF for the day",
+    "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE13dzNxYnVxdTJKRWdva2JnRWNibGNaUzdoTGdxRmstWEx6UkZ0MXFiT1FLcHJrbmNWcy1fZ3hGbW9VaHRaOFYzUDkzV0hVUVRjVFFNVTFOUUtFa2FCVUhWZg?oc=5",
+    "source": "TMCnet",
+    "t": 1796281456.0,
+    "score": 0
    }
   ],
-  "news_n": 68,
-  "news_mood": -0.44993851747444397,
+  "news_n": 60,
+  "news_mood": -0.5498274234962309,
   "news_source": "google_news",
   "news_error": "cryptocompare: empty | gdelt: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
   "fng": 13,
