@@ -3,7 +3,7 @@
  * guidance. Read-only: no orders, no keys. */
 (function () {
   "use strict";
-  const E = window.GenesisEngine, MIN = 60000, KS = [0, 5, 10], ENTRY_KS = [5, 10], EDGE = 0.02;
+  const E = window.GenesisEngine, MIN = 60000, KS = [0, 5, 8, 10], ENTRY_KS = [5, 8, 10], EDGE = 0.02;
   const $ = id => document.getElementById(id);
   const REPO_RAW = "https://raw.githubusercontent.com/jnmachado0502-maker/Genesis-V1/main/docs/";
   const KALSHI = "https://api.elections.kalshi.com/trade-api/v2";
@@ -376,7 +376,8 @@
         why.textContent = "Don't enter UP or DOWN yet. At the open Kalshi has no fair price, so entries are decided at minute 5 (and 10).";
         items.push(`Come back at <b>${tLocal(T + 5 * MIN)}</b>: this box will say ENTER UP, ENTER DOWN or DON'T ENTER.`);
       } else if (d.late) {
-        box.className = "signal"; act.textContent = d.k < 10 ? `⏳ WAIT · decide at ${tLocal(T + 10 * MIN)}` : `⏸ DON'T ENTER · next window ${tLocal(T + 15 * MIN)}`;
+        box.className = "signal"; const nk = ENTRY_KS.find(x => x > d.k);
+        act.textContent = nk ? `⏳ WAIT · decide at ${tLocal(T + nk * MIN)}` : `⏸ DON'T ENTER · next window ${tLocal(T + 15 * MIN)}`;
         why.textContent = "You opened the page after this check, so its price is stale. Wait for the next decision.";
       } else if (evU > EDGE || evD > EDGE) {
         const up = evU >= evD, price = up ? q.yes_ask : q.no_ask, win = up ? d.p : 1 - d.p, fee = E.takerFee(price), lim = up ? mU : mD;
@@ -387,12 +388,14 @@
         items.push(`If BTC ${up ? "finishes at or above" : "finishes below"} the $${fmt(d.strike)} target at ${closeAt}: <b>+${cents(1 - price - fee)}</b> per contract. If not: <b>−${cents(price + fee)}</b>.`);
         items.push(`<b>Hold until ${closeAt}</b>. Sell early only if the ${up ? "Yes" : "No"} bid reaches ${cents(sellAt(win) || 0.99)}. Fixed targets like "sell at 70¢" lost money in testing.`);
       } else {
-        box.className = "signal"; act.textContent = d.k === 5 ? `⏸ DON'T ENTER yet · re-check ${tLocal(T + 10 * MIN)}` : "⏸ DON'T ENTER this window";
+        box.className = "signal"; const nk = ENTRY_KS.find(x => x > d.k);
+        act.textContent = nk ? `⏸ DON'T ENTER yet · re-check ${tLocal(T + nk * MIN)}` : "⏸ DON'T ENTER this window";
         why.textContent = `Neither side is cheap enough. Model: UP ${pct(d.p)} / DOWN ${pct(1 - d.p)} vs Kalshi Yes ${cents(q.yes_ask)} / No ${cents(q.no_ask)}. The difference is smaller than Kalshi's fee + 2¢ safety margin.`;
         items.push(mU ? `Yes (UP) would be worth buying only at <b>${cents(mU)} or less</b>.` : "Yes (UP) isn't worth buying at any price right now.");
         items.push(mD ? `No (DOWN) would be worth buying only at <b>${cents(mD)} or less</b>.` : "No (DOWN) isn't worth buying at any price right now.");
       }
     }
+    items.unshift(`<b>Best estimate now (minute ${d.k}${d.k === 8 ? ", the main check" : ""}):</b> UP ${pct(d.p)} · DOWN ${pct(1 - d.p)}`);
     items.push(nextTxt);
     if (S.monitor && S.monitor.n) items.push(`Real-price record: ${S.monitor.pnl >= 0 ? "+" : "−"}$${Math.abs(S.monitor.pnl).toFixed(2)} over ${S.monitor.n} paper trades at Kalshi's actual prices${S.monitor.edgeOK ? "." : ". No proven edge yet, so don't risk real money on this signal."}`);
     plan.innerHTML = items.map((t, i) => li(i + 1, t)).join("");

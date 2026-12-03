@@ -34,8 +34,8 @@ sys.path.insert(0, str(ROOT))
 from btc15m import data, features, live, livecal, retrain, validation as V  # noqa: E402
 from btc15m.settlement import taker_fee  # noqa: E402
 
-KS = (0, 5, 10)
-ENTRY_KS = (5, 10)  # Kalshi's book is empty at the open: no fair price to enter at minute 0
+KS = (0, 5, 8, 10)
+ENTRY_KS = (5, 8, 10)  # Kalshi's book is empty at the open: no fair price to enter at minute 0
 LEDGER = ROOT / "monitor" / "ledger.csv"
 EMBARGO = pd.Timedelta("1D")
 

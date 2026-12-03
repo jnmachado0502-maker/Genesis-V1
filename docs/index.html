@@ -216,8 +216,8 @@ footer{max-width:1500px;margin:0 auto;padding:0 16px 30px;color:var(--ink3);font
       </div>
       <div class="grid two">
         <div class="panel">
-          <div class="ph">Model checks &amp; signals <span class="sub" id="sessSub">every check at minute 0, 5 and 10 · saved in this browser</span></div>
-          <div class="scroll" style="max-height:320px;overflow:auto"><table id="sessTable"><tbody><tr><td>Waiting for the first check. The model checks at minute 0, 5 and 10 of every window while this page is open.</td></tr></tbody></table></div>
+          <div class="ph">Model checks &amp; signals <span class="sub" id="sessSub">every check at minute 0, 5, 8 and 10 · saved in this browser</span></div>
+          <div class="scroll" style="max-height:320px;overflow:auto"><table id="sessTable"><tbody><tr><td>Waiting for the first check. The model checks at minute 0, 5, 8 and 10 of every window while this page is open.</td></tr></tbody></table></div>
         </div>
         <div class="panel">
           <div class="ph">Scored on real Kalshi prices <span class="sub" id="monUpd"></span></div>
@@ -250,7 +250,7 @@ footer{max-width:1500px;margin:0 auto;padding:0 16px 30px;color:var(--ink3);font
         <div class="pb">
           <div class="signal" id="sigBox"><div class="act" id="sigAct">Loading…</div><div class="why" id="sigWhy"></div></div>
           <ol class="plan" id="plan"></ol>
-          <div class="chips" id="chips"><span class="chip" data-k="0">min 0</span><span class="chip" data-k="5">min 5</span><span class="chip" data-k="10">min 10</span></div>
+          <div class="chips" id="chips"><span class="chip" data-k="0">min 0</span><span class="chip" data-k="5">min 5</span><span class="chip" data-k="8">min 8</span><span class="chip" data-k="10">min 10</span></div>
           <div id="condAlert"></div>
         </div>
       </div>
@@ -350,8 +350,8 @@ footer{max-width:1500px;margin:0 auto;padding:0 16px 30px;color:var(--ink3);font
 <section class="view prose" id="view-about" hidden>
   <div class="panel pb" style="max-width:820px">
     <p><b>What it predicts.</b> Kalshi's "BTC price up in next 15 mins?" pays YES if the 60-second average of the CF Benchmarks BRTI index before the window closes is <i>at least</i> the 60-second average before it opened (the target price).</p>
-    <p><b>What runs live in this page.</b> Your browser streams Bitstamp trades every second and builds one-minute candles. At minutes 0, 5 and 10 of each window, it runs the exact trained model: 200 gradient-boosted trees using 67 inputs (distance to target, momentum, volatility, volume flow, support/resistance, rejections, failed breakouts). An automated test checks that the page and the Python research code give identical answers.</p>
-    <p><b>Entry and exit.</b> The box always says ENTER UP, ENTER DOWN, DON'T ENTER, or WAIT. Entries are decided at minute 5 or 10, when the model's probability beats the ask by more than Kalshi's fee plus 2¢ (Kalshi's book is empty at the open, so at minute 0 it says WAIT). Then hold to settlement, unless the bid becomes worth more than the model thinks the contract is. In testing, fixed take-profit targets (70–80¢) lost money.</p>
+    <p><b>What runs live in this page.</b> Your browser streams Bitstamp trades every second and builds one-minute candles. At minutes 0, 5, 8 and 10 of each window, it runs the exact trained model: 200 gradient-boosted trees using 67 inputs (distance to target, momentum, volatility, volume flow, support/resistance, rejections, failed breakouts). An automated test checks that the page and the Python research code give identical answers.</p>
+    <p><b>Entry and exit.</b> The box always says ENTER UP, ENTER DOWN, DON'T ENTER, or WAIT. Entries are decided at minute 5, 8 or 10, when the model's probability beats the ask by more than Kalshi's fee plus 2¢ (Kalshi's book is empty at the open, so at minute 0 it says WAIT). Then hold to settlement, unless the bid becomes worth more than the model thinks the contract is. In testing, fixed take-profit targets (70–80¢) lost money.</p>
     <p><b>News.</b> Headlines and the Fear &amp; Greed Index are shown for context and logged. They don't change signals until testing shows they help; fast news is usually priced in within minutes.</p>
     <p><b>Self-improvement.</b> Every 15 minutes, a GitHub job scores each settled window against Kalshi's real bid/ask and official result. Every week the model retrains on the newest data, including its mistakes. A new version replaces the old one only if it does better on recent data it hasn't seen. A live correction for over- or under-confidence is adopted only if it improves later windows. If the model falls behind the simple baseline, signals switch off.</p>
     <p><b>Limitations.</b> Training used Bitstamp prices, not BRTI itself. The edge shrank through late 2026, and Kalshi's traders may already price what this model knows. The real-price monitor is the honest test.</p>

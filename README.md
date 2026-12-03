@@ -287,7 +287,7 @@ Paper ledger files: `predictions.csv` (every decision), `signals.csv` (ENTER/SEL
   Alerts pop up, vibrate on phones, and flash the tab title when the favorite flips or a cash-out signal fires.
 - **Model checks log:** every check (minute 0, 5, 10) with the call (BUY / NO EDGE / read only), the result once
   the window settles, and whether the model's lean was right.
-- **Minutes 0, 5 and 10:** the actual trained model runs **in the browser** (`docs/engine.js` + `docs/model.json`)
+- **Minutes 0, 5, 8 and 10:** the actual trained model runs **in the browser** (`docs/engine.js` + `docs/model.json`)
   and says what to do in plain words: "BUY UP / BUY DOWN / NO EDGE", the most you should pay for each side,
   and the bid at which selling early beats holding. `tests/test_engine_js.py` checks that the browser gives the
   same features and probabilities as Python. On 60 real windows the largest difference was 1×10⁻¹⁶.
@@ -298,6 +298,12 @@ Paper ledger files: `predictions.csv` (every decision), `signals.csv` (ENTER/SEL
   historical news data was available to test whether it helps 15-minute calls, so it never changes the signal.
   The monitor logs it every 15 minutes (`monitor/news_log.csv`) so it can be tested later.
 - Session signals are tracked and settled in your browser. Charts are plain SVG with no external libraries.
+
+### Minute-8 check (added 2026-12-03)
+The model now also checks at minute 8 of each window, and entries are allowed at 5, 8 or 10. Tested on 2026
+(a second look at the holdout, trained through 2025): minute-8 accuracy 78.2% vs 78.0% for the baseline, log-loss
+gain 4.5×10⁻³ (95% CI 3.2–5.9). Minutes 0/5/10 were unchanged (gains 2.2 / 4.5 / 5.3 ×10⁻³). The real-price monitor
+scores minute 8 against Kalshi from now on.
 
 ## Monitoring and self-improvement (GitHub Actions)
 

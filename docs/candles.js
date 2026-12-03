@@ -345,7 +345,7 @@
       el("line", {x1: L, x2: W - R, y1: ys(p), y2: ys(p), stroke: p === 0.5 ? css("--axis") : grid, "stroke-dasharray": p === 0.5 ? "4 4" : ""}, svg);
       const t = el("text", {x: L - 6, y: ys(p) + 4, "text-anchor": "end", "font-size": 11, fill: ink2}, svg); t.textContent = Math.round(p * 100) + "%";
     });
-    [0, 5, 10, 14, 15].forEach(m => {
+    [0, 5, 8, 10, 14, 15].forEach(m => {
       el("line", {x1: xs(m), x2: xs(m), y1: T, y2: H - Bm, stroke: grid}, svg);
       const t = el("text", {x: xs(m), y: H - 6, "text-anchor": "middle", "font-size": 11, fill: ink2}, svg); t.textContent = m === 15 ? "close" : `m${m}`;
     });
