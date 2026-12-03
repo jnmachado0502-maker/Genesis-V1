@@ -59,9 +59,9 @@ def test_monitor_end_to_end(tmp_path, monkeypatch):
     mk = fake.markets_closing(m.index[9000], end)
     recs = monitor.process(mk, m, [art], fake)
     led = pd.DataFrame(recs)
-    assert len(led) == 3 * led.window.nunique() and led.window.nunique() > 30
+    assert len(led) == len(monitor.KS) * led.window.nunique() and led.window.nunique() > 30
     assert (led.proxy_label.astype(int) == led.result).mean() == 1.0  # fake results come from the same proxy
-    assert led.yes_ask.notna().all() and set(led.k) == {0, 5, 10}
+    assert led.yes_ask.notna().all() and set(led.k) == set(monitor.KS)
     s = monitor.summarize(led)
     assert s["windows"] == led.window.nunique() and "kalshi" in s["scores"]
     json.dumps(s, default=str)
