@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03 07:49:53+00:00",
+ "updated": "2026-12-03 08:04:52+00:00",
  "windows": 2976,
  "rows": 8954,
  "first": "2026-11-01 23:45:00+00:00",
@@ -2018,8 +2018,22 @@
   }
  ],
  "news": {
-  "ts": "2026-12-03 07:49:40+00:00",
+  "ts": "2026-12-03 08:04:39+00:00",
   "headlines": [
+   {
+    "title": "Bitcoin Drops Below $57,000: From Crypto Panic to Unusual On-Chain Activity, Recap of Today's Market Bearish Factors",
+    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE93NjlqYjVKN2pDcHNGUnVsQkN4Q1pWMkhGU0pvOFpyUjV3Z1lVdm5KRlVFY1ZZWDl1amZrT045b3dSTlJMeFhULVVkWkZoWFdXa0dEUGtkNTVlQ19TSFlFSjNpNmx0VHVKZlVCRTFR?oc=5",
+    "source": "\u6df1\u6f6eTechFlow",
+    "t": 1796284558.0,
+    "score": -1
+   },
+   {
+    "title": "\u2018Significant Threat\u2019\u2014Panic Suddenly Sweeps Bitcoin And Crypto As Elon Musk Issues \u2018Very Important\u2019 NSA Update Warning",
+    "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxNN00zRW9ISW5iWDl2YWdGV1pzODNidVlyWEZzeC16cTNyalh3dG1lMkxENEFBRXl2cm5ra2sweldoeURjTGJXblQ0LU5UNW5XZF83dkNsaWNEeDRUU0RYNS04dFgyN0hseENoc3o1QjhFUllNMnd2UDRsZjYtX1lWajNSbDNpYW41S1hoR3VPbjVEcG42Q3JibkRJQ2I2UkNoM1B6cWNoTFllRUpPZVU1SlNTVXk4WDVJcVAxaEdYQXBoMnJmZHhkRU1LakY4OVJHcW5CQm9SQ2xqa1p0SGZaamZDT1JxNnkySnVUWFo4R1FMcXpUQjlEekJwdURpZw?oc=5",
+    "source": "Forbes",
+    "t": 1796284353.0,
+    "score": -1
+   },
    {
     "title": "Can Quantum Computers Steal Bitcoin?",
     "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPaUgtX2xJUVE4ZzU5WjNiRzFZelJDaFlQMm9TbjYxM1dOQi1WcjNaZ09YX09XcnJfcmhfek5udWZvcmNuMGQyc0pCYUxKNWUyNno1Y1JJLU9hZWM3ekVvNkk5NG5YQVhnMGtQTS05THE4LURkR0syUkthWE1rcjFzStIBhgFBVV95cUxNV3lUTWNmd0RPemdXNWtKUDVVanowNWk5b3gyMm9yUjlMdEQ4X014SFlIRzR0a2lXWHlDNGtXeW5mQ2ttSGsxMVJTNmRzT3RXXy1RS19Yc01GUk9CeEZpT2hjTW11RmhRRFpRVTdPdWVqZ0VrNGM0Uk5aaXZHSGpEYjdvOUpjQQ?oc=5",
@@ -2091,6 +2105,13 @@
     "score": -1
    },
    {
+    "title": "Connecting Excellence doubles in size with first deal as Bitcoin holdings top 81 BTC",
+    "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxONktBNDdyN2JkdVduUk1CZXdWZXdqYlA4Vy1xQmdfa1FyNHZ3QjVhRlYxYkRNNFI0ZlZjcFNKTnQ5cWpGMFk1UmhUQnlHa2EwM3k2QXJrbk1TbnNULXpNOW1KUEZoV1hCMUNIY25BaC01QUxUX3RzVFQyb094ZzdNWXdFZ1pqdzRvYVJSb3RLUDJIZ1BqUGNwUUFfd0NtZkZGSjFXYmtzVko3a194bVdFZ09lQzBwbmVxX28tMW9tYkIxS2VHUDJyUVpvTy1RREs0cFBvWjRZdWgxMmZYLThuVUhfeEFlUW1FTFI0?oc=5",
+    "source": "Proactive financial news",
+    "t": 1796282100.0,
+    "score": 0
+   },
+   {
     "title": "December 3, 2026: BTC price at 2 AM CST on Dec 3, 2026 Crypto Prediction Market",
     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNSlBtcnZaT0VnbkhjY21tMVREVWk2SnphMEZaSHNrSkx5Z1RQdUV2WWFWOWFYYXJrWW15V3VWRG1veHV1V2FLNV9tbEhDWnhrdUZTZ0o5M01Rb1JxWFJQUzFXWkZ6ZHpUYTNneXBJTHBYcXpTR2thampaelN5SWJ0T1lLQlJhU05JdVNUV3M2Z21mS3plOUF3WXRicDhVTHAxZE9naGp6enc0N3VpX2c?oc=5",
     "source": "Robinhood",
@@ -2138,31 +2159,10 @@
     "source": "Coinpedia",
     "t": 1796280371.0,
     "score": -1
-   },
-   {
-    "title": "Bitcoin Falls Toward $56,000 as Crypto Remains Under Pressure",
-    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQZTNKZnNHcVlvSjRhQkNPSWpQSzRlQTlkNlQ2enpJRW5mcXNXRnNjdVBoaHA1ME9mMG8wcVVmd05abXlPeEoyRnFBN0VfNjNMZ3hVTzhabFAtdXF4T1Z4T2xUWXZsUnlScm5EXzVyRjZrSHpRWXljZGtHd2tDMTJFNXRNX0tkaTNubWppUGZjN3AzaENqLWtFakJfaXZ0ZmxidnlDZ1k5NGQwdUZtaFc2RA?oc=5",
-    "source": "Bloomberg.com",
-    "t": 1796280300.0,
-    "score": -1
-   },
-   {
-    "title": "Bitcoin Crashes to $56K as US Agencies Warn of New Cryptography Threat: Is BTC Actually Safe?",
-    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQSjdmdTI0UXRRUGxhbUwxMS1XX2lROUQ4RHpGS1JmNGlyYzlZYzlISk93QVVaX3JJLWZxZkJZd3RRb1NKVFM3MjAxa01QY1hWMDBZT29JQWlBTkU3ZTlrYTBISDVZRVhnendDdktkZDVPUU5mTm9Nd0hjakdZTUx2WHdFU2tXQm9kM1pQVnFwcTgyR1p4X1ZfcWljNHp2d1R2cEgwWjY4clFkZTdHZ3dpamREdWEtcEE?oc=5",
-    "source": "CryptoPotato",
-    "t": 1796280240.0,
-    "score": -1
-   },
-   {
-    "title": "Bitcoin Slides Below $57,000 as Ether Breaks $1,600",
-    "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNUi1xVEZuUmVIT29kUEJwT3hubDQwbjc2WjZwTGp5ODVSRW9RNTVWQWRkSEdKN2JpSGEzQU5Ob0lfTjlqZi10UjV6LUM4cHRIS2o2N3NyQ05qLWJyMWlkc21mMmJYQ2N4d2NhR3RsRDhSLVZlNXY5dG5SaDRPX2k3WmhGYUl0dktnbzVyQw?oc=5",
-    "source": "The Defiant",
-    "t": 1796279751.0,
-    "score": -1
    }
   ],
-  "news_n": 56,
-  "news_mood": -0.4389826494346714,
+  "news_n": 63,
+  "news_mood": -0.46046920660550317,
   "news_source": "google_news",
   "news_error": "cryptocompare: empty | gdelt: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
   "fng": 13,
