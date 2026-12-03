@@ -12,7 +12,7 @@ Only models whose training ended at least a day before a window are used for it
 
 Writes monitor/ledger.csv (append-only) and docs/live.json (site feed), and logs news mood
 (CryptoCompare -> GDELT -> Google News RSS; Fear & Greed) to monitor/news_log.csv.
-Read-only: no orders, no credentials.
+Read-only: no orders, no credentials. Candles: Bitstamp REST, then Coinbase, then the GitHub mirror.
 
   python scripts/monitor.py                                   # incremental (cron)
   python scripts/monitor.py --backfill-start 2026-11-02 --mirror data/mirror
