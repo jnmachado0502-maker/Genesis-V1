@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03 08:49:53+00:00",
+ "updated": "2026-12-03 09:04:57+00:00",
  "windows": 2976,
  "rows": 8954,
  "first": "2026-11-01 23:45:00+00:00",
@@ -2018,8 +2018,29 @@
   }
  ],
  "news": {
-  "ts": "2026-12-03 08:49:42+00:00",
+  "ts": "2026-12-03 09:04:39+00:00",
   "headlines": [
+   {
+    "title": "AI Cryptography Warning Sends Bitcoin Down to $56,000",
+    "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOYUU5RzRORFR6NU9XdUZUWVpIajFJc0FZdm5Mdk5HR1Bkb280NWdNR1lnY1k3YUkzaWFNdUpzQVN2SGR4QjdVbGxpTjBhTW5OWUNyS1V5OW9YbGlLeFdzR1p4b2ZPNmhpd3piSWhOUVI2RUFkVGFEOUZJRXZsZDlPeklB?oc=5",
+    "source": "www.trendingtopics.eu",
+    "t": 1796288244.0,
+    "score": -1
+   },
+   {
+    "title": "Four 'Satoshi-era' wallets move 50 BTC each after nearly 17 years",
+    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxONnBuV28wZWZtaVYzNUx2ODF0Q29JVTlqdUVSTXl5dVNuWFlNNm04dTgwcTlUTndaejlkRnJDd0NrZ0ZhUjBLWml6RE5Yc3FYc2tSVnlxRkRiY24zZlhPNm8xRW1LX19pSE83cXZYa2JwQTQtRHYwejlIb0pOWjNLcC1XZjNKc0FiLWhMakY2YUNJWVFhNmdMbE1GRkFaa1hGNFZOeEJrR2RMUEk?oc=5",
+    "source": "CoinDesk",
+    "t": 1796288187.0,
+    "score": 0
+   },
+   {
+    "title": "Could Bitcoin Ultimately Go to Zero? AI-Fueled Security Fears Rattle Crypto",
+    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9QOTMwYVVod21wSjcyd09iUUpXTWhzYjVQb3BOaWM0STlQSmJidGlWeWpqU2duNWlxN2E5YjNyaXVvYnRvZE5VYkF1QmFGQVVqWlcwSA?oc=5",
+    "source": "bloomingbit",
+    "t": 1796287661.0,
+    "score": -1
+   },
    {
     "title": "Solana Beats Bitcoin To Quantum Readiness With Firm 2027 Deadline",
     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQenN1eHdhNWpMa1Z1WkxDRHIyelM2a1JSZmtEbEJkbTVNcEQxbmpJUGNWTmZkQ1luTjN3UmpJS2xUUXZpS2FXazJEenBLdm5yZXNuNElaZ3h1TVJLR2M5NVFQVTdjZm1GbkNDLUVGTW5wZnAtSzFmQ3lqdkJMUjJhOFg0QzZCZWszRjdLVUpqaXlrQThjWWNGUldzYkE4QWI1b0Y1WEhyQTLSAa4BQVVfeXFMTjNrVlByZkN0Sk9UWWotX1pkdXBlRDIyam1MVV9WRjhrVWFwc0x6MW50S3pfX3d5ckZ4SnNIeENDTlpXS0VpZ0FCSUphcTR2SjBPT3lEeEwwLWlvY1ZRXzRaTnlDUHZHQlUyaUhReVRualNxT0FHcGV1Q1c1RjFTOGlKajZtVy1PQ0J4djU3N0M1VFpPa3R6dnVpUHRiT2dzM2hnRmFVMUN6ZWVMemVB?oc=5",
@@ -2042,10 +2063,10 @@
     "score": 1
    },
    {
-    "title": "Bitcoin drifts toward $56,000 as crypto selloff deepens (BTC-USD:Cryptocurrency)",
-    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQcG1UY3U0emtING9hUjd4TDU5THpJNV9EUUtlbEVKNmJ1eEg2ekxfUFBmZlNTWkxQQTVwTGZ4cnJKZ2tYTnlIVmtXMHhfLS1OYXB0SGRISzQ1RjV6akhvWjVWZWZIcGdHMm5DYVdGRlJ0UG1vZjRtTWZDWklJSmhYT0E0WGlJTXU4RXh0SFZXaWtibVM4c2c?oc=5",
-    "source": "Seeking Alpha",
-    "t": 1796285691.0,
+    "title": "Cloudflare CEO\u2019s Single Comment Wiped Out $53 Billion: The \u201cCulprit\u201d Behind Bitcoin\u2019s Sharp Plunge Today?",
+    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOOF9TMUZQTlZqX3htdTVJZ1JDRHlPNU5IZVVTcnBLTDdWX2p6Wm9nTV9XNHNxeWQ4YTJUNV82NlBhMnZUX09aTFF0bkZqU29zd19FanVieGtGdE5FbDhPMUVzaDMxR0F0WVNsNWRZOXhMUlNRb2s4TVJWWVJMSWJENC0yOGlvT2ZSWDN2WW9nemd6Zw?oc=5",
+    "source": "\u6df1\u6f6eTechFlow",
+    "t": 1796285881.0,
     "score": -1
    },
    {
@@ -2061,6 +2082,13 @@
     "source": "Bloomberg.com",
     "t": 1796285641.0,
     "score": -1
+   },
+   {
+    "title": "Arthur Hayes: The Positive Divergence of Bitcoin and Gold from Stocks May Signal a Cryptocurrency Buying Opportunity",
+    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBTNndPZ2FpZDdaNzdKUGlzc1FkLV9yWUFxSURRVGJQa3pYcEM5bnZtclIya1YxbHdLR0Z3TUJBTFdoamdyMllUN25SVUgtS1RWMk5NRDVhZjA?oc=5",
+    "source": "Cryptonews.net",
+    "t": 1796285628.0,
+    "score": 0
    },
    {
     "title": "American Bitcoin to receive up to $460M from Hut 8 in site-exit deal",
@@ -2098,6 +2126,13 @@
     "score": -1
    },
    {
+    "title": "Bitcoin Drops Below $57,000: From Crypto Panic to Unusual On-Chain Activity, Recap of Today's Market Bearish Factors",
+    "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE93NjlqYjVKN2pDcHNGUnVsQkN4Q1pWMkhGU0pvOFpyUjV3Z1lVdm5KRlVFY1ZZWDl1amZrT045b3dSTlJMeFhULVVkWkZoWFdXa0dEUGtkNTVlQ19TSFlFSjNpNmx0VHVKZlVCRTFR?oc=5",
+    "source": "\u6df1\u6f6eTechFlow",
+    "t": 1796284558.0,
+    "score": -1
+   },
+   {
     "title": "Bitcoin Falls Below $57,000 Amid Quantum Threat Concerns",
     "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNSURQR1lyRDdpMll3NGM3Tk1BU2RwVDlET2U5R0cwT3NJOU8wMTNvSW82ak5lNDJEbV9GM0ZrQTFxWExDeFR5TDgtNXpiMm5OTHBxVWVTZ2NqZUFwWnFXdW1qRXZFZWlfOVptc1ZpQzMteUNEQzZDTmM1TFNSR2NwX2VkenI?oc=5",
     "source": "ForkLog",
@@ -2112,20 +2147,6 @@
     "score": -1
    },
    {
-    "title": "Crypto Market Today, Dec. 2: Bitcoin, Ethereum, and Solana Face Renewed Pressure. Is Another Crypto Sell-Off Coming?",
-    "url": "https://news.google.com/rss/articles/CBMiogJBVV95cUxNOVZ6aFVQNUdnR3NJVHlFcmlJTUpkNkY1NTNZN0trVlZodlVCUkxIQTB4RDFBd2ZjY2FSS1dQVkNRcjl2YUtuejRsSnEzc002Wng3bXhINllaNzEtUlpxMGNMTWxPdmdfSWppSDFqdVFra0dyQ2ViRk8xZ1E4eEVFRVREcEtsX1dNLUZ1Qi1CRy1NQTV5VjhhSHA5YmRxclFKTngyanZLdDF3NUlvWEktT1FvMDN2UkpqRmxHMURpTlFobkxpNHBvcUpWUGxqS0J3Rmw5QVp2eFhMTlRQcHN3eGdLY2V4cW83NFRmUm5GUVRnd09IN2MyUEhnc2YyMG05ODU1VGc3bnpiWGxBbjFONG9BRkJEQzZPQVFUU3loTWlldw?oc=5",
-    "source": "The Globe and Mail",
-    "t": 1796283783.0,
-    "score": -1
-   },
-   {
-    "title": "Bitcoin (BTC) Price Today | Quotes & News",
-    "url": "https://news.google.com/rss/articles/CBMi6gJBVV95cUxQTC0tbTJXcHNWbDJFY2NIZ1M3ZkE5WnQ0Wm1DM1pKQ1p4NGtRWmZpV0hZV3Bna2ZUeTRhNmd6TExBa0ZXaXpGS3cwT1FiZWVnWlhVS0FXQTR3MlhSZTRodWt5TXlpQzhwWGJ2ZkhIdVRLWnBSaGNCSjBqQkZmckVQc0trcXJVeU8zaWh6cVpyend1ZXBid2FsVy14SnJwNVFoQlVlV0p6ZE1zZXVCajhwLXVGaW5KYWdzWjFoWnNDekNaWXNLNmdZbU9tUFo1RmZVUVBjaDVKcmtVVVQ4czVJSEJsNU5yN2kzV0hFWGh4b2ptUVRBYWhHQlN1cWdPUTVEOUZLVjUyNlVuMVNBaGI4dW5Wczl5Q1QzeVBoYWVyWDZaNmQ2SldsbDg4a01qS2p2d1k2ZHdMdFJhU25COWdET3JwU1NHNUJCaUpDazB5UDVPeVdad0dJckMxZWxOVkxlSXdUN0VBRlhaQQ?oc=5",
-    "source": "Moomoo",
-    "t": 1796283500.0,
-    "score": 0
-   },
-   {
     "title": "Can Quantum Computers Steal Bitcoin?",
     "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPaUgtX2xJUVE4ZzU5WjNiRzFZelJDaFlQMm9TbjYxM1dOQi1WcjNaZ09YX09XcnJfcmhfek5udWZvcmNuMGQyc0pCYUxKNWUyNno1Y1JJLU9hZWM3ekVvNkk5NG5YQVhnMGtQTS05THE4LURkR0syUkthWE1rcjFzStIBhgFBVV95cUxNV3lUTWNmd0RPemdXNWtKUDVVanowNWk5b3gyMm9yUjlMdEQ4X014SFlIRzR0a2lXWHlDNGtXeW5mQ2ttSGsxMVJTNmRzT3RXXy1RS19Yc01GUk9CeEZpT2hjTW11RmhRRFpRVTdPdWVqZ0VrNGM0Uk5aaXZHSGpEYjdvOUpjQQ?oc=5",
     "source": "Coinpedia",
@@ -2138,33 +2159,12 @@
     "source": "Crypto News",
     "t": 1796283420.0,
     "score": -1
-   },
-   {
-    "title": "Crypto prices sink as US tech companies sound quantum-security alarm",
-    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNSDNBNUxMNnZKR3NKa09zU0N6VndmOG80d1VOYi12WHA3cHhTbGxsRHVzRzMtQk95all3YXBSTWpYVVJoVmRmdERUZE1tN0dKWGs0YkFFdk1wSF9EaGpqMEc5cElGMTJQU0doaFlvX2hCSExtQ3JlOVUxek5NdUJaT0dlRDdOdFZIc2o5UGdKODU0cmhQckFibXZBOVFEVHBUaVhFOEtoYVZMMzFxWUJIcmItV0RuYmduM2c?oc=5",
-    "source": "Reuters",
-    "t": 1796283360.0,
-    "score": -1
-   },
-   {
-    "title": "Malaysia's First Spot Bitcoin ETF Debuts on Thin Trading",
-    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNNXZOVVpiV19fbDlqakJOd3Q2R0REcDJTY1gwZHVKUmljYldjaGhFangyaUk1Y0RIUmNHeF9lRVhOdklKZ0lpNEtNeVBoR1E0T3B0QWVVZ0NVQWlEVTMxdXdGalNyTWctamVmUWRxbkNIeW1NbDdRcEhpR3FpanhvbThlVWYxZHNYbFpVSUhLbnVLOXNGVHc?oc=5",
-    "source": "Blockhead",
-    "t": 1796283206.0,
-    "score": 0
-   },
-   {
-    "title": "Is Bitcoin at risk as AI breakthroughs trigger urgent US cryptography warnings?",
-    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNdnJCQWtuWU8wYVJCNkhseDRweGgxLUJ6VmNwZ0dzQVFidG1RRnVSNVZwQjVUUEROLVYtYU1QSmhyTmg2MzNzTmhXckdJTFJxRXpIb19Zc1VSSmFsMl9GakV3WDRGbnFJOU4taWNYWjBRN2pybmZMQlg1WVd1cHYwSnZLVVhWUFBoOUhCSjhXZllONTJ6MmRsblB5aHByZE54?oc=5",
-    "source": "Crypto News",
-    "t": 1796282820.0,
-    "score": -1
    }
   ],
-  "news_n": 64,
-  "news_mood": -0.5372744015613973,
+  "news_n": 68,
+  "news_mood": -0.5097478408214873,
   "news_source": "google_news",
-  "news_error": "cryptocompare: empty | gdelt: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+  "news_error": "cryptocompare: empty",
   "fng": 13,
   "fng_label": "Extreme Fear"
  },
