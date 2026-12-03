@@ -245,6 +245,8 @@
     if (n < 1442) return NaN;
     return rstd(r, n - 15, n - 1) / Math.max(rstd(r, n - 1440, n - 1), VOL_FLOOR);
   }
-  const api = {normalizeBars, decisionRow, predict, baseline, liveFair, takerFee, logNdtr, ndtr, avgPx, volNow, sliceBars, volRatio, WARMUP, MIN};
+  /** All per-minute features for the latest completed bar (for the Market read panel). */
+  function featuresNow(B) { return minuteFeatures(B, B.c.length - 1, {}); }
+  const api = {featuresNow, normalizeBars, decisionRow, predict, baseline, liveFair, takerFee, logNdtr, ndtr, avgPx, volNow, sliceBars, volRatio, WARMUP, MIN};
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.GenesisEngine = api;
 })(typeof window !== "undefined" ? window : globalThis);

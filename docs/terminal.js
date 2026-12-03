@@ -308,6 +308,7 @@
     renderSignal(T, tMin);
     renderKalshi(T);
     renderPosition(T, tMin, S._fair);
+    if (!S._mrAt || now - S._mrAt > 5000 || S._mrN !== S.B.c.length) { S._mrAt = now; S._mrN = S.B.c.length; try { renderMarketRead(T, tMin, price, vol); } catch (e) { console.warn("market read", e); } }
     // chart
     checkCrossings(price);
     if (chart.tf < 1) {
@@ -436,6 +437,58 @@
           <td>${c.outcome == null ? "open" : c.outcome ? "went UP" : "went DOWN"}</td><td>${ok}</td><td>${pnl}</td></tr>`;
       }).join("") +
       `</tbody><tfoot><tr><td colspan="5">${done.length ? `Lean right ${right}/${done.length} (${pct(right / done.length)})` : "No settled checks yet"} · ${trades.length} settled paper trades · * = estimated price</td><td colspan="3" style="text-align:right"><b>${tot >= 0 ? "+" : "−"}$${Math.abs(tot).toFixed(2)}</b></td></tr></tfoot>`;
+  }
+
+  // ---------------------------------------------------------------- market read: trend, ceilings, floors, rejections
+  let mrCache = {n: -1};
+  function renderMarketRead(T, tMin, price, vol) {
+    const P = S.patterns && S.patterns.patterns, B = S.B, n = B.c.length;
+    if (!P || n < E.WARMUP) return;
+    if (mrCache.n !== n || mrCache.last !== B.t[n - 1]) {
+      const {F} = E.featuresNow(B);
+      let hi = -Infinity, lo = Infinity;
+      for (let i = n - 60; i < n; i++) { hi = Math.max(hi, B.h[i]); lo = Math.min(lo, B.l[i]); }
+      mrCache = {n, last: B.t[n - 1], F, hi, lo, c15: B.c[n - 16], c60: B.c[n - 61]};
+    }
+    const {F, hi, lo, c15, c60} = mrCache;
+    const act = [];  // active patterns, strongest first
+    const on = (key, cond) => { if (cond && P[key]) act.push({key, ...P[key]}); };
+    on("rej_ceiling2", F.rej_res_60 >= 2); on("rej_ceiling", F.rej_res_60 === 1);
+    on("rej_floor2", F.rej_sup_60 >= 2); on("rej_floor", F.rej_sup_60 === 1);
+    on("fb_up", F.fail_bo_up_60 === 1); on("fb_dn", F.fail_bo_dn_60 === 1);
+    on("bo_up", F.bo_up_60 === 1); on("bo_dn", F.bo_dn_60 === 1);
+    on("climb60", F.mom_60 > 1.5); on("drop60", F.mom_60 < -1.5);
+    on("climb15", F.mom_15 > 1.5); on("drop15", F.mom_15 < -1.5);
+    on("near_ceiling", F.to_res_60 < 0.3 && !(F.bo_up_60 === 1)); on("near_floor", F.to_sup_60 < 0.3 && !(F.bo_dn_60 === 1));
+    on("fast", F.rv_ratio > 2);
+    const base = P.all, d15 = price - c15, d60 = price - c60;
+    const trend = Math.abs(F.mom_15) < 0.5 ? ["Flat", "var(--ink2)"] : F.mom_15 > 0 ? (F.mom_15 > 1.5 ? ["Climbing fast", "var(--up)"] : ["Climbing", "var(--up)"]) : (F.mom_15 < -1.5 ? ["Falling fast", "var(--down)"] : ["Falling", "var(--down)"]);
+    const rem = Math.max(15 - tMin, 0) + 1 / 3, band = price * (Math.exp(vol * Math.sqrt(rem)) - 1), big = price * (Math.exp(1.5 * vol * Math.sqrt(15)) - 1);
+    const sd = (x, b) => { const v = (x - b) * 100; return Math.abs(v) < 0.5 ? "same as usual" : `${v > 0 ? "+" : "−"}${Math.abs(v).toFixed(1)} pts vs usual`; };
+    const strongest = act.filter(a => a.key !== "fast").sort((a, b) => Math.abs(b.up - 0.5) - Math.abs(a.up - 0.5))[0];
+    const tilt = strongest ? (strongest.up < 0.485 ? "slightly DOWN (a small pullback is a bit more common)" : strongest.up > 0.515 ? "slightly UP (a small bounce is a bit more common)" : "neither way") : "neither way";
+    const bigDn = Math.max(...act.map(a => a.big_dn), base.big_dn), bigUp = Math.max(...act.map(a => a.big_up), base.big_up);
+    const fmt0 = v => "$" + Math.round(Math.abs(v)).toLocaleString();
+    const dl = KS.map(k => S.decisions[`${T}|${k}`]).filter(Boolean).pop(), K = S.strikes[T];
+    const tiltSide = strongest ? (strongest.up < 0.485 ? "DOWN" : strongest.up > 0.515 ? "UP" : null) : null;
+    const modelSide = dl ? (dl.p >= 0.5 ? "UP" : "DOWN") : null;
+    const conflict = tiltSide && modelSide && tiltSide !== modelSide && K
+      ? `<div style="margin-top:6px"><b>Why the model says ${modelSide} anyway:</b> BTC is ${fmt0(price - K)} ${price >= K ? "above" : "below"} the $${fmt(K)} target with ${fmtLeft(T + 15 * MIN - Date.now())} left. Where price sits against the target matters more than a small ${tiltSide === "UP" ? "bounce" : "pullback"}.</div>` : "";
+    $("mrSub").textContent = `as of ${tLocal(B.t[n - 1] + MIN)}`;
+    $("mrBody").innerHTML = `
+      <div class="mr-trend"><span class="big" style="color:${trend[1]}">${trend[0]}</span>
+        <span class="fine num" style="margin:0">${d15 >= 0 ? "+" : "−"}${fmt0(d15)} in 15 min · ${d60 >= 0 ? "+" : "−"}${fmt0(d60)} in 1 h</span></div>
+      <div class="kv num" style="margin-top:8px">
+        <span class="k">Ceiling (1 h high)</span><span class="v" style="color:var(--down)">$${fmt(hi)} <span class="fine" style="display:inline">(${fmt0(hi - price)} above)</span></span>
+        <span class="k">Floor (1 h low)</span><span class="v" style="color:var(--up)">$${fmt(lo)} <span class="fine" style="display:inline">(${fmt0(price - lo)} below)</span></span>
+        <span class="k">Likely range at ${tLocal(T + 15 * MIN)}</span><span class="v">$${fmt(price - band)} – $${fmt(price + band)}</span>
+      </div>
+      ${act.length ? act.slice(0, 4).map(a => `<div class="pat"><div class="t">${{rej_ceiling: "🔻", rej_ceiling2: "🔻", rej_floor: "🔺", rej_floor2: "🔺", fb_up: "↩️", fb_dn: "↪️", bo_up: "⬆️", bo_dn: "⬇️", climb60: "📈", climb15: "📈", drop60: "📉", drop15: "📉", near_ceiling: "🧱", near_floor: "🧱", fast: "⚡"}[a.key] || "•"} ${a.label}</div>
+        <div class="s">Next 15 min historically: higher ${pct(a.up)} (${sd(a.up, base.up)}) · big drop ${pct(a.big_dn, 1)} · big rise ${pct(a.big_up, 1)}</div></div>`).join("")
+        : `<div class="pat"><div class="t">No strong pattern right now</div><div class="s">Usual odds: higher ${pct(base.up)} · big drop ${pct(base.big_dn, 1)} · big rise ${pct(base.big_up, 1)}</div></div>`}
+      <div class="tilt"><b>Rise or plummet?</b> The chart tilts ${tilt}. Chance of a big drop (more than ${fmt0(big)}) in the next 15 min: <b>${pct(bigDn, 0)}</b>; big rise: <b>${pct(bigUp, 0)}</b>${bigDn > base.big_dn + 0.01 || bigUp > base.big_up + 0.01 ? " (higher than usual: expect a bigger swing either way)" : ""}.
+        ${conflict}
+        <div class="fine">These patterns shift the odds only a few points, so whether it's profitable depends on Kalshi's price. The ENTER UP / ENTER DOWN box weighs all of them against that price.</div></div>`;
   }
 
   // ---------------------------------------------------------------- cash-out monitor (every second)
@@ -623,6 +676,7 @@
     document.querySelectorAll("#ovSeg button").forEach(b => b.onclick = () => { const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", on); chart.toggle(b.dataset.ov, on); });
     document.querySelectorAll("#rangeSeg button").forEach(b => b.onclick = () => { document.querySelectorAll("#rangeSeg button").forEach(x => x.setAttribute("aria-pressed", x === b)); chart.setCount(+b.dataset.bars); });
     chart.count = 120;
+    getJSON("patterns.json").then(js => { S.patterns = js; }).catch(() => {});
     try { S.model = await getJSON("model.json"); } catch (e) { $("sigAct").textContent = "Model file failed to load."; return; }
     if (S.model.live_calibration && S.model.live_calibration.adopted) S.liveCal = S.model.live_calibration;
     window.GenesisApp && window.GenesisApp.modelInfo(S.model);

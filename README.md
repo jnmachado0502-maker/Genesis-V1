@@ -273,6 +273,13 @@ Paper ledger files: `predictions.csv` (every decision), `signals.csv` (ENTER/SEL
 - **Your own lines:** ＋ Line (horizontal price level) and ＋ Trend (two clicks). Drag to move or offset, drag an end
   to re-angle, select + Delete to remove. Saved in your browser, with an on-screen alert when price crosses a line.
 - **1s / 1m / 5m / 15m candles.** 1-second candles are built from the live trade stream since the page was opened.
+- **Market read (rise or drop?):** trend over 15 min and 1 h, the 1-hour ceiling and floor with distances, the likely
+  price range at the window close, and each active pattern (ceiling/floor rejections, breakouts, failed breakouts,
+  strong climbs/drops, fast market) with what BTC did in the next 15 minutes after that pattern in 2022–2025
+  (`docs/patterns.json`, from `scripts/pattern_stats.py`). Finding: patterns shift the odds of "higher in 15 min" by
+  only 2–6 points (e.g. 45.7% after a strong 1-hour climb vs 50.2% usual), raise the chance of a big move in *both*
+  directions, and leave the average move near zero. So they flag volatility more than direction; the ENTER box
+  weighs them against Kalshi's price.
 - **Cash-out monitor (every second):** while you hold UP or DOWN (the model's paper trade, or your own Kalshi
   trade entered with "I bought UP/DOWN at __¢"), it shows the chance your side still wins, what selling now returns,
   and one instruction: **Hold**, **Cash out now** (the bid after fees is worth more than your chance of $1),

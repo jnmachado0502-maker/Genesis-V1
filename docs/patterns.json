@@ -1,0 +1,138 @@
+{
+ "meta": {
+  "period": "2022-01-01..2026-01-01",
+  "horizon_minutes": 15,
+  "big_move": "more than 1.5x the usual 15-minute move",
+  "note": "Descriptive history, not a forecast. 'up' = last trade higher 15 minutes later."
+ },
+ "patterns": {
+  "all": {
+   "label": "All minutes",
+   "n": 695197,
+   "up": 0.5024,
+   "big_dn": 0.0546,
+   "big_up": 0.054,
+   "mean_bps": 0.04
+  },
+  "climb60": {
+   "label": "Strong 1-hour climb",
+   "n": 30457,
+   "up": 0.4568,
+   "big_dn": 0.0775,
+   "big_up": 0.0973,
+   "mean_bps": 0.31
+  },
+  "drop60": {
+   "label": "Strong 1-hour drop",
+   "n": 27965,
+   "up": 0.5571,
+   "big_dn": 0.0905,
+   "big_up": 0.0812,
+   "mean_bps": 0.44
+  },
+  "climb15": {
+   "label": "Strong 15-minute climb",
+   "n": 34520,
+   "up": 0.4588,
+   "big_dn": 0.0822,
+   "big_up": 0.1011,
+   "mean_bps": 0.35
+  },
+  "drop15": {
+   "label": "Strong 15-minute drop",
+   "n": 34191,
+   "up": 0.5523,
+   "big_dn": 0.097,
+   "big_up": 0.0851,
+   "mean_bps": 0.19
+  },
+  "rej_ceiling": {
+   "label": "Rejected at the 1-hour ceiling",
+   "n": 41490,
+   "up": 0.4689,
+   "big_dn": 0.0577,
+   "big_up": 0.0732,
+   "mean_bps": 0.06
+  },
+  "rej_ceiling2": {
+   "label": "Rejected at the ceiling 2+ times",
+   "n": 5548,
+   "up": 0.4645,
+   "big_dn": 0.0622,
+   "big_up": 0.0818,
+   "mean_bps": 0.25
+  },
+  "rej_floor": {
+   "label": "Rejected at the 1-hour floor",
+   "n": 44836,
+   "up": 0.539,
+   "big_dn": 0.0761,
+   "big_up": 0.0623,
+   "mean_bps": 0.19
+  },
+  "rej_floor2": {
+   "label": "Rejected at the floor 2+ times",
+   "n": 6925,
+   "up": 0.5402,
+   "big_dn": 0.0856,
+   "big_up": 0.0687,
+   "mean_bps": -0.04
+  },
+  "fb_up": {
+   "label": "Failed breakout above the ceiling",
+   "n": 62635,
+   "up": 0.4926,
+   "big_dn": 0.0479,
+   "big_up": 0.0516,
+   "mean_bps": -0.01
+  },
+  "fb_dn": {
+   "label": "Failed breakdown below the floor",
+   "n": 62539,
+   "up": 0.5124,
+   "big_dn": 0.058,
+   "big_up": 0.0494,
+   "mean_bps": -0.24
+  },
+  "bo_up": {
+   "label": "Broke out above the ceiling",
+   "n": 97373,
+   "up": 0.459,
+   "big_dn": 0.0598,
+   "big_up": 0.0765,
+   "mean_bps": 0.03
+  },
+  "bo_dn": {
+   "label": "Broke down below the floor",
+   "n": 91724,
+   "up": 0.5501,
+   "big_dn": 0.0777,
+   "big_up": 0.0679,
+   "mean_bps": 0.36
+  },
+  "near_ceiling": {
+   "label": "Pressing against the ceiling",
+   "n": 190079,
+   "up": 0.4719,
+   "big_dn": 0.0491,
+   "big_up": 0.0601,
+   "mean_bps": -0.06
+  },
+  "near_floor": {
+   "label": "Pressing against the floor",
+   "n": 170496,
+   "up": 0.5337,
+   "big_dn": 0.0613,
+   "big_up": 0.0544,
+   "mean_bps": 0.31
+  },
+  "fast": {
+   "label": "Fast market (volatility 2x normal)",
+   "n": 25821,
+   "up": 0.5134,
+   "big_dn": 0.0822,
+   "big_up": 0.0776,
+   "mean_bps": 0.15
+  }
+ }
+}

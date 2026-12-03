@@ -104,6 +104,12 @@ main{max-width:1500px;margin:0 auto;padding:14px 16px 40px}
 .q .lab{font-size:11.5px;color:var(--ink2)} .q .val{font-size:17px;font-weight:700}
 .q .up{color:var(--up)} .q .down{color:var(--down)}
 .kbtn{display:block;text-align:center;margin-top:10px;padding:9px;border-radius:9px;background:var(--accent);color:#fff;font-weight:700}.kbtn:hover{text-decoration:none;filter:brightness(1.08)}
+.mr-trend{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.mr-trend .big{font-size:19px;font-weight:800}
+.pat{border-top:1px solid var(--border);padding:8px 0 2px}
+.pat .t{font-weight:700;font-size:13px}
+.pat .s{color:var(--ink2);font-size:12px;margin-top:2px}
+.tilt{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--surface2);border:1px solid var(--border2);font-size:13px}
 .posform{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .posbtn{border:1px solid var(--border2);background:var(--surface2);border-radius:9px;padding:8px 10px;font-weight:700;cursor:pointer}
 .posbtn.up{color:var(--up)} .posbtn.down{color:var(--down)} .posbtn:hover{background:var(--hover)}
@@ -247,6 +253,11 @@ footer{max-width:1500px;margin:0 auto;padding:0 16px 30px;color:var(--ink3);font
           <div class="chips" id="chips"><span class="chip" data-k="0">min 0</span><span class="chip" data-k="5">min 5</span><span class="chip" data-k="10">min 10</span></div>
           <div id="condAlert"></div>
         </div>
+      </div>
+
+      <div class="panel">
+        <div class="ph">Market read · rise or drop? <span class="sub" id="mrSub"></span></div>
+        <div class="pb" id="mrBody"><span class="fine">Reading the chart…</span></div>
       </div>
 
       <div class="panel" id="posPanel">
