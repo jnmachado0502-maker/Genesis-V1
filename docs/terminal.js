@@ -203,7 +203,7 @@
     const q = quotesFor(d.T, d.pb);
     const evU = d.p - q.yes_ask - E.takerFee(q.yes_ask), evD = (1 - d.p) - q.no_ask - E.takerFee(q.no_ask);
     const pos = S.session.find(s => s.T === d.T && s.side && s.k === d.k);
-    const call = d.late ? "late (page opened after)" : d.k === 0 ? "read only" : pos ? `BUY ${pos.side}` : (evU > EDGE || evD > EDGE) ? "edge, already holding" : "NO EDGE";
+    const call = d.late ? "late (page opened after)" : d.k === 0 ? "WAIT (open)" : pos ? `BUY ${pos.side}` : (evU > EDGE || evD > EDGE) ? "already in" : "DON'T ENTER";
     S.checks.push({T: d.T, k: d.k, p: d.p, ask: q.yes_ask, src: q.src, call, strike: d.strike, at: Date.now()});
     saveChecks(); renderSession();
   }
@@ -338,7 +338,7 @@
     const nextK = KS.find(k => tMin < k + 0.05);
     const nextTxt = nextK != null ? `Next model check: minute ${nextK}, at ${tLocal(T + nextK * MIN)} (in ${fmtLeft(T + nextK * MIN - Date.now())}).` : `No more checks this window. Next window opens at ${tLocal(T + 15 * MIN)} (in ${fmtLeft(T + 15 * MIN - Date.now())}).`;
     if (!ks.length) {
-      box.className = "signal"; act.textContent = "Waiting for minute 0…"; why.textContent = "The model needs the target price and the first completed minute.";
+      box.className = "signal"; act.textContent = `⏳ WAIT · decide at ${tLocal(T + 5 * MIN)}`; why.textContent = "Entries are decided at minute 5 and 10 of each window.";
       plan.innerHTML = li(1, nextTxt); $("sigAge").textContent = ""; return;
     }
     const d = S.decisions[`${T}|${ks[ks.length - 1]}`], pos = S.session.find(s => s.T === T && s.side);
@@ -350,8 +350,8 @@
     if (pos && pos.k === d.k && pos.exit == null) {  // fresh entry: keep showing the BUY instruction until the next check
       const up = pos.side === "UP", win = up ? d.p : 1 - d.p, lim = maxPay(win) || pos.price;
       box.className = "signal " + (up ? "up" : "down");
-      act.textContent = up ? "▲ BUY UP" : "▼ BUY DOWN";
-      why.textContent = `Model ${pct(win)} vs ${pos.src === "Kalshi" ? "Kalshi" : "estimated"} price ${cents(pos.price)}: about +${cents(win - pos.price - pos.fee)} expected per contract after fees.`;
+      act.textContent = up ? "▲ ENTER UP (buy Yes)" : "▼ ENTER DOWN (buy No)";
+      why.textContent = `Model gives ${up ? "UP" : "DOWN"} ${pct(win)} vs ${pos.src === "Kalshi" ? "Kalshi" : "estimated"} price ${cents(pos.price)}: about +${cents(win - pos.price - pos.fee)} expected per contract after fees.`;
       items.push(`In Kalshi, buy ${yesNo(up)} with a <b>limit price of ${cents(lim)} or less</b>. Above ${cents(lim)}, skip it.`);
       items.push(`If BTC ${up ? "finishes at or above" : "finishes below"} the $${fmt(pos.strike)} target at ${closeAt}: <b>+${cents(1 - pos.price - pos.fee)}</b> per contract. If not: <b>−${cents(pos.price + pos.fee)}</b>.`);
       items.push(`<b>Hold until ${closeAt}</b> (${leftTxt} left). Sell early only if the ${up ? "Yes" : "No"} bid reaches ${cents(sellAt(win) || 0.99)}. Fixed targets like "sell at 70¢" lost money in testing.`);
@@ -371,23 +371,23 @@
       const evU = d.p - q.yes_ask - E.takerFee(q.yes_ask), evD = (1 - d.p) - q.no_ask - E.takerFee(q.no_ask);
       const mU = maxPay(d.p), mD = maxPay(1 - d.p), src = q.src === "Kalshi" ? "Kalshi" : "estimated";
       if (d.k === 0) {
-        box.className = "signal"; act.textContent = d.p >= 0.5 ? `Leaning UP · ${pct(d.p)}` : `Leaning DOWN · ${pct(1 - d.p)}`;
-        why.textContent = "Minute-0 read only. Kalshi's book is empty at the open, so there's no fair price yet. Entries happen at minute 5 or 10.";
-        items.push(`Don't buy yet. Re-check at <b>${tLocal(T + 5 * MIN)}</b> (minute 5).`);
+        box.className = "signal"; act.textContent = `⏳ WAIT · decide at ${tLocal(T + 5 * MIN)}`;
+        why.textContent = "Don't enter UP or DOWN yet. At the open Kalshi has no fair price, so entries are decided at minute 5 (and 10).";
+        items.push(`Come back at <b>${tLocal(T + 5 * MIN)}</b>: this box will say ENTER UP, ENTER DOWN or DON'T ENTER.`);
       } else if (d.late) {
-        box.className = "signal"; act.textContent = "Watching (joined mid-window)";
-        why.textContent = `Model at minute ${d.k}: ${pct(d.p)} UP. Signals count only when computed on time; wait for the next check.`;
+        box.className = "signal"; act.textContent = d.k < 10 ? `⏳ WAIT · decide at ${tLocal(T + 10 * MIN)}` : `⏸ DON'T ENTER · next window ${tLocal(T + 15 * MIN)}`;
+        why.textContent = "You opened the page after this check, so its price is stale. Wait for the next decision.";
       } else if (evU > EDGE || evD > EDGE) {
         const up = evU >= evD, price = up ? q.yes_ask : q.no_ask, win = up ? d.p : 1 - d.p, fee = E.takerFee(price), lim = up ? mU : mD;
         box.className = "signal " + (up ? "up" : "down");
-        act.textContent = up ? "▲ BUY UP" : "▼ BUY DOWN";
-        why.textContent = `Model ${pct(win)} vs ${src} price ${cents(price)}: about +${cents(win - price - fee)} expected per contract after fees.`;
+        act.textContent = up ? "▲ ENTER UP (buy Yes)" : "▼ ENTER DOWN (buy No)";
+        why.textContent = `Model gives ${up ? "UP" : "DOWN"} ${pct(win)} vs ${src} price ${cents(price)}: about +${cents(win - price - fee)} expected per contract after fees.`;
         items.push(`In Kalshi, buy ${yesNo(up)} with a <b>limit price of ${cents(lim)} or less</b>. Above ${cents(lim)}, skip it.`);
         items.push(`If BTC ${up ? "finishes at or above" : "finishes below"} the $${fmt(d.strike)} target at ${closeAt}: <b>+${cents(1 - price - fee)}</b> per contract. If not: <b>−${cents(price + fee)}</b>.`);
         items.push(`<b>Hold until ${closeAt}</b>. Sell early only if the ${up ? "Yes" : "No"} bid reaches ${cents(sellAt(win) || 0.99)}. Fixed targets like "sell at 70¢" lost money in testing.`);
       } else {
-        box.className = "signal"; act.textContent = "NO EDGE · skip this window";
-        why.textContent = `Model ${pct(d.p)} UP vs ${src} Yes price ${cents(q.yes_ask)}. The gap is smaller than Kalshi's fee + 2¢ safety margin.`;
+        box.className = "signal"; act.textContent = d.k === 5 ? `⏸ DON'T ENTER yet · re-check ${tLocal(T + 10 * MIN)}` : "⏸ DON'T ENTER this window";
+        why.textContent = `Neither side is cheap enough. Model: UP ${pct(d.p)} / DOWN ${pct(1 - d.p)} vs Kalshi Yes ${cents(q.yes_ask)} / No ${cents(q.no_ask)}. The difference is smaller than Kalshi's fee + 2¢ safety margin.`;
         items.push(mU ? `Yes (UP) would be worth buying only at <b>${cents(mU)} or less</b>.` : "Yes (UP) isn't worth buying at any price right now.");
         items.push(mD ? `No (DOWN) would be worth buying only at <b>${cents(mD)} or less</b>.` : "No (DOWN) isn't worth buying at any price right now.");
       }
@@ -429,7 +429,7 @@
       rows.map(c => {
         const sig = S.session.find(s => s.T === c.T && s.k === c.k && s.side);
         const buy = /^BUY/.test(c.call), up = /UP/.test(c.call);
-        const callTxt = buy ? `<b style="color:var(--${up ? "up" : "down"})">${up ? "▲ BUY UP" : "▼ BUY DOWN"}</b>` : `<span style="color:var(--ink2)">${c.call}</span>`;
+        const callTxt = buy ? `<b style="color:var(--${up ? "up" : "down"})">${up ? "▲ ENTER UP" : "▼ ENTER DOWN"}</b>` : `<span style="color:var(--ink2)">${c.call}</span>`;
         const ok = c.outcome == null ? "–" : ((c.p >= 0.5) === (c.outcome === 1) ? '<span class="pill up">yes</span>' : '<span class="pill down">no</span>');
         const pnl = sig && sig.pnl != null ? `<span class="pill ${sig.pnl > 0 ? "up" : "down"}">${sig.pnl > 0 ? "+" : "−"}${Math.abs(sig.pnl * 100).toFixed(0)}¢</span>` : "–";
         return `<tr><td>${tLocal(c.T)}</td><td>m${c.k}</td><td>${pct(c.p)} UP</td><td>${cents(c.ask)}${c.src === "Kalshi" ? "" : "*"}</td><td>${callTxt}</td>
