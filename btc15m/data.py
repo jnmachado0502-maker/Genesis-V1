@@ -24,6 +24,9 @@ GITHUB_MIRROR = "https://github.com/ff137/bitstamp-btcusd-minute-data"
 
 
 def _to_utc_index(ts: pd.Series) -> pd.DatetimeIndex:
+    num = pd.to_numeric(ts, errors="coerce")
+    if num.notna().all():  # unix seconds/ms, possibly sent as strings (Bitstamp does)
+        ts = num
     if pd.api.types.is_numeric_dtype(ts):
         unit = "ms" if ts.max() > 1e11 else "s"
         return pd.DatetimeIndex(pd.to_datetime(ts, unit=unit, utc=True))

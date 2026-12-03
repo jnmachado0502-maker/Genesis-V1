@@ -33,3 +33,12 @@ def test_strike_and_label_use_kalshi_minutes(minutes):
     F = avg.loc[T + np.timedelta64(14, "m")]
     assert abs(r["strike"] - K) < 1e-9
     assert r["y"] == float(round(F, 2) >= round(K, 2))
+
+
+def test_normalize_accepts_string_unix_timestamps():
+    import pandas as pd
+    from btc15m import data
+    raw = pd.DataFrame(dict(timestamp=["1796196000", "1796196060"], open=["1", "1"], high=["2", "2"],
+                            low=["1", "1"], close=["2", "1"], volume=["0.5", "0.1"]))
+    m = data.normalize(raw)
+    assert str(m.index[0]) == "2026-12-02 06:40:00+00:00" and len(m) == 2
