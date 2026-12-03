@@ -104,6 +104,19 @@ main{max-width:1500px;margin:0 auto;padding:14px 16px 40px}
 .q .lab{font-size:11.5px;color:var(--ink2)} .q .val{font-size:17px;font-weight:700}
 .q .up{color:var(--up)} .q .down{color:var(--down)}
 .kbtn{display:block;text-align:center;margin-top:10px;padding:9px;border-radius:9px;background:var(--accent);color:#fff;font-weight:700}.kbtn:hover{text-decoration:none;filter:brightness(1.08)}
+.posform{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.posbtn{border:1px solid var(--border2);background:var(--surface2);border-radius:9px;padding:8px 10px;font-weight:700;cursor:pointer}
+.posbtn.up{color:var(--up)} .posbtn.down{color:var(--down)} .posbtn:hover{background:var(--hover)}
+#posPrice{width:56px;margin:0 3px;padding:6px;border-radius:7px;border:1px solid var(--border2);background:var(--surface2);color:var(--ink);font:inherit}
+.posstatus{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.posstatus .big{font-size:22px;font-weight:800}
+.posbar{height:10px;border-radius:99px;background:var(--surface2);border:1px solid var(--border);overflow:hidden;margin:8px 0}
+.posbar i{display:block;height:100%;transition:width .4s}
+.cash{margin-top:10px;padding:11px 12px;border-radius:10px;border:2px solid var(--border2);font-size:13px}
+.cash b.head{display:block;font-size:16px;margin-bottom:3px}
+.cash.sell{border-color:var(--warn);background:color-mix(in srgb,var(--warn) 10%,transparent)}
+.cash.hold{border-color:var(--up)} .cash.risk{border-color:var(--down);background:color-mix(in srgb,var(--down) 8%,transparent)}
+.linkbtn{background:none;border:0;color:var(--ink3);text-decoration:underline;cursor:pointer;font-size:12px;padding:0;margin-top:8px}
 .alert{display:flex;gap:8px;align-items:flex-start;padding:9px 11px;border-radius:9px;font-size:12.5px;margin-top:10px;background:var(--surface2);border:1px solid var(--border2)}
 .alert.hot{border-color:var(--warn)}
 .news{display:grid;gap:2px;max-height:330px;overflow:auto}
@@ -233,6 +246,18 @@ footer{max-width:1500px;margin:0 auto;padding:0 16px 30px;color:var(--ink3);font
           <ol class="plan" id="plan"></ol>
           <div class="chips" id="chips"><span class="chip" data-k="0">min 0</span><span class="chip" data-k="5">min 5</span><span class="chip" data-k="10">min 10</span></div>
           <div id="condAlert"></div>
+        </div>
+      </div>
+
+      <div class="panel" id="posPanel">
+        <div class="ph">Your position · cash-out monitor <span class="sub" id="posSub">updates every second</span></div>
+        <div class="pb" id="posBody">
+          <div class="fine" style="margin:0 0 8px">Bought on Kalshi this window? Tell the monitor and it will say when to hold or cash out.</div>
+          <div class="posform">
+            <button class="posbtn up" data-side="UP">I bought UP (Yes)</button>
+            <button class="posbtn down" data-side="DOWN">I bought DOWN (No)</button>
+            <label class="fine" style="margin:0">at <input id="posPrice" type="number" min="1" max="99" step="1" inputmode="numeric" placeholder="52" aria-label="Price you paid in cents">¢</label>
+          </div>
         </div>
       </div>
 

@@ -10,7 +10,7 @@
   const S = {
     model: null, B: null, forming: null, source: null, lastMsg: 0, ws: null, wsTries: 0,
     price: null, prevPrice: null, kalshi: null, kalshiOK: null, kalshiErr: 0,
-    decisions: {}, strikes: {}, finalSamples: [], session: loadSession(), news: [], liveCal: null, prob: {}, lastProbSample: 0, sec: [], checks: loadChecks(),
+    decisions: {}, strikes: {}, finalSamples: [], session: loadSession(), news: [], liveCal: null, prob: {}, lastProbSample: 0, sec: [], checks: loadChecks(), myPos: loadMyPos(), posState: null,
   };
   const fmt = v => v == null || isNaN(v) ? "—" : v.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
   const cents = p => p == null ? "—" : Math.round(p * 100) + "¢";
@@ -20,6 +20,8 @@
   const logit = p => Math.log(p / (1 - p)), sig = x => 1 / (1 + Math.exp(-x));
 
   function loadSession() { try { return JSON.parse(localStorage.getItem("genesis-session") || "[]"); } catch (e) { return []; } }
+  function loadMyPos() { try { return JSON.parse(localStorage.getItem("genesis-mypos") || "null"); } catch (e) { return null; } }
+  function saveMyPos() { try { localStorage.setItem("genesis-mypos", JSON.stringify(S.myPos)); } catch (e) { /* storage unavailable */ } }
   function loadChecks() { try { return JSON.parse(localStorage.getItem("genesis-checks") || "[]"); } catch (e) { return []; } }
   function saveChecks() { try { localStorage.setItem("genesis-checks", JSON.stringify(S.checks.slice(-300))); } catch (e) { /* storage unavailable */ } }
   function saveSession() { try { localStorage.setItem("genesis-session", JSON.stringify(S.session.slice(-200))); } catch (e) { /* storage unavailable */ } }
@@ -290,6 +292,7 @@
       dEl.style.color = d >= 0 ? "var(--up)" : "var(--down)";
       const fa = S.finalSamples.length ? S.finalSamples.reduce((a, b) => a + b, 0) / S.finalSamples.length : null;
       const fair = E.liveFair(price, strike, vol, tMin, fa);
+      S._fair = fair;
       $("gUp").textContent = `UP ${pct(fair)}`; $("gDn").textContent = `${pct(1 - fair)} DOWN`;
       $("gBarU").style.width = (fair * 100) + "%"; $("gBarD").style.width = ((1 - fair) * 100) + "%";
       const P = S.prob[T] || (S.prob = {[T]: {live: [], kalshi: []}})[T];
@@ -304,6 +307,7 @@
     }
     renderSignal(T, tMin);
     renderKalshi(T);
+    renderPosition(T, tMin, S._fair);
     // chart
     checkCrossings(price);
     if (chart.tf < 1) {
@@ -434,6 +438,85 @@
       `</tbody><tfoot><tr><td colspan="5">${done.length ? `Lean right ${right}/${done.length} (${pct(right / done.length)})` : "No settled checks yet"} · ${trades.length} settled paper trades · * = estimated price</td><td colspan="3" style="text-align:right"><b>${tot >= 0 ? "+" : "−"}$${Math.abs(tot).toFixed(2)}</b></td></tr></tfoot>`;
   }
 
+  // ---------------------------------------------------------------- cash-out monitor (every second)
+  function currentPosition(T) {
+    if (S.myPos && S.myPos.T === T) return {...S.myPos, mine: true};
+    const p = S.session.find(s => s.T === T && s.side && s.exit == null);
+    return p ? {T, side: p.side, price: p.price, mine: false} : null;
+  }
+  function renderPosition(T, tMin, fair) {
+    const body = $("posBody"), pos = currentPosition(T);
+    if (S.myPos && S.myPos.T !== T && Date.now() > S.myPos.T + 15 * MIN) { S.myPos = null; saveMyPos(); }
+    if (!pos || fair == null) {
+      if (body.dataset.mode !== "form") { body.dataset.mode = "form"; body.innerHTML = body.dataset.form; bindPosForm(); }
+      $("posSub").textContent = "updates every second"; S.posState = null; return;
+    }
+    body.dataset.mode = "pos";
+    const up = pos.side === "UP", chance = up ? fair : 1 - fair;                 // chance your side wins, right now
+    const d = KS.map(k => S.decisions[`${T}|${k}`]).filter(Boolean).pop();
+    const modelChance = d ? (up ? d.p : 1 - d.p) : null;
+    const k = S.kalshi && S.kalshi.open === T ? S.kalshi : null;
+    const bidRaw = k ? (up ? k.yes_bid : k.no_bid) : null;
+    const bid = bidRaw != null && bidRaw > 0 ? bidRaw : Math.max(0.01, Math.floor((chance - 0.005) * 100) / 100);
+    const bidSrc = bidRaw != null && bidRaw > 0 ? "Kalshi bid" : "estimated bid";
+    const fee = E.takerFee(bid), sellNet = bid - fee, entryFee = E.takerFee(pos.price);
+    const pnlSell = sellNet - pos.price - entryFee, pnlWin = 1 - pos.price - entryFee, pnlLose = -(pos.price + entryFee);
+    const left = fmtLeft(T + 15 * MIN - Date.now()), side = up ? "UP" : "DOWN", yn = up ? "Yes" : "No";
+    let state = chance >= 0.6 ? "favor" : chance >= 0.5 ? "slight" : chance >= 0.4 ? "turning" : "against";
+    const label = {favor: "In your favor", slight: "Slightly in your favor", turning: "Turning against you", against: "Against you"}[state];
+    const col = chance >= 0.5 ? "var(--up)" : "var(--down)";
+    let cls, head, text;
+    if (sellNet > chance + 0.005) {
+      cls = "sell"; head = `💰 CASH OUT NOW: sell ${yn} at ${cents(bid)}`;
+      text = `The ${bidSrc} (${cents(bid)}, ${cents(sellNet)} after fee) is worth more than your ${pct(chance)} chance of $1. Selling locks ${pnlSell >= 0 ? "+" : "−"}${cents(Math.abs(pnlSell))}.`;
+    } else if (chance < 0.5) {
+      cls = "risk"; head = `⚠️ ${side} is no longer favored (${pct(chance)})`;
+      text = `<b>Cash out:</b> sell ${yn} at ~${cents(bid)} → ${pnlSell >= 0 ? "+" : "−"}${cents(Math.abs(pnlSell))} total (caps your loss).<br><b>Hold:</b> ${pct(chance)} chance of ${pnlWin >= 0 ? "+" : ""}${cents(pnlWin)}, otherwise −${cents(-pnlLose)}.<br>` +
+        (chance > sellNet ? "On average holding is still worth slightly more (selling pays the fee and spread). Cash out if you'd rather cap the loss." : "Selling is worth about the same as holding now.");
+    } else if (chance >= 0.9) {
+      cls = "hold"; head = `✅ Very likely winning (${pct(chance)})`;
+      text = `<b>Hold:</b> ${pct(chance)} chance of +${cents(pnlWin)}.<br><b>Lock it in:</b> sell ${yn} at ~${cents(bid)} → ${pnlSell >= 0 ? "+" : "−"}${cents(Math.abs(pnlSell))} now, no risk.`;
+    } else {
+      const sa = sellAt(chance);
+      cls = "hold"; head = `✅ Hold ${side}`;
+      text = `Your side is favored. Cash out only if the ${yn} bid reaches <b>${sa ? cents(sa) : "—"}</b>${sa ? "" : ""} or ${side} stops being favored. Right now selling would give ${pnlSell >= 0 ? "+" : "−"}${cents(Math.abs(pnlSell))}.`;
+    }
+    body.innerHTML = `
+      <div class="posstatus"><span><b style="color:${col}">${label}</b> · ${pos.mine ? "your" : "model's paper"} ${side} @ ${cents(pos.price)}</span><span class="num">${left} left</span></div>
+      <div class="posstatus"><span class="big num" style="color:${col}">${pct(chance)}</span><span class="fine" style="margin:0">chance ${side} wins now${modelChance != null ? ` · model at m${d.k}: ${pct(modelChance)}` : ""}</span></div>
+      <div class="posbar"><i style="width:${(chance * 100).toFixed(1)}%;background:${col}"></i></div>
+      <div class="kv num"><span class="k">Cash out now (${bidSrc})</span><span class="v">${cents(bid)} → ${pnlSell >= 0 ? "+" : "−"}${cents(Math.abs(pnlSell))}</span>
+        <span class="k">If ${side} wins / loses</span><span class="v"><span style="color:var(--up)">+${cents(pnlWin)}</span> / <span style="color:var(--down)">−${cents(-pnlLose)}</span></span></div>
+      <div class="cash ${cls}"><b class="head">${head}</b>${text}</div>
+      ${pos.mine ? '<button class="linkbtn" id="posClear">I sold / remove my position</button>' : ""}`;
+    if (pos.mine) $("posClear").onclick = () => { S.myPos = null; saveMyPos(); body.dataset.mode = ""; };
+    $("posSub").textContent = cls === "sell" ? "CASH OUT signal" : label;
+    // alerts when the situation changes
+    const key = cls === "sell" ? "sell" : chance < 0.5 ? "against" : "favor", prev = S.posState;
+    if (prev && prev.T === T && prev.key !== key) {
+      if (key === "sell") alertUser(`Cash out signal: sell ${yn} at ${cents(bid)} (${pnlSell >= 0 ? "+" : "−"}${cents(Math.abs(pnlSell))})`);
+      else if (key === "against" && chance < 0.47) alertUser(`${side} is no longer favored (${pct(chance)}). Consider cashing out at ~${cents(bid)}.`);
+      else if (key === "favor" && prev.key === "against" && chance > 0.53) alertUser(`${side} is back in your favor (${pct(chance)}).`);
+      else { S.posState = prev; return; }
+    }
+    if (!prev || prev.T !== T || prev.key !== key) S.posState = {T, key};
+  }
+  function alertUser(msg) {
+    toast(msg);
+    try { if (navigator.vibrate) navigator.vibrate([180, 90, 180]); } catch (e) { /* not supported */ }
+    const old = document.title; document.title = "⚠ " + msg.slice(0, 40); setTimeout(() => { document.title = old; }, 8000);
+  }
+  function bindPosForm() {
+    const body = $("posBody");
+    body.querySelectorAll(".posbtn").forEach(b => b.onclick = () => {
+      const side = b.dataset.side, T = winStart(Date.now());
+      let c = +$("posPrice").value;
+      if (!c) { const k = S.kalshi && S.kalshi.open === T ? S.kalshi : null; c = k ? Math.round((side === "UP" ? k.yes_ask : k.no_ask) * 100) : Math.round(((side === "UP" ? S._fair : 1 - S._fair) || 0.5) * 100); }
+      S.myPos = {T, side, price: Math.min(99, Math.max(1, c)) / 100, at: Date.now()}; saveMyPos();
+      toast(`Tracking your ${side} at ${c}¢. Hold until ${tLocal(T + 15 * MIN)} unless it tells you to cash out.`);
+    });
+  }
+
   // crossing alerts for the user's own horizontal lines
   let lastPx = null;
   function checkCrossings(px) {
@@ -521,6 +604,7 @@
   // ---------------------------------------------------------------- boot
   let booted = false;
   async function boot() {
+    if (!$("posBody").dataset.form) { $("posBody").dataset.form = $("posBody").innerHTML; $("posBody").dataset.mode = "form"; bindPosForm(); }
     if (booted) { if (await loadHistory()) { connectWS(); setInterval(tick, 1000); tick(); setInterval(pollKalshi, 4000); setInterval(pollTicker, 5000); setInterval(() => { settle().then(settleChecks); renderSession(); }, 5000); } else setTimeout(boot, 30000); return; }
     booted = true;
     chart = new window.CandleChart($("chart"), {onHover: (b, fp, fv) => {

@@ -273,6 +273,11 @@ Paper ledger files: `predictions.csv` (every decision), `signals.csv` (ENTER/SEL
 - **Your own lines:** ＋ Line (horizontal price level) and ＋ Trend (two clicks). Drag to move or offset, drag an end
   to re-angle, select + Delete to remove. Saved in your browser, with an on-screen alert when price crosses a line.
 - **1s / 1m / 5m / 15m candles.** 1-second candles are built from the live trade stream since the page was opened.
+- **Cash-out monitor (every second):** while you hold UP or DOWN (the model's paper trade, or your own Kalshi
+  trade entered with "I bought UP/DOWN at __¢"), it shows the chance your side still wins, what selling now returns,
+  and one instruction: **Hold**, **Cash out now** (the bid after fees is worth more than your chance of $1),
+  **No longer favored** (both options with their payoffs), or **Very likely winning** (option to lock it in).
+  Alerts pop up, vibrate on phones, and flash the tab title when the favorite flips or a cash-out signal fires.
 - **Model checks log:** every check (minute 0, 5, 10) with the call (BUY / NO EDGE / read only), the result once
   the window settles, and whether the model's lean was right.
 - **Minutes 0, 5 and 10:** the actual trained model runs **in the browser** (`docs/engine.js` + `docs/model.json`)
