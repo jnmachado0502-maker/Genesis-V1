@@ -10,7 +10,7 @@
   const S = {
     model: null, B: null, forming: null, source: null, lastMsg: 0, ws: null, wsTries: 0,
     price: null, prevPrice: null, kalshi: null, kalshiOK: null, kalshiErr: 0,
-    decisions: {}, strikes: {}, finalSamples: [], session: loadSession(), news: [], liveCal: null, prob: {}, lastProbSample: 0,
+    decisions: {}, strikes: {}, finalSamples: [], session: loadSession(), news: [], liveCal: null, prob: {}, lastProbSample: 0, sec: [], checks: loadChecks(),
   };
   const fmt = v => v == null || isNaN(v) ? "—" : v.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
   const cents = p => p == null ? "—" : Math.round(p * 100) + "¢";
@@ -20,6 +20,8 @@
   const logit = p => Math.log(p / (1 - p)), sig = x => 1 / (1 + Math.exp(-x));
 
   function loadSession() { try { return JSON.parse(localStorage.getItem("genesis-session") || "[]"); } catch (e) { return []; } }
+  function loadChecks() { try { return JSON.parse(localStorage.getItem("genesis-checks") || "[]"); } catch (e) { return []; } }
+  function saveChecks() { try { localStorage.setItem("genesis-checks", JSON.stringify(S.checks.slice(-300))); } catch (e) { /* storage unavailable */ } }
   function saveSession() { try { localStorage.setItem("genesis-session", JSON.stringify(S.session.slice(-200))); } catch (e) { /* storage unavailable */ } }
 
   // ---------------------------------------------------------------- data feeds
@@ -85,6 +87,12 @@
     const m = Math.floor(tMs / MIN) * MIN;
     if (!S.forming || S.forming.t !== m) S.forming = {t: m, o: price, h: price, l: price, c: price, v: 0};
     const f = S.forming; f.h = Math.max(f.h, price); f.l = Math.min(f.l, price); f.c = price; f.v += size;
+    const sT = Math.floor(tMs / 1000) * 1000, sb = S.sec[S.sec.length - 1];
+    if (!sb || sb.t < sT) {
+      if (sb) for (let t = sb.t + 1000; t < sT; t += 1000) S.sec.push({t, o: sb.c, h: sb.c, l: sb.c, c: sb.c, v: 0});
+      S.sec.push({t: sT, o: price, h: price, l: price, c: price, v: size});
+      if (S.sec.length > 2400) S.sec.splice(0, S.sec.length - 2400);
+    } else if (sb.t === sT) { sb.h = Math.max(sb.h, price); sb.l = Math.min(sb.l, price); sb.c = price; sb.v += size; }
     const el = $("px"); el.textContent = fmt(price);
     if (S.prevPrice != null && price !== S.prevPrice) { el.classList.toggle("tickup", price > S.prevPrice); el.classList.toggle("tickdown", price < S.prevPrice); }
   }
@@ -165,7 +173,17 @@
       S.decisions[key] = {T, k, p, pb, strike: r.strike, at: Date.now(), late};
       if (!S.strikes[T]) S.strikes[T] = r.strike;
       act(T, k, late);
+      logCheck(S.decisions[key]);
     }
+  }
+  function logCheck(d) {
+    if (S.checks.some(c => c.T === d.T && c.k === d.k)) return;
+    const q = quotesFor(d.T, d.pb);
+    const evU = d.p - q.yes_ask - E.takerFee(q.yes_ask), evD = (1 - d.p) - q.no_ask - E.takerFee(q.no_ask);
+    const pos = S.session.find(s => s.T === d.T && s.side && s.k === d.k);
+    const call = d.late ? "late (page opened after)" : d.k === 0 ? "read only" : pos ? `BUY ${pos.side}` : (evU > EDGE || evD > EDGE) ? "edge, already holding" : "NO EDGE";
+    S.checks.push({T: d.T, k: d.k, p: d.p, ask: q.yes_ask, src: q.src, call, strike: d.strike, at: Date.now()});
+    saveChecks(); renderSession();
   }
   function act(T, k, late) {
     const d = S.decisions[`${T}|${k}`], q = quotesFor(T, d.pb);
@@ -183,6 +201,18 @@
       const mine = pos.side === "UP" ? d.p : 1 - d.p, bid = pos.side === "UP" ? q.yes_bid : q.no_bid;
       if (bid && bid - E.takerFee(bid) > mine) { pos.exit = bid; pos.exitFee = E.takerFee(bid); pos.exitK = k; saveSession(); }
     }
+  }
+  function settleChecks() {
+    let changed = false;
+    for (const c of S.checks) {
+      if (c.outcome != null || Date.now() < c.T + 15 * MIN + 20000) continue;
+      const sig = S.session.find(s => s.T === c.T && s.outcome != null);
+      if (sig) { c.outcome = sig.outcome; changed = true; continue; }
+      const i = S.B.t.indexOf(c.T + 14 * MIN);
+      if (i < 0) continue;
+      c.outcome = Math.round(E.avgPx(S.B, i) * 100) / 100 >= Math.round(c.strike * 100) / 100 ? 1 : 0; changed = true;
+    }
+    if (changed) { saveChecks(); renderSession(); }
   }
   async function settle() {
     for (const s of S.session) {
@@ -255,6 +285,16 @@
     renderSignal(T, tMin);
     renderKalshi(T);
     // chart
+    checkCrossings(price);
+    if (chart.tf < 1) {
+      const sec = S.sec.slice(), last = sec[sec.length - 1], nowS = Math.floor(now / 1000) * 1000;
+      if (last) for (let t = last.t + 1000; t <= nowS; t += 1000) sec.push({t, o: last.c, h: last.c, l: last.c, c: last.c, v: 0});
+      chart.setStrike(strike, T, T + 15 * MIN);
+      chart.setMarkers([]);
+      $("secNote") && ($("secNote").hidden = sec.length > 30);
+      chart.setBars(sec.length ? sec : [{t: nowS, o: price, h: price, l: price, c: price, v: 0}]);
+      return;
+    }
     const raw = [];
     const n0 = Math.max(0, S.B.t.length - 700);
     for (let i = n0; i < S.B.t.length; i++) raw.push({t: S.B.t[i], o: S.B.o[i], h: S.B.h[i], l: S.B.l[i], c: S.B.c[i], v: S.B.v[i]});
@@ -355,17 +395,36 @@
   }
 
   function renderSession() {
-    const rows = S.session.slice().reverse().slice(0, 40);
-    const done = S.session.filter(s => s.pnl != null);
-    const tot = done.reduce((a, s) => a + s.pnl, 0);
+    const rows = S.checks.slice().reverse().slice(0, 60);
     if (!rows.length) return;
-    $("sessTable").innerHTML = `<thead><tr><th>Window</th><th>Signal</th><th>Paid</th><th>Model</th><th>Exit</th><th>Result</th><th>P&amp;L</th></tr></thead><tbody>` +
-      rows.map(s => `<tr><td>${tLocal(s.T)}</td><td><b style="color:var(--${s.side === "UP" ? "up" : "down"})">${s.side === "UP" ? "▲ UP" : "▼ DOWN"}</b> · m${s.k}</td><td>${cents(s.price)}${s.src === "Kalshi" ? "" : "*"}</td>
-        <td>${pct(s.side === "UP" ? s.p : 1 - s.p)}</td><td>${s.exit != null ? "sold " + cents(s.exit) : "hold"}</td>
-        <td>${s.outcome == null ? "open" : s.outcome ? "went UP" : "went DOWN"}</td>
-        <td>${s.pnl == null ? "–" : `<span class="pill ${s.pnl > 0 ? "up" : "down"}">${s.pnl > 0 ? "+" : "−"}${Math.abs(s.pnl * 100).toFixed(0)}¢</span>`}</td></tr>`).join("") +
-      `</tbody><tfoot><tr><td colspan="6">${done.length} settled · * = stand-in price</td><td><b>${tot >= 0 ? "+" : "−"}$${Math.abs(tot).toFixed(2)}</b></td></tr></tfoot>`;
+    const done = S.checks.filter(c => c.outcome != null && c.call !== "late (page opened after)");
+    const right = done.filter(c => (c.p >= 0.5) === (c.outcome === 1)).length;
+    const trades = S.session.filter(s => s.pnl != null), tot = trades.reduce((a, s) => a + s.pnl, 0);
+    $("sessSub").textContent = `${S.checks.length} checks · last ${tLocal(S.checks[S.checks.length - 1].at)}`;
+    $("sessTable").innerHTML = `<thead><tr><th>Window</th><th>Check</th><th>Model</th><th>Yes price</th><th>Call</th><th>Result</th><th>Lean right?</th><th>P&amp;L</th></tr></thead><tbody>` +
+      rows.map(c => {
+        const sig = S.session.find(s => s.T === c.T && s.k === c.k && s.side);
+        const buy = /^BUY/.test(c.call), up = /UP/.test(c.call);
+        const callTxt = buy ? `<b style="color:var(--${up ? "up" : "down"})">${up ? "▲ BUY UP" : "▼ BUY DOWN"}</b>` : `<span style="color:var(--ink2)">${c.call}</span>`;
+        const ok = c.outcome == null ? "–" : ((c.p >= 0.5) === (c.outcome === 1) ? '<span class="pill up">yes</span>' : '<span class="pill down">no</span>');
+        const pnl = sig && sig.pnl != null ? `<span class="pill ${sig.pnl > 0 ? "up" : "down"}">${sig.pnl > 0 ? "+" : "−"}${Math.abs(sig.pnl * 100).toFixed(0)}¢</span>` : "–";
+        return `<tr><td>${tLocal(c.T)}</td><td>m${c.k}</td><td>${pct(c.p)} UP</td><td>${cents(c.ask)}${c.src === "Kalshi" ? "" : "*"}</td><td>${callTxt}</td>
+          <td>${c.outcome == null ? "open" : c.outcome ? "went UP" : "went DOWN"}</td><td>${ok}</td><td>${pnl}</td></tr>`;
+      }).join("") +
+      `</tbody><tfoot><tr><td colspan="5">${done.length ? `Lean right ${right}/${done.length} (${pct(right / done.length)})` : "No settled checks yet"} · ${trades.length} settled paper trades · * = estimated price</td><td colspan="3" style="text-align:right"><b>${tot >= 0 ? "+" : "−"}$${Math.abs(tot).toFixed(2)}</b></td></tr></tfoot>`;
   }
+
+  // crossing alerts for the user's own horizontal lines
+  let lastPx = null;
+  function checkCrossings(px) {
+    if (lastPx != null && chart && chart.drawings) for (const d of chart.drawings) {
+      if (d.type !== "h") continue;
+      if ((lastPx < d.p && px >= d.p) || (lastPx > d.p && px <= d.p)) toast(`BTC ${px >= d.p ? "crossed above" : "crossed below"} your line at $${fmt(d.p)}`);
+    }
+    lastPx = px;
+  }
+  let toastT;
+  function toast(msg) { const t = $("toast"); t.textContent = "🔔 " + msg; t.style.display = "block"; clearTimeout(toastT); toastT = setTimeout(() => { t.style.display = "none"; }, 7000); }
 
   // ---------------------------------------------------------------- news & sentiment (context only)
   const POS = /\b(surge|surges|soar|soars|rall(y|ies)|jump|jumps|gain|gains|bull|bullish|record high|all-time high|ath|approv|inflow|inflows|adopt|breakout|rebound|rebounds|rise|rises|climb|climbs|buy(ing)? spree|upgrade|accumulat)/i;
@@ -442,13 +501,21 @@
   // ---------------------------------------------------------------- boot
   let booted = false;
   async function boot() {
-    if (booted) { if (await loadHistory()) { connectWS(); setInterval(tick, 1000); tick(); setInterval(pollKalshi, 4000); setInterval(pollTicker, 5000); setInterval(() => { renderSession(); settle(); }, 5000); } else setTimeout(boot, 30000); return; }
+    if (booted) { if (await loadHistory()) { connectWS(); setInterval(tick, 1000); tick(); setInterval(pollKalshi, 4000); setInterval(pollTicker, 5000); setInterval(() => { settle().then(settleChecks); renderSession(); }, 5000); } else setTimeout(boot, 30000); return; }
     booted = true;
     chart = new window.CandleChart($("chart"), {onHover: (b, fp, fv) => {
       const ch = b.c - b.o, col = ch >= 0 ? "var(--up)" : "var(--down)";
       $("ohlc").innerHTML = `${new Date(b.t).toLocaleString([], {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"})} &nbsp; O <b>${fp(b.o)}</b> H <b>${fp(b.h)}</b> L <b>${fp(b.l)}</b> C <b style="color:${col}">${fp(b.c)}</b> <span style="color:${col}">${ch >= 0 ? "+" : ""}${fp(ch)}</span> &nbsp; Vol <b>${fv(b.v)}</b>`;
     }});
-    document.querySelectorAll("#tfSeg button").forEach(b => b.onclick = () => { document.querySelectorAll("#tfSeg button").forEach(x => x.setAttribute("aria-pressed", x === b)); chart.setTf(+b.dataset.tf); });
+    document.querySelectorAll("#tfSeg button").forEach(b => b.onclick = () => { document.querySelectorAll("#tfSeg button").forEach(x => x.setAttribute("aria-pressed", x === b)); chart.setTf(b.dataset.tf === "1s" ? 1 / 60 : +b.dataset.tf); tick();
+      if (b.dataset.tf === "1s") toast("1-second candles are built from live trades since you opened this page"); });
+    chart.onMode = m => document.querySelectorAll("#drawSeg button").forEach(x => x.setAttribute("aria-pressed", x.dataset.draw === m));
+    document.querySelectorAll("#drawSeg button").forEach(b => b.onclick = () => {
+      const a = b.dataset.draw;
+      if (a === "h" || a === "t") chart.setMode(chart.mode === a ? null : a);
+      else if (a === "del") { if (chart.sel) chart.remove(chart.sel); else toast("Click one of your lines first, then Delete"); }
+      else if (a === "clear") { if (chart.drawings.length && confirm("Remove all your lines?")) chart.clearDrawings(); }
+    });
     document.querySelectorAll("#ovSeg button").forEach(b => b.onclick = () => { const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", on); chart.toggle(b.dataset.ov, on); });
     document.querySelectorAll("#rangeSeg button").forEach(b => b.onclick = () => { document.querySelectorAll("#rangeSeg button").forEach(x => x.setAttribute("aria-pressed", x === b)); chart.setCount(+b.dataset.bars); });
     chart.count = 120;
@@ -467,8 +534,8 @@
     setInterval(tick, 1000); tick();
     setInterval(pollKalshi, 4000);
     setInterval(pollTicker, 5000);
-    setInterval(() => { renderSession(); settle(); }, 5000); renderSession();
+    setInterval(() => { settle().then(settleChecks); renderSession(); }, 5000); renderSession();
   }
-  window.GenesisTerminal = {state: S};
+  window.GenesisTerminal = {state: S, get chart() { return chart; }};
   boot();
 })();

@@ -7,7 +7,7 @@
   const fmtPx = v => v.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
   const fmtVol = v => v >= 100 ? v.toFixed(0) : v >= 10 ? v.toFixed(1) : v.toFixed(2);
   function niceStep(range, n) { const raw = range / n, mag = Math.pow(10, Math.floor(Math.log10(raw))); return [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= raw); }
-  const timeLbl = t => { const d = new Date(t); return d.toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"}); };
+  const timeLbl = (t, sec) => { const d = new Date(t); return d.toLocaleTimeString([], sec ? {hour: "2-digit", minute: "2-digit", second: "2-digit"} : {hour: "2-digit", minute: "2-digit"}); };
 
   class CandleChart {
     constructor(host, {onHover} = {}) {
@@ -15,13 +15,39 @@
       this.raw = []; this.tf = 1; this.count = 120; this.offset = 0; // offset = bars hidden on the right
       this.markers = []; this.strike = null; this.win = null; this.hoverI = null;
       this.show = {trend: true, levels: true, rejections: true, slope: true};
+      this.mode = null; this.pending = null; this.sel = null; this.drag = null; this.onDraw = null;
+      try { this.drawings = JSON.parse(localStorage.getItem("genesis-drawings") || "[]"); } catch (e) { this.drawings = []; }
+      window.addEventListener("keydown", e => { if ((e.key === "Delete" || e.key === "Backspace") && this.sel && document.activeElement === document.body) { this.remove(this.sel); e.preventDefault(); } });
       host.addEventListener("wheel", e => { e.preventDefault(); this.zoom(e.deltaY > 0 ? 1.15 : 1 / 1.15); }, {passive: false});
       let drag = null, pinch = null;
-      host.addEventListener("pointerdown", e => { drag = {x: e.clientX, off: this.offset}; host.setPointerCapture(e.pointerId); });
-      host.addEventListener("pointerup", () => { drag = null; });
-      host.addEventListener("pointercancel", () => { drag = null; });
+      host.addEventListener("pointerdown", e => {
+        const r = host.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+        host.setPointerCapture(e.pointerId);
+        if (this.mode && this._m) {
+          const pt = {t: this.xToT(x), p: this.yToP(y)};
+          if (this.mode === "h") { this.add({type: "h", p: pt.p}); this.setMode(null); }
+          else if (!this.pending) { this.pending = pt; }
+          else { this.add({type: "t", t1: this.pending.t, p1: this.pending.p, t2: pt.t, p2: pt.p}); this.pending = null; this.setMode(null); }
+          this.render(); return;
+        }
+        const hit = this.hitTest(x, y);
+        if (hit) { this.sel = hit.d.id; this.drag = {...hit, x, y, orig: JSON.parse(JSON.stringify(hit.d))}; this.render(); return; }
+        this.sel = null;
+        drag = {x: e.clientX, off: this.offset};
+      });
+      host.addEventListener("pointerup", () => { if (this.drag) { this.save(); this.drag = null; } drag = null; });
+      host.addEventListener("pointercancel", () => { this.drag = null; drag = null; });
       host.addEventListener("pointermove", e => {
         const r = host.getBoundingClientRect();
+        if (this.drag && this._m) {  // move (offset) a drawing or one of its ends
+          const g = this.drag, d = this.drawings.find(z => z.id === g.d.id), x = e.clientX - r.left, y = e.clientY - r.top;
+          const dp = this.yToP(y) - this.yToP(g.y), dt = this.xToT(x) - this.xToT(g.x), o = g.orig;
+          if (d.type === "h") d.p = o.p + dp;
+          else if (g.part === "p1") { d.t1 = o.t1 + dt; d.p1 = o.p1 + dp; }
+          else if (g.part === "p2") { d.t2 = o.t2 + dt; d.p2 = o.p2 + dp; }
+          else { d.t1 = o.t1 + dt; d.t2 = o.t2 + dt; d.p1 = o.p1 + dp; d.p2 = o.p2 + dp; }
+          this.hoverX = x; this.hoverY = y; this.render(); return;
+        }
         if (drag && !pinch) {
           const bw = this.plotW / this.count, d = Math.round((e.clientX - drag.x) / bw);
           this.offset = Math.max(0, Math.min(this.bars.length - 10, drag.off + d));
@@ -36,6 +62,27 @@
       const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
       const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
       new ResizeObserver(() => this.render()).observe(host);
+    }
+    setMode(m) { this.mode = m; this.pending = null; this.host.style.cursor = m ? "crosshair" : ""; if (this.onMode) this.onMode(m); }
+    add(d) { d.id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6); this.drawings.push(d); this.sel = d.id; this.save(); }
+    remove(id) { this.drawings = this.drawings.filter(d => d.id !== id); if (this.sel === id) this.sel = null; this.save(); this.render(); }
+    clearDrawings() { this.drawings = []; this.sel = null; this.save(); this.render(); }
+    save() { try { localStorage.setItem("genesis-drawings", JSON.stringify(this.drawings)); } catch (e) { /* storage unavailable */ } if (this.onDraw) this.onDraw(this.drawings); }
+    xToT(x) { const m = this._m; return m.t0 + (x - m.x0) / m.bw * m.tfms; }
+    tToX(t) { const m = this._m; return m.x0 + (t - m.t0) / m.tfms * m.bw; }
+    yToP(y) { const m = this._m; return m.hi - (y - m.top) / (m.priceB - m.top) * (m.hi - m.lo); }
+    pToY(p) { const m = this._m; return m.top + (m.hi - p) / (m.hi - m.lo) * (m.priceB - m.top); }
+    hitTest(x, y) {
+      if (!this._m) return null;
+      for (const d of this.drawings.slice().reverse()) {
+        if (d.type === "h") { if (Math.abs(this.pToY(d.p) - y) < 7 && x < this._m.plotW) return {d, part: "line"}; continue; }
+        const x1 = this.tToX(d.t1), y1 = this.pToY(d.p1), x2 = this.tToX(d.t2), y2 = this.pToY(d.p2);
+        if (Math.hypot(x - x1, y - y1) < 9) return {d, part: "p1"};
+        if (Math.hypot(x - x2, y - y2) < 9) return {d, part: "p2"};
+        const L2 = (x2 - x1) ** 2 + (y2 - y1) ** 2, u = L2 ? Math.max(0, Math.min(1, ((x - x1) * (x2 - x1) + (y - y1) * (y2 - y1)) / L2)) : 0;
+        if (Math.hypot(x - (x1 + u * (x2 - x1)), y - (y1 + u * (y2 - y1))) < 7) return {d, part: "line"};
+      }
+      return null;
     }
     zoom(f) { this.count = Math.max(20, Math.min(600, Math.round(this.count * f))); this.render(); }
     setCount(n) { this.count = n; this.offset = 0; this.render(); }
@@ -55,7 +102,9 @@
       this.overlays();
     }
     overlays() {
-      const B = this.bars, n = B.length, L1 = Math.max(2, Math.round(60 / this.tf)), L4 = Math.max(4, Math.round(240 / this.tf));
+      const B = this.bars, n = B.length, sec = this.tf < 1;
+      const L1 = sec ? 60 : Math.max(2, Math.round(60 / this.tf)), L4 = sec ? 300 : Math.max(4, Math.round(240 / this.tf));
+      this.lvlNames = sec ? ["1m", "5m"] : ["1h", "4h"];
       const a = 2 / (20 + 1); let e = null, num = 0, den = 0;
       for (let i = 0; i < n; i++) { num = B[i].c + (1 - a) * num; den = 1 + (1 - a) * den; B[i].ema = num / den; }
       for (let i = 0; i < n; i++) {
@@ -102,12 +151,12 @@
         const t = el("text", {x: plotW + 8, y: y + 4, "font-size": 11, fill: ink2, "font-variant-numeric": "tabular-nums"}, svg); t.textContent = fmtPx(v);
       }
       // time axis + window boundaries
-      const every = Math.max(1, Math.ceil(80 / bw));
+      const every = Math.max(1, Math.ceil((this.tf < 1 ? 95 : 80) / bw));
       vis.forEach((b, j) => {
         const i = start + j, x = xi(i);
         if (i % every === 0) {
           el("line", {x1: x, x2: x, y1: top, y2: H - axB, stroke: grid}, svg);
-          const t = el("text", {x, y: H - 6, "text-anchor": "middle", "font-size": 11, fill: ink2}, svg); t.textContent = timeLbl(b.t);
+          const t = el("text", {x, y: H - 6, "text-anchor": "middle", "font-size": 11, fill: ink2}, svg); t.textContent = timeLbl(b.t, this.tf < 1);
         }
       });
       el("line", {x1: plotW, x2: plotW, y1: 0, y2: H - axB, stroke: css("--axis")}, svg);
@@ -154,9 +203,9 @@
             el("rect", {x: 6, y: y - 17, width: w, height: 15, rx: 3, fill: css("--surface"), opacity: 0.85}, svg);
             const t = el("text", {x: 11, y: y - 6, "font-size": 10.5, "font-weight": 700, fill: col}, svg); t.textContent = txt;
           };
-          lab(lastVis.ceil1, `Ceiling 1h ${fmtPx(lastVis.ceil1)}`, dn); lab(lastVis.floor1, `Floor 1h ${fmtPx(lastVis.floor1)}`, up);
-          if (lastVis.ceil4 != null && Math.abs(ys(lastVis.ceil4) - ys(lastVis.ceil1)) > 14) lab(lastVis.ceil4, "Ceiling 4h", dn);
-          if (lastVis.floor4 != null && Math.abs(ys(lastVis.floor4) - ys(lastVis.floor1)) > 14) lab(lastVis.floor4, "Floor 4h", up);
+          lab(lastVis.ceil1, `Ceiling ${this.lvlNames[0]} ${fmtPx(lastVis.ceil1)}`, dn); lab(lastVis.floor1, `Floor ${this.lvlNames[0]} ${fmtPx(lastVis.floor1)}`, up);
+          if (lastVis.ceil4 != null && Math.abs(ys(lastVis.ceil4) - ys(lastVis.ceil1)) > 14) lab(lastVis.ceil4, `Ceiling ${this.lvlNames[1]}`, dn);
+          if (lastVis.floor4 != null && Math.abs(ys(lastVis.floor4) - ys(lastVis.floor1)) > 14) lab(lastVis.floor4, `Floor ${this.lvlNames[1]}`, up);
         }
       }
       // smooth trend line (EMA 20)
@@ -198,7 +247,8 @@
         el("line", {x1: 0, x2: plotW, y1: zy, y2: zy, stroke: css("--axis")}, svg);
         const cur = sv[sv.length - 1];
         const t = el("text", {x: 6, y: y0p + 10, "font-size": 10.5, "font-weight": 700, fill: cur >= 0 ? up : dn}, svg);
-        t.textContent = `Trend slope ${cur >= 0 ? "+" : "−"}$${Math.abs(cur).toFixed(2)}/min ${cur >= 0 ? "↗" : "↘"}`;
+        t.textContent = Math.abs(cur) < 0.005 ? "Trend slope flat →" : `Trend slope ${cur >= 0 ? "+" : "−"}$${Math.abs(cur).toFixed(2)}/min ${cur >= 0 ? "↗" : "↘"}`;
+        if (Math.abs(cur) < 0.005) t.setAttribute("fill", css("--ink2"));
       }
       // target line
       if (this.strike) {
@@ -210,6 +260,31 @@
           tag(svg, plotW, ty, fmtPx(this.strike), css("--warn"), "#0b0b0b");
           const t = el("text", {x: plotW - 8, y: y + 14, "text-anchor": "end", "font-size": 11, fill: css("--warn"), "font-weight": 700}, svg); t.textContent = "Target";
         }
+      }
+      // mapping for drawings / tools
+      const tfms = this.tf * 60000;
+      this._m = {x0: xi(start), t0: this.bars[start].t, bw, tfms, lo, hi, top, priceB, plotW};
+      // user drawings: horizontal lines and trend lines (drag to move, Delete to remove)
+      const dcol = css("--s2");
+      for (const d of this.drawings) {
+        const selected = d.id === this.sel, w = selected ? 2.4 : 1.6;
+        if (d.type === "h") {
+          const y = ys(d.p); if (y < top || y > priceB) continue;
+          el("line", {x1: 0, x2: plotW, y1: y, y2: y, stroke: dcol, "stroke-width": w}, svg);
+          tag(svg, plotW, y, fmtPx(d.p), dcol, "#ffffff");
+        } else {
+          const x1 = this.tToX(d.t1), y1 = ys(d.p1), x2 = this.tToX(d.t2), y2 = ys(d.p2);
+          el("line", {x1, y1, x2, y2, stroke: dcol, "stroke-width": w}, svg);
+          const slope = (d.p2 - d.p1) / ((d.t2 - d.t1) / 60000 || 1);
+          const t = el("text", {x: (x1 + x2) / 2 + 6, y: (y1 + y2) / 2 - 6, "font-size": 10.5, "font-weight": 700, fill: dcol}, svg);
+          t.textContent = `${slope >= 0 ? "+" : "−"}$${Math.abs(slope).toFixed(2)}/min`;
+          if (selected) [[x1, y1], [x2, y2]].forEach(([x, y]) => el("circle", {cx: x, cy: y, r: 5, fill: css("--surface"), stroke: dcol, "stroke-width": 2}, svg));
+        }
+      }
+      if (this.pending) {
+        const x = this.tToX(this.pending.t), y = ys(this.pending.p);
+        el("circle", {cx: x, cy: y, r: 5, fill: dcol}, svg);
+        if (this.hoverX != null) el("line", {x1: x, y1: y, x2: this.hoverX, y2: this.hoverY, stroke: dcol, "stroke-dasharray": "4 3"}, svg);
       }
       // markers
       for (const mk of this.markers) {

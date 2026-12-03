@@ -177,15 +177,17 @@ footer{max-width:1500px;margin:0 auto;padding:0 16px 30px;color:var(--ink3);font
     <div class="grid">
       <div class="panel">
         <div class="chartbar">
-          <div class="seg" id="tfSeg" aria-label="Candle size"><button data-tf="1" aria-pressed="true">1m</button><button data-tf="5" aria-pressed="false">5m</button><button data-tf="15" aria-pressed="false">15m</button></div>
+          <div class="seg" id="tfSeg" aria-label="Candle size"><button data-tf="1s" aria-pressed="false" title="1-second candles from the live trade stream">1s</button><button data-tf="1" aria-pressed="true">1m</button><button data-tf="5" aria-pressed="false">5m</button><button data-tf="15" aria-pressed="false">15m</button></div>
           <div class="seg" id="rangeSeg" aria-label="Zoom"><button data-bars="60" aria-pressed="false">1H</button><button data-bars="120" aria-pressed="true">2H</button><button data-bars="240" aria-pressed="false">4H</button></div>
           <div class="seg" id="ovSeg" aria-label="Chart overlays"><button data-ov="trend" aria-pressed="true">Trend</button><button data-ov="levels" aria-pressed="true">Ceiling/Floor</button><button data-ov="rejections" aria-pressed="true">Rejections</button><button data-ov="slope" aria-pressed="true">Slope</button></div>
+          <div class="seg" id="drawSeg" aria-label="Drawing tools"><button data-draw="h" aria-pressed="false" title="Click the chart to place a horizontal price line">＋ Line</button><button data-draw="t" aria-pressed="false" title="Click two points to draw a trend line">＋ Trend</button><button data-draw="del" aria-pressed="false" title="Delete the selected line (or press Delete)">Delete</button><button data-draw="clear" aria-pressed="false" title="Remove all your lines">Clear</button></div>
           <div class="legend num" id="ohlc">Loading candles…</div>
         </div>
         <div id="chart" aria-label="BTC/USD candlestick chart with the current target price and model signals"></div>
         <div class="chartnote"><b style="color:var(--accent)">Blue curve</b> = smooth trend (20-bar average), slope shown in the bottom panel ·
           <b style="color:var(--down)">Ceiling</b> / <b style="color:var(--up)">Floor</b> = highest high / lowest low of the last hour (dotted: 4 hours) ·
           <b style="color:var(--down)">⌄</b> price poked above the ceiling and got rejected · <b style="color:var(--up)">⌃</b> rejected at the floor · <b>FB</b> = failed breakout ·
+          <b style="color:var(--s2)">orange</b> = your own lines (＋ Line / ＋ Trend, drag to move, select + Delete to remove; you get an alert when price crosses one) ·
           yellow dashed = this window's target · ▲▼ = model signals · hollow candle = up, filled = down · drag to pan, scroll/pinch to zoom, double-click to reset</div>
       </div>
       <div class="panel">
@@ -195,8 +197,8 @@ footer{max-width:1500px;margin:0 auto;padding:0 16px 30px;color:var(--ink3);font
       </div>
       <div class="grid two">
         <div class="panel">
-          <div class="ph">This session's signals <span class="sub">saved in this browser</span></div>
-          <div class="scroll" style="max-height:320px;overflow:auto"><table id="sessTable"><tbody><tr><td>No signals yet. The model checks at minute 0, 5 and 10 of each window.</td></tr></tbody></table></div>
+          <div class="ph">Model checks &amp; signals <span class="sub" id="sessSub">every check at minute 0, 5 and 10 · saved in this browser</span></div>
+          <div class="scroll" style="max-height:320px;overflow:auto"><table id="sessTable"><tbody><tr><td>Waiting for the first check. The model checks at minute 0, 5 and 10 of every window while this page is open.</td></tr></tbody></table></div>
         </div>
         <div class="panel">
           <div class="ph">Scored on real Kalshi prices <span class="sub" id="monUpd"></span></div>
@@ -322,6 +324,7 @@ footer{max-width:1500px;margin:0 auto;padding:0 16px 30px;color:var(--ink3);font
 </section>
 </main>
 <footer id="foot"></footer>
+<div id="toast" role="status" aria-live="polite" style="position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:50;display:none;padding:11px 16px;border-radius:10px;background:var(--surface);border:1px solid var(--s2);box-shadow:var(--shadow);font-weight:650"></div>
 
 <script src="engine.js"></script>
 <script src="charts.js"></script>

@@ -270,6 +270,11 @@ Paper ledger files: `predictions.csv` (every decision), `signals.csv` (ENTER/SEL
   1-hour and 4-hour ceilings and floors (highest high / lowest low of prior bars); rejection markers (price pokes
   through a ceiling or floor and closes back inside); FB = failed breakout. A second chart tracks the chance of UP
   through the current window: live line, Kalshi price, and the model's checks.
+- **Your own lines:** ＋ Line (horizontal price level) and ＋ Trend (two clicks). Drag to move or offset, drag an end
+  to re-angle, select + Delete to remove. Saved in your browser, with an on-screen alert when price crosses a line.
+- **1s / 1m / 5m / 15m candles.** 1-second candles are built from the live trade stream since the page was opened.
+- **Model checks log:** every check (minute 0, 5, 10) with the call (BUY / NO EDGE / read only), the result once
+  the window settles, and whether the model's lean was right.
 - **Minutes 0, 5 and 10:** the actual trained model runs **in the browser** (`docs/engine.js` + `docs/model.json`)
   and says what to do in plain words: "BUY UP / BUY DOWN / NO EDGE", the most you should pay for each side,
   and the bid at which selling early beats holding. `tests/test_engine_js.py` checks that the browser gives the
