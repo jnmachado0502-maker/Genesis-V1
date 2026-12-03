@@ -133,9 +133,11 @@
       const n = this.bars.length, end = n - this.offset, start = Math.max(0, end - this.count);
       const vis = this.bars.slice(start, end), bw = plotW / this.count;
       let lo = Math.min(...vis.map(b => b.l)), hi = Math.max(...vis.map(b => b.h));
-      if (this.strike && this.offset < 5) { lo = Math.min(lo, this.strike); hi = Math.max(hi, this.strike); }
-      const lastVis = vis[vis.length - 1];
-      if (this.show.levels && lastVis && lastVis.ceil1 != null) { hi = Math.max(hi, lastVis.ceil1); lo = Math.min(lo, lastVis.floor1); }
+      const sec = this.tf < 1, lastVis = vis[vis.length - 1];
+      if (!sec) {  // minute views: keep the target and the levels on screen
+        if (this.strike && this.offset < 5) { lo = Math.min(lo, this.strike); hi = Math.max(hi, this.strike); }
+        if (this.show.levels && lastVis && lastVis.ceil1 != null) { hi = Math.max(hi, lastVis.ceil1); lo = Math.min(lo, lastVis.floor1); }
+      } else if (hi - lo < 4) { const mid = (hi + lo) / 2; hi = mid + 2; lo = mid - 2; }  // 1s: fit the candles, at least $4 tall
       const pad = (hi - lo) * 0.08 || 1; lo -= pad; hi += pad;
       const ys = v => top + (hi - v) / (hi - lo) * (priceB - top);
       const xi = i => (i - start + 0.5) * bw + (this.count - (end - start)) * bw; // right-aligned
@@ -174,6 +176,7 @@
       const cw = Math.max(1, Math.min(14, bw * 0.7));
       vis.forEach((b, j) => {
         const i = start + j, x = xi(i), isUp = b.c >= b.o, col = isUp ? up : dn;
+        if (b.v === 0 && b.h === b.l) { el("line", {x1: x - Math.max(1, cw / 2), x2: x + Math.max(1, cw / 2), y1: ys(b.c), y2: ys(b.c), stroke: css("--ink3"), "stroke-width": 1}, svg); return; }
         el("line", {x1: x, x2: x, y1: ys(b.h), y2: ys(b.l), stroke: col, "stroke-width": 1}, svg);
         const y1 = ys(Math.max(b.o, b.c)), y2 = ys(Math.min(b.o, b.c)), h = Math.max(1, y2 - y1);
         if (isUp && cw > 3) el("rect", {x: x - cw / 2 + 0.5, y: y1 + 0.5, width: cw - 1, height: Math.max(0, h - 1), fill: surf, stroke: col, "stroke-width": 1}, svg);
@@ -222,7 +225,7 @@
           const x = xi(start + j);
           if (b.rejUp) { const y = ys(b.h) - 7; el("path", {d: `M${x - 4},${y - 4}L${x},${y}L${x + 4},${y - 4}`, fill: "none", stroke: dn, "stroke-width": 2}, svg); }
           if (b.rejDn) { const y = ys(b.l) + 7; el("path", {d: `M${x - 4},${y + 4}L${x},${y}L${x + 4},${y + 4}`, fill: "none", stroke: up, "stroke-width": 2}, svg); }
-          if ((b.fbUp || b.fbDn) && bw > 5) {
+          if ((b.fbUp || b.fbDn) && bw > 5 && this.tf >= 1) {
             const y = b.fbUp ? ys(b.h) - 16 : ys(b.l) + 22;
             const t = el("text", {x, y, "text-anchor": "middle", "font-size": 9.5, "font-weight": 800, fill: b.fbUp ? dn : up}, svg); t.textContent = "FB";
           }
@@ -253,6 +256,12 @@
       // target line
       if (this.strike) {
         const y = ys(this.strike);
+        if (y <= top || y >= priceB) {
+          const ey = y <= top ? top + 10 : priceB - 10;
+          tag(svg, plotW, ey, (y <= top ? "↑ " : "↓ ") + fmtPx(this.strike), css("--warn"), "#0b0b0b");
+          const t = el("text", {x: plotW - 8, y: y <= top ? ey + 22 : ey - 14, "text-anchor": "end", "font-size": 11, fill: css("--warn"), "font-weight": 700}, svg);
+          t.textContent = `Target ${y <= top ? "above" : "below"}`;
+        }
         if (y > top && y < priceB) {
           el("line", {x1: 0, x2: plotW, y1: y, y2: y, stroke: css("--warn"), "stroke-dasharray": "6 4", "stroke-width": 1.2}, svg);
           const ly = this.offset === 0 ? ys(this.bars[n - 1].c) : -99;

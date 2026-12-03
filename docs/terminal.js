@@ -87,14 +87,34 @@
     const m = Math.floor(tMs / MIN) * MIN;
     if (!S.forming || S.forming.t !== m) S.forming = {t: m, o: price, h: price, l: price, c: price, v: 0};
     const f = S.forming; f.h = Math.max(f.h, price); f.l = Math.min(f.l, price); f.c = price; f.v += size;
+    addSecTrade(price, size, tMs);
+    const el = $("px"); el.textContent = fmt(price);
+    if (S.prevPrice != null && price !== S.prevPrice) { el.classList.toggle("tickup", price > S.prevPrice); el.classList.toggle("tickdown", price < S.prevPrice); }
+  }
+  function addSecTrade(price, size, tMs) {
     const sT = Math.floor(tMs / 1000) * 1000, sb = S.sec[S.sec.length - 1];
     if (!sb || sb.t < sT) {
       if (sb) for (let t = sb.t + 1000; t < sT; t += 1000) S.sec.push({t, o: sb.c, h: sb.c, l: sb.c, c: sb.c, v: 0});
-      S.sec.push({t: sT, o: price, h: price, l: price, c: price, v: size});
-      if (S.sec.length > 2400) S.sec.splice(0, S.sec.length - 2400);
+      const o = sb ? sb.c : price;  // open at the previous close so a 1-trade second still shows its move
+      S.sec.push({t: sT, o, h: Math.max(o, price), l: Math.min(o, price), c: price, v: size});
+      if (S.sec.length > 3700) S.sec.splice(0, S.sec.length - 3700);
     } else if (sb.t === sT) { sb.h = Math.max(sb.h, price); sb.l = Math.min(sb.l, price); sb.c = price; sb.v += size; }
-    const el = $("px"); el.textContent = fmt(price);
-    if (S.prevPrice != null && price !== S.prevPrice) { el.classList.toggle("tickup", price > S.prevPrice); el.classList.toggle("tickdown", price < S.prevPrice); }
+  }
+  async function seedSeconds() {  // last hour of trades -> 1-second candles right away
+    let trades = [];
+    try {
+      const js = await getJSON("https://www.bitstamp.net/api/v2/transactions/btcusd/?time=hour", 10000);
+      trades = js.map(x => ({t: +x.date * 1000, p: +x.price, v: +x.amount}));
+    } catch (e) {
+      try {
+        const js = await getJSON("https://api.exchange.coinbase.com/products/BTC-USD/trades?limit=1000", 10000);
+        trades = js.map(x => ({t: Date.parse(x.time), p: +x.price, v: +x.size}));
+      } catch (e2) { /* live trades will fill it */ }
+    }
+    trades.sort((a, b) => a.t - b.t);
+    const old = S.sec; S.sec = [];
+    for (const x of trades) addSecTrade(x.p, x.v, x.t);
+    for (const b of old) if (!S.sec.length || b.t > S.sec[S.sec.length - 1].t) S.sec.push(b);
   }
   function connectWS() {
     const bitstamp = S.source === "Bitstamp";
@@ -508,7 +528,7 @@
       $("ohlc").innerHTML = `${new Date(b.t).toLocaleString([], {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"})} &nbsp; O <b>${fp(b.o)}</b> H <b>${fp(b.h)}</b> L <b>${fp(b.l)}</b> C <b style="color:${col}">${fp(b.c)}</b> <span style="color:${col}">${ch >= 0 ? "+" : ""}${fp(ch)}</span> &nbsp; Vol <b>${fv(b.v)}</b>`;
     }});
     document.querySelectorAll("#tfSeg button").forEach(b => b.onclick = () => { document.querySelectorAll("#tfSeg button").forEach(x => x.setAttribute("aria-pressed", x === b)); chart.setTf(b.dataset.tf === "1s" ? 1 / 60 : +b.dataset.tf); tick();
-      if (b.dataset.tf === "1s") toast("1-second candles are built from live trades since you opened this page"); });
+      if (b.dataset.tf === "1s") toast("1-second candles: the last hour of trades plus live trades as they happen"); });
     chart.onMode = m => document.querySelectorAll("#drawSeg button").forEach(x => x.setAttribute("aria-pressed", x.dataset.draw === m));
     document.querySelectorAll("#drawSeg button").forEach(b => b.onclick = () => {
       const a = b.dataset.draw;
@@ -530,6 +550,7 @@
       $("sigWhy").textContent = "Your network or browser blocked the exchange feeds. Try refreshing, another network, or turning off content blockers.";
       setTimeout(boot, 30000); return;
     }
+    seedSeconds();
     connectWS();
     setInterval(tick, 1000); tick();
     setInterval(pollKalshi, 4000);
