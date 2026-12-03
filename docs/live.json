@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03 08:04:52+00:00",
+ "updated": "2026-12-03 08:19:50+00:00",
  "windows": 2976,
  "rows": 8954,
  "first": "2026-11-01 23:45:00+00:00",
@@ -2018,8 +2018,85 @@
   }
  ],
  "news": {
-  "ts": "2026-12-03 08:04:39+00:00",
+  "ts": "2026-12-03 08:19:37+00:00",
   "headlines": [
+   {
+    "title": "Bitcoin drifts toward $56,000 as crypto selloff deepens (BTC-USD:Cryptocurrency)",
+    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQcG1UY3U0emtING9hUjd4TDU5THpJNV9EUUtlbEVKNmJ1eEg2ekxfUFBmZlNTWkxQQTVwTGZ4cnJKZ2tYTnlIVmtXMHhfLS1OYXB0SGRISzQ1RjV6akhvWjVWZWZIcGdHMm5DYVdGRlJ0UG1vZjRtTWZDWklJSmhYT0E0WGlJTXU4RXh0SFZXaWtibVM4c2c?oc=5",
+    "source": "Seeking Alpha",
+    "t": 1796285691.0,
+    "score": -1
+   },
+   {
+    "title": "Arthur Hayes: The Positive Divergence of Bitcoin and Gold from Stocks May Signal a Cryptocurrency Buying Opportunity",
+    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBTNndPZ2FpZDdaNzdKUGlzc1FkLV9yWUFxSURRVGJQa3pYcEM5bnZtclIya1YxbHdLR0Z3TUJBTFdoamdyMllUN25SVUgtS1RWMk5NRDVhZjA?oc=5",
+    "source": "Cryptonews.net",
+    "t": 1796285628.0,
+    "score": 0
+   },
+   {
+    "title": "American Bitcoin to receive up to $460M from Hut 8 in site-exit deal",
+    "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE00MW05eFBEbmZVZnd5Z3VKakYtb0Z2Mjg5U3Fockpzb3RKbl81MkQtSHhLZk9qQjdGaWcwcVlkMEh5Xy1RekNwUThXZjBNLW4tOTFrZFliSElmM1h3V0h5Nnl6SjZxVGRsMUZSQXNHNHVRVkl2?oc=5",
+    "source": "Cryptonews",
+    "t": 1796285530.0,
+    "score": 0
+   },
+   {
+    "title": "Smarter Web CEO buys more Bitcoin amid cryptography security fears",
+    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQM2JqTWxfeDF5czlsTGU3d2FXOEdCRVB4bm5FeXNjdXpJUHZIUUFZUF9Tak14b0ptQnZObjBlZ2Z2Tm9OOEQweUluQVBDd0NNZTF6djN5amhQZmhtNjAwRTUtZmJ4ZW10aUxHWUlNbTJVeHI0R0kxX2hSMTU3N3Y3YTlJMldYWlhTWDR4dWQyTWo?oc=5",
+    "source": "Crypto News",
+    "t": 1796285206.0,
+    "score": -1
+   },
+   {
+    "title": "Bitcoin Slips Below $57K as Cloudflare CEO Warns on Encryption, Musk Says Holdings Safe 'For Now'",
+    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBSOHc5blQ1MjVmRUdudU1hNVhqYWQ2aExGS09ub21jX2NtcmZDTm01dVRGU0VBbFZpNTEwb2ZmQXVpaUEwNUEydkptdVBWYldFNmxtZjloZXJRWWVoZG12bzlSbzg1QlpXVVQtOWtfUmp6ZTJHekE?oc=5",
+    "source": "BigGo Finance",
+    "t": 1796285160.0,
+    "score": -1
+   },
+   {
+    "title": "Wrapped Bitcoin to NZD (WBTC/NZD) Today | 1 WBTC to NZD Live Rate & Calculator",
+    "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBza0VaeHhFRi1GRjM0Z3k1TXhXSGY1WjF0bnNpRHpoWWhZcV9VWF84bjZPTzJSUnlXSFhiM3lxemNla0doSllIMWFKS0R2OU9UTXJPSGNTbGdMUVBCZkJ4VjZSVEoyQQ?oc=5",
+    "source": "Binance",
+    "t": 1796285128.0,
+    "score": 0
+   },
+   {
+    "title": "Wrapped Bitcoin to EUR (WBTC/EUR) Today | 1 WBTC to EUR Live Rate & Calculator",
+    "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE0wQTZ4TjFvX0hraGM1ZFlPSlVPV3YybWdLdmZBcDlkMERaY0lYNVNhRkx3VVV5SUdmaVVNa0RPc3c5YnNocmlxQXNyOTBKcWdWVlNGMmdXTFNwM3AzY0FJSjRBYTFLUQ?oc=5",
+    "source": "Binance",
+    "t": 1796285125.0,
+    "score": 0
+   },
+   {
+    "title": "Wrapped Bitcoin to VND (WBTC/VND) Today | 1 WBTC to VND Live Rate & Calculator",
+    "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1qeVl6NzFEQ2VocW9lT21ueV8xZmxzemdlLUZDWWh4blpxZ1V1Z2h6cm9qYWN6WFpCUTBOOTlzZkNESVRXbHRPRUp3VU1jeEJZa2lsczhFVWJRdDk0d2dZVE1Ub1BCUQ?oc=5",
+    "source": "Binance",
+    "t": 1796285124.0,
+    "score": 0
+   },
+   {
+    "title": "Wrapped Bitcoin to THB (WBTC/THB) Today | 1 WBTC to THB Live Rate & Calculator",
+    "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBLcGZ6OTNwSkNyaUUtMnZadEg4dDhDZ0hXdFhXNmhxeDllMVNOUS1mT2Z5R2JOdTl6VEJzMVZ0OXdpalh0Yy0tRWExUkRfNkZoY25BRlM1eTZFVXBhcl9KZ2JjMHNGUQ?oc=5",
+    "source": "Binance",
+    "t": 1796285115.0,
+    "score": 0
+   },
+   {
+    "title": "Bitcoin (BTC) under pressure as U.S. issues AI cryptography warning. A deep dive",
+    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQcjFLYWVIWVQ0RkliMFdMaDhXcExWN0tjU3FvUV9UNWptMVRkQS0yRGlDRjNyQk10VUpXRUdwdThHSnpLdU1jdUY0TmdsNnZDTUVxa3p0dEJOR2I3ZDc0eDFXX29mck0xYnRBRDZLT25CLVJmMEd5NjcwV2w4UEgzWDVFYl9EYWZhazVqNW1ySEtXenJDampzWUdnUkFuOGNhRjRaU3FCRWxFMEt1S1pUMzhNcnFyTzhq?oc=5",
+    "source": "CoinDesk",
+    "t": 1796285032.0,
+    "score": -1
+   },
+   {
+    "title": "Bitcoin Slides to $56,000 as Whale Selling and ETF Outflows Overwhelm Long-Term Buyers",
+    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBKQjNZMTBnYUl6ZlhQU3I0M3d6eC1WbEp0NnJEQUpkZWNCbTJmajR0RlA2ZkE2TGJ6YTlSaGxLOHZjSlYxMV9TcUhSN05nRG5EOWk2bWxwT0JhTDRsMVNuaHZnaTVNa09ITk9hdm5KUUlSbDBMMkE?oc=5",
+    "source": "BigGo Finance",
+    "t": 1796284560.0,
+    "score": -1
+   },
    {
     "title": "Bitcoin Drops Below $57,000: From Crypto Panic to Unusual On-Chain Activity, Recap of Today's Market Bearish Factors",
     "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE93NjlqYjVKN2pDcHNGUnVsQkN4Q1pWMkhGU0pvOFpyUjV3Z1lVdm5KRlVFY1ZZWDl1amZrT045b3dSTlJMeFhULVVkWkZoWFdXa0dEUGtkNTVlQ19TSFlFSjNpNmx0VHVKZlVCRTFR?oc=5",
@@ -2077,92 +2154,15 @@
     "score": -1
    },
    {
-    "title": "Bitcoin (BTC) under pressure as U.S. issues AI cryptography warning. A deep dive",
-    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQcjFLYWVIWVQ0RkliMFdMaDhXcExWN0tjU3FvUV9UNWptMVRkQS0yRGlDRjNyQk10VUpXRUdwdThHSnpLdU1jdUY0TmdsNnZDTUVxa3p0dEJOR2I3ZDc0eDFXX29mck0xYnRBRDZLT25CLVJmMEd5NjcwV2w4UEgzWDVFYl9EYWZhazVqNW1ySEtXenJDampzWUdnUkFuOGNhRjRaU3FCRWxFMEt1S1pUMzhNcnFyTzhq?oc=5",
-    "source": "CoinDesk",
-    "t": 1796282991.0,
-    "score": -1
-   },
-   {
     "title": "Is Bitcoin at risk as AI breakthroughs trigger urgent US cryptography warnings?",
     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNdnJCQWtuWU8wYVJCNkhseDRweGgxLUJ6VmNwZ0dzQVFidG1RRnVSNVZwQjVUUEROLVYtYU1QSmhyTmg2MzNzTmhXckdJTFJxRXpIb19Zc1VSSmFsMl9GakV3WDRGbnFJOU4taWNYWjBRN2pybmZMQlg1WVd1cHYwSnZLVVhWUFBoOUhCSjhXZllONTJ6MmRsblB5aHByZE54?oc=5",
     "source": "Crypto News",
     "t": 1796282820.0,
     "score": -1
-   },
-   {
-    "title": "\u2018Nobody Is Buying\u2019: Bitcoin Crashes to $56,000 as Whales and Spot ETFs Pull Back",
-    "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQZTNBdXowa3BfSjR3eUN1cG1xRlNTa3ZwdDVDNTFPUzBlQVh3akltWXRBTVdjbXdWZ0t5RDh1R2Y3WWkzanhTVjhpM3FJNUNoMmxJUDdGbW50eWVfOUo5WEZMN3U3azk3QkVSREZXbGtzajFWVHlibUQ4WXliTF9faWFJQ3dMNXBPMkNJYkRvTzJqaHF5MnJBLU00U284cjJxN2dfbWVvMk5QRGRXSHZSSnlJWHlPMl9iUUZVSDNxaE1wakRtR2U5OFp2RUc1QlZobjZF?oc=5",
-    "source": "Benzinga",
-    "t": 1796282810.0,
-    "score": -1
-   },
-   {
-    "title": "Bitcoin falls under $57,000 on quantum fears, renewed 50bps Fed hike talk",
-    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBOOC1ncUg2OHFVaGhqUXhLbUFPdlUtREd5NWRjS0d1XzVQai1HNkhlY3BEeVRqUlJ1OWFycXdpVmM0ejlpQkFHWHduTUYzTkU2cm53c3JuTTk?oc=5",
-    "source": "Cryptonews.net",
-    "t": 1796282361.0,
-    "score": -1
-   },
-   {
-    "title": "Connecting Excellence doubles in size with first deal as Bitcoin holdings top 81 BTC",
-    "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxONktBNDdyN2JkdVduUk1CZXdWZXdqYlA4Vy1xQmdfa1FyNHZ3QjVhRlYxYkRNNFI0ZlZjcFNKTnQ5cWpGMFk1UmhUQnlHa2EwM3k2QXJrbk1TbnNULXpNOW1KUEZoV1hCMUNIY25BaC01QUxUX3RzVFQyb094ZzdNWXdFZ1pqdzRvYVJSb3RLUDJIZ1BqUGNwUUFfd0NtZkZGSjFXYmtzVko3a194bVdFZ09lQzBwbmVxX28tMW9tYkIxS2VHUDJyUVpvTy1RREs0cFBvWjRZdWgxMmZYLThuVUhfeEFlUW1FTFI0?oc=5",
-    "source": "Proactive financial news",
-    "t": 1796282100.0,
-    "score": 0
-   },
-   {
-    "title": "December 3, 2026: BTC price at 2 AM CST on Dec 3, 2026 Crypto Prediction Market",
-    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNSlBtcnZaT0VnbkhjY21tMVREVWk2SnphMEZaSHNrSkx5Z1RQdUV2WWFWOWFYYXJrWW15V3VWRG1veHV1V2FLNV9tbEhDWnhrdUZTZ0o5M01Rb1JxWFJQUzFXWkZ6ZHpUYTNneXBJTHBYcXpTR2thampaelN5SWJ0T1lLQlJhU05JdVNUV3M2Z21mS3plOUF3WXRicDhVTHAxZE9naGp6enc0N3VpX2c?oc=5",
-    "source": "Robinhood",
-    "t": 1796281696.0,
-    "score": 0
-   },
-   {
-    "title": "Bitcoin Falls to $56K as Fed Rate-Hike Bets Return and Trump Media Pledges Coins to Offshore Lender",
-    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1pUXJ0bE1WRHFlamdRRFpCRG5wdW02ZUQtRDlsRW52YUtGT0FvdGZOZW0tNkNBRC02QUNqZ09YR0diZnI0d1BaUzBiRnpXczJXYk5SNkVaRVBSbmk5RndMTmtjRTZ1UklGRDBoXzJJdjB5Y0ZuV2c?oc=5",
-    "source": "BigGo Finance",
-    "t": 1796281560.0,
-    "score": -1
-   },
-   {
-    "title": "Top Six Reasons Why Bitcoin Price Is Crashing Today?",
-    "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPOUJ3X3pBRzhubHZrS0dkQnAzamhKaTJQTDJxTlplRS10TTBKbHR4bWhqUVVreWF3QWRKelE5RFFXcEcxU2x5Zm5fYW1pZU1QbUs2ZXZnenZrb2dwVWhDcjlYSHprQWNOb2FFbnhXZFdrRnVWZFE0ejlGMWRFRFM3QdIBhgFBVV95cUxNNmo0RGE0MUNTNm40VFdhMVlqLWk1ZGVYb2RGQm40cjJSMkVjYXE3MHN6dnFPSTdJb0JwNDNSQXlEVEhFbWI2UTBEcmFmSGljbW5rX3JlSDA4N2tqLTR1dXlNaF9Ga3hfREk3b2RCQ3VTMF9YYm4zT2kxVzNHNFJMQ1o2WG5Ydw?oc=5",
-    "source": "Coinpedia",
-    "t": 1796281431.0,
-    "score": -1
-   },
-   {
-    "title": "Bitcoin Crashes to $56K as US Agencies Warn of New Cryptography Threat: Is BTC Actually Safe?",
-    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQNlhoZmlJVkNFLWZzYnpFV2tPeUpweWsxOTIwZTF6R2JraXRmRlhBaGZpY0I0S3JOenpPRFFNeEs5NXNuUDZoT1pjd3lZZXJsY1B6VnBaOFBwS2dzdlI2cDdIMnJIZVU0OTRpZDlNZVo3ZWpBTTFYd1g2TVN2Q011dDZaeDdHQkJqMDduREVfQ1l3LVFETmFnMEtKeFVIN2hFS3ozWTJ6TVN4RDdkSUhETHlONkpNX29yR1NXRUYzYlBFWVVocUNJ?oc=5",
-    "source": "CryptoRank",
-    "t": 1796281379.0,
-    "score": -1
-   },
-   {
-    "title": "Elon Musk Says Your Bitcoin Is Safe \u201cFor Now\u201d As Cloudflare CEO Warns",
-    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOT1J3V0pnZkRWV0xqWEoxWnROSTBJSkd1ZkpPRHhjZXY4OUN0bzFYSkdPYm9KZHZMeTcwTlJLUmRnM0RaMVBQUmlZUUcyeXZZMEZPNjlISDV1eTFCSWZPU09LSEVPd0x2OHlCakJJRlJjLXJETU01eTBWYWltN3g3amhBNWljWnlpalBDdzIzclVaVi1hM0RnVmN1OWtDRGI0OE5KVVNlaGoya2PSAbABQVVfeXFMUDZndXJ6bEdrTVhTUFBPa1VqVWFFN0lMWkFHcVNBOVlZUEpUUEp0ZXQ1Uk9xS01ucEp1VUtuLXZueDVyY0JzXzJLN3l6bmJSSVppMW0zMmwtcThNSlBJMFpzU1FUZ3hsSFFfa3BFY3NnWV9wNjBQcjluOUtpcFJhNjI5bjFnQ21mWjJvQk95UjdUd0VrVzVwaUFwbEJqMXB2cTlyeGdUQTFNTHN6ZGVTOVk?oc=5",
-    "source": "Coinpedia",
-    "t": 1796280988.0,
-    "score": 0
-   },
-   {
-    "title": "Japan's Next Technology has sold 1,300 bitcoin in eight days to pay for AI work",
-    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNX0xfaFMxaUtEeVJnMkVtRWdpZnplcFlFTkJHb2o0NVJQRWp2ZDhMWEw5UXQyODZLWlhLTHRhNGc1LVhGNnVCUDRLVDd0alJBRW90aXR2ZXM4dzF3bEd5QlpGTHRuUTVJa0llSEFRcEZtRjM5ZXl6SW1FSTlseVJZQ0RvRXM4TDNOd2Ztcy05bXIyVmlGeW55cXpxNF9ESzhVb25UYlNmaGItWU93QmZSbVkyVkpXR0ZwTmRlb0IwcEQ?oc=5",
-    "source": "CoinDesk",
-    "t": 1796280381.0,
-    "score": 0
-   },
-   {
-    "title": "Bitcoin Sell-Off Triggers $300M in Crypto Long Liquidations as BTC Tests $56K",
-    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPQnA1TjlTRUpFTmlSMU9rbEVsakxQcFhBT1dsM0thR0JaRzZMam96d3VnNy15WjhnM053TVZBN0E1TjR1eDREQUg1X0NMT1ZtUDZPMWwwTEV1cnh2bERwMGlrbTR2RDkwTzRIZ2pZZmVVRnVZSWZ4VnA0Zl92RzBlQm9vNGhuc3V4MFVNT211al9JZDg2TmFJYi1oWjlNMm9iZnNFZ0lWakEtWnhYeGJlbkRvVkxLUdIBuwFBVV95cUxQZHlUd21ZMU9qTnlQS016cjF5enJwQkotX1NESklPWF9IdFE4ZUxscjA5M3pKSVd3ZHJNSEZZMHJ0TzI4c2lJTm5kMXBTMmFJcjRBbF9va2NyZnoxaFRJVnpNT2ZSMFdQMXRxbmx2Nmh6cTg1aDF0ZVJWRzZ6YTN2ZDB1WTNIM2ZvcEYwN3BwZTNlV2RQLWI2cmVEaThtVHNpTHdBdHQ5ZWZVd1BrS3NhbmVnQTNmbGRLZmhN?oc=5",
-    "source": "Coinpedia",
-    "t": 1796280371.0,
-    "score": -1
    }
   ],
-  "news_n": 63,
-  "news_mood": -0.46046920660550317,
+  "news_n": 68,
+  "news_mood": -0.44993851747444397,
   "news_source": "google_news",
   "news_error": "cryptocompare: empty | gdelt: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
   "fng": 13,
