@@ -7,6 +7,45 @@ A research and **paper-testing** toolkit for Kalshi's 15-minute Bitcoin market,
 > or cancels orders, and none that handles API keys. A test (`tests/test_live_and_paper.py::test_no_order_or_credential_code`)
 > fails the build if any order or credential code appears.
 
+## Round 3 (2026-12-03): what changed, and what didn't work
+
+Everything below was tested on the live ledger: 3,007 real KXBTC15M windows (Nov 1 to Dec 3, 2026) with
+Kalshi's actual bid/ask, strike and official result. Each window was scored only by models fitted on earlier days.
+
+**Kept: Bitstamp + Coinbase composite candles** (`btc15m.data.composite`, used by the monitor and the website).
+Kalshi settles on CF Benchmarks' multi-exchange BRTI index, and the model had been fed Bitstamp alone. The model
+was held fixed (pre-November artifact) and only its price feed was changed (`scripts/composite_study.py`, 6,016
+decisions at minutes 5 and 10):
+
+| feed | model log loss | vs Bitstamp (95% CI, day bootstrap) | proxy label = Kalshi result |
+|---|---|---|---|
+| Bitstamp (before) | 0.49069 | – | 97.84% |
+| Coinbase | 0.48891 | −0.00178 (−0.00444 to +0.00044) | 97.44% |
+| **Bitstamp + Coinbase** | **0.48889** | **−0.00180 (−0.00372 to −0.00033)** | **98.01%** |
+| Kalshi's own price | 0.48589 | | |
+
+This closes about 37% of the model's gap to Kalshi's price. It is still behind Kalshi. Trading P&L did not change
+significantly (every variant stayed within noise of zero).
+
+**Rejected (did not beat Kalshi out of sample; `scripts/market_study.py`, 23 walk-forward test days):**
+- *Blending the model with Kalshi's price* (per-minute logistic on both logits): +0.00039 log loss vs Kalshi alone
+  (95% CI −0.00181 to +0.00245). Kalshi's price already contains what the model knows.
+- *Recalibrating Kalshi's price* (favourite/long-shot correction): +0.00025 (CI −0.00170 to +0.00212). Kalshi's
+  80–90¢ contracts won 79.7% of the time vs 85.3% priced, but trading that lost money after fees out of sample.
+- *A larger minimum edge*, chosen each day on earlier days only: model −$6.63 over 452 trades, blend −$5.50 over
+  293 trades (CIs include zero). The best fixed edge in hindsight (6¢, +$2.88) is not evidence.
+- *Resting limit orders (maker, no fee) instead of paying the ask*: with a conservative fill rule (filled only if
+  the price later trades through), every variant lost heavily (e.g. −$156 over 746 fills at a 2¢ edge).
+  Limit orders mostly fill when the price is moving against you. Real fills can't be measured without Kalshi trade
+  data, so this is unresolved, not proven.
+
+**Other changes:** the site now has a Kalshi Pro button and boxes to type Kalshi Pro's real Yes/No prices, which the
+What to do box then uses instead of estimates. Bars on the site are the Bitstamp+Coinbase average; live ticks still
+come from one exchange and are shifted by the median gap of the last five bars.
+
+**Not done yet:** the model is still *trained* on Bitstamp-only history (2022–2026). Retraining on a composite history
+needs years of Coinbase minutes (about 7,700 API calls), which is the next step.
+
 ## Bottom line (as of 2026-12-02)
 
 **Update: tested against Kalshi's real prices.** The monitor scored every window from 2026-11-02 to

@@ -63,20 +63,25 @@ SOURCE_LOG = []
 
 
 def get_minutes(start, end, mirror):
-    """Bitstamp REST, then Coinbase REST, then the Bitstamp GitHub mirror (daily)."""
+    """Bitstamp + Coinbase REST averaged minute by minute (closer to Kalshi's multi-exchange index,
+    see scripts/composite_study.py); either one alone if the other fails; the Bitstamp GitHub mirror
+    (daily) for backfills or when both REST sources fail."""
     need = int((end - start) / pd.Timedelta(minutes=1)) + features.WARMUP + 200
-    frames = []
+    frames, rest = [], []
     if mirror:
         frames.append(data.fetch_github_mirror(mirror, since=str((start - pd.Timedelta(days=3)).date())))
     for name in ("bitstamp", "coinbase"):
         try:
-            frames.append(data.SOURCES[name]().recent(minutes=1600 if mirror else min(need, 12000)))
+            rest.append(data.SOURCES[name]().recent(minutes=1600 if mirror else min(need, 12000)))
             SOURCE_LOG.append(name)
-            break
         except Exception as e:
             SOURCE_LOG.append(f"{name} failed: {e!r}"[:200])
             print(SOURCE_LOG[-1], flush=True)
-    if not mirror and not any(s in ("bitstamp", "coinbase") for s in SOURCE_LOG):
+    if rest:
+        frames.append(data.composite(rest))
+        if len(rest) > 1:
+            SOURCE_LOG.append("composite")
+    if not mirror and not rest:
         frames.append(data.fetch_github_mirror(str(ROOT / "data" / "mirror"), since=str((start - pd.Timedelta(days=3)).date())))
         SOURCE_LOG.append("github mirror (updates daily)")
     if not frames:

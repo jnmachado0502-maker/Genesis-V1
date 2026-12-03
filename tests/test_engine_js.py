@@ -79,3 +79,30 @@ def test_engine_matches_python_hgb():
     cases = cases_from(m, art, picks)
     assert len(cases) >= 10
     compare(cases, run_node(model, cases))
+
+
+@pytest.mark.skipif(NODE is None, reason="node not installed")
+def test_composite_matches_python():
+    """Bitstamp+Coinbase averaging must be identical in Python (monitor) and JS (site)."""
+    a = data.normalize(synthetic_minutes(600, seed=3))
+    b = synthetic_minutes(600, seed=4)
+    b = data.normalize(b.drop(b.index[[5, 50, 51]]))   # minutes missing on one exchange (filled + flagged stale)
+    b.loc[b.index[100], ["volume", "stale"]] = [0.0, True]  # a minute with no trades
+    comp = data.composite([a, b])
+    rows = lambda m: [dict(t=int(t.value // 10**6), open=r.open, high=r.high, low=r.low, close=r.close, volume=r.volume)
+                      for t, r in m.iterrows()]
+    js = f"""
+const E = require({json.dumps(str(ROOT / 'docs' / 'engine.js'))});
+const inp = JSON.parse(require('fs').readFileSync(0, 'utf8'));
+process.stdout.write(JSON.stringify(E.compositeRows([inp.a, inp.b])));
+"""
+    out = json.loads(subprocess.run([NODE, "-e", js], input=json.dumps(dict(a=rows(a), b=[r for r in rows(b) if r['volume'] > 0])),
+                                    capture_output=True, text=True, check=True).stdout)
+    got = pd.DataFrame(out).set_index("t")
+    want = comp[~comp.stale]
+    assert len(got) == len(want)
+    for c in ["open", "high", "low", "close", "volume"]:
+        assert np.allclose(got[c].to_numpy(), want[c].to_numpy(), rtol=0, atol=1e-9), c
+    # a minute only one exchange traded uses that exchange alone
+    t5 = a.index[5]
+    assert comp.loc[t5, "close"] == a.loc[t5, "close"]

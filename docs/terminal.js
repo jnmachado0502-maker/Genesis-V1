@@ -10,7 +10,7 @@
   const PRO = "https://pro.kalshi.com/fifteen/KXBTC15M";
   const S = {
     model: null, B: null, forming: null, source: null, lastMsg: 0, ws: null, wsTries: 0,
-    price: null, prevPrice: null, kalshi: null, kalshiOK: null, kalshiErr: 0,
+    price: null, prevPrice: null, mix: false, offset: 0, kalshi: null, kalshiOK: null, kalshiErr: 0,
     decisions: {}, strikes: {}, finalSamples: [], session: loadSession(), news: [], liveCal: null, prob: {}, lastProbSample: 0, sec: [], checks: loadChecks(), myPos: loadMyPos(), posState: null, manualQ: null,
   };
   const fmt = v => v == null || isNaN(v) ? "—" : v.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
@@ -52,29 +52,44 @@
     }
     return rows;
   }
+  // Bars = Bitstamp + Coinbase averaged per minute (closer to Kalshi's multi-exchange BRTI index;
+  // tested on Nov-Dec 2026 live windows, see scripts/composite_study.py). Either one alone if the other fails.
+  async function fetchBoth(minutes) {
+    const [bs, cb] = await Promise.allSettled([historyBitstamp(minutes), historyCoinbase(minutes)]);
+    const cur = Math.floor(Date.now() / MIN) * MIN, done = r => r.status === "fulfilled" ? r.value.filter(x => x.t < cur) : null;
+    return {bs: done(bs), cb: done(cb)};
+  }
+  function setOffset(feedRows, barsB) { // live trades come from one exchange; shift them onto the composite level
+    if (!S.mix || !feedRows || !feedRows.length) { S.offset = 0; return; }
+    const byT = new Map(feedRows.map(r => [r.t, +r.close])), d = [];
+    for (let i = barsB.t.length - 1; i >= 0 && d.length < 5; i--) if (byT.has(barsB.t[i]) && !barsB.stale[i]) d.push(barsB.c[i] - byT.get(barsB.t[i]));
+    d.sort((a, b) => a - b); S.offset = d.length ? d[Math.floor(d.length / 2)] : 0;
+  }
   async function loadHistory() {
     const need = E.WARMUP + 61 + 15 + 60;
-    for (const [name, fn] of [["Bitstamp", historyBitstamp], ["Coinbase", historyCoinbase]]) {
-      try {
-        const rows = await fn(need + 30);
-        const cur = Math.floor(Date.now() / MIN) * MIN;
-        const done = rows.filter(r => r.t < cur);
-        if (done.length < need) throw new Error("not enough history");
-        S.B = E.normalizeBars(done); S.source = name; $("exch").textContent = name;
-        return true;
-      } catch (e) { console.warn("history", name, e); }
-    }
-    return false;
+    const {bs, cb} = await fetchBoth(need + 30);
+    const okB = bs && bs.length >= need, okC = cb && cb.length >= need;
+    if (!okB && !okC) { console.warn("history: no exchange reachable"); return false; }
+    S.source = okB ? "Bitstamp" : "Coinbase";                      // live trade feed
+    S.mix = okB && okC;
+    S.B = E.normalizeBars(S.mix ? E.compositeRows([bs, cb]) : (okB ? bs : cb));
+    setOffset(okB ? bs : cb, S.B);
+    $("exch").textContent = S.mix ? "Bitstamp + Coinbase" : S.source;
+    return true;
   }
-  async function resync() { // replace the last few completed bars with the exchange's official candles
+  async function resync() { // replace the last few completed bars with the exchanges' official candles
     try {
-      const rows = S.source === "Bitstamp" ? await historyBitstamp(20) : await historyCoinbase(20);
-      const cur = Math.floor(Date.now() / MIN) * MIN, done = rows.filter(r => r.t < cur);
+      const {bs, cb} = await fetchBoth(20);
+      const feed = S.source === "Bitstamp" ? bs : cb;
+      const rows = S.mix && bs && bs.length && cb && cb.length ? E.compositeRows([bs, cb]) : (feed && feed.length ? feed : (bs && bs.length ? bs : cb));
+      if (!rows || !rows.length) throw new Error("no candles");
+      const done = rows;
       const keep = S.B.t.findIndex(t => t >= done[0].t);
       const base = keep < 0 ? S.B : E.sliceBars(S.B, keep - 1);
       const raw = [];
       for (let i = 0; i < base.t.length; i++) raw.push({t: base.t[i], open: base.o[i], high: base.h[i], low: base.l[i], close: base.c[i], volume: base.v[i]});
       S.B = E.normalizeBars(raw.concat(done));
+      setOffset(feed, S.B);
     } catch (e) { appendForming(); }
   }
   function appendForming() { // fallback when REST is unavailable: use the trade-built bar
@@ -274,7 +289,7 @@
       S.syncing = true; resync().finally(() => { S.syncing = false; decide(T); settle(); });
     }
     decide(T);
-    const price = S.price ?? S.B.c[S.B.c.length - 1];
+    const price = S.price != null ? S.price + (S.offset || 0) : S.B.c[S.B.c.length - 1];  // live trade, shifted to the bar index level
     if (tMin >= 14) S.finalSamples.push(price); else S.finalSamples = [];
     const strike = S.strikes[T] || (S.B.t.includes(T - MIN) ? E.avgPx(S.B, S.B.t.indexOf(T - MIN)) : null);
     const vol = S.volCache && S.volCache.n === S.B.t.length ? S.volCache.v : (S.volCache = {n: S.B.t.length, v: E.volNow(S.B), r: E.volRatio(S.B)}).v;
@@ -284,7 +299,7 @@
     // connection
     const fresh = now - S.lastMsg < 10000;
     $("dot").className = "dot " + (fresh ? "live" : "warn");
-    $("connText").textContent = fresh ? `Live · ${S.source}` : `Polling · ${S.source}`;
+    $("connText").textContent = (fresh ? "Live · " : "Polling · ") + (S.mix ? "Bitstamp + Coinbase" : S.source);
     // window card
     const left = T + 15 * MIN - now, mm = Math.floor(left / MIN), ss = Math.floor(left % MIN / 1000);
     $("count").textContent = `${mm}:${String(ss).padStart(2, "0")}`;

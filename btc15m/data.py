@@ -59,6 +59,35 @@ def normalize(raw: pd.DataFrame) -> pd.DataFrame:
     return d.dropna(subset=["close"]).astype({k: "float64" for k in COLS})
 
 
+def composite(frames) -> pd.DataFrame:
+    """Average several exchanges' candles minute by minute (OHLC mean over the sources that traded
+    in that minute, volume summed), then regularize. Kalshi settles on CF Benchmarks' multi-exchange
+    BRTI index, and on Nov 2026 - Dec 2026 live windows a Bitstamp+Coinbase composite tracked it
+    better than Bitstamp alone (scripts/composite_study.py). One frame: returned as is."""
+    frames = [f for f in frames if f is not None and len(f)]
+    if not frames:
+        raise ValueError("no frames")
+    if len(frames) == 1:
+        return frames[0]
+    idx = frames[0].index
+    for f in frames[1:]:
+        idx = idx.union(f.index)
+    num = {k: pd.Series(0.0, index=idx) for k in ["open", "high", "low", "close"]}
+    cnt = pd.Series(0.0, index=idx)
+    vol = pd.Series(0.0, index=idx)
+    for f in frames:
+        f = f.reindex(idx)
+        ok = f["close"].notna() & ~f.get("stale", pd.Series(False, index=idx)).fillna(True).astype(bool)
+        for k in num:
+            num[k] = num[k] + f[k].where(ok, 0.0)
+        cnt = cnt + ok.astype(float)
+        vol = vol + f["volume"].where(ok, 0.0)
+    out = pd.DataFrame({k: (num[k] / cnt).where(cnt > 0) for k in num})
+    out["volume"] = vol
+    out = out.dropna(subset=["close"])
+    return normalize(out.reset_index(names="timestamp"))
+
+
 def load_csv(path) -> pd.DataFrame:
     return normalize(pd.read_csv(path))
 

@@ -48,6 +48,20 @@
     function push(t, o, h, l, c, v, s) { B.t.push(t); B.o.push(o); B.h.push(h); B.l.push(l); B.c.push(c); B.v.push(v); B.stale.push(s); }
     return B;
   }
+  // Minute-by-minute average of several exchanges' candles (mirrors btc15m.data.composite):
+  // OHLC mean over the sources that traded in that minute, volume summed.
+  function compositeRows(lists) {
+    lists = lists.filter(l => l && l.length);
+    if (lists.length <= 1) return lists[0] || [];
+    const acc = new Map();
+    for (const l of lists) for (const r0 of l) {
+      const t = r0.t < 1e11 ? r0.t * 1000 : r0.t, o = +r0.open, h = +r0.high, lo = +r0.low, c = +r0.close, v = +r0.volume;
+      if (!(lo > 0 && lo <= Math.min(o, c) && h >= Math.max(o, c) && v > 0)) continue;
+      const a = acc.get(t) || {t, open: 0, high: 0, low: 0, close: 0, volume: 0, n: 0};
+      a.open += o; a.high += h; a.low += lo; a.close += c; a.volume += v; a.n += 1; acc.set(t, a);
+    }
+    return [...acc.values()].sort((x, y) => x.t - y.t).map(a => ({t: a.t, open: a.open / a.n, high: a.high / a.n, low: a.low / a.n, close: a.close / a.n, volume: a.volume}));
+  }
   const avgPx = (B, i) => (B.o[i] + B.h[i] + B.l[i] + B.c[i]) / 4;
 
   // ---------- rolling helpers over [a, b] inclusive; NaN if out of range
@@ -247,6 +261,6 @@
   }
   /** All per-minute features for the latest completed bar (for the Market read panel). */
   function featuresNow(B) { return minuteFeatures(B, B.c.length - 1, {}); }
-  const api = {featuresNow, normalizeBars, decisionRow, predict, baseline, liveFair, takerFee, logNdtr, ndtr, avgPx, volNow, sliceBars, volRatio, WARMUP, MIN};
+  const api = {featuresNow, normalizeBars, compositeRows, decisionRow, predict, baseline, liveFair, takerFee, logNdtr, ndtr, avgPx, volNow, sliceBars, volRatio, WARMUP, MIN};
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.GenesisEngine = api;
 })(typeof window !== "undefined" ? window : globalThis);

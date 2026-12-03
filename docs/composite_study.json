@@ -1,0 +1,45 @@
+{
+ "bitstamp": {
+  "label_agreement": 0.9784,
+  "basis_sd_final": 9.61,
+  "n": 6016,
+  "logloss": 0.49069,
+  "kalshi_logloss": 0.48589,
+  "by_k": {
+   "5": 0.57334,
+   "10": 0.40803
+  }
+ },
+ "coinbase": {
+  "label_agreement": 0.9744,
+  "basis_sd_final": 10.13,
+  "n": 6016,
+  "logloss": 0.48891,
+  "kalshi_logloss": 0.48589,
+  "by_k": {
+   "5": 0.57216,
+   "10": 0.40565
+  },
+  "minus_bitstamp": -0.00178,
+  "ci95": [
+   -0.00444,
+   0.00044
+  ]
+ },
+ "composite": {
+  "label_agreement": 0.9801,
+  "basis_sd_final": 9.37,
+  "n": 6016,
+  "logloss": 0.48889,
+  "kalshi_logloss": 0.48589,
+  "by_k": {
+   "5": 0.57192,
+   "10": 0.40586
+  },
+  "minus_bitstamp": -0.0018,
+  "ci95": [
+   -0.00372,
+   -0.00033
+  ]
+ }
+}
