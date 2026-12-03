@@ -1,0 +1,16 @@
+{
+  "name": "Genesis · BTC 15-minute terminal",
+  "short_name": "Genesis",
+  "description": "Live BTC 15-minute signals for Kalshi KXBTC15M: when to enter, hold or cash out. Experimental, not financial advice.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0e1117",
+  "theme_color": "#0e1117",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
