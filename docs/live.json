@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03 08:34:58+00:00",
+ "updated": "2026-12-03 08:49:53+00:00",
  "windows": 2976,
  "rows": 8954,
  "first": "2026-11-01 23:45:00+00:00",
@@ -2018,8 +2018,29 @@
   }
  ],
  "news": {
-  "ts": "2026-12-03 08:34:45+00:00",
+  "ts": "2026-12-03 08:49:42+00:00",
   "headlines": [
+   {
+    "title": "Solana Beats Bitcoin To Quantum Readiness With Firm 2027 Deadline",
+    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQenN1eHdhNWpMa1Z1WkxDRHIyelM2a1JSZmtEbEJkbTVNcEQxbmpJUGNWTmZkQ1luTjN3UmpJS2xUUXZpS2FXazJEenBLdm5yZXNuNElaZ3h1TVJLR2M5NVFQVTdjZm1GbkNDLUVGTW5wZnAtSzFmQ3lqdkJMUjJhOFg0QzZCZWszRjdLVUpqaXlrQThjWWNGUldzYkE4QWI1b0Y1WEhyQTLSAa4BQVVfeXFMTjNrVlByZkN0Sk9UWWotX1pkdXBlRDIyam1MVV9WRjhrVWFwc0x6MW50S3pfX3d5ckZ4SnNIeENDTlpXS0VpZ0FCSUphcTR2SjBPT3lEeEwwLWlvY1ZRXzRaTnlDUHZHQlUyaUhReVRualNxT0FHcGV1Q1c1RjFTOGlKajZtVy1PQ0J4djU3N0M1VFpPa3R6dnVpUHRiT2dzM2hnRmFVMUN6ZWVMemVB?oc=5",
+    "source": "Coinpedia",
+    "t": 1796286761.0,
+    "score": 0
+   },
+   {
+    "title": "Bitcoin falls more than 6% as quantum security concerns weigh on crypto",
+    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNNW8zLWFrUWN3N3JNa3BGWl9QQ0hhLXVmc1R2TEdlZnFjd3ZZRThwTjJPRV9MbTJfcEttazg0aG1pTk9HVnQ4TVA5T0tjTWJmSVhVd005RWVidkpjSmFRZGlaRWJrek1JLXlWVXRLZ3ZKa1J2MDN0SkRqU2dFY1FEa25BU2E4S3JsWXNIaHk1WE9TeVpyMDRlTW11MjlPOGRya0U0alo5RTUwTUduelJoWA?oc=5",
+    "source": "Anadolu Ajans\u0131",
+    "t": 1796286633.0,
+    "score": -1
+   },
+   {
+    "title": "Bitcoin breaks below $56K after NSA urges quantum security upgrade",
+    "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNREZrMkZYMEhBZUMwNm1QcFlnemI3Q3N3R19XcjBKcjVoUnZfT3otbnJGdmNOeGpoVU9UMTkyTmZOcDQ4VVpvckU2T3d4VW1yVXJkOG0zSW9KYzFOdlpBYWpUR2YyT1VpRDdNRUhoSkJTbk1uQU5INzNwX3VNTW1feG9vcEFuQ25rNUJqMmtoT1pHZjYzMlRsZXd0dENFTmNodzk1Y3VTTF9MalRPNk1JWGtFeUp3UjJmaGZmbm9xa0JmRjNkblFxTg?oc=5",
+    "source": "TradingView",
+    "t": 1796286063.0,
+    "score": 1
+   },
    {
     "title": "Bitcoin drifts toward $56,000 as crypto selloff deepens (BTC-USD:Cryptocurrency)",
     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQcG1UY3U0emtING9hUjd4TDU5THpJNV9EUUtlbEVKNmJ1eEg2ekxfUFBmZlNTWkxQQTVwTGZ4cnJKZ2tYTnlIVmtXMHhfLS1OYXB0SGRISzQ1RjV6akhvWjVWZWZIcGdHMm5DYVdGRlJ0UG1vZjRtTWZDWklJSmhYT0E0WGlJTXU4RXh0SFZXaWtibVM4c2c?oc=5",
@@ -2077,6 +2098,13 @@
     "score": -1
    },
    {
+    "title": "Bitcoin Falls Below $57,000 Amid Quantum Threat Concerns",
+    "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNSURQR1lyRDdpMll3NGM3Tk1BU2RwVDlET2U5R0cwT3NJOU8wMTNvSW82ak5lNDJEbV9GM0ZrQTFxWExDeFR5TDgtNXpiMm5OTHBxVWVTZ2NqZUFwWnFXdW1qRXZFZWlfOVptc1ZpQzMteUNEQzZDTmM1TFNSR2NwX2VkenI?oc=5",
+    "source": "ForkLog",
+    "t": 1796284500.0,
+    "score": -1
+   },
+   {
     "title": "\u2018Significant Threat\u2019\u2014Panic Suddenly Sweeps Bitcoin And Crypto As Elon Musk Issues \u2018Very Important\u2019 NSA Update Warning",
     "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxNN00zRW9ISW5iWDl2YWdGV1pzODNidVlyWEZzeC16cTNyalh3dG1lMkxENEFBRXl2cm5ra2sweldoeURjTGJXblQ0LU5UNW5XZF83dkNsaWNEeDRUU0RYNS04dFgyN0hseENoc3o1QjhFUllNMnd2UDRsZjYtX1lWajNSbDNpYW41S1hoR3VPbjVEcG42Q3JibkRJQ2I2UkNoM1B6cWNoTFllRUpPZVU1SlNTVXk4WDVJcVAxaEdYQXBoMnJmZHhkRU1LakY4OVJHcW5CQm9SQ2xqa1p0SGZaamZDT1JxNnkySnVUWFo4R1FMcXpUQjlEekJwdURpZw?oc=5",
     "source": "Forbes",
@@ -2084,10 +2112,24 @@
     "score": -1
    },
    {
+    "title": "Crypto Market Today, Dec. 2: Bitcoin, Ethereum, and Solana Face Renewed Pressure. Is Another Crypto Sell-Off Coming?",
+    "url": "https://news.google.com/rss/articles/CBMiogJBVV95cUxNOVZ6aFVQNUdnR3NJVHlFcmlJTUpkNkY1NTNZN0trVlZodlVCUkxIQTB4RDFBd2ZjY2FSS1dQVkNRcjl2YUtuejRsSnEzc002Wng3bXhINllaNzEtUlpxMGNMTWxPdmdfSWppSDFqdVFra0dyQ2ViRk8xZ1E4eEVFRVREcEtsX1dNLUZ1Qi1CRy1NQTV5VjhhSHA5YmRxclFKTngyanZLdDF3NUlvWEktT1FvMDN2UkpqRmxHMURpTlFobkxpNHBvcUpWUGxqS0J3Rmw5QVp2eFhMTlRQcHN3eGdLY2V4cW83NFRmUm5GUVRnd09IN2MyUEhnc2YyMG05ODU1VGc3bnpiWGxBbjFONG9BRkJEQzZPQVFUU3loTWlldw?oc=5",
+    "source": "The Globe and Mail",
+    "t": 1796283783.0,
+    "score": -1
+   },
+   {
+    "title": "Bitcoin (BTC) Price Today | Quotes & News",
+    "url": "https://news.google.com/rss/articles/CBMi6gJBVV95cUxQTC0tbTJXcHNWbDJFY2NIZ1M3ZkE5WnQ0Wm1DM1pKQ1p4NGtRWmZpV0hZV3Bna2ZUeTRhNmd6TExBa0ZXaXpGS3cwT1FiZWVnWlhVS0FXQTR3MlhSZTRodWt5TXlpQzhwWGJ2ZkhIdVRLWnBSaGNCSjBqQkZmckVQc0trcXJVeU8zaWh6cVpyend1ZXBid2FsVy14SnJwNVFoQlVlV0p6ZE1zZXVCajhwLXVGaW5KYWdzWjFoWnNDekNaWXNLNmdZbU9tUFo1RmZVUVBjaDVKcmtVVVQ4czVJSEJsNU5yN2kzV0hFWGh4b2ptUVRBYWhHQlN1cWdPUTVEOUZLVjUyNlVuMVNBaGI4dW5Wczl5Q1QzeVBoYWVyWDZaNmQ2SldsbDg4a01qS2p2d1k2ZHdMdFJhU25COWdET3JwU1NHNUJCaUpDazB5UDVPeVdad0dJckMxZWxOVkxlSXdUN0VBRlhaQQ?oc=5",
+    "source": "Moomoo",
+    "t": 1796283500.0,
+    "score": 0
+   },
+   {
     "title": "Can Quantum Computers Steal Bitcoin?",
-    "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNV3lUTWNmd0RPemdXNWtKUDVVanowNWk5b3gyMm9yUjlMdEQ4X014SFlIRzR0a2lXWHlDNGtXeW5mQ2ttSGsxMVJTNmRzT3RXXy1RS19Yc01GUk9CeEZpT2hjTW11RmhRRFpRVTdPdWVqZ0VrNGM0Uk5aaXZHSGpEYjdvOUpjQdIBhgFBVV95cUxNV3lUTWNmd0RPemdXNWtKUDVVanowNWk5b3gyMm9yUjlMdEQ4X014SFlIRzR0a2lXWHlDNGtXeW5mQ2ttSGsxMVJTNmRzT3RXXy1RS19Yc01GUk9CeEZpT2hjTW11RmhRRFpRVTdPdWVqZ0VrNGM0Uk5aaXZHSGpEYjdvOUpjQQ?oc=5",
+    "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPaUgtX2xJUVE4ZzU5WjNiRzFZelJDaFlQMm9TbjYxM1dOQi1WcjNaZ09YX09XcnJfcmhfek5udWZvcmNuMGQyc0pCYUxKNWUyNno1Y1JJLU9hZWM3ekVvNkk5NG5YQVhnMGtQTS05THE4LURkR0syUkthWE1rcjFzStIBhgFBVV95cUxNV3lUTWNmd0RPemdXNWtKUDVVanowNWk5b3gyMm9yUjlMdEQ4X014SFlIRzR0a2lXWHlDNGtXeW5mQ2ttSGsxMVJTNmRzT3RXXy1RS19Yc01GUk9CeEZpT2hjTW11RmhRRFpRVTdPdWVqZ0VrNGM0Uk5aaXZHSGpEYjdvOUpjQQ?oc=5",
     "source": "Coinpedia",
-    "t": 1796283658.0,
+    "t": 1796283442.0,
     "score": 0
    },
    {
@@ -2117,52 +2159,10 @@
     "source": "Crypto News",
     "t": 1796282820.0,
     "score": -1
-   },
-   {
-    "title": "\u2018Nobody Is Buying\u2019: Bitcoin Crashes to $56,000 as Whales and Spot ETFs Pull Back",
-    "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQZTNBdXowa3BfSjR3eUN1cG1xRlNTa3ZwdDVDNTFPUzBlQVh3akltWXRBTVdjbXdWZ0t5RDh1R2Y3WWkzanhTVjhpM3FJNUNoMmxJUDdGbW50eWVfOUo5WEZMN3U3azk3QkVSREZXbGtzajFWVHlibUQ4WXliTF9faWFJQ3dMNXBPMkNJYkRvTzJqaHF5MnJBLU00U284cjJxN2dfbWVvMk5QRGRXSHZSSnlJWHlPMl9iUUZVSDNxaE1wakRtR2U5OFp2RUc1QlZobjZF?oc=5",
-    "source": "Benzinga",
-    "t": 1796282810.0,
-    "score": -1
-   },
-   {
-    "title": "Bitcoin falls under $57,000 on quantum fears, renewed 50bps Fed hike talk",
-    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBOOC1ncUg2OHFVaGhqUXhLbUFPdlUtREd5NWRjS0d1XzVQai1HNkhlY3BEeVRqUlJ1OWFycXdpVmM0ejlpQkFHWHduTUYzTkU2cm53c3JuTTk?oc=5",
-    "source": "Cryptonews.net",
-    "t": 1796282361.0,
-    "score": -1
-   },
-   {
-    "title": "Connecting Excellence doubles in size with first deal as Bitcoin holdings top 81 BTC",
-    "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxONktBNDdyN2JkdVduUk1CZXdWZXdqYlA4Vy1xQmdfa1FyNHZ3QjVhRlYxYkRNNFI0ZlZjcFNKTnQ5cWpGMFk1UmhUQnlHa2EwM3k2QXJrbk1TbnNULXpNOW1KUEZoV1hCMUNIY25BaC01QUxUX3RzVFQyb094ZzdNWXdFZ1pqdzRvYVJSb3RLUDJIZ1BqUGNwUUFfd0NtZkZGSjFXYmtzVko3a194bVdFZ09lQzBwbmVxX28tMW9tYkIxS2VHUDJyUVpvTy1RREs0cFBvWjRZdWgxMmZYLThuVUhfeEFlUW1FTFI0?oc=5",
-    "source": "Proactive financial news",
-    "t": 1796282100.0,
-    "score": 0
-   },
-   {
-    "title": "December 3, 2026: BTC price at 2 AM CST on Dec 3, 2026 Crypto Prediction Market",
-    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNSlBtcnZaT0VnbkhjY21tMVREVWk2SnphMEZaSHNrSkx5Z1RQdUV2WWFWOWFYYXJrWW15V3VWRG1veHV1V2FLNV9tbEhDWnhrdUZTZ0o5M01Rb1JxWFJQUzFXWkZ6ZHpUYTNneXBJTHBYcXpTR2thampaelN5SWJ0T1lLQlJhU05JdVNUV3M2Z21mS3plOUF3WXRicDhVTHAxZE9naGp6enc0N3VpX2c?oc=5",
-    "source": "Robinhood",
-    "t": 1796281696.0,
-    "score": 0
-   },
-   {
-    "title": "Bitcoin Falls to $56K as Fed Rate-Hike Bets Return and Trump Media Pledges Coins to Offshore Lender",
-    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1pUXJ0bE1WRHFlamdRRFpCRG5wdW02ZUQtRDlsRW52YUtGT0FvdGZOZW0tNkNBRC02QUNqZ09YR0diZnI0d1BaUzBiRnpXczJXYk5SNkVaRVBSbmk5RndMTmtjRTZ1UklGRDBoXzJJdjB5Y0ZuV2c?oc=5",
-    "source": "BigGo Finance",
-    "t": 1796281560.0,
-    "score": -1
-   },
-   {
-    "title": "Halogen Shariah Bitcoin ETF debuts as Bursa Malaysia's most traded ETF for the day",
-    "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE13dzNxYnVxdTJKRWdva2JnRWNibGNaUzdoTGdxRmstWEx6UkZ0MXFiT1FLcHJrbmNWcy1fZ3hGbW9VaHRaOFYzUDkzV0hVUVRjVFFNVTFOUUtFa2FCVUhWZg?oc=5",
-    "source": "TMCnet",
-    "t": 1796281456.0,
-    "score": 0
    }
   ],
-  "news_n": 60,
-  "news_mood": -0.5498274234962309,
+  "news_n": 64,
+  "news_mood": -0.5372744015613973,
   "news_source": "google_news",
   "news_error": "cryptocompare: empty | gdelt: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
   "fng": 13,
