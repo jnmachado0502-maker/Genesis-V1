@@ -1,0 +1,27 @@
+name: research-fetch
+# Manual: download recent 1-minute candles from several exchanges for offline research (artifact only, nothing committed).
+on:
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: "minutes of history"
+        default: "50000"
+permissions:
+  contents: read
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q -r requirements-lock.txt
+      - run: |
+          mkdir -p out
+          for s in coinbase bitstamp; do
+            python scripts/fetch_data.py --source $s --minutes ${{ inputs.minutes }} --out out/$s.csv.gz || echo "$s failed"
+          done
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with: {name: candles, path: out/, retention-days: 7}
