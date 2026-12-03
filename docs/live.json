@@ -1,72 +1,72 @@
 {
- "updated": "2026-12-03 22:49:49+00:00",
- "windows": 3028,
- "rows": 9162,
+ "updated": "2026-12-03 23:04:59+00:00",
+ "windows": 3029,
+ "rows": 9166,
  "first": "2026-11-01 23:45:00+00:00",
- "last": "2026-12-03 22:30:00+00:00",
+ "last": "2026-12-03 22:45:00+00:00",
  "scores": {
   "model": {
-   "n": 9162,
-   "log_loss": 0.5571489022552225,
-   "brier": 0.1924935051010336,
-   "accuracy": 0.6724514298188169,
-   "ece": 0.02280422746125298
+   "n": 9166,
+   "log_loss": 0.5570798977806746,
+   "brier": 0.19246439704696422,
+   "accuracy": 0.6724852716561205,
+   "ece": 0.022832015928431145
   },
   "kalshi": {
-   "n": 9162,
-   "log_loss": 0.5423859600055044,
-   "brier": 0.18581474074983628,
-   "accuracy": 0.70115695263043,
-   "ece": 0.019342883649858093
+   "n": 9166,
+   "log_loss": 0.5422690526546011,
+   "brier": 0.18576830321296092,
+   "accuracy": 0.7012873663539166,
+   "ece": 0.019430449487235425
   },
   "baseline": {
-   "n": 9162,
-   "log_loss": 0.5566920215901808,
-   "brier": 0.19235556591831934,
-   "accuracy": 0.6724514298188169,
-   "ece": 0.018264677363021148
+   "n": 9166,
+   "log_loss": 0.5566313041837899,
+   "brier": 0.1923297213309411,
+   "accuracy": 0.6724852716561205,
+   "ece": 0.018378536329914867
   },
   "k0": {
-   "model": 0.6922502749232492,
-   "kalshi": 0.6580072786544827,
-   "baseline": 0.6909319983074486
+   "model": 0.6922657188323261,
+   "kalshi": 0.6579559480312727,
+   "baseline": 0.6909438784720126
   },
   "k5": {
-   "model": 0.5729995997552002,
-   "kalshi": 0.5703906795421856,
-   "baseline": 0.5739866495810979
+   "model": 0.5730000747474765,
+   "kalshi": 0.5703682748348264,
+   "baseline": 0.574001348345193
   },
   "k8": {
-   "model": 0.5159854918980589,
-   "kalshi": 0.4794870935393601,
-   "baseline": 0.5098537986118001
+   "model": 0.5119977059403978,
+   "kalshi": 0.47437032633633713,
+   "baseline": 0.5064881831574555
   },
   "k10": {
-   "model": 0.40725718413737005,
-   "kalshi": 0.4003801700313246,
-   "baseline": 0.40636394970640627
+   "model": 0.4071496980967807,
+   "kalshi": 0.4002538163717694,
+   "baseline": 0.4062564792505325
   },
   "model_minus_kalshi_logloss": {
-   "mean": 0.0147629422497181,
-   "lo": 0.011613379887217298,
-   "hi": 0.018185257239101898,
-   "se": 0.0016661530887462168,
+   "mean": 0.014810845126073334,
+   "lo": 0.011633926295359307,
+   "hi": 0.01830911869815379,
+   "se": 0.0016805786555046222,
    "p_better": 0.0
   }
  },
  "trades": {
   "edge2": {
-   "n": 1474,
-   "pnl": -10.098999999999997,
-   "per_trade": -0.0068514246947082745,
-   "win_rate": 0.44640434192673,
+   "n": 1475,
+   "pnl": -10.181999999999995,
+   "per_trade": -0.006903050847457624,
+   "win_rate": 0.44610169491525425,
    "early_exits": 113
   },
   "edge0": {
-   "n": 2476,
-   "pnl": -42.382000000000005,
-   "per_trade": -0.01711712439418417,
-   "win_rate": 0.4349757673667205,
+   "n": 2477,
+   "pnl": -42.80200000000001,
+   "per_trade": -0.017279773920064596,
+   "win_rate": 0.43480016148566814,
    "early_exits": 257
   }
  },
@@ -265,17 +265,133 @@
   },
   {
    "date": "2026-12-03",
-   "windows": 83,
-   "edge2": -5.331999999999999,
-   "edge0": -7.382
+   "windows": 84,
+   "edge2": -5.414999999999999,
+   "edge0": -7.802
   }
  ],
- "proxy_label_agreement": 0.9784981445099323,
+ "proxy_label_agreement": 0.9785075278202051,
  "models": [
   "models/backfill_2026-11.joblib",
   "models/champion.joblib"
  ],
  "recent": [
+  {
+   "window": "2026-12-03 22:45:00+00:00",
+   "k": 0,
+   "ticker": "KXBTC15M-26DEC031800-00",
+   "model": "hgb_all_h1_exp",
+   "model_file": "models/champion.joblib",
+   "strike_kalshi": 53840.88,
+   "final_kalshi": 53628.08,
+   "result": 0,
+   "proxy_label": 0,
+   "p_model": 0.522423,
+   "p_live": 0.522423,
+   "p_baseline": 0.516603,
+   "yes_bid": 0.39,
+   "yes_ask": 0.4,
+   "kalshi_mid": 0.395,
+   "side": null,
+   "price": null,
+   "fee": null,
+   "exit_k": null,
+   "exit_px": null,
+   "pnl": null,
+   "side0": null,
+   "price0": null,
+   "fee0": null,
+   "exit_k0": null,
+   "exit_px0": null,
+   "pnl0": null
+  },
+  {
+   "window": "2026-12-03 22:45:00+00:00",
+   "k": 5,
+   "ticker": "KXBTC15M-26DEC031800-00",
+   "model": "hgb_all_h1_exp",
+   "model_file": "models/champion.joblib",
+   "strike_kalshi": 53840.88,
+   "final_kalshi": 53628.08,
+   "result": 0,
+   "proxy_label": 0,
+   "p_model": 0.436979,
+   "p_live": 0.436979,
+   "p_baseline": 0.461253,
+   "yes_bid": 0.39,
+   "yes_ask": 0.4,
+   "kalshi_mid": 0.395,
+   "side": null,
+   "price": null,
+   "fee": null,
+   "exit_k": null,
+   "exit_px": null,
+   "pnl": null,
+   "side0": "UP",
+   "price0": 0.4,
+   "fee0": 0.02,
+   "exit_k0": null,
+   "exit_px0": null,
+   "pnl0": -0.42
+  },
+  {
+   "window": "2026-12-03 22:45:00+00:00",
+   "k": 8,
+   "ticker": "KXBTC15M-26DEC031800-00",
+   "model": "hgb_all_h1_exp",
+   "model_file": "models/champion.joblib",
+   "strike_kalshi": 53840.88,
+   "final_kalshi": 53628.08,
+   "result": 0,
+   "proxy_label": 0,
+   "p_model": 0.182047,
+   "p_live": 0.182047,
+   "p_baseline": 0.216489,
+   "yes_bid": 0.072,
+   "yes_ask": 0.073,
+   "kalshi_mid": 0.0725,
+   "side": "UP",
+   "price": 0.073,
+   "fee": 0.01,
+   "exit_k": null,
+   "exit_px": null,
+   "pnl": -0.083,
+   "side0": null,
+   "price0": null,
+   "fee0": null,
+   "exit_k0": null,
+   "exit_px0": null,
+   "pnl0": null
+  },
+  {
+   "window": "2026-12-03 22:45:00+00:00",
+   "k": 10,
+   "ticker": "KXBTC15M-26DEC031800-00",
+   "model": "hgb_all_h1_exp",
+   "model_file": "models/champion.joblib",
+   "strike_kalshi": 53840.88,
+   "final_kalshi": 53628.08,
+   "result": 0,
+   "proxy_label": 0,
+   "p_model": 0.078435,
+   "p_live": 0.078435,
+   "p_baseline": 0.077655,
+   "yes_bid": 0.017,
+   "yes_ask": 0.018,
+   "kalshi_mid": 0.0175,
+   "side": null,
+   "price": null,
+   "fee": null,
+   "exit_k": null,
+   "exit_px": null,
+   "pnl": null,
+   "side0": null,
+   "price0": null,
+   "fee0": null,
+   "exit_k0": null,
+   "exit_px0": null,
+   "pnl0": null
+  },
   {
    "window": "2026-12-03 22:30:00+00:00",
    "k": 0,
@@ -1899,127 +2015,25 @@
    "exit_k0": null,
    "exit_px0": null,
    "pnl0": null
-  },
-  {
-   "window": "2026-12-03 19:00:00+00:00",
-   "k": 0,
-   "ticker": "KXBTC15M-26DEC031415-15",
-   "model": "hgb_all_h1_exp",
-   "model_file": "models/champion.joblib",
-   "strike_kalshi": 51794.02,
-   "final_kalshi": 51623.59,
-   "result": 0,
-   "proxy_label": 0,
-   "p_model": 0.532555,
-   "p_live": 0.532555,
-   "p_baseline": 0.481992,
-   "yes_bid": 0.44,
-   "yes_ask": 0.45,
-   "kalshi_mid": 0.445,
-   "side": null,
-   "price": null,
-   "fee": null,
-   "exit_k": null,
-   "exit_px": null,
-   "pnl": null,
-   "side0": null,
-   "price0": null,
-   "fee0": null,
-   "exit_k0": null,
-   "exit_px0": null,
-   "pnl0": null
-  },
-  {
-   "window": "2026-12-03 19:00:00+00:00",
-   "k": 5,
-   "ticker": "KXBTC15M-26DEC031415-15",
-   "model": "hgb_all_h1_exp",
-   "model_file": "models/champion.joblib",
-   "strike_kalshi": 51794.02,
-   "final_kalshi": 51623.59,
-   "result": 0,
-   "proxy_label": 0,
-   "p_model": 0.660831,
-   "p_live": 0.660831,
-   "p_baseline": 0.636959,
-   "yes_bid": 0.6,
-   "yes_ask": 0.61,
-   "kalshi_mid": 0.605,
-   "side": "UP",
-   "price": 0.61,
-   "fee": 0.02,
-   "exit_k": null,
-   "exit_px": null,
-   "pnl": -0.63,
-   "side0": "UP",
-   "price0": 0.61,
-   "fee0": 0.02,
-   "exit_k0": null,
-   "exit_px0": null,
-   "pnl0": -0.63
-  },
-  {
-   "window": "2026-12-03 19:00:00+00:00",
-   "k": 8,
-   "ticker": "KXBTC15M-26DEC031415-15",
-   "model": "hgb_all_h1_exp",
-   "model_file": "models/champion.joblib",
-   "strike_kalshi": 51794.02,
-   "final_kalshi": 51623.59,
-   "result": 0,
-   "proxy_label": 0,
-   "p_model": 0.797225,
-   "p_live": 0.797225,
-   "p_baseline": 0.750521,
-   "yes_bid": 0.72,
-   "yes_ask": 0.73,
-   "kalshi_mid": 0.725,
-   "side": null,
-   "price": null,
-   "fee": null,
-   "exit_k": null,
-   "exit_px": null,
-   "pnl": null,
-   "side0": null,
-   "price0": null,
-   "fee0": null,
-   "exit_k0": null,
-   "exit_px0": null,
-   "pnl0": null
-  },
-  {
-   "window": "2026-12-03 19:00:00+00:00",
-   "k": 10,
-   "ticker": "KXBTC15M-26DEC031415-15",
-   "model": "hgb_all_h1_exp",
-   "model_file": "models/champion.joblib",
-   "strike_kalshi": 51794.02,
-   "final_kalshi": 51623.59,
-   "result": 0,
-   "proxy_label": 0,
-   "p_model": 0.568165,
-   "p_live": 0.568165,
-   "p_baseline": 0.532359,
-   "yes_bid": 0.52,
-   "yes_ask": 0.53,
-   "kalshi_mid": 0.525,
-   "side": null,
-   "price": null,
-   "fee": null,
-   "exit_k": null,
-   "exit_px": null,
-   "pnl": null,
-   "side0": null,
-   "price0": null,
-   "fee0": null,
-   "exit_k0": null,
-   "exit_px0": null,
-   "pnl0": null
   }
  ],
  "news": {
-  "ts": "2026-12-03 22:49:38+00:00",
+  "ts": "2026-12-03 23:04:46+00:00",
   "headlines": [
+   {
+    "title": "December 3, 2026: BTC price at 6 PM CST on Dec 3, 2026 Prediction Market",
+    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxPd1dnQWxLbmtHVTlKWHU2eUZpSjcySThUWU9kdEVELVhTV3BMMFNUUjB2dWhCaUFDYkxmSHRXVkxqcWJPT195RDBnYnBmNFV6WGVzbEs4WDIzWGtlTlVfb0ZFVGxyczR1UU9pSmNxWFQ2RnhjcVN1MTZtcjVBVjRyQVFmRGFpX2pUQUVLd0RMSWMzaXluV19MYnFhNFo3bmZmaDQ1OFNlNjhnU0ZfZFE?oc=5",
+    "source": "Robinhood",
+    "t": 1796339030.0,
+    "score": 0
+   },
+   {
+    "title": "Nvidia or Bitcoin: Which Recent Laggard Will Have the Better 2027?",
+    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQbjBRTm50VERldHJRQzBFR2todk9SWDVMUDlvRXYwWkRZUlBkVXZBOUNvRnZvTW1xcnVDUUM4NFA1dVB2azlzVzJDQzl0M29uS0w5QWNpRXBycDhJMS1ULUttS1RKLXY5NkpoYUdNUW56OGItVkRvdXRMS3Z6NWlUM2NSaDFCeUNOdHJQaVNzUnpyUnJlYi0yNDExZDBIRTZTVW00?oc=5",
+    "source": "Yahoo Finance",
+    "t": 1796338010.0,
+    "score": 0
+   },
    {
     "title": "Coinbase CEO declares Code Red: What you need to know about the NSA warning, Anthropic and Bitcoin",
     "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1uMDVrSUFJRFhDUzh1QVV5aFJEamtMOU5EOWNGQmN2a0RyaGY1dU5IXzJONzZtdDlKeXljWXRHS0JyT3lIaW5TXzBNRkxOWnBwcEVrU0xtN01YVW11MU5tdVJFVjJXTnE4NkJrQjQwT3lDVHMwbGF3UTJaNWo?oc=5",
@@ -2033,6 +2047,20 @@
     "source": "CNBC",
     "t": 1796336827.0,
     "score": 1
+   },
+   {
+    "title": "Elon Musk Says Bitcoin's 'Long-Term Future Is Good' -- WSJ",
+    "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPUzVMeUE2SEU0bWp2THFXeGxIek9lVFMteEpkRnB5bUVQdm10UDdzYU5NVDI2U2dUcFhWeXgwQmFrUU00RWl5cHdQWTZ4ejVIZjUyZU10WlBxSTZMaXlfbkV1SUlmdll0blpNZ0FYU1F2ZUUyWERDQXJjZkNmTzdBU1NRM1NiMHQwWkdGZi1Cb3Nmbnh1ZFBzdw?oc=5",
+    "source": "Moomoo",
+    "t": 1796336507.0,
+    "score": 0
+   },
+   {
+    "title": "Why bitcoin investors shouldn't panic over NSA warnings",
+    "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOcUFOTWFhS0sxb3VLMEdJUmMyRnN6ajNRbzZIcGIxUi1TV2JrUF8zWEtNdDdGdGJPbnU3MDdPTnZMZzR2b2RlNkNuV1B2ZnZGNjNNVThSUVlPZmFEdHdWZEdlVFdMdXNzdjlPWkRIa21Gdk50NXJDQnJTTlBpSnpfdUZnVEJYekZnNlBB?oc=5",
+    "source": "Yahoo Finance",
+    "t": 1796336400.0,
+    "score": -1
    },
    {
     "title": "Crypto Market Today, Dec. 3: Bitcoin Crashes Toward $50,000 as Encryption Fears Spark a Sell-Off",
@@ -2049,11 +2077,11 @@
     "score": 0
    },
    {
-    "title": "December 3, 2026: BTC price at 5 PM CST on Dec 3, 2026 Prediction Market",
-    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOQWRrbWJwYXZGU0RsRlRERmxlMGZ6aW1tTGxJay1uRGVyWEdPeThaNGdycWJwR2U5MVpuek9mZ1VlVlM5LU8xY2V3b0M1dVBfUlMxZ0hhUWJOWkNYR3FDd19MbVdFTUMzRUNVbUR3RU5vR2hvWkxLS01mQWNPS05vSWFSUEgyUHlxOXdIb1pnQy1xT19ROVh1aWN5ZmtWbXdja1Y5UU56MGxhbjVUMFE?oc=5",
-    "source": "Robinhood",
-    "t": 1796335425.0,
-    "score": 0
+    "title": "Bitcoin Falls To Lowest Since 2024 As Quantum Fears Roil Markets",
+    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPamthQ2FmLS1HRkNndS1nZXVLY3FYdl9rQkdNWEk3T0piQ0J1Q3VRZjlBbnFFNnphQ2dKQktsbm5ERXJtNHVDNkItQS1wUUxBVWF1MzlmMm1xM0oxWlFPdExrNVRuRlk2ZGMzd0dPNUNZSk5maHRmWjlYdHNMbGhTRnBwV2RlYnR6bjd1dDBGTGUtS3NlQzQ3SGloLUI3R2g4WWQ5dkg4OFY4aWNtWXlQVWJvTG8wVy1EeDVpdQ?oc=5",
+    "source": "Forbes",
+    "t": 1796335783.0,
+    "score": -1
    },
    {
     "title": "BTC price range on Dec 3, 2026 at 6pm EST Crypto Prediction Market",
@@ -2084,6 +2112,13 @@
     "score": -1
    },
    {
+    "title": "Stock Market Today, Dec. 3: Strategy Stock Crashes 15% as Bitcoin Tumbles and New Risks Emerge",
+    "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOTzRJSWRPbzR4QkdXcGt5cmRrWWZ1YVhGTjI2cWN5VDZtUENqdnpEcjN6RVRrQXluSUNDREptWmVMQXRtcGNhTUVmMGNsdUsyNGR2dFMxbGR3MWlnV00yNkNlU282ZF9zZHY0MlNpcXN0WHJHaW11c3V3NzMyaHhXOEJTNlpUZUc2eWNoOW85cjhDcUo5TUZyV2JwLWxYcncxYm16R0lERktodUhNa0VveFp0OFd6VDVra3FRaUI5eVJfaXlqSEROY2JzbDZuV3RtODdCelB4MXNRcFUzMldqSnp2UEM5dw?oc=5",
+    "source": "The Motley Fool",
+    "t": 1796335001.0,
+    "score": -1
+   },
+   {
     "title": "Bitcoin Core developers promise quantum fix proposals by end of January 2027",
     "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOVDZiV21nTTJKSnZVZFZxSVJnbG9MaGQwTDBoN1o4dDU0eXNVVTZCdV9DOG14VWsyLUp0NzRYcEpBNTdBU2FvZmxJUVNJcEtVSkpaY2xiMGczdHBYRExwWFVaZjVRYnJvLWxUNmY0bTd3MUtlbU9RbVF6NW5OTk5QcjRvUHE4REpsSVQ0NmNJTFBtek11ZWRqWE1sSDRUNmpPTlNkcnFmUS1EdlhpbnY1MUFZVC1yWldT?oc=5",
     "source": "CoinDesk",
@@ -2091,11 +2126,11 @@
     "score": 0
    },
    {
-    "title": "Concern Over AI and Quantum Computers Cratered Bitcoin's Price by 12%. Is It Time to Sell BTC?",
-    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQeENDSXhhNzk0WENnNmduelJjX2F4eC1QX3RiQmtBVTI2bjdUS04wTUhNRzFqX0JZNUF1dk1Ed0l6RXMwMmJybGxjUHZkTUk3Ynczb2tJMC1OdWhMT3ZXblRxazd6VDVCMENyb21hNE1IRWFSdHRlWnZidkdPbDdzUG1PVllLd0xQcExOeVp6MF9uZ2E0bHBYVGNzT1lSTG9oUk9xZjVhNk1YU1lrb3dhMkNHSQ?oc=5",
-    "source": "Nasdaq",
-    "t": 1796334600.0,
-    "score": 0
+    "title": "Crypto ETFs Crushed as AI Encryption Fears Hit Bitcoin",
+    "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQcnpZeTB5ZjNVV2g3LWc1dGtsQXRQSy04N2ZHcWdSU09Idk83VnB6R1FDN1ROb1hrazUtOTc1Zzg4b1AxcVlJel9rdjJ5MXFUanU3bHEydUVPUlNkaS1SQUpWQlFqbzBULThJTWFEZkhLUVAwdE9FdlZWUGk0aEtyNE52em9yZVN0VnF5T2ZqcHQ0NlE?oc=5",
+    "source": "ETF.com",
+    "t": 1796334632.0,
+    "score": -1
    },
    {
     "title": "One Government Warning Sent Cybersecurity Stocks Surging and Bitcoin Plunging More Than 10%. Here's What Investors Should Do",
@@ -2119,50 +2154,15 @@
     "score": -1
    },
    {
-    "title": "Bitcoin Hits Two-Year Low as AI, Quantum Concerns Rattle Crypto",
-    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQZTNKZnNHcVlvSjRhQkNPSWpQSzRlQTlkNlQ2enpJRW5mcXNXRnNjdVBoaHA1ME9mMG8wcVVmd05abXlPeEoyRnFBN0VfNjNMZ3hVTzhabFAtdXF4T1Z4T2xUWXZsUnlScm5EXzVyRjZrSHpRWXljZGtHd2tDMTJFNXRNX0tkaTNubWppUGZjN3AzaENqLWtFakJfaXZ0ZmxidnlDZ1k5NGQwdUZtaFc2RA?oc=5",
-    "source": "Bloomberg.com",
-    "t": 1796332995.0,
-    "score": 0
-   },
-   {
-    "title": "Bitcoin Crashes After U.S. Government and Tech Companies Issue Urgent Encryption Warning. Here's What Crypto Investors Need to Know.",
-    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQN3A1Z0k2TFNtWlhPWjI3dmlZakpmeDN4WlhxdVpFWi1SOHVDUUVrY1lMQV9PUWFidUVPS3J2SllvaUpEclU5ZzA3TnhoMDVFYTZlWDlvSTVYZlNPaDFYazNvY1V1M3RvanA1VFA2blIwYkY0MFF2QWUyLUgtcnYwY3dGVHhsMy0zQ2NJc285Zk1DYllBUEs3M19lTDFQTHJQSy1faEp4RGZYcWgyZXBZdkpMUFljQ3ptekE?oc=5",
-    "source": "Nasdaq",
-    "t": 1796332800.0,
+    "title": "Bitcoin Plunges On AI Cryptography Fears",
+    "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNVFpvajRBbG1OSGZxY1pkVG9MODZLbWl0bzdfWFN3M0JyUC1VejdsVWlkcTdRUXhzeGx2aEkyRDRqTld3YVFPSXBRY0JsWVZSbDhWd2NTVHQ5UG9VZUl2RTJYdjR0ZmJxam9nb2t0RVpNSkRoTGpCWkcyMW9Lb295QUtTaHVXaDlpN3QyYlE4TQ?oc=5",
+    "source": "Yahoo Finance Singapore",
+    "t": 1796333065.0,
     "score": -1
-   },
-   {
-    "title": "Strategy\u2019s Plunge Rocks Wall Street\u2019s Crypto Product Machine",
-    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPeDlrLXVVaE5mZDlWZUh0NU1JZVdDS3lTZ09FU0NNeFljSGk0UEtMdmxORUlYYm5LYm5lUm9pSW5Ob3BYN0V1NVJqWWdfeFkyWGlUSnlKTXFmZDlvSWhaZHgxaUJ3OWxVanpEdFN0SldpWG1BSjk0MXBaRVB4WE94ZmlwT0ZEZ3Fucm1yRFZkTlFiZWFHZHhYQ1A4MlVpcjRmVzBjSVhZdnNSSmJ0cE5wbQ?oc=5",
-    "source": "Bloomberg.com",
-    "t": 1796332575.0,
-    "score": -1
-   },
-   {
-    "title": "Bitcoin crash nears $1.5T wipeout as Washington and Big Tech sound an encryption alarm",
-    "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQeTJwM1BqVDhpcEdnbG1lY3RkOEo5NDJPcTI4eXU2ZTJqaW15SHllUTVTMTZPTFY5VUpFTmZHa0V0cVRtdUVZR0ppZGRPeEhzQkRXVGRUQVJOQ0VGUVVYQmhaTEV1Uk9UOG02RTh0dnBudlREUS0xOEZvVTNTRXNyUVVPcnpyY3pUblRqa1VTSi16MV9tcUN6YlVsVUxGaEo4elhLeGdPMlVyRkxmVkRHQmR2d3hOWkxLTl9Tb3U4U3gtYm9xSmZUUnpCekU2MTlJWGd6Ym15aUR2Nklo?oc=5",
-    "source": "Yahoo Finance",
-    "t": 1796332368.0,
-    "score": -1
-   },
-   {
-    "title": "Bitcoin could sink another 50%, says Renaissance's Jeff deGraff",
-    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOdUEwbl9JNHd6ZUoxRzJPdjhXa3F3TjhMN3JFTTV5bGV6cWlJUHhaU1BjX25ISmk3SWtLMmpJVmdSNGRWeHMyMm03cDhYUE9rMzZuMlAwN1pZVGpQZkQ5aVkybE1XN1JpUjFqUEEtWmkxZkIzZzFGcDhEUElxRUVxaEZua2F0QzF3RzV4SEJpTldRRVBva3BibDBtWTdScjhieUVHWjVMMFBWTzBRa09v?oc=5",
-    "source": "CNBC",
-    "t": 1796331913.0,
-    "score": -1
-   },
-   {
-    "title": "Bitcoin\u2019s Quantum Reckoning Poses Risk to a Third of Its Supply",
-    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOX3pPd0JQN0o5Qkw4eUhvZnN3SzZZTDdSVVZPSUNEeW5pRVlPc1ZiRElBdFZlTVZ5WXdYVmM5bUFneGNfZUk0ckw0bWZ2VEJSREF3Q3gzZk9oX2lrSFRlY0phZHdhOUxEZUwtQ0RQNGVwMURKaGFJOEV2a1B1R3JnX1RRWEU1RzNZZUxLMzgxRnZBOEd1TkR0ZC1ZWXNXMUVERFhyQWlOeFdIc1FjTXU3VlA1eFE?oc=5",
-    "source": "Bloomberg.com",
-    "t": 1796331634.0,
-    "score": 0
    }
   ],
-  "news_n": 57,
-  "news_mood": -0.5418231159879083,
+  "news_n": 61,
+  "news_mood": -0.576358242451138,
   "news_source": "google_news",
   "news_error": "cryptocompare: empty | gdelt: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
   "fng": 13,
