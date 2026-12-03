@@ -1,5 +1,7 @@
 # Scores the model against REAL Kalshi prices and official results every 15 minutes.
 # Read-only: public market data only, no orders, no credentials.
+# Self-chaining: each run waits for the next quarter hour, then dispatches the next run
+# (GitHub's own schedule is kept as a backup). To stop the loop, commit a file monitor/STOP.
 name: monitor
 on:
   schedule:
@@ -15,13 +17,14 @@ on:
     paths: [".github/workflows/monitor.yml", "scripts/monitor.py", "monitor/RESCORE"]
 permissions:
   contents: write
+  actions: write   # lets each run start the next one (workflow_dispatch)
 concurrency:
   group: monitor
   cancel-in-progress: false
 jobs:
   monitor:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -49,3 +52,12 @@ jobs:
             git commit -q -m "monitor: $(date -u +%Y-%m-%dT%H:%MZ)"
             for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
           fi
+      - name: Start the next run at the next quarter hour
+        if: always() && github.ref == 'refs/heads/main' && hashFiles('monitor/STOP') == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          now=$(date +%s); next=$(( (now / 900 + 1) * 900 + 240 ))
+          echo "sleeping $(( next - now ))s, then dispatching the next monitor run"
+          sleep $(( next - now ))
+          gh workflow run monitor.yml --ref main -R "$GITHUB_REPOSITORY"
