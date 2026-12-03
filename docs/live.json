@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03 09:19:44+00:00",
+ "updated": "2026-12-03 09:34:59+00:00",
  "windows": 2976,
  "rows": 8954,
  "first": "2026-11-01 23:45:00+00:00",
@@ -2018,153 +2018,11 @@
   }
  ],
  "news": {
-  "ts": "2026-12-03 09:19:32+00:00",
-  "headlines": [
-   {
-    "title": "Bitcoin Near $58,700: Why ETF Inflows Didn\u2019t Stop the Slide Before Jobs Data",
-    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxORGh3TDlYWU1MR3VTMUZfRF80MlpJT1pKVFRLd1pld2NLUUlvYTg0OWtyMzVrYVFqM2tPdlgwMEhpQkZkU0VOUDRMOWtQZHhFVTdIT2xvWllTci1LZW1NT1lieHIyY3AxV2pZNEZjNXpEbVFCWXpWQmpDOVM3c2xEcFF1SmZVZGNZV1RidHZMRVhZUDg2QVptNHNubGNrUE5sTFBoR1dYUVZiMHMz?oc=5",
-    "source": "Around Prague",
-    "t": 1796289012.0,
-    "score": 0
-   },
-   {
-    "title": "Four 'Satoshi-era' wallets move 50 BTC each after nearly 17 years",
-    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxONnBuV28wZWZtaVYzNUx2ODF0Q29JVTlqdUVSTXl5dVNuWFlNNm04dTgwcTlUTndaejlkRnJDd0NrZ0ZhUjBLWml6RE5Yc3FYc2tSVnlxRkRiY24zZlhPNm8xRW1LX19pSE83cXZYa2JwQTQtRHYwejlIb0pOWjNLcC1XZjNKc0FiLWhMakY2YUNJWVFhNmdMbE1GRkFaa1hGNFZOeEJrR2RMUEk?oc=5",
-    "source": "CoinDesk",
-    "t": 1796288821.0,
-    "score": 0
-   },
-   {
-    "title": "The Truth Behind the $6.2 Billion Outflow from Bitcoin ETFs: 40% Attributed to Basis Trade Unwinding",
-    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQYkh6YnUwU2VTVVB6U0RyS1M2YUdzdGlGMThFQkZQVUY4QWlKTnEzT2pSbWxSR01BVmphS3IxUWtnWk9aNjVIckRTS3NYS1hJSkZFOUV0aTh2clptZWNhR0NQTXpTQWZ1UEdiRThpWEJNSWVMQmU3Q1hSMDVpUEViQVYyUUo5empoODBjeWJDelBYa0xaMDZSelMwcnl4dw?oc=5",
-    "source": "Moomoo",
-    "t": 1796288816.0,
-    "score": -1
-   },
-   {
-    "title": "AI Mathematical Breakthrough Triggers Crypto Crisis: Ethereum Restructuring and Bitcoin's Dilemma",
-    "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQTklLMXpDb1M2WGk1aXFzeTFySmtFakVCdFQzdmZmTTY2ZHNFRjhmQkdvWFpPbFpJamx1S0VMVzZVekd5Y2lYWE03dTk2M0ZJazRhUWFCOHVqT1NPLVM0b2M0aHJGc0ltdk1zczZ6ZURqbklRNmVHcTR5VHhFX3lVVWxDNTA1cFBYVnB6azlFZGd5R09IdUpSUENNenJJcFlvTGtYQ3lsUVcwMExmT0dnNmRVbUVTTXVwM2dUY3M5aWtpSHhubGx6czFB?oc=5",
-    "source": "Moomoo",
-    "t": 1796288764.0,
-    "score": 0
-   },
-   {
-    "title": "Bitcoin Plunges Below $56K, but the Bigger Problem Is Elsewhere",
-    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQY3lKcEdCN1FuWlhnc1A5V1BzOFBuRkpBUW9pbUdvaFlOOVYzSWlia2xjWnV4OGRFc3dSeS1tTUowRVhyMlZZanlyd3V6UDhvWC1sbHU4aHdmSjNrNWE2VVZldlF5b2JzWl80VXF4OWJLLXFnTi04QV9DZlBiN242bjdlS3FySUR5UGV1NzcxSVE?oc=5",
-    "source": "CryptoPotato",
-    "t": 1796288700.0,
-    "score": -1
-   },
-   {
-    "title": "AI Cryptography Warning Sends Bitcoin Down to $56,000",
-    "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOYUU5RzRORFR6NU9XdUZUWVpIajFJc0FZdm5Mdk5HR1Bkb280NWdNR1lnY1k3YUkzaWFNdUpzQVN2SGR4QjdVbGxpTjBhTW5OWUNyS1V5OW9YbGlLeFdzR1p4b2ZPNmhpd3piSWhOUVI2RUFkVGFEOUZJRXZsZDlPeklB?oc=5",
-    "source": "www.trendingtopics.eu",
-    "t": 1796288244.0,
-    "score": -1
-   },
-   {
-    "title": "Could Bitcoin Ultimately Go to Zero? AI-Fueled Security Fears Rattle Crypto",
-    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9QOTMwYVVod21wSjcyd09iUUpXTWhzYjVQb3BOaWM0STlQSmJidGlWeWpqU2duNWlxN2E5YjNyaXVvYnRvZE5VYkF1QmFGQVVqWlcwSA?oc=5",
-    "source": "bloomingbit",
-    "t": 1796287661.0,
-    "score": -1
-   },
-   {
-    "title": "Solana Beats Bitcoin To Quantum Readiness With Firm 2027 Deadline",
-    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQenN1eHdhNWpMa1Z1WkxDRHIyelM2a1JSZmtEbEJkbTVNcEQxbmpJUGNWTmZkQ1luTjN3UmpJS2xUUXZpS2FXazJEenBLdm5yZXNuNElaZ3h1TVJLR2M5NVFQVTdjZm1GbkNDLUVGTW5wZnAtSzFmQ3lqdkJMUjJhOFg0QzZCZWszRjdLVUpqaXlrQThjWWNGUldzYkE4QWI1b0Y1WEhyQTLSAa4BQVVfeXFMTjNrVlByZkN0Sk9UWWotX1pkdXBlRDIyam1MVV9WRjhrVWFwc0x6MW50S3pfX3d5ckZ4SnNIeENDTlpXS0VpZ0FCSUphcTR2SjBPT3lEeEwwLWlvY1ZRXzRaTnlDUHZHQlUyaUhReVRualNxT0FHcGV1Q1c1RjFTOGlKajZtVy1PQ0J4djU3N0M1VFpPa3R6dnVpUHRiT2dzM2hnRmFVMUN6ZWVMemVB?oc=5",
-    "source": "Coinpedia",
-    "t": 1796286761.0,
-    "score": 0
-   },
-   {
-    "title": "Bitcoin falls more than 6% as quantum security concerns weigh on crypto",
-    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNNW8zLWFrUWN3N3JNa3BGWl9QQ0hhLXVmc1R2TEdlZnFjd3ZZRThwTjJPRV9MbTJfcEttazg0aG1pTk9HVnQ4TVA5T0tjTWJmSVhVd005RWVidkpjSmFRZGlaRWJrek1JLXlWVXRLZ3ZKa1J2MDN0SkRqU2dFY1FEa25BU2E4S3JsWXNIaHk1WE9TeVpyMDRlTW11MjlPOGRya0U0alo5RTUwTUduelJoWA?oc=5",
-    "source": "Anadolu Ajans\u0131",
-    "t": 1796286633.0,
-    "score": -1
-   },
-   {
-    "title": "Bitcoin breaks below $56K after NSA urges quantum security upgrade",
-    "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNREZrMkZYMEhBZUMwNm1QcFlnemI3Q3N3R19XcjBKcjVoUnZfT3otbnJGdmNOeGpoVU9UMTkyTmZOcDQ4VVpvckU2T3d4VW1yVXJkOG0zSW9KYzFOdlpBYWpUR2YyT1VpRDdNRUhoSkJTbk1uQU5INzNwX3VNTW1feG9vcEFuQ25rNUJqMmtoT1pHZjYzMlRsZXd0dENFTmNodzk1Y3VTTF9MalRPNk1JWGtFeUp3UjJmaGZmbm9xa0JmRjNkblFxTg?oc=5",
-    "source": "TradingView",
-    "t": 1796286063.0,
-    "score": 1
-   },
-   {
-    "title": "Bitcoin drifts toward $56,000 as crypto selloff deepens (BTC-USD:Cryptocurrency)",
-    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQcG1UY3U0emtING9hUjd4TDU5THpJNV9EUUtlbEVKNmJ1eEg2ekxfUFBmZlNTWkxQQTVwTGZ4cnJKZ2tYTnlIVmtXMHhfLS1OYXB0SGRISzQ1RjV6akhvWjVWZWZIcGdHMm5DYVdGRlJ0UG1vZjRtTWZDWklJSmhYT0E0WGlJTXU4RXh0SFZXaWtibVM4c2c?oc=5",
-    "source": "Seeking Alpha",
-    "t": 1796285691.0,
-    "score": -1
-   },
-   {
-    "title": "Bitcoin drifts toward $56,000 as crypto selloff deepens",
-    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPVlJyWUNRZm5IY1dFTnhrOXE4WHF4SjNpVnJ6WjdfTnYydE12QjBDbElncU1HUHJQWmlaa3hUU1pGT1hJRk1QWUg0N2s5bEVpTFpZZXJkYTdtZFBxdXVBQ2xVN2k5V3JQVTF6TXVxeTYwd0FPNDFwVHMxQmg1N1E0VEJNdTdiaDZZLXdteTlkbDJnRDBQNUFLZ3NmMU9YbkFQVFgyS0ZhVXFON2hSbHM0ZHdBaEhyRFJT?oc=5",
-    "source": "TradingView",
-    "t": 1796285691.0,
-    "score": -1
-   },
-   {
-    "title": "Bitcoin Falls Toward $56,000 as Crypto Remains Under Pressure",
-    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQZTNKZnNHcVlvSjRhQkNPSWpQSzRlQTlkNlQ2enpJRW5mcXNXRnNjdVBoaHA1ME9mMG8wcVVmd05abXlPeEoyRnFBN0VfNjNMZ3hVTzhabFAtdXF4T1Z4T2xUWXZsUnlScm5EXzVyRjZrSHpRWXljZGtHd2tDMTJFNXRNX0tkaTNubWppUGZjN3AzaENqLWtFakJfaXZ0ZmxidnlDZ1k5NGQwdUZtaFc2RA?oc=5",
-    "source": "Bloomberg.com",
-    "t": 1796285641.0,
-    "score": -1
-   },
-   {
-    "title": "American Bitcoin to receive up to $460M from Hut 8 in site-exit deal",
-    "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE00MW05eFBEbmZVZnd5Z3VKakYtb0Z2Mjg5U3Fockpzb3RKbl81MkQtSHhLZk9qQjdGaWcwcVlkMEh5Xy1RekNwUThXZjBNLW4tOTFrZFliSElmM1h3V0h5Nnl6SjZxVGRsMUZSQXNHNHVRVkl2?oc=5",
-    "source": "Cryptonews",
-    "t": 1796285530.0,
-    "score": 0
-   },
-   {
-    "title": "Smarter Web CEO buys more Bitcoin amid cryptography security fears",
-    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQM2JqTWxfeDF5czlsTGU3d2FXOEdCRVB4bm5FeXNjdXpJUHZIUUFZUF9Tak14b0ptQnZObjBlZ2Z2Tm9OOEQweUluQVBDd0NNZTF6djN5amhQZmhtNjAwRTUtZmJ4ZW10aUxHWUlNbTJVeHI0R0kxX2hSMTU3N3Y3YTlJMldYWlhTWDR4dWQyTWo?oc=5",
-    "source": "Crypto News",
-    "t": 1796285206.0,
-    "score": -1
-   },
-   {
-    "title": "Bitcoin Slips Below $57K as Cloudflare CEO Warns on Encryption, Musk Says Holdings Safe 'For Now'",
-    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBSOHc5blQ1MjVmRUdudU1hNVhqYWQ2aExGS09ub21jX2NtcmZDTm01dVRGU0VBbFZpNTEwb2ZmQXVpaUEwNUEydkptdVBWYldFNmxtZjloZXJRWWVoZG12bzlSbzg1QlpXVVQtOWtfUmp6ZTJHekE?oc=5",
-    "source": "BigGo Finance",
-    "t": 1796285160.0,
-    "score": -1
-   },
-   {
-    "title": "Bitcoin (BTC) under pressure as U.S. issues AI cryptography warning. A deep dive",
-    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQcjFLYWVIWVQ0RkliMFdMaDhXcExWN0tjU3FvUV9UNWptMVRkQS0yRGlDRjNyQk10VUpXRUdwdThHSnpLdU1jdUY0TmdsNnZDTUVxa3p0dEJOR2I3ZDc0eDFXX29mck0xYnRBRDZLT25CLVJmMEd5NjcwV2w4UEgzWDVFYl9EYWZhazVqNW1ySEtXenJDampzWUdnUkFuOGNhRjRaU3FCRWxFMEt1S1pUMzhNcnFyTzhq?oc=5",
-    "source": "CoinDesk",
-    "t": 1796285032.0,
-    "score": -1
-   },
-   {
-    "title": "Bitcoin Slides to $56,000 as Whale Selling and ETF Outflows Overwhelm Long-Term Buyers",
-    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBKQjNZMTBnYUl6ZlhQU3I0M3d6eC1WbEp0NnJEQUpkZWNCbTJmajR0RlA2ZkE2TGJ6YTlSaGxLOHZjSlYxMV9TcUhSN05nRG5EOWk2bWxwT0JhTDRsMVNuaHZnaTVNa09ITk9hdm5KUUlSbDBMMkE?oc=5",
-    "source": "BigGo Finance",
-    "t": 1796284560.0,
-    "score": -1
-   },
-   {
-    "title": "Bitcoin Falls Below $57,000 Amid Quantum Threat Concerns",
-    "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNSURQR1lyRDdpMll3NGM3Tk1BU2RwVDlET2U5R0cwT3NJOU8wMTNvSW82ak5lNDJEbV9GM0ZrQTFxWExDeFR5TDgtNXpiMm5OTHBxVWVTZ2NqZUFwWnFXdW1qRXZFZWlfOVptc1ZpQzMteUNEQzZDTmM1TFNSR2NwX2VkenI?oc=5",
-    "source": "ForkLog",
-    "t": 1796284500.0,
-    "score": -1
-   },
-   {
-    "title": "\u2018Significant Threat\u2019\u2014Panic Suddenly Sweeps Bitcoin And Crypto As Elon Musk Issues \u2018Very Important\u2019 NSA Update Warning",
-    "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxNN00zRW9ISW5iWDl2YWdGV1pzODNidVlyWEZzeC16cTNyalh3dG1lMkxENEFBRXl2cm5ra2sweldoeURjTGJXblQ0LU5UNW5XZF83dkNsaWNEeDRUU0RYNS04dFgyN0hseENoc3o1QjhFUllNMnd2UDRsZjYtX1lWajNSbDNpYW41S1hoR3VPbjVEcG42Q3JibkRJQ2I2UkNoM1B6cWNoTFllRUpPZVU1SlNTVXk4WDVJcVAxaEdYQXBoMnJmZHhkRU1LakY4OVJHcW5CQm9SQ2xqa1p0SGZaamZDT1JxNnkySnVUWFo4R1FMcXpUQjlEekJwdURpZw?oc=5",
-    "source": "Forbes",
-    "t": 1796284353.0,
-    "score": -1
-   }
-  ],
-  "news_n": 67,
-  "news_mood": -0.49499504857259674,
-  "news_source": "google_news",
-  "news_error": "cryptocompare: empty | gdelt: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+  "ts": "2026-12-03 09:34:39+00:00",
+  "news_n": 0,
+  "news_mood": 0.0,
+  "news_source": null,
+  "news_error": "cryptocompare: empty | google_news: ParseError('not well-formed (invalid token): line 1, column 252')",
   "fng": 13,
   "fng_label": "Extreme Fear"
  },
