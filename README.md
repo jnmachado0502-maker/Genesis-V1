@@ -233,7 +233,7 @@ to measure an edge.
 
 ```bash
 pip install -r requirements.txt            # optional: -r requirements-optional.txt
-python -m pytest -q                        # 18 tests (node needed for the browser-parity test)
+python -m pytest -q                        # 20 tests (node needed for the browser-parity test)
 
 # 1. data (git + github.com)
 python scripts/fetch_data.py --source github --since 2022-01-01 --out data/btcusd_1m.csv.gz
@@ -284,7 +284,7 @@ Paper ledger files: `predictions.csv` (every decision), `signals.csv` (ENTER/SEL
 |---|---|---|
 | `monitor.yml` | every 15 min | Scores each settled window with an out-of-sample model against **Kalshi's real bid/ask** (public 1-minute candlesticks) and the **official result**. Logs paper trades with real fees and model exits, plus news mood. Writes `monitor/ledger.csv` and `docs/live.json`. The first run backfills from 2026-11-02 using `models/backfill_2026-11.joblib` (trained through Oct 31). |
 | `retrain.yml` | Mondays | Champion/challenger refit on the newest data. Promotes only if not worse on unseen recent windows, then fits a **live confidence correction** from the monitor ledger (`btc15m/livecal.py`). The correction is adopted only if it improves *newer* windows it never saw. Re-exports `docs/model.json`. |
-| `tests.yml` | every push | 18 tests, with the pinned versions in `requirements-lock.txt` (the model pickles need the same scikit-learn). |
+| `tests.yml` | every push | 20 tests, with the pinned versions in `requirements-lock.txt` (the model pickles need the same scikit-learn). |
 
 Kill switch: if the model is worse than the baseline on recent unseen windows, it stops issuing paper signals.
 

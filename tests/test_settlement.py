@@ -41,4 +41,4 @@ def test_normalize_accepts_string_unix_timestamps():
     raw = pd.DataFrame(dict(timestamp=["1796196000", "1796196060"], open=["1", "1"], high=["2", "2"],
                             low=["1", "1"], close=["2", "1"], volume=["0.5", "0.1"]))
     m = data.normalize(raw)
-    assert str(m.index[0]) == "2026-12-02 06:40:00+00:00" and len(m) == 2
+    assert str(m.index[0]) == "2026-12-02 07:20:00+00:00" and len(m) == 2
