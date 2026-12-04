@@ -21,6 +21,7 @@
   --grid:#1d232e; --axis:#323a49; --cross:#6b7486;
   --up:#00a888; --down:#eb6263; --s1:#338ced; --s2:#e76624; --pos:#338ced; --neg:#eb6263; --ref:#5f6878;
   --warn:#fbb315; --good:#0aac23; --good-text:#53c556; --bad-text:#eb6263; --accent:#338ced;
+  --ema9:#fbb315; --ema21:#c084fc;
   --shadow:0 8px 30px rgba(0,0,0,.35);
 }
 :root[data-theme="light"]{
@@ -31,6 +32,7 @@
   --up:#00b894; --down:#ec4647; --s1:#257de0; --s2:#f47230; --pos:#257de0; --neg:#ec4647; --ref:#a3aab7;
   --warn:#fbb315; --good:#0aac23; --good-text:#006c10; --bad-text:#c22f30; --accent:#257de0;
   --shadow:0 8px 30px rgba(15,23,42,.10);
+  --ema9:#b7791f; --ema21:#8b3fd9;
 }
 *{box-sizing:border-box}
 html,body{overflow-x:hidden;margin:0;background:var(--page);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
@@ -77,7 +79,7 @@ main{max-width:1500px;margin:0 auto;padding:14px 16px 40px}
 .legend{min-width:0;font-size:12px;color:var(--ink2);margin-left:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 .legend b{color:var(--ink);font-weight:600}
 #chart{height:620px;position:relative;touch-action:none;user-select:none;-webkit-user-select:none}
-@media (max-width:1020px){#chart{height:460px}}
+@media (max-width:1020px){#chart{height:520px}}
 #chart svg{display:block}
 .chartnote{padding:6px 12px 10px;color:var(--ink3);font-size:11.5px}
 .win-head{display:flex;justify-content:space-between;align-items:baseline}
@@ -174,6 +176,28 @@ details summary{cursor:pointer;color:var(--ink2);font-size:12.5px;padding:8px 0}
 .stat .lab{font-size:11px;color:var(--ink2)} .stat .val{font-size:16px;font-weight:700}
 footer{max-width:1500px;margin:0 auto;padding:0 16px 30px;color:var(--ink3);font-size:12px}
 @media (max-width:640px){.sym .ex,.conn span{display:none}.px{font-size:18px}.topin{gap:10px}.stat{grid-template-columns:1fr 1fr}}
+
+/* chart-reading strip */
+.read{display:grid;grid-template-columns:150px minmax(190px,1.4fr) repeat(6,minmax(0,1fr));gap:0;margin-bottom:12px;overflow:hidden}
+.read .tile{padding:10px 14px;border-right:1px solid var(--border);min-width:0}
+.read .tile:last-child{border-right:0}
+.read .lab{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink3);font-weight:700;white-space:nowrap}
+.read .big{font-size:26px;font-weight:800;line-height:1.15;margin-top:3px;white-space:nowrap}
+.read .mid{font-size:19px;font-weight:800;line-height:1.2;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.read .sm{font-size:11.5px;color:var(--ink2);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.read .tag{font-size:11px;font-weight:800;letter-spacing:.06em;margin-left:6px}
+.read .up{color:var(--up)} .read .down{color:var(--down)} .read .warn{color:var(--warn)}
+.read .rprog{grid-column:1/-1;height:3px;background:var(--border)} .read .rprog i{display:block;height:100%;background:var(--accent);width:0}
+.flowbar{display:flex;height:6px;border-radius:3px;overflow:hidden;margin-top:6px;background:var(--border)} .flowbar i{display:block;height:100%}
+@media (max-width:1300px){.read{grid-template-columns:repeat(4,minmax(0,1fr))}.read .tile{border-bottom:1px solid var(--border)}.read .tile:nth-child(4n){border-right:0}}
+@media (max-width:640px){.read{grid-template-columns:repeat(2,minmax(0,1fr))}.read .tile{padding:9px 11px}.read .tile:nth-child(4n){border-right:1px solid var(--border)}.read .tile:nth-child(2n){border-right:0}.read .big{font-size:22px}.read .mid{font-size:16px;white-space:normal}.read .tag{display:block;margin-left:0}.read .sm{white-space:normal}}
+/* order book + tape */
+.ob{font-size:12px;width:100%;border-collapse:collapse} .ob td{padding:2px 6px;position:relative;white-space:nowrap}
+.ob td.r{text-align:right} .ob .bar{position:absolute;top:1px;bottom:1px;right:0;opacity:.18;z-index:0} .ob td span{position:relative;z-index:1}
+.ob tr.mid td{padding:6px;font-weight:800;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.obhead{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.06em;color:var(--ink3);font-weight:700;text-transform:uppercase;margin:8px 0 4px}
+.tape{font-size:12px;width:100%;border-collapse:collapse} .tape td{padding:2px 6px;white-space:nowrap} .tape td.r{text-align:right}
+.tape tr.new td{animation:flash 1s ease-out} @keyframes flash{from{background:color-mix(in srgb,var(--accent) 25%,transparent)}to{background:transparent}}
 </style>
 </head>
 <body>
@@ -199,18 +223,29 @@ footer{max-width:1500px;margin:0 auto;padding:0 16px 30px;color:var(--ink3);font
 
 <main>
 <section class="view" id="view-live">
+  <div class="panel read num" id="readStrip" aria-label="Chart reading">
+    <div class="tile"><div class="lab">Closes in</div><div class="big" id="rdClose">--:--</div><div class="sm" id="rdWin">—</div></div>
+    <div class="tile wide"><div class="lab">Spot vs target</div><div class="big" id="rdDist">—</div><div class="sm" id="rdSpot">—</div></div>
+    <div class="tile"><div class="lab">60s avg vs target</div><div class="mid" id="rdAvg">—</div><div class="sm">what Kalshi settles on</div></div>
+    <div class="tile"><div class="lab" id="rdPxLab">UP / DOWN</div><div class="mid"><span class="up" id="rdUp">—</span> <span class="down" id="rdDn">—</span></div><div class="sm" id="rdPxSrc">—</div></div>
+    <div class="tile"><div class="lab">Flip needs</div><div class="mid" id="rdFlip">—</div><div class="sm" id="rdFlipSub">—</div></div>
+    <div class="tile"><div class="lab">Volatility</div><div class="mid" id="rdVol">—</div><div class="sm" id="rdChg">—</div></div>
+    <div class="tile"><div class="lab">Momentum (1m)</div><div class="mid" id="rdMom">—</div><div class="sm" id="rdRsi">—</div></div>
+    <div class="tile"><div class="lab" id="rdFlowLab">Flow 60s</div><div class="mid" id="rdFlow">—</div><div class="flowbar"><i id="rdFlowU" style="width:50%;background:var(--up)"></i><i id="rdFlowD" style="width:50%;background:var(--down)"></i></div><div class="sm" id="rdFlowSub">—</div></div>
+    <div class="rprog"><i id="rdProg"></i></div>
+  </div>
   <div class="live">
     <div class="grid">
       <div class="panel">
         <div class="chartbar">
           <div class="seg" id="tfSeg" aria-label="Candle size"><button data-tf="1s" aria-pressed="false" title="1-second candles from the live trade stream">1s</button><button data-tf="1" aria-pressed="true">1m</button><button data-tf="5" aria-pressed="false">5m</button><button data-tf="15" aria-pressed="false">15m</button></div>
           <div class="seg" id="rangeSeg" aria-label="Zoom"><button data-bars="60" aria-pressed="false">1H</button><button data-bars="120" aria-pressed="true">2H</button><button data-bars="240" aria-pressed="false">4H</button></div>
-          <div class="seg" id="ovSeg" aria-label="Chart overlays"><button data-ov="trend" aria-pressed="true">Trend</button><button data-ov="levels" aria-pressed="true">Ceiling/Floor</button><button data-ov="rejections" aria-pressed="true">Rejections</button><button data-ov="slope" aria-pressed="true">Slope</button></div>
+          <div class="seg" id="ovSeg" aria-label="Chart overlays"><button data-ov="ema" aria-pressed="true" title="EMA 9 and EMA 21; on the 1s view also the 60-second average Kalshi settles on">EMA 9/21</button><button data-ov="trend" aria-pressed="false">Trend</button><button data-ov="levels" aria-pressed="true">Ceiling/Floor</button><button data-ov="rejections" aria-pressed="true">Rejections</button><button data-ov="slope" aria-pressed="true">Slope</button><button data-ov="rsi" aria-pressed="true">RSI</button></div>
           <div class="seg" id="drawSeg" aria-label="Drawing tools"><button data-draw="h" aria-pressed="false" title="Click the chart to place a horizontal price line">＋ Line</button><button data-draw="t" aria-pressed="false" title="Click two points to draw a trend line">＋ Trend</button><button data-draw="del" aria-pressed="false" title="Delete the selected line (or press Delete)">Delete</button><button data-draw="clear" aria-pressed="false" title="Remove all your lines">Clear</button></div>
           <div class="legend num" id="ohlc">Loading candles…</div>
         </div>
         <div id="chart" aria-label="BTC/USD candlestick chart with the current target price and model signals"></div>
-        <div class="chartnote"><b style="color:var(--accent)">Blue curve</b> = smooth trend (20-bar average), slope shown in the bottom panel ·
+        <div class="chartnote"><b style="color:var(--ema9)">EMA 9</b> / <b style="color:var(--ema21)">EMA 21</b> = fast / slow averages (9 above 21 = upward push) · on 1s, <b style="color:var(--accent)">dashed</b> = rolling 60-second average, what Kalshi settles on · <b>Trend</b> = smooth 20-bar curve, its slope in the panel below · <b>RSI</b> above 70 = stretched up, below 30 = stretched down ·
           <b style="color:var(--down)">Ceiling</b> / <b style="color:var(--up)">Floor</b> = highest high / lowest low of the last hour (dotted: 4 hours) ·
           <b style="color:var(--down)">⌄</b> price poked above the ceiling and got rejected · <b style="color:var(--up)">⌃</b> rejected at the floor · <b>FB</b> = failed breakout ·
           <b style="color:var(--s2)">orange</b> = your own lines (＋ Line / ＋ Trend, drag to move, select + Delete to remove; you get an alert when price crosses one) ·
@@ -262,6 +297,12 @@ footer{max-width:1500px;margin:0 auto;padding:0 16px 30px;color:var(--ink3);font
         </div>
       </div>
 
+
+      <div class="panel">
+        <div class="ph">Order book &amp; tape
+          <div class="seg" id="obSeg" style="margin-left:auto"><button data-ob="kalshi" aria-pressed="true">Kalshi</button><button data-ob="btc" aria-pressed="false">BTC spot</button></div></div>
+        <div class="pb"><div class="fine" id="obSub" style="margin-top:0"></div><div id="obBody">Loading…</div></div>
+      </div>
       <div class="panel">
         <div class="ph">Market read · rise or drop? <span class="sub" id="mrSub"></span></div>
         <div class="pb" id="mrBody"><span class="fine">Reading the chart…</span></div>

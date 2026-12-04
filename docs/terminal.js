@@ -12,6 +12,7 @@
     model: null, B: null, forming: null, source: null, lastMsg: 0, ws: null, wsTries: 0,
     price: null, prevPrice: null, mix: false, offset: 0, kalshi: null, kalshiOK: null, kalshiErr: 0,
     decisions: {}, strikes: {}, finalSamples: [], session: loadSession(), news: [], liveCal: null, prob: {}, lastProbSample: 0, sec: [], checks: loadChecks(), myPos: loadMyPos(), posState: null, manualQ: null,
+    relay: loadRelay(), kbook: null, ktape: [], ktapeTicker: null, kflowOK: null, btcBook: null, btcTape: [], obView: null,
   };
   const fmt = v => v == null || isNaN(v) ? "—" : v.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
   const cents = p => p == null ? "—" : Math.round(p * 100) + "¢";
@@ -20,6 +21,8 @@
   const tLocal = t => new Date(t).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"});
   const logit = p => Math.log(p / (1 - p)), sig = x => 1 / (1 + Math.exp(-x));
 
+  function loadRelay() { try { return localStorage.getItem("genesis-relay") || ""; } catch (e) { return ""; } }
+  const kbase = () => S.relay ? S.relay.replace(/\/+$/, "") : KALSHI;  // relay (CORS proxy) if set, else Kalshi directly
   function loadSession() { try { return JSON.parse(localStorage.getItem("genesis-session") || "[]"); } catch (e) { return []; } }
   function loadMyPos() { try { return JSON.parse(localStorage.getItem("genesis-mypos") || "null"); } catch (e) { return null; } }
   function saveMyPos() { try { localStorage.setItem("genesis-mypos", JSON.stringify(S.myPos)); } catch (e) { /* storage unavailable */ } }
@@ -100,8 +103,9 @@
   }
   function pushBar(t, c, v) { S.B.t.push(t); S.B.o.push(c); S.B.h.push(c); S.B.l.push(c); S.B.c.push(c); S.B.v.push(v); S.B.stale.push(true); }
 
-  function onTrade(price, size, tMs) {
+  function onTrade(price, size, tMs, side) {
     S.prevPrice = S.price; S.price = price; S.lastMsg = Date.now();
+    if (side && size > 0) { S.btcTape.push({t: tMs, p: price, v: size, side}); if (S.btcTape.length > 400) S.btcTape.splice(0, S.btcTape.length - 400); }
     const m = Math.floor(tMs / MIN) * MIN;
     if (!S.forming || S.forming.t !== m) S.forming = {t: m, o: price, h: price, l: price, c: price, v: 0};
     const f = S.forming; f.h = Math.max(f.h, price); f.l = Math.min(f.l, price); f.c = price; f.v += size;
@@ -143,11 +147,13 @@
         S.wsTries = 0;
         ws.send(JSON.stringify(bitstamp ? {event: "bts:subscribe", data: {channel: "live_trades_btcusd"}}
                                          : {type: "subscribe", product_ids: ["BTC-USD"], channels: ["matches"]}));
+        if (bitstamp) ws.send(JSON.stringify({event: "bts:subscribe", data: {channel: "order_book_btcusd"}}));
       };
       ws.onmessage = ev => {
         const m = JSON.parse(ev.data);
-        if (bitstamp && m.event === "trade") onTrade(+m.data.price, +m.data.amount, +m.data.microtimestamp / 1000);
-        else if (!bitstamp && (m.type === "match" || m.type === "last_match")) onTrade(+m.price, +m.size, Date.parse(m.time));
+        if (bitstamp && m.event === "trade") onTrade(+m.data.price, +m.data.amount, +m.data.microtimestamp / 1000, m.data.type === 0 ? "buy" : "sell");
+        else if (bitstamp && m.event === "data" && m.channel === "order_book_btcusd") S.btcBook = {bids: m.data.bids.map(x => [+x[0], +x[1]]), asks: m.data.asks.map(x => [+x[0], +x[1]]), t: Date.now()};
+        else if (!bitstamp && (m.type === "match" || m.type === "last_match")) onTrade(+m.price, +m.size, Date.parse(m.time), m.type === "match" ? (m.side === "sell" ? "buy" : "sell") : null);
         else if (bitstamp && m.event === "bts:request_reconnect") ws.close();
       };
       ws.onclose = () => { S.ws = null; setTimeout(connectWS, Math.min(30000, 1000 * 2 ** S.wsTries++)); };
@@ -173,14 +179,169 @@
   async function pollKalshi() {
     if (S.kalshiOK === false && Date.now() - S.kalshiErr < 60000) return;
     try {
-      const js = await getJSON(`${KALSHI}/markets?series_ticker=KXBTC15M&status=open&limit=20`, 6000);
+      const js = await getJSON(`${kbase()}/markets?series_ticker=KXBTC15M&status=open&limit=20`, 6000);
       const now = Date.now(), mk = (js.markets || []).map(parseMarket).filter(m => m.open <= now && now < m.close).sort((a, b) => a.close - b.close)[0];
+      if (mk && S.kbook && S.kbook.ticker === mk.ticker && Date.now() - S.kbook.at < 5000 && S.kalshi) {  // keep the fresher order-book prices
+        for (const f of ["yes_bid", "yes_ask", "no_bid", "no_ask"]) mk[f] = S.kalshi[f];
+      }
       S.kalshi = mk || null; S.kalshiOK = true;
       if (mk && mk.strike) S.strikes[mk.open] = mk.strike;
     } catch (e) { S.kalshiOK = false; S.kalshiErr = Date.now(); S.kalshi = null; }
   }
   async function kalshiResult(ticker) {
-    try { const js = await getJSON(`${KALSHI}/markets/${ticker}`, 6000); return js.market && js.market.result; } catch (e) { return null; }
+    try { const js = await getJSON(`${kbase()}/markets/${ticker}`, 6000); return js.market && js.market.result; } catch (e) { return null; }
+  }
+
+  // ---------------------------------------------------------------- Kalshi order book + tape (needs CORS: direct or via relay)
+  const num = x => x == null || x === "" ? null : +x;
+  function parseBook(js) {
+    const fp = js.orderbook_fp, ob = js.orderbook || {};
+    const side = (d, c) => (d || []).map(x => [+x[0], +x[1]]).concat((c || []).map(x => [+x[0] / 100, +x[1]]));
+    const yes = fp ? side(fp.yes_dollars) : side(ob.yes_dollars, ob.yes), no = fp ? side(fp.no_dollars) : side(ob.no_dollars, ob.no);
+    return {yes: yes.filter(x => x[1] > 0).sort((a, b) => b[0] - a[0]), no: no.filter(x => x[1] > 0).sort((a, b) => b[0] - a[0])};
+  }
+  function parseKTrade(t) {
+    let p = num(t.yes_price_dollars); if (p == null && t.yes_price != null) p = +t.yes_price / 100;
+    let n = num(t.count_fp); if (n == null) n = num(t.count);
+    return {id: t.trade_id, t: Date.parse(t.created_time), p, v: n || 0, side: t.taker_outcome_side || t.taker_side};
+  }
+  async function pollKalshiFlow() {
+    const k = S.kalshi; if (!k || !S.kalshiOK) return;
+    try {
+      const [b, tr] = await Promise.all([
+        getJSON(`${kbase()}/markets/${k.ticker}/orderbook?depth=12`, 4000),
+        getJSON(`${kbase()}/markets/trades?ticker=${k.ticker}&limit=100` + (S.ktapeTicker === k.ticker && S.ktape.length ? `&min_ts=${Math.floor(S.ktape[S.ktape.length - 1].t / 1000) - 2}` : ""), 4000)]);
+      S.kbook = {...parseBook(b), ticker: k.ticker, at: Date.now()};
+      const yb = S.kbook.yes[0], nb = S.kbook.no[0];      // best bids; Yes ask = 1 - best No bid
+      if (yb) { k.yes_bid = yb[0]; k.no_ask = +(1 - yb[0]).toFixed(4); }
+      if (nb) { k.no_bid = nb[0]; k.yes_ask = +(1 - nb[0]).toFixed(4); }
+      if (S.ktapeTicker !== k.ticker) { S.ktape = []; S.ktapeTicker = k.ticker; }
+      const seen = new Set(S.ktape.map(x => x.id));
+      const add = (tr.trades || []).map(parseKTrade).filter(x => !seen.has(x.id) && x.p != null).sort((a, b) => a.t - b.t);
+      add.forEach(x => { x.fresh = Date.now(); }); S.ktape.push(...add);
+      if (S.ktape.length > 600) S.ktape.splice(0, S.ktape.length - 600);
+      S.kflowOK = true;
+    } catch (e) { S.kflowOK = false; }
+  }
+  function flowOf(list, sinceMs, isUp) {
+    let u = 0, d = 0; for (const x of list) if (x.t >= sinceMs) { if (isUp(x)) u += x.v; else d += x.v; }
+    return {u, d, tot: u + d, imb: u + d ? (u - d) / (u + d) : 0};
+  }
+  const probit = p => { // inverse normal CDF (Acklam), for "flip needs" in sigma
+    p = Math.min(1 - 1e-9, Math.max(1e-9, p));
+    const a = [-39.6968302866538, 220.946098424521, -275.928510446969, 138.357751867269, -30.6647980661472, 2.50662827745924],
+          b = [-54.4760987982241, 161.585836858041, -155.698979859887, 66.8013118877197, -13.2806815528857],
+          c = [-0.00778489400243029, -0.322396458041136, -2.40075827716184, -2.54973253934373, 4.37466414146497, 2.93816398269878],
+          d = [0.00778469570904146, 0.32246712907004, 2.445134137143, 3.75440866190742];
+    const q0 = Math.min(p, 1 - p);
+    let x;
+    if (q0 < 0.02425) { const q = Math.sqrt(-2 * Math.log(q0)); x = (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1); }
+    else { const q = q0 - 0.5, r = q * q; x = (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1); }
+    return p < 0.5 ? x : -x;
+  };
+  function momentum() { // EMA 9/21 and RSI 14 on the 1-minute index bars
+    const c = S.B.c.slice(-240); if (c.length < 30) return null;
+    const ema = L => { const k = 2 / (L + 1); let v = c[0]; for (const x of c) v = x * k + v * (1 - k); return v; };
+    let ag = 0, al = 0;
+    for (let i = 1; i < c.length; i++) { const d = c[i] - c[i - 1], g = Math.max(d, 0), l = Math.max(-d, 0);
+      if (i <= 14) { ag += g / 14; al += l / 14; } else { ag = (ag * 13 + g) / 14; al = (al * 13 + l) / 14; } }
+    return {e9: ema(9), e21: ema(21), rsi: al ? 100 - 100 / (1 + ag / al) : 100};
+  }
+  function renderReading(T, tMin, price, strike, vol, now) {
+    const left = T + 15 * MIN - now, mm = Math.floor(left / MIN), ss = Math.floor(left % MIN / 1000);
+    $("rdClose").textContent = `${mm}:${String(ss).padStart(2, "0")}`;
+    $("rdWin").textContent = `${tLocal(T)} – ${tLocal(T + 15 * MIN)}`;
+    $("rdProg").style.width = (tMin / 15 * 100).toFixed(2) + "%";
+    const sgn = v => (v >= 0 ? "+" : "−") + "$" + fmt(Math.abs(v));
+    if (strike) {
+      const d = price - strike, el = $("rdDist");
+      el.innerHTML = `<span class="${d >= 0 ? "up" : "down"}">${sgn(d)}</span><span class="tag ${d >= 0 ? "up" : "down"}">${d >= 0 ? "ABOVE" : "BELOW"} TARGET</span>`;
+      $("rdSpot").innerHTML = `spot <b>$${fmt(price)}</b> · target <b>$${fmt(strike)}</b>${S.kalshi && S.kalshi.open === T && S.kalshi.strike ? "" : " (est.)"}`;
+      const cut = now - 60000, sec = S.sec.filter(b => b.t >= cut);
+      if (sec.length >= 20) { const a = sec.reduce((x, b) => x + b.c, 0) / sec.length + (S.offset || 0) - strike, e = $("rdAvg"); e.textContent = sgn(a); e.className = "mid " + (a >= 0 ? "up" : "down"); }
+      const fair = S._fair;
+      if (fair != null) {
+        const z = probit(fair), az = Math.abs(z), dir = z >= 0 ? "UP" : "DOWN", col = z >= 0 ? "up" : "down";
+        const [lab, cls] = az < 0.5 ? ["CONTESTED", "warn"] : az < 1.5 ? ["LEANING " + dir, col] : az < 2.5 ? ["STRONG " + dir, col] : ["LOCKED " + dir, col];
+        $("rdFlip").innerHTML = `<span class="${cls}">${lab}</span>`;
+        const remMin = Math.max(1 / 3, 14 - tMin + 1 / 3), sigUsd = vol * price * Math.sqrt(remMin);
+        $("rdFlipSub").textContent = `${az.toFixed(1)}σ · ` + (az < 0.05 ? "a coin flip right now" : `${dir === "UP" ? "DOWN" : "UP"} needs ${sgn(-(price - strike)).replace(/^[+−]/, "")} · swing ±$${Math.round(sigUsd)}`);
+        $("rdFlipSub").title = `To flip, price must move ${az.toFixed(2)} standard deviations; a typical move over the time left is ±$${Math.round(sigUsd)}.`;
+      }
+    }
+    $("rdVol").textContent = `±$${fmt(vol * price)}/min`;
+    const i24 = S.B.t.length - 1440;
+    if (i24 > 0) { const ch = price - S.B.c[i24]; $("rdChg").innerHTML = `24h <span class="${ch >= 0 ? "up" : "down"}">${sgn(ch)} (${(ch / S.B.c[i24] * 100).toFixed(2)}%)</span>`; }
+    const m = momentum();
+    if (m) {
+      const upm = m.e9 >= m.e21;
+      $("rdMom").innerHTML = `<span class="${upm ? "up" : "down"}">EMA 9 ${upm ? ">" : "<"} 21 ${upm ? "↗" : "↘"}</span>`;
+      $("rdRsi").innerHTML = `RSI 14 <b class="${m.rsi > 70 ? "down" : m.rsi < 30 ? "up" : ""}">${m.rsi.toFixed(0)}</b>${m.rsi > 70 ? " overbought" : m.rsi < 30 ? " oversold" : " neutral"}`;
+    }
+    // UP / DOWN prices: Kalshi (relay or typed) else the model's fair price
+    const k = S.kalshi && S.kalshi.open === T ? S.kalshi : null, typed = S.manualQ && S.manualQ.T === T;
+    if (k && k.yes_ask && k.no_ask) { $("rdUp").textContent = cents(k.yes_ask); $("rdDn").textContent = cents(k.no_ask); $("rdPxSrc").textContent = "Kalshi asks (live)"; $("rdPxLab").textContent = "UP / DOWN"; }
+    else if (typed) { const q = quotesFor(T, S._fair || 0.5); $("rdUp").textContent = cents(q.yes_ask); $("rdDn").textContent = cents(q.no_ask); $("rdPxSrc").textContent = "Kalshi (you typed)"; $("rdPxLab").textContent = "UP / DOWN"; }
+    else if (S._fair != null) { $("rdUp").textContent = cents(S._fair); $("rdDn").textContent = cents(1 - S._fair); $("rdPxSrc").textContent = "fair value, no Kalshi feed"; $("rdPxLab").textContent = "UP / DOWN (fair)"; }
+    // flow: Kalshi taker flow if available, else BTC spot taker flow
+    const kf = S.kflowOK && S.ktapeTicker === (k && k.ticker) ? flowOf(S.ktape, now - 60000, x => x.side === "yes") : null;
+    const f = kf && kf.tot > 0 ? kf : flowOf(S.btcTape, now - 60000, x => x.side === "buy");
+    const isK = f === kf;
+    $("rdFlowLab").textContent = isK ? "Kalshi flow 60s" : "BTC flow 60s";
+    if (f.tot > 0) {
+      const pu = f.u / f.tot;
+      $("rdFlow").innerHTML = `<span class="${pu >= 0.5 ? "up" : "down"}">${pu >= 0.5 ? (isK ? "UP" : "BUYERS") : (isK ? "DOWN" : "SELLERS")} ${Math.round(Math.max(pu, 1 - pu) * 100)}%</span>`;
+      $("rdFlowU").style.width = (pu * 100) + "%"; $("rdFlowD").style.width = ((1 - pu) * 100) + "%";
+      $("rdFlowSub").textContent = isK ? `${Math.round(f.u).toLocaleString()} UP vs ${Math.round(f.d).toLocaleString()} DOWN contracts` : `${f.u.toFixed(2)} BTC bought vs ${f.d.toFixed(2)} sold (aggressor)`;
+    } else { $("rdFlow").textContent = "quiet"; $("rdFlowSub").textContent = "no trades in the last minute"; $("rdFlowU").style.width = "50%"; $("rdFlowD").style.width = "50%"; }
+  }
+  function renderBook(now) {
+    const host = $("obBody"); if (!host) return;
+    const kOK = S.kflowOK && S.kbook && S.kalshi && S.kbook.ticker === S.kalshi.ticker;
+    const view = S.obView || (kOK ? "kalshi" : "btc");
+    document.querySelectorAll("#obSeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.ob === view));
+    if (S._obAt && now - S._obAt < 900 && S._obView === view) return;
+    S._obAt = now; S._obView = view;
+    const up = "var(--up)", dn = "var(--down)";
+    const ladder = (asks, bids, fp, fq, unit) => {
+      const all = asks.concat(bids), mx = Math.max(1, ...all.map(x => x[1]));
+      let cumA = 0; const aRows = asks.map(x => { cumA += x[1]; return [x[0], x[1], cumA]; }).reverse();
+      let cumB = 0; const bRows = bids.map(x => { cumB += x[1]; return [x[0], x[1], cumB]; });
+      const row = (r, col) => `<tr><td style="color:${col}"><span>${fp(r[0])}</span></td><td class="r"><i class="bar" style="width:${(r[1] / mx * 100).toFixed(1)}%;background:${col}"></i><span>${fq(r[1])}</span></td><td class="r" style="color:var(--ink3)"><span>${fq(r[2])}</span></td></tr>`;
+      const ba = asks[0], bb = bids[0], spread = ba && bb ? ba[0] - bb[0] : null;
+      return `<div class="obhead"><span>Price</span><span>Size ${unit}</span><span>Total</span></div>
+        <table class="ob num"><tbody>${aRows.map(r => row(r, dn)).join("")}
+        <tr class="mid"><td>${ba && bb ? fp((ba[0] + bb[0]) / 2) : "—"}</td><td class="r" colspan="2" style="color:var(--ink2);font-weight:600">spread ${spread != null ? fp(spread).replace("$", "$") : "—"}</td></tr>
+        ${bRows.map(r => row(r, up)).join("")}</tbody></table>
+        <div class="obhead"><span>Bid depth ${fq(cumB)}</span><span>${cumA + cumB ? `${Math.round(cumB / (cumA + cumB) * 100)}% buyers` : ""}</span><span>Ask depth ${fq(cumA)}</span></div>
+        <div class="flowbar"><i style="width:${cumA + cumB ? cumB / (cumA + cumB) * 100 : 50}%;background:${up}"></i><i style="width:${cumA + cumB ? cumA / (cumA + cumB) * 100 : 50}%;background:${dn}"></i></div>`;
+    };
+    const tape = (rows, fmtRow) => `<div class="obhead" style="margin-top:12px"><span>Tape · latest trades</span><span></span></div>
+      <table class="tape num"><tbody>${rows.map(fmtRow).join("") || `<tr><td style="color:var(--ink3)">No trades yet.</td></tr>`}</tbody></table>`;
+    const ts = t => new Date(t).toLocaleTimeString([], {hour12: false});
+    if (view === "kalshi") {
+      if (!kOK) {
+        $("obSub").textContent = "";
+        host.innerHTML = `<div class="fine" style="margin-top:0">Kalshi doesn't let web pages read its order book directly. A small free relay fixes that (one-time setup, about 5 minutes): <a href="https://github.com/jnmachado0502-maker/Genesis-V1/blob/main/relay/README.md" target="_blank" rel="noopener noreferrer">setup steps</a>. Then paste its address here:</div>
+          <div class="kinrow" style="margin-top:8px"><input id="relayIn" class="cin" style="width:100%;flex:1" type="url" placeholder="https://genesis-relay.yourname.workers.dev" value="${S.relay || ""}"><button class="posbtn" id="relaySave" type="button">Save</button></div>
+          <div class="fine">${S.relay ? (S.kalshiOK === false ? "That relay isn't answering yet. Check the address." : "Connecting…") : "Until then, BTC spot shows the exchange order book and trades."}</div>`;
+        $("relaySave").onclick = () => { const v = $("relayIn").value.trim(); S.relay = v; try { v ? localStorage.setItem("genesis-relay", v) : localStorage.removeItem("genesis-relay"); } catch (e) {} S.kalshiOK = null; S.kalshiErr = 0; pollKalshi().then(pollKalshiFlow); toast(v ? "Relay saved. Connecting to Kalshi…" : "Relay removed"); S._obAt = 0; };
+        return;
+      }
+      const B = S.kbook, asks = B.no.slice(0, 8).map(x => [+(1 - x[0]).toFixed(4), x[1]]), bids = B.yes.slice(0, 8);
+      $("obSub").textContent = `UP (Yes) · ${S.kalshi.ticker}`;
+      const cf = x => (x * 100).toFixed(x * 100 % 1 ? 1 : 0) + "¢", cq = x => Math.round(x).toLocaleString();
+      host.innerHTML = ladder(asks, bids, cf, cq, "(contracts)") +
+        tape(S.ktape.slice(-14).reverse(), x => `<tr class="${now - x.fresh < 1200 ? "new" : ""}"><td style="color:var(--ink3)">${ts(x.t)}</td><td style="color:${x.side === "yes" ? up : dn};font-weight:700">${x.side === "yes" ? "UP" : "DOWN"}</td><td class="r">${cf(x.side === "yes" ? x.p : 1 - x.p)}</td><td class="r">${cq(x.v)}</td></tr>`) +
+        `<div class="fine">Red = people selling UP (asks), green = people buying UP (bids). Tape: UP = someone paid the ask for Yes, DOWN = for No. Big one-sided bursts show who is in a hurry; whether that predicts the result is being tested.</div>`;
+    } else {
+      const bk = S.btcBook;
+      $("obSub").textContent = S.source === "Bitstamp" ? "Bitstamp BTC/USD" : S.source + " trades";
+      const pf = x => "$" + fmt(x), qf = x => x >= 10 ? x.toFixed(1) : x.toFixed(3);
+      host.innerHTML = (bk && now - bk.t < 15000 ? ladder(bk.asks.slice(0, 8), bk.bids.slice(0, 8), pf, qf, "(BTC)") : `<div class="fine" style="margin-top:0">${S.source === "Bitstamp" ? "Waiting for the order book…" : "Order book needs the Bitstamp feed."}</div>`) +
+        tape(S.btcTape.slice(-14).reverse(), x => `<tr><td style="color:var(--ink3)">${ts(x.t)}</td><td style="color:${x.side === "buy" ? up : dn};font-weight:700">${x.side === "buy" ? "BUY" : "SELL"}</td><td class="r">${pf(x.p)}</td><td class="r">${qf(x.v)}</td></tr>`) +
+        `<div class="fine">The spot market that drives Kalshi's index. BUY = a buyer paid the ask (pushes price up), SELL = a seller hit the bid.</div>`;
+    }
   }
 
   // ---------------------------------------------------------------- model + guidance
@@ -330,6 +491,7 @@
     renderSignal(T, tMin);
     renderKalshi(T);
     renderPosition(T, tMin, S._fair);
+    try { renderReading(T, tMin, price, strike, vol, now); renderBook(now); } catch (e) { console.warn("reading", e); }
     if (!S._mrAt || now - S._mrAt > 5000 || S._mrN !== S.B.c.length) { S._mrAt = now; S._mrN = S.B.c.length; try { renderMarketRead(T, tMin, price, vol); } catch (e) { console.warn("market read", e); } }
     // chart
     checkCrossings(price);
@@ -730,7 +892,10 @@
     try { S.model = await getJSON("model.json"); } catch (e) { $("sigAct").textContent = "Model file failed to load."; return; }
     if (S.model.live_calibration && S.model.live_calibration.adopted) S.liveCal = S.model.live_calibration;
     window.GenesisApp && window.GenesisApp.modelInfo(S.model);
-    loadNews(); loadMonitor(); pollKalshi();               // independent of the price feed
+    document.querySelectorAll("#obSeg button").forEach(b => b.onclick = () => { S.obView = b.dataset.ob; S._obAt = 0; renderBook(Date.now()); });
+    if (!S.relay) { try { const cfg = await getJSON("config.json"); if (cfg && cfg.kalshi_relay) S.relay = cfg.kalshi_relay; } catch (e) { /* optional */ } }
+    loadNews(); loadMonitor(); pollKalshi().then(pollKalshiFlow);   // independent of the price feed
+    setInterval(pollKalshiFlow, 1500);
     setInterval(loadNews, 5 * 60000);
     setInterval(loadMonitor, 5 * 60000);
     if (!(await loadHistory())) {

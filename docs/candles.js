@@ -14,7 +14,7 @@
       this.host = host; this.onHover = onHover;
       this.raw = []; this.tf = 1; this.count = 120; this.offset = 0; // offset = bars hidden on the right
       this.markers = []; this.strike = null; this.win = null; this.hoverI = null;
-      this.show = {trend: true, levels: true, rejections: true, slope: true};
+      this.show = {trend: false, ema: true, levels: true, rejections: true, slope: true, rsi: true};
       this.mode = null; this.pending = null; this.sel = null; this.drag = null; this.onDraw = null;
       try { this.drawings = JSON.parse(localStorage.getItem("genesis-drawings") || "[]"); } catch (e) { this.drawings = []; }
       window.addEventListener("keydown", e => { if ((e.key === "Delete" || e.key === "Backspace") && this.sel && document.activeElement === document.body) { this.remove(this.sel); e.preventDefault(); } });
@@ -107,6 +107,21 @@
       this.lvlNames = sec ? ["1m", "5m"] : ["1h", "4h"];
       const a = 2 / (20 + 1); let e = null, num = 0, den = 0;
       for (let i = 0; i < n; i++) { num = B[i].c + (1 - a) * num; den = 1 + (1 - a) * den; B[i].ema = num / den; }
+      for (const [key, L] of [["e9", 9], ["e21", 21]]) {   // EMA 9 / 21 (standard recursive, seeded at the first close)
+        const k = 2 / (L + 1); let v = null;
+        for (let i = 0; i < n; i++) { v = v == null ? B[i].c : B[i].c * k + v * (1 - k); B[i][key] = v; }
+      }
+      { let ag = 0, al = 0;                                   // RSI 14 (Wilder)
+        for (let i = 0; i < n; i++) {
+          if (!i) { B[i].rsi = null; continue; }
+          const d = B[i].c - B[i - 1].c, g = Math.max(d, 0), l = Math.max(-d, 0);
+          if (i <= 14) { ag += g / 14; al += l / 14; B[i].rsi = i < 14 ? null : (al ? 100 - 100 / (1 + ag / al) : 100); }
+          else { ag = (ag * 13 + g) / 14; al = (al * 13 + l) / 14; B[i].rsi = al ? 100 - 100 / (1 + ag / al) : 100; }
+        }
+      }
+      if (sec) for (let i = 0; i < n; i++) {                   // 1s view: rolling 60-second average (what Kalshi settles on)
+        let sum = 0, cnt = 0; for (let j = Math.max(0, i - 59); j <= i; j++) { sum += B[j].c; cnt++; } B[i].a60 = i >= 59 ? sum / cnt : null;
+      }
       for (let i = 0; i < n; i++) {
         const b = B[i];
         const lvl = (L) => { if (i < L) return [null, null]; let hi = -Infinity, lo = Infinity; for (let j = i - L; j < i; j++) { hi = Math.max(hi, B[j].h); lo = Math.min(lo, B[j].l); } return [hi, lo]; };
@@ -126,9 +141,10 @@
     render() {
       const host = this.host, W = host.clientWidth, H = host.clientHeight;
       if (!W || !H || !this.bars || !this.bars.length) return;
-      const axR = 70, axB = 22, top = 8, slopeH = this.show.slope ? Math.round((H - axB - top) * 0.17) : 0;
-      const volH = Math.round((H - axB - top) * 0.12), priceB = H - axB - volH - slopeH - 6 - (slopeH ? 8 : 0);
-      const volBottom = H - axB - slopeH - (slopeH ? 8 : 0);
+      const axR = 70, axB = 22, top = 8, rsiH = this.show.rsi ? Math.round((H - axB - top) * 0.14) : 0, slopeH = this.show.slope ? Math.round((H - axB - top) * 0.15) : 0;
+      const paneH = slopeH + rsiH + (slopeH ? 8 : 0) + (rsiH ? 8 : 0);
+      const volH = Math.round((H - axB - top) * 0.11), priceB = H - axB - volH - paneH - 6;
+      const volBottom = H - axB - paneH;
       const plotW = W - axR; this.plotW = plotW;
       const n = this.bars.length, end = n - this.offset, start = Math.max(0, end - this.count);
       const vis = this.bars.slice(start, end), bw = plotW / this.count;
@@ -219,6 +235,17 @@
         d += `T${pts[pts.length - 1][0]},${pts[pts.length - 1][1]}`;
         el("path", {d, fill: "none", stroke: css("--accent"), "stroke-width": 2, opacity: 0.9}, svg);
       }
+      // EMA 9 / 21, and the 60-second average on the 1s view
+      if (this.show.ema) {
+        const poly = (key, col, w, dash) => {
+          let d = ""; vis.forEach((b, j) => { if (b[key] == null) return; d += (d ? "L" : "M") + xi(start + j) + "," + clipY(b[key]); });
+          if (d) el("path", {d, fill: "none", stroke: col, "stroke-width": w, "stroke-dasharray": dash || "", opacity: 0.95}, svg);
+        };
+        poly("e21", css("--ema21"), 1.5); poly("e9", css("--ema9"), 1.5);
+        if (sec) poly("a60", css("--accent"), 2, "5 3");
+        const lg = el("text", {x: plotW - 8, y: top + 12, "text-anchor": "end", "font-size": 10.5, "font-weight": 700, fill: ink2}, svg);
+        lg.innerHTML = `<tspan fill="${css("--ema9")}">— EMA 9</tspan>  <tspan fill="${css("--ema21")}">— EMA 21</tspan>${sec ? `  <tspan fill="${css("--accent")}">‒ ‒ 60s avg (settles)</tspan>` : ""}`;
+      }
       // rejections and failed breakouts
       if (this.show.rejections) {
         vis.forEach((b, j) => {
@@ -233,7 +260,7 @@
       }
       // slope pane: smoothed trend slope ($/min), area above/below zero
       if (slopeH) {
-        const y0p = volBottom + 10, y1p = H - axB - 2, sv = vis.map(b => b.slope);
+        const y0p = volBottom + 10, y1p = volBottom + 6 + slopeH, sv = vis.map(b => b.slope);
         const m = Math.max(1e-9, ...sv.map(Math.abs)), sy = v => (y0p + y1p) / 2 - v / m * (y1p - y0p) / 2, zy = sy(0);
         const pts = vis.map((b, j) => [xi(start + j), sy(b.slope)]);
         let line = `M${pts[0][0]},${pts[0][1]}`;
@@ -252,6 +279,19 @@
         const t = el("text", {x: 6, y: y0p + 10, "font-size": 10.5, "font-weight": 700, fill: cur >= 0 ? up : dn}, svg);
         t.textContent = Math.abs(cur) < 0.005 ? "Trend slope flat →" : `Trend slope ${cur >= 0 ? "+" : "−"}$${Math.abs(cur).toFixed(2)}/min ${cur >= 0 ? "↗" : "↘"}`;
         if (Math.abs(cur) < 0.005) t.setAttribute("fill", css("--ink2"));
+      }
+      // RSI 14 pane
+      if (rsiH) {
+        const y0r = volBottom + (slopeH ? slopeH + 14 : 8), y1r = y0r + rsiH - 4, ry = v => y1r - v / 100 * (y1r - y0r);
+        el("line", {x1: 0, x2: plotW, y1: y0r - 4, y2: y0r - 4, stroke: grid}, svg);
+        el("rect", {x: 0, y: ry(70), width: plotW, height: ry(30) - ry(70), fill: css("--accent"), opacity: 0.05}, svg);
+        for (const v of [30, 70]) { el("line", {x1: 0, x2: plotW, y1: ry(v), y2: ry(v), stroke: grid, "stroke-dasharray": "3 3"}, svg);
+          const t = el("text", {x: plotW + 8, y: ry(v) + 4, "font-size": 10, fill: ink2}, svg); t.textContent = v; }
+        let d = ""; vis.forEach((b, j) => { if (b.rsi == null) return; d += (d ? "L" : "M") + xi(start + j) + "," + ry(b.rsi); });
+        if (d) el("path", {d, fill: "none", stroke: css("--accent"), "stroke-width": 1.5}, svg);
+        const cur = lastVis && lastVis.rsi;
+        const t = el("text", {x: 6, y: y0r + 9, "font-size": 10.5, "font-weight": 700, fill: cur > 70 ? dn : cur < 30 ? up : ink2}, svg);
+        t.textContent = cur == null ? "RSI 14" : `RSI 14  ${cur.toFixed(0)}${cur > 70 ? " overbought" : cur < 30 ? " oversold" : ""}`;
       }
       // target line
       if (this.strike) {
