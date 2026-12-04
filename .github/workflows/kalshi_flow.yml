@@ -9,12 +9,17 @@ jobs:
   flow:
     runs-on: ubuntu-latest
     timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install -q -r requirements-lock.txt
       - name: CORS probe
+        if: matrix.shard == 0
         run: |
           mkdir -p out
           for h in api.elections.kalshi.com external-api.kalshi.com; do
@@ -25,12 +30,12 @@ jobs:
           done
           cat out/cors.txt
       - name: Backfill trades
-        run: python scripts/kalshi_flow.py --out out/kalshi_flow.csv.gz
+        run: mkdir -p out && python scripts/kalshi_flow.py --shard ${{ matrix.shard }} --nshards 6 --out out/kalshi_flow_${{ matrix.shard }}.csv.gz
       - name: push to research-flow branch
         if: always()
         run: |
           git config user.name "genesis-bot"; git config user.email "genesis-bot@users.noreply.github.com"
-          git checkout --orphan research-flow
+          git checkout --orphan research-flow-${{ matrix.shard }}
           git rm -rq --cached . ; mkdir -p research; cp out/* research/ || true
-          git add research; git commit -qm "kalshi flow $(date -u +%FT%H:%MZ)"
-          git push -f origin research-flow
+          git add research; git commit -qm "kalshi flow shard ${{ matrix.shard }} $(date -u +%FT%H:%MZ)"
+          git push -f origin research-flow-${{ matrix.shard }}
