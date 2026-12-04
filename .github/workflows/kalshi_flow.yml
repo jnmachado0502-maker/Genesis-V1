@@ -1,0 +1,36 @@
+name: kalshi-flow
+# Manual: backfill Kalshi public trades (order flow) for every ledger window, and probe whether
+# Kalshi's API allows browser (CORS) reads. Results go to the research-flow branch.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  flow:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q -r requirements-lock.txt
+      - name: CORS probe
+        run: |
+          mkdir -p out
+          for h in api.elections.kalshi.com external-api.kalshi.com; do
+            for p in "markets?series_ticker=KXBTC15M&status=open&limit=1" "markets/trades?limit=1"; do
+              echo "== $h/$p" >> out/cors.txt
+              curl -s -m 15 -D - -o /dev/null -H "Origin: https://jnmachado0502-maker.github.io" "https://$h/trade-api/v2/$p" | grep -iE "^(HTTP|access-control)" >> out/cors.txt || true
+            done
+          done
+          cat out/cors.txt
+      - name: Backfill trades
+        run: python scripts/kalshi_flow.py --out out/kalshi_flow.csv.gz
+      - name: push to research-flow branch
+        if: always()
+        run: |
+          git config user.name "genesis-bot"; git config user.email "genesis-bot@users.noreply.github.com"
+          git checkout --orphan research-flow
+          git rm -rq --cached . ; mkdir -p research; cp out/* research/ || true
+          git add research; git commit -qm "kalshi flow $(date -u +%FT%H:%MZ)"
+          git push -f origin research-flow

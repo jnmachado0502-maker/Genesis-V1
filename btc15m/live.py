@@ -103,12 +103,59 @@ class KalshiPublic:
             time.sleep(0.1)
         return out
 
+    def trades(self, ticker, min_ts=None, max_ts=None, max_pages=60) -> list[dict]:
+        """All public trades of one market (oldest first). Unauthenticated GET /markets/trades."""
+        out, cursor = [], None
+        for _ in range(max_pages):
+            params = {"ticker": ticker, "limit": 1000}
+            if min_ts is not None: params["min_ts"] = int(min_ts)
+            if max_ts is not None: params["max_ts"] = int(max_ts)
+            if cursor: params["cursor"] = cursor
+            js = self._get("/markets/trades", params)
+            out += [parse_trade(t) for t in js.get("trades", [])]
+            cursor = js.get("cursor")
+            if not cursor or not js.get("trades"):
+                break
+        return sorted(out, key=lambda x: x["ts"])
+
     def candles(self, ticker, start, end, historical=False) -> list[dict]:
         """1-minute yes bid/ask candlesticks for one market."""
         path = f"/historical/markets/{ticker}/candlesticks" if historical else f"/series/{SERIES}/markets/{ticker}/candlesticks"
         js = self._get(path, {"start_ts": int(pd.Timestamp(start).timestamp()), "end_ts": int(pd.Timestamp(end).timestamp()),
                               "period_interval": 1})
         return js.get("candlesticks", [])
+
+
+def parse_trade(t: dict) -> dict:
+    """One Kalshi trade -> {ts, yes_price (0-1), count, taker ('yes'/'no')}. Handles *_dollars/_fp and legacy cent fields."""
+    px = _f(t.get("yes_price_dollars"))
+    if px is None and t.get("yes_price") is not None:
+        px = _f(t.get("yes_price")) / 100.0
+    n = _f(t.get("count_fp"))
+    if n is None:
+        n = _f(t.get("count"))
+    side = t.get("taker_outcome_side") or t.get("taker_side")
+    return dict(ts=pd.Timestamp(t["created_time"]), yes_price=px, count=n or 0.0, taker=side)
+
+
+def flow_features(trades: list[dict], t_cut, windows=(60, 180)) -> dict:
+    """Order-flow summary of Kalshi trades strictly before t_cut (a decision time).
+    imb = (taker-YES contracts - taker-NO contracts) / total; positive = buyers chasing UP."""
+    out = {}
+    tr = [x for x in trades if x["ts"] < t_cut and x["yes_price"] is not None]
+    def summ(sub, tag):
+        y = sum(x["count"] for x in sub if x["taker"] == "yes")
+        n = sum(x["count"] for x in sub if x["taker"] == "no")
+        tot = y + n
+        out[f"vol_{tag}"] = tot
+        out[f"imb_{tag}"] = (y - n) / tot if tot > 0 else 0.0
+        out[f"ntr_{tag}"] = len(sub)
+        out[f"vwap_{tag}"] = (sum(x["yes_price"] * x["count"] for x in sub) / sum(x["count"] for x in sub)) if sub and sum(x["count"] for x in sub) > 0 else None
+    summ(tr, "all")
+    for w in windows:
+        summ([x for x in tr if x["ts"] >= t_cut - pd.Timedelta(seconds=w)], f"{w}s")
+    out["last_trade"] = tr[-1]["yes_price"] if tr else None
+    return out
 
 
 def quote_at(candles: list[dict], ts, use_open=False) -> dict:
