@@ -1,0 +1,8 @@
+== api.elections.kalshi.com/markets?series_ticker=KXBTC15M&status=open&limit=1
+HTTP/2 403 
+== api.elections.kalshi.com/markets/trades?limit=1
+HTTP/2 403 
+== external-api.kalshi.com/markets?series_ticker=KXBTC15M&status=open&limit=1
+HTTP/2 403 
+== external-api.kalshi.com/markets/trades?limit=1
+HTTP/2 403 
