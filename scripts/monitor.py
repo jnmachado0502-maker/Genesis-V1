@@ -133,6 +133,11 @@ def process(markets, m, arts, kalshi, cal=None):
             print("candles failed", pm["ticker"], e, flush=True)
             cs = []
         time.sleep(0.06)
+        try:  # order flow (public trades) up to minute 10, logged for the flow study (scripts/flow_study.py)
+            trades = kalshi.trades(pm["ticker"], min_ts=T.timestamp() - 60, max_ts=T.timestamp() + 601)
+        except Exception as e:
+            print("trades failed", pm["ticker"], repr(e)[:120], flush=True)
+            trades = None
         outcome = 1 if pm["result"] == "yes" else 0
         # Kalshi's book is empty at the very open, so for k=0 use the quote at the end of the
         # first minute. That quote has 1 more minute of information than the model: it favours Kalshi.
@@ -166,7 +171,8 @@ def process(markets, m, arts, kalshi, cal=None):
                         proxy_label=int(r["y"]) if pd.notna(r["y"]) else "", p_model=round(float(p_raw[i]), 6),
                         p_live=round(float(p[i]), 6),
                         p_baseline=round(float(pb[i]), 6), yes_bid=q.get("yes_bid"), yes_ask=q.get("yes_ask"),
-                        kalshi_mid=round((q["yes_bid"] + q["yes_ask"]) / 2, 4) if q else None))
+                        kalshi_mid=round((q["yes_bid"] + q["yes_ask"]) / 2, 4) if q else None,
+                        **_flow_cols(trades, T, k)))
             if pos:
                 tag = "" if policy == "edge2" else "0"
                 for rec in recs[-len(g):]:
@@ -174,6 +180,13 @@ def process(markets, m, arts, kalshi, cal=None):
                         rec.update({f"side{tag}": pos["side"], f"price{tag}": pos["price"], f"fee{tag}": pos["fee"],
                                     f"exit_k{tag}": pos["exit_k"], f"exit_px{tag}": pos["exit_px"], f"pnl{tag}": pos["pnl"]})
     return recs
+
+
+def _flow_cols(trades, T, k):
+    if trades is None:
+        return {}
+    f = live.flow_features(trades, T + pd.Timedelta(minutes=k))
+    return {c: (round(f[c], 4) if isinstance(f[c], float) else f[c]) for c in ("imb_60s", "imb_180s", "imb_all", "vol_60s", "vol_all", "last_trade")}
 
 
 def summarize(led: pd.DataFrame) -> dict:
