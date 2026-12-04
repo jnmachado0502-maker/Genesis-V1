@@ -7,6 +7,39 @@ A research and **paper-testing** toolkit for Kalshi's 15-minute Bitcoin market,
 > or cancels orders, and none that handles API keys. A test (`tests/test_live_and_paper.py::test_no_order_or_credential_code`)
 > fails the build if any order or credential code appears.
 
+## Round 4 (2026-12-04): chart reading, order book and tape, and an order-flow test
+
+**Site.**
+- A reading strip with these fields: closes in, spot vs target, **60-second average vs target**, UP/DOWN prices,
+  **flip needs** (σ distance with CONTESTED / LEANING / STRONG / LOCKED), volatility in $/min, EMA 9/21 + RSI 14
+  momentum, and 60-second taker flow.
+- On the chart: EMA 9/21, an RSI pane, and the rolling 60-second average on the 1s view.
+- An **Order book & tape** panel. *BTC spot* shows Bitstamp's live book plus every trade with its aggressor side.
+  *Kalshi* shows the UP ladder, depth and trade tape.
+- Kalshi refuses browser requests: its API answers 403 to any request with a web-page `Origin`, checked from
+  GitHub Actions. The Kalshi view therefore needs the optional read-only relay in [`relay/`](relay/README.md), a
+  Cloudflare Worker that allows only GET requests to KXBTC15M public paths. Once the relay is connected, the
+  live book prices also drive the What to do box.
+
+**Order-flow test.** `scripts/kalshi_flow.py` (workflow `kalshi-flow`) pulled Kalshi's public trades for the
+last 2 minutes before every decision in 3,061 live windows: about 5,700 trades per decision and about 1.2M
+contracts per window. `scripts/flow_study.py` asked whether taker imbalance (who pays the ask), volume or
+trade-vs-quote prices add anything to Kalshi's own price. It used a walk-forward over 24 test days.
+
+| added to Kalshi's price | log loss vs Kalshi (95% CI) | 2¢-edge paper P&L |
+|---|---|---|
+| nothing (recalibrated) | +0.00018 (−0.00169 to +0.00206) | −$2.81 / 35 trades |
+| last-30s flow | +0.00058 (−0.00149 to +0.00262) | −$7.60 / 267 |
+| last-60s flow | +0.00037 (−0.00163 to +0.00238) | −$0.45 / 146 |
+| last-120s flow | +0.00045 (−0.00178 to +0.00267) | +$11.34 / 422 (CI −$5.99 to +$28.00) |
+| all flow features | +0.00166 (−0.00066 to +0.00410) | −$4.21 / 610 |
+| all flow + Genesis model | +0.00187 (−0.00070 to +0.00456) | −$14.72 / 759 |
+
+**Rejected.** Order flow does not predict the result beyond Kalshi's price; every variant is slightly worse and
+all confidence intervals include zero. The flow is shown on the site as context only and doesn't change signals.
+The monitor now logs flow for every window (`imb_60s`, `imb_180s`, `vol_*` in the ledger), so the test can be
+re-run as data grows.
+
 ## Round 3 (2026-12-03): what changed, and what didn't work
 
 Everything below was tested on the live ledger: 3,007 real KXBTC15M windows (Nov 1 to Dec 3, 2026) with

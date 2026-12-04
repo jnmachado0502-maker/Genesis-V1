@@ -16,10 +16,11 @@ import market_study as MS  # noqa: E402
 
 FEATS = {
     "kalshi": [],
+    "kalshi+flow30": ["imb_30s", "lvol_30s"],
     "kalshi+flow60": ["imb_60s", "lvol_60s"],
-    "kalshi+flow180": ["imb_180s", "lvol_180s"],
-    "kalshi+flow_all": ["imb_60s", "imb_180s", "imb_all", "lvol_all"],
-    "kalshi+flow+model": ["imb_60s", "imb_180s", "imb_all", "lvol_all", "lg_model"],
+    "kalshi+flow120": ["imb_120s", "lvol_120s"],
+    "kalshi+flow_all": ["imb_30s", "imb_60s", "imb_120s", "lvol_120s", "lg_vwap60"],
+    "kalshi+flow+model": ["imb_30s", "imb_60s", "imb_120s", "lvol_120s", "lg_vwap60", "lg_model"],
 }
 
 
@@ -27,11 +28,14 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--flow", required=True); a = ap.parse_args()
     d = MS.load()
     f = pd.read_csv(a.flow, parse_dates=["window"])
-    d = d.merge(f.drop(columns=["ticker"], errors="ignore"), on=["window", "k"], how="inner")
-    for w in ("60s", "180s", "all"):
+    f = f.drop(columns=["ticker"], errors="ignore")
+    d = d.drop(columns=[c for c in f.columns if c in d.columns and c not in ("window", "k")])
+    d = d.merge(f, on=["window", "k"], how="inner")
+    for w in ("30s", "60s", "120s"):
         d[f"lvol_{w}"] = np.log1p(d[f"vol_{w}"].fillna(0))
         d[f"imb_{w}"] = d[f"imb_{w}"].fillna(0)
     d["lg_mid"] = MS.logit(d.mid); d["lg_model"] = MS.logit(d.p_model)
+    d["lg_vwap60"] = MS.logit(d.vwap_60s.fillna(d.mid)) - d.lg_mid      # where trades printed vs the quote
     # interactions so flow can matter more when it's heavy
     days = sorted(d.day.unique()); test_days = days[MS.MIN_TRAIN_DAYS:]
     print(f"rows {len(d)} windows {d.window.nunique()} test days {len(test_days)} ({test_days[0]}..{test_days[-1]})")

@@ -333,7 +333,7 @@
       const cf = x => (x * 100).toFixed(x * 100 % 1 ? 1 : 0) + "¢", cq = x => Math.round(x).toLocaleString();
       host.innerHTML = ladder(asks, bids, cf, cq, "(contracts)") +
         tape(S.ktape.slice(-14).reverse(), x => `<tr class="${now - x.fresh < 1200 ? "new" : ""}"><td style="color:var(--ink3)">${ts(x.t)}</td><td style="color:${x.side === "yes" ? up : dn};font-weight:700">${x.side === "yes" ? "UP" : "DOWN"}</td><td class="r">${cf(x.side === "yes" ? x.p : 1 - x.p)}</td><td class="r">${cq(x.v)}</td></tr>`) +
-        `<div class="fine">Red = people selling UP (asks), green = people buying UP (bids). Tape: UP = someone paid the ask for Yes, DOWN = for No. Big one-sided bursts show who is in a hurry; whether that predicts the result is being tested.</div>`;
+        `<div class="fine">Red = people selling UP (asks), green = people buying UP (bids). Tape: UP = someone paid the ask for Yes, DOWN = for No. Big one-sided bursts show who is in a hurry. Tested on 3,061 past windows: this flow did <b>not</b> predict results beyond Kalshi's own price, so read it as context.</div>`;
     } else {
       const bk = S.btcBook;
       $("obSub").textContent = S.source === "Bitstamp" ? "Bitstamp BTC/USD" : S.source + " trades";
