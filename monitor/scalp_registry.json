@@ -1,6 +1,6 @@
 {
- "tried": 801,
- "ever_forward": 5,
+ "tried": 1710,
+ "ever_forward": 10,
  "rules": {
   "f246a7de23": {
    "spec": {
@@ -36,6 +36,12 @@
     "win": 0.462,
     "lower_c": 0.2,
     "upper_c": 11.119
+   },
+   "forward": {
+    "n": 0
+   },
+   "forward_90": {
+    "n": 0
    }
   },
   "9dfd0394f2": {
@@ -72,6 +78,12 @@
     "win": 0.423,
     "lower_c": -2.895,
     "upper_c": 16.644
+   },
+   "forward": {
+    "n": 0
+   },
+   "forward_90": {
+    "n": 0
    }
   },
   "34a3eafa95": {
@@ -108,6 +120,12 @@
     "win": 0.378,
     "lower_c": -1.615,
     "upper_c": 11.109
+   },
+   "forward": {
+    "n": 0
+   },
+   "forward_90": {
+    "n": 0
    }
   },
   "76116b42e1": {
@@ -144,6 +162,12 @@
     "win": 0.561,
     "lower_c": -1.346,
     "upper_c": 12.567
+   },
+   "forward": {
+    "n": 0
+   },
+   "forward_90": {
+    "n": 0
    }
   },
   "a71203f188": {
@@ -180,6 +204,192 @@
     "win": 0.405,
     "lower_c": -4.882,
     "upper_c": 7.968
+   },
+   "forward": {
+    "n": 0
+   },
+   "forward_90": {
+    "n": 0
+   }
+  },
+  "46e35743a2": {
+   "spec": {
+    "lo": 0.15,
+    "hi": 0.35,
+    "mom_k": 1,
+    "mom": 1.5,
+    "ema": 0,
+    "trend15": 0,
+    "pattern": "no_rej_ahead",
+    "jmin": 3,
+    "jmax": 6,
+    "tp_abs": 0.8,
+    "tp_plus": null,
+    "sl": null
+   },
+   "desc": "15-35c side, BTC 1-min move >= 1.5 sigma toward it, no rejection ahead, minutes 3-6; sell at 80c, no stop",
+   "status": "forward",
+   "track": "profit",
+   "registered": "2026-12-05 16:00:00+00:00",
+   "selection": {
+    "n": 82,
+    "per_c": 8.008,
+    "total": 6.566,
+    "win": 0.427,
+    "lower_c": 1.834,
+    "upper_c": 14.795
+   },
+   "validation": {
+    "n": 16,
+    "per_c": 8.675,
+    "total": 1.388,
+    "win": 0.438,
+    "lower_c": -6.336,
+    "upper_c": 20.467
+   }
+  },
+  "f4de318109": {
+   "spec": {
+    "lo": 0.15,
+    "hi": 0.35,
+    "mom_k": 3,
+    "mom": 0.25,
+    "ema": 0,
+    "trend15": -1,
+    "pattern": "no_rej_ahead",
+    "jmin": 1,
+    "jmax": 10,
+    "tp_abs": 0.8,
+    "tp_plus": null,
+    "sl": null
+   },
+   "desc": "15-35c side, BTC 3-min move >= 0.2 sigma toward it, 15-min trend against, no rejection ahead, minutes 1-10; sell at 80c, no stop",
+   "status": "forward",
+   "track": "profit",
+   "registered": "2026-12-05 16:00:00+00:00",
+   "selection": {
+    "n": 372,
+    "per_c": 1.797,
+    "total": 6.685,
+    "win": 0.344,
+    "lower_c": -0.499,
+    "upper_c": 4.091
+   },
+   "validation": {
+    "n": 76,
+    "per_c": 4.592,
+    "total": 3.49,
+    "win": 0.395,
+    "lower_c": -1.574,
+    "upper_c": 10.175
+   }
+  },
+  "43c5ff9dcf": {
+   "spec": {
+    "lo": 0.15,
+    "hi": 0.35,
+    "mom_k": 1,
+    "mom": 1.25,
+    "ema": 0,
+    "trend15": 0,
+    "pattern": "no_rej_ahead",
+    "jmin": 2,
+    "jmax": 12,
+    "tp_abs": 0.8,
+    "tp_plus": null,
+    "sl": null
+   },
+   "desc": "15-35c side, BTC 1-min move >= 1.2 sigma toward it, no rejection ahead, minutes 2-12; sell at 80c, no stop",
+   "status": "forward",
+   "track": "profit",
+   "registered": "2026-12-05 16:00:00+00:00",
+   "selection": {
+    "n": 366,
+    "per_c": 1.813,
+    "total": 6.635,
+    "win": 0.344,
+    "lower_c": -0.667,
+    "upper_c": 4.356
+   },
+   "validation": {
+    "n": 64,
+    "per_c": 1.546,
+    "total": 0.989,
+    "win": 0.344,
+    "lower_c": -4.429,
+    "upper_c": 7.781
+   }
+  },
+  "317af400b2": {
+   "spec": {
+    "lo": 0.2,
+    "hi": 0.4,
+    "mom_k": 3,
+    "mom": 0.75,
+    "ema": 0,
+    "trend15": -1,
+    "pattern": "no_rej_ahead",
+    "jmin": 1,
+    "jmax": 10,
+    "tp_abs": 0.8,
+    "tp_plus": null,
+    "sl": null
+   },
+   "desc": "20-40c side, BTC 3-min move >= 0.8 sigma toward it, 15-min trend against, no rejection ahead, minutes 1-10; sell at 80c, no stop",
+   "status": "forward",
+   "track": "profit",
+   "registered": "2026-12-05 16:00:00+00:00",
+   "selection": {
+    "n": 157,
+    "per_c": 3.106,
+    "total": 4.876,
+    "win": 0.427,
+    "lower_c": -0.743,
+    "upper_c": 6.942
+   },
+   "validation": {
+    "n": 34,
+    "per_c": 1.095,
+    "total": 0.372,
+    "win": 0.412,
+    "lower_c": -7.599,
+    "upper_c": 9.583
+   }
+  },
+  "a0d0444d3a": {
+   "spec": {
+    "lo": 0.35,
+    "hi": 0.45,
+    "mom_k": 1,
+    "mom": 0.0,
+    "ema": 0,
+    "trend15": -1,
+    "pattern": "no_rej_ahead",
+    "jmin": 1,
+    "jmax": 12,
+    "tp_abs": 0.9,
+    "tp_plus": null,
+    "sl": null
+   },
+   "desc": "35-45c side, BTC 1-min move >= 0.0 sigma toward it, 15-min trend against, no rejection ahead, minutes 1-12; sell at 90c, no stop",
+   "status": "forward",
+   "track": "profit",
+   "registered": "2026-12-05 16:00:00+00:00",
+   "selection": {
+    "n": 540,
+    "per_c": 1.246,
+    "total": 6.727,
+    "win": 0.472,
+    "lower_c": -0.856,
+    "upper_c": 3.448
+   },
+   "validation": {
+    "n": 135,
+    "per_c": 6.25,
+    "total": 8.437,
+    "win": 0.533,
+    "lower_c": -0.61,
+    "upper_c": 12.262
    }
   }
  },
@@ -202,11 +412,29 @@
    "champion": null,
    "champion_hit": null,
    "seconds": 5
+  },
+  {
+   "at": "2026-12-05 17:07:24+00:00",
+   "windows": 3194,
+   "last_window": "2026-12-05 16:00:00+00:00",
+   "tried": 909,
+   "passed_history": 37,
+   "passed_hit": 0,
+   "registered": [
+    "46e35743a2",
+    "f4de318109",
+    "43c5ff9dcf",
+    "317af400b2",
+    "a0d0444d3a"
+   ],
+   "champion": null,
+   "champion_hit": null,
+   "seconds": 7
   }
  ],
  "champion_hit": null,
  "hit_search": {
-  "tried": 170,
-  "win85": 57
+  "tried": 343,
+  "win85": 104
  }
 }
