@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-05 17:35:15+00:00",
- "windows": 3198,
+ "updated": "2026-12-05 17:42:25+00:00",
+ "windows": 3199,
  "data_from": "2026-11-01 23:45:00+00:00",
- "data_to": "2026-12-05 17:00:00+00:00",
- "tried_total": 3718,
- "ever_forward": 15,
- "active": 15,
+ "data_to": "2026-12-05 17:15:00+00:00",
+ "tried_total": 4640,
+ "ever_forward": 20,
+ "active": 20,
  "retired": 0,
  "min_forward": 100,
- "alpha": 0.0033333333333333335,
+ "alpha": 0.0025,
  "champion": null,
  "champion_hit": null,
  "hit_target": 0.8,
  "hit_search": {
-  "tried": 959,
-  "win80": 244
+  "tried": 1119,
+  "win80": 314
  },
  "hit_mode": {
   "id": "4bce9d1ae9",
@@ -544,7 +544,9 @@
     "tp_plus": null,
     "sl": null
    },
-   "forward": {},
+   "forward": {
+    "n": 0
+   },
    "selection": {
     "n": 82,
     "per_c": 9.412,
@@ -582,7 +584,9 @@
     "tp_plus": null,
     "sl": null
    },
-   "forward": {},
+   "forward": {
+    "n": 0
+   },
    "selection": {
     "n": 82,
     "per_c": 8.546,
@@ -602,21 +606,21 @@
   }
  ],
  "last_run": {
-  "at": "2026-12-05 17:35:15+00:00",
-  "windows": 3198,
-  "last_window": "2026-12-05 17:00:00+00:00",
-  "tried": 2008,
-  "passed_history": 41,
+  "at": "2026-12-05 17:42:25+00:00",
+  "windows": 3199,
+  "last_window": "2026-12-05 17:15:00+00:00",
+  "tried": 922,
+  "passed_history": 59,
   "passed_hit": 0,
   "registered": [
-   "393a06c8ea",
-   "b44bd98774",
-   "3ae7d72c8b",
-   "b363f04eb2",
-   "623d8d58ab"
+   "1a567758ee",
+   "75f366f962",
+   "c9a78be1cc",
+   "9daed12116",
+   "dcddcb6d09"
   ],
   "champion": null,
   "champion_hit": null,
-  "seconds": 16
+  "seconds": 7
  }
 }
