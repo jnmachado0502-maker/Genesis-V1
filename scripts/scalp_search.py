@@ -29,7 +29,7 @@ REG = ROOT / "monitor" / "scalp_registry.json"
 LAB = ROOT / "docs" / "scalp_lab.json"
 SEED = ROOT / "research" / "scalp_seed"
 MIN_FWD = 100           # forward scalps before a rule can be promoted
-HIT = 0.85              # the "high hit-rate" track: rules must also win >= 85% of scalps
+HIT = 0.80              # the "high win-rate" track: rules must also win >= 80% of scalps (the 80-85% goal)
 VAL_DAYS = 7
 MAX_ACTIVE = 30
 NEW_PER_RUN = 5
@@ -147,7 +147,8 @@ def main():
     seen = set(reg["rules"]); found = []; found_hit = []
     uniq = {L.spec_id(s): s for s in specs + hits if L.spec_id(s) not in seen}
     hit_ids = {L.spec_id(s) for s in hits}
-    hit_tried = 0; hit_wins = 0
+    hit_tried = 0; hit_wins = 0; best_hit = None
+    allm = np.ones(len(days), bool)
     for sid, s in uniq.items():
         pnl, *_ = L.simulate(s, arr, F, res)
         st_s = stats(pnl, days, sel_m, 0.10)
@@ -155,6 +156,9 @@ def main():
             continue
         if sid in hit_ids:
             hit_tried += 1; hit_wins += st_s["win"] >= HIT
+            st_all = stats(pnl, days, allm, 0.05)
+            if st_all["n"] >= 200 and st_all["win"] >= HIT and (best_hit is None or st_all["per_c"] > best_hit[2]["per_c"]):
+                best_hit = (sid, s, st_all)
         st_v = stats(pnl, days, val_m, 0.10)
         if st_v.get("n", 0) < 15 or st_v["per_c"] <= 0 or st_s["per_c"] <= 0:
             continue
@@ -170,8 +174,20 @@ def main():
         for sid, s, st_s, st_v in lst:
             reg["rules"][sid] = dict(spec=s, desc=L.describe(s), status="forward", track=track, registered=str(now_w), selection=st_s, validation=st_v)
             reg["ever_forward"] += 1; added.append(sid)
-    reg["hit_search"] = dict(reg.get("hit_search", {"tried": 0, "win85": 0}))
-    reg["hit_search"]["tried"] += hit_tried; reg["hit_search"]["win85"] += int(hit_wins)
+    hs = dict(reg.get("hit_search", {}))
+    hs["tried"] = hs.get("tried", 0) + hit_tried; hs["win80"] = hs.get("win80", 0) + int(hit_wins)
+    reg["hit_search"] = hs
+    # "80%+ wins" mode: the least-losing rule that wins >= 80% of scalps over all history. Chosen once, then
+    # forward-tracked on every later window (re-chosen only after 300 forward scalps, so its record is honest).
+    hm = reg.get("hit_mode")
+    if best_hit and (hm is None or hm.get("forward", {}).get("n", 0) >= 300 and best_hit[2]["per_c"] > (hm["forward"].get("per_c") or -1e9)):
+        sid, sp, st_all = best_hit
+        if hm:
+            reg.setdefault("hit_mode_history", []).append(hm)
+        reg["hit_mode"] = hm = dict(id=sid, spec=sp, desc=L.describe(sp), chosen=str(now_w), history=st_all)
+    if hm:
+        ph, *_ = L.simulate(hm["spec"], arr, F, res)
+        hm["forward"] = stats(ph, days, W > pd.Timestamp(hm["chosen"]), 0.05)
     # keep the forward pool small: retire the weakest beyond MAX_ACTIVE
     active = [(rid, r) for rid, r in reg["rules"].items() if r["status"] == "forward"]
     if len(active) > MAX_ACTIVE:
@@ -203,7 +219,7 @@ def main():
                retired=sum(1 for r in reg["rules"].values() if r["status"] == "retired"), min_forward=MIN_FWD,
                alpha=0.05 / max(1, reg["ever_forward"]),
                champion=dict(id=reg["champion"], spec=champ["spec"], desc=champ["desc"], forward=champ["forward"], track=champ.get("track")) if champ else None,
-               champion_hit=reg.get("champion_hit"), hit_target=HIT, hit_search=reg.get("hit_search"),
+               champion_hit=reg.get("champion_hit"), hit_target=HIT, hit_search=reg.get("hit_search"), hit_mode=reg.get("hit_mode"),
                base=dict(spec=L.BASE, desc=L.describe(L.BASE), history=stats(pb, days, np.ones(len(days), bool), 0.05),
                          since_dec5=stats(pb, days, W >= pd.Timestamp("2026-12-05T16:15Z"), 0.05), by_target=base_tp),
                leaderboard=board[:12], last_run=run)

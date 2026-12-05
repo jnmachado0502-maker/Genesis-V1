@@ -12,7 +12,7 @@
     model: null, B: null, forming: null, source: null, lastMsg: 0, ws: null, wsTries: 0,
     price: null, prevPrice: null, mix: false, offset: 0, kalshi: null, kalshiOK: null, kalshiErr: 0,
     decisions: {}, strikes: {}, finalSamples: [], session: loadSession(), news: [], liveCal: null, prob: {}, lastProbSample: 0, sec: [], checks: loadChecks(), myPos: loadMyPos(), posState: null, manualQ: null,
-    relay: loadRelay(), scTP: loadTP(), scalpPos: loadScalpPos(), scSig: null, kbook: null, ktape: [], ktapeTicker: null, kflowOK: null, btcBook: null, btcTape: [], obView: null,
+    relay: loadRelay(), scTP: loadTP(), scMode: (() => { try { return localStorage.getItem("genesis-scmode") === "hit" ? "hit" : "best"; } catch (e) { return "best"; } })(), journal: (() => { try { return JSON.parse(localStorage.getItem("genesis-journal") || "[]"); } catch (e) { return []; } })(), scalpPos: loadScalpPos(), scSig: null, kbook: null, ktape: [], ktapeTicker: null, kflowOK: null, btcBook: null, btcTape: [], obView: null,
   };
   const fmt = v => v == null || isNaN(v) ? "—" : v.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
   const cents = p => p == null ? "—" : Math.round(p * 100) + "¢";
@@ -357,16 +357,48 @@
       try { const js = await getJSON(u); if (js && js.base && js.base.spec) { S.lab = js; return; } } catch (e) { /* next */ }
     }
   }
+  function saveJournal() { try { localStorage.setItem("genesis-journal", JSON.stringify(S.journal.slice(-300))); } catch (e) {} }
   function scalpSpec() {
+    if (S.scMode === "hit" && S.lab && S.lab.hit_mode && S.lab.hit_mode.spec) return {spec: S.lab.hit_mode.spec, champion: null, hit: S.lab.hit_mode};
     const ch = S.lab && S.lab.champion;
     if (ch && ch.spec) return {spec: ch.spec, champion: ch};
     const base = (S.lab && S.lab.base && S.lab.base.spec) || BASE_SPEC;
     return {spec: {...base, tp_abs: S.scTP, tp_plus: null}, champion: null};
   }
   const targetFor = (spec, entry) => spec.tp_abs ? spec.tp_abs : Math.min(0.97, entry + spec.tp_plus);
-  function renderScalp(T, tMin, now) {
-    const {spec, champion} = scalpSpec();
-    $("tpSeg").style.display = champion ? "none" : "";
+  // every scalp you track is recorded here (this browser) and scored when it cashes out, stops or settles
+  function journalAdd(P, how, exitPx) {
+    if (S.journal.some(j => j.at === P.at)) return;
+    const pnl = (how === "settle" ? exitPx : exitPx - scFee(exitPx)) - P.entry - scFee(P.entry);
+    S.journal.push({at: P.at, T: P.T, side: P.side, entry: P.entry, tp: P.tp, how, exit: exitPx, pnl: +pnl.toFixed(4), mode: P.mode || "best"});
+    saveJournal();
+  }
+  function settleJournalPos(now) {
+    const P = S.scalpPos;
+    if (!P || now < P.T + 15 * MIN + 20000 || S.journal.some(j => j.at === P.at)) return;
+    const i = S.B.t.indexOf(P.T + 14 * MIN);
+    if (i < 0 || !P.strike) { if (now > P.T + 15 * MIN + 600000) { S.scalpPos = null; saveScalpPos(); } return; }
+    const up = Math.round(E.avgPx(S.B, i) * 100) / 100 >= Math.round(P.strike * 100) / 100;
+    journalAdd(P, "settle", (P.side === "UP") === up ? 1 : 0);
+    S.scalpPos = null; saveScalpPos();
+  }
+  function renderJournal() {
+    const J = S.journal, el = $("scJournal"); if (!el) return;
+    if (!J.length) { el.innerHTML = `<div class="fine">Your scalps: none tracked yet. Tap <b>Track my scalp</b> after you buy and every result is scored here against the 80–85% goal.</div>`; return; }
+    const won = J.filter(j => j.pnl > 0).length, rate = won / J.length, pnl = J.reduce((a, j) => a + j.pnl, 0);
+    const col = rate >= 0.8 ? "var(--up)" : rate >= 0.6 ? "var(--warn)" : "var(--down)";
+    const last = J.slice(-6).reverse().map(j => `<span style="color:${j.pnl > 0 ? "var(--up)" : "var(--down)"}">${j.side} ${Math.round(j.entry * 100)}→${j.how === "settle" ? (j.exit ? "$1" : "$0") : Math.round(j.exit * 100) + "¢"}</span>`).join(" · ");
+    el.innerHTML = `<div class="kv" style="margin-top:8px;display:flex;gap:14px;flex-wrap:wrap;align-items:baseline"><span><b style="font-size:17px;color:${col}">${Math.round(rate * 100)}%</b> won <span class="fine">(goal 80–85%)</span></span>` +
+      `<span><b>${J.length}</b> scalps</span><span><b style="color:${pnl >= 0 ? "var(--up)" : "var(--down)"}">${pnl >= 0 ? "+" : "−"}$${Math.abs(pnl).toFixed(2)}</b> per contract after fees</span>` +
+      `<a href="#" id="jClear" class="fine">reset</a></div><div class="fine">Latest: ${last}</div>`;
+    $("jClear").onclick = e => { e.preventDefault(); if (confirm2()) { S.journal = []; saveJournal(); } };
+  }
+  const confirm2 = () => { S._jc = (S._jc || 0) + 1; if (S._jc >= 2) { S._jc = 0; return true; } toast("Tap reset again to clear your scalp record"); setTimeout(() => { S._jc = 0; }, 4000); return false; };
+  function renderScalp(T, tMin, now, strike) {
+    const {spec, champion, hit} = scalpSpec();
+    document.querySelectorAll("#modeSeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === S.scMode));
+    settleJournalPos(now); renderJournal();
+    $("tpSeg").style.display = champion || hit ? "none" : "";
     document.querySelectorAll("#tpSeg button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.tp === S.scTP));
     const q = quotesFor(T, S._fair ?? 0.5), real = q.src === "Kalshi";
     const lastBarT = S.B.t[S.B.t.length - 1], barMin = Math.round((lastBarT + MIN - T) / MIN);
@@ -375,7 +407,7 @@
     const Fm = S._scF.F, au = q.yes_ask, ad = q.no_ask;
     const box = $("scBox"), act = $("scAct"), why = $("scWhy"), plan = $("scPlan");
     const pct = x => Math.round(x * 100) + "¢", srcTxt = real ? (q.manual ? "Kalshi (typed)" : "Kalshi live") : "estimated (connect the relay for real prices)";
-    $("scStats").innerHTML = labText(spec, champion);
+    $("scStats").innerHTML = labText(spec, champion, hit);
     // an open scalp: manage the exit
     const P = S.scalpPos && S.scalpPos.T === T ? S.scalpPos : null;
     if (S.scalpPos && S.scalpPos.T !== T && now > S.scalpPos.T + 15 * MIN + 90000) { S.scalpPos = null; saveScalpPos(); }
@@ -387,11 +419,11 @@
       if (bid >= P.tp) {
         act.textContent = `💰 CASH OUT ${P.side} NOW · bid ${pct(bid)}`;
         why.textContent = `Your target ${pct(P.tp)} is reached. Sell on Kalshi (or your limit order has filled). Locks in about ${net >= 0 ? "+" : ""}${(net * 100).toFixed(1)}¢ per contract.`;
-        if (!P.alerted) { P.alerted = true; saveScalpPos(); box.classList.add("flash"); alertUser(`Cash out ${P.side}: bid ${pct(bid)} hit your ${pct(P.tp)} target`); }
+        if (!P.alerted) { P.alerted = true; saveScalpPos(); box.classList.add("flash"); alertUser(`Cash out ${P.side}: bid ${pct(bid)} hit your ${pct(P.tp)} target`); journalAdd(P, "tp", P.tp); }
       } else if (P.sl && bid <= P.sl) {
         act.textContent = `✂️ CUT ${P.side} · bid ${pct(bid)} hit the stop`;
         why.textContent = `The rule's stop is ${pct(P.sl)}. Sell now to limit the loss (about ${(net * 100).toFixed(1)}¢ per contract).`;
-        if (!P.stopAlerted) { P.stopAlerted = true; saveScalpPos(); alertUser(`Stop: sell ${P.side}, bid ${pct(bid)}`); }
+        if (!P.stopAlerted) { P.stopAlerted = true; saveScalpPos(); alertUser(`Stop: sell ${P.side}, bid ${pct(bid)}`); journalAdd(P, "stop", Math.max(0.01, bid)); }
       } else {
         act.textContent = `⏳ HOLDING ${P.side} · bid ${pct(bid)} → target ${pct(P.tp)}`;
         why.textContent = tMin < 14.9 ? `Bought at ${pct(P.entry)}. Keep a limit sell at ${pct(P.tp)} on Kalshi.${P.sl ? ` Stop: sell if the bid falls to ${pct(P.sl)}.` : ""} If neither happens, it settles at the close: ${up ? "UP" : "DOWN"} pays $1, otherwise $0. Selling now would be ${net >= 0 ? "+" : ""}${(net * 100).toFixed(1)}¢.` : "Settling now.";
@@ -419,14 +451,14 @@
       const maxPay = Math.min(spec.hi, sig.price + 0.02), up = sig.side === "UP", tp = targetFor(spec, live), sl = spec.sl ? live - spec.sl : null, sm = up ? sig.mom : -sig.mom;
       box.className = "signal " + (up ? "up" : "down");
       act.textContent = `⚡ SCALP ${sig.side} · buy ${up ? "Yes" : "No"} at ≤ ${pct(maxPay)}`;
-      why.textContent = `${champion ? "Champion rule" : "Baseline rule"}: ${up ? "UP" : "DOWN"} is at ${pct(live)} and BTC moved toward it (${sm >= 0 ? "+" : ""}${sm.toFixed(1)}σ over ${spec.mom_k} min to ${tLocal(T + sig.min * MIN)}). Valid until the next minute close.`;
+      why.textContent = `${hit ? "80%+ wins rule" : champion ? "Champion rule" : "Baseline rule"}: ${up ? "UP" : "DOWN"} is at ${pct(live)} and BTC moved toward it (${sm >= 0 ? "+" : ""}${sm.toFixed(1)}σ over ${spec.mom_k} min to ${tLocal(T + sig.min * MIN)}). Valid until the next minute close.`;
       plan.innerHTML = [`<b>Buy ${up ? "Yes (UP)" : "No (DOWN)"}</b> on Kalshi at <b>${pct(maxPay)} or less</b> (ask now ${pct(live)}, ${srcTxt}).`,
         `Right after it fills, place a <b>limit sell at ${pct(tp)}</b>. That's your cash-out, even if the window ends the other way.`,
         sl ? `<b>Stop:</b> if the bid drops to ${pct(sl)}, sell.` : `If ${pct(tp)} never comes, it settles at the close ($1 or $0). No stop: this rule tested better without one.`,
         `<span class="kinrow" style="margin:0">Bought? at <input id="scIn" class="cin" type="number" min="1" max="99" value="${Math.round(live * 100)}">¢ <button class="posbtn" id="scGo" type="button">Track my scalp</button></span>`]
         .map((x, i) => `<li><span class="n">${i + 1}</span><span>${x}</span></li>`).join("");
       $("scGo").onclick = () => { const c = Math.round(+$("scIn").value); if (!(c >= 1 && c <= 99)) { toast("Type your fill price in cents"); return; }
-        const e = c / 100; S.scalpPos = {T, side: sig.side, entry: e, tp: +targetFor(spec, e).toFixed(2), sl: spec.sl ? +(e - spec.sl).toFixed(2) : null, at: Date.now()}; saveScalpPos(); toast(`Tracking ${sig.side} from ${c}¢ to ${pct(S.scalpPos.tp)}`); };
+        const e = c / 100; S.scalpPos = {T, side: sig.side, entry: e, tp: +targetFor(spec, e).toFixed(2), sl: spec.sl ? +(e - spec.sl).toFixed(2) : null, at: Date.now(), strike, mode: S.scMode}; saveScalpPos(); toast(`Tracking ${sig.side} from ${c}¢ to ${pct(S.scalpPos.tp)}`); };
     } else {
       box.className = "signal";
       const why2 = barMin < 1 ? "Kalshi's book opens empty; first look at minute 1." : barMin > Math.min(12, spec.jmax) ? "Too late for a new scalp in this window." :
@@ -437,11 +469,16 @@
     }
     $("scAge").textContent = `minute ${Math.max(0, Math.min(15, barMin))}`;
   }
-  function labText(spec, champion) {
+  function labText(spec, champion, hit) {
     const L = S.lab, f = (x, d = 2) => (x >= 0 ? "+" : "") + x.toFixed(d);
     if (!L || !L.base) return "Scalp lab loading…";
     let h = "";
-    if (champion) {
+    if (hit) {
+      const hh = hit.history, fw = hit.forward || {};
+      h += `<b>80%+ wins mode:</b> ${hit.desc}. On ${hh.n} past scalps it <b>won ${Math.round(hh.win * 100)}%</b> of the time, but averaged <b>${f(hh.per_c)}¢ per scalp after fees</b>: the few losses cost more than the many small wins. ` +
+        (fw.n ? `Live since ${new Date(hit.chosen).toLocaleDateString()}: ${fw.n} scalps, ${Math.round(fw.win * 100)}% won, ${f(fw.per_c)}¢ per scalp.` : `Live tracking started ${new Date(hit.chosen).toLocaleString([], {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"})}; results appear after the next daily lab run.`) +
+        ` Switch to <b>Best rule</b> for the rule with the best profit.`;
+    } else if (champion) {
       const fw = champion.forward;
       h += `<b>Champion rule</b> (proven on ${fw.n} forward scalps it was never chosen on): ${champion.desc}. Forward: <b>${f(fw.per_c)}¢ per scalp after fees, ${Math.round(fw.win * 100)}% won</b>.`;
     } else {
@@ -451,8 +488,8 @@
     }
     const hs = L.hit_search || {}, top = (L.leaderboard || []).filter(r => (r.forward || {}).n >= 1).slice(0, 3);
     h += `<br><b>Lab:</b> ${L.tried_total.toLocaleString()} rules tried, ${L.active} in forward testing, ${L.retired} retired. A rule is promoted after ≥ ${L.min_forward} forward scalps with profit proven after fees (corrected for every rule tested). ` +
-      `85%+ win-rate track: ${(hs.tried || 0).toLocaleString()} rules checked, ${(hs.win85 || 0).toLocaleString()} won ≥ 85% of the time, but ${L.champion_hit ? "one" : "none"} ${L.champion_hit ? "is" : "has been"} profitable on new data${L.champion_hit ? "" : " yet"}. Updated ${new Date(L.updated).toLocaleString([], {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"})}.`;
-    if (top.length) h += "<br>Leading forward tests: " + top.map(r => `${r.forward.n} scalps, ${f(r.forward.per_c)}¢ (${r.track === "hit" ? "85% track" : "profit track"})`).join(" · ") + ".";
+      `80%+ win-rate track: ${(hs.tried || 0).toLocaleString()} rules checked, ${(hs.win80 || 0).toLocaleString()} won ≥ 80% of the time; ${L.champion_hit ? "one is proven profitable on new data" : "none is proven profitable on new data yet"}. Updated ${new Date(L.updated).toLocaleString([], {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"})}.`;
+    if (top.length) h += "<br>Leading forward tests: " + top.map(r => `${r.forward.n} scalps, ${f(r.forward.per_c)}¢ (${r.track === "hit" ? "80% track" : "profit track"})`).join(" · ") + ".";
     return h;
   }
   function chartChecks(side) { // every candle reading, marked for or against the side (context, not the trigger)
@@ -630,7 +667,7 @@
     renderKalshi(T);
     renderPosition(T, tMin, S._fair);
     try { renderReading(T, tMin, price, strike, vol, now); renderBook(now); } catch (e) { console.warn("reading", e); }
-    try { renderScalp(T, tMin, now); } catch (e) { console.warn("scalp", e); }
+    try { renderScalp(T, tMin, now, strike); } catch (e) { console.warn("scalp", e); }
     if (!S._mrAt || now - S._mrAt > 5000 || S._mrN !== S.B.c.length) { S._mrAt = now; S._mrN = S.B.c.length; try { renderMarketRead(T, tMin, price, vol); } catch (e) { console.warn("market read", e); } }
     // chart
     checkCrossings(price);
@@ -1031,6 +1068,7 @@
     try { S.model = await getJSON("model.json"); } catch (e) { $("sigAct").textContent = "Model file failed to load."; return; }
     if (S.model.live_calibration && S.model.live_calibration.adopted) S.liveCal = S.model.live_calibration;
     window.GenesisApp && window.GenesisApp.modelInfo(S.model);
+    document.querySelectorAll("#modeSeg button").forEach(b => b.onclick = () => { S.scMode = b.dataset.mode; S.scSig = null; try { localStorage.setItem("genesis-scmode", S.scMode); } catch (e) {} });
     document.querySelectorAll("#tpSeg button").forEach(b => b.onclick = () => { S.scTP = +b.dataset.tp; try { localStorage.setItem("genesis-tp", S.scTP); } catch (e) {} });
     document.querySelectorAll("#obSeg button").forEach(b => b.onclick = () => { S.obView = b.dataset.ob; S._obAt = 0; renderBook(Date.now()); });
     if (!S.relay) { try { const cfg = await getJSON("config.json"); if (cfg && cfg.kalshi_relay) S.relay = cfg.kalshi_relay; } catch (e) { /* optional */ } }

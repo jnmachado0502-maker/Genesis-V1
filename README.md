@@ -66,7 +66,7 @@ around 05:00 UTC, with cron as a backup. Each run does three things.
    - at least 100 forward scalps;
    - a day-bootstrap lower bound on profit per scalp after fees above zero, at a Bonferroni-corrected level over
      every rule ever forward-tested;
-   - for the 85% track, a forward win rate of at least 85%.
+   - for the high-win track, a forward win rate of at least 80% (the 80–85% goal; changed from 85% on Dec 5).
 
    A rule is retired once it has at least 60 forward scalps and its forward 95% upper bound is below zero.
 2. **Search.** Each run tries about 950 rules: random rules, mutations of the best current ones, and rules
@@ -80,10 +80,19 @@ around 05:00 UTC, with cron as a backup. Each run does three things.
    - an optional stop.
 
    A rule is registered only if it is profitable after fees on older history *and* separately on the last
-   7 days. The 85% track also requires at least 85% wins on both.
+   7 days. The high-win track also requires at least 80% wins on both.
 3. **Publish.** It writes the memory (`monitor/scalp_registry.json`) and the website feed (`docs/scalp_lab.json`).
    The ⚡ Scalp panel runs the champion rule, or the baseline while there is none. All rule checks live in
    `btc15m/scalplab.py`, and `docs/engine.js` has a parity-tested `scalpEntry`.
+
+**80%+ wins mode** (site toggle). The lab keeps the least-losing rule that wins at least 80% of scalps over
+all history, chosen once and then forward-tracked on every later window. The first pick buys the 75–85¢ side
+on a 1.5σ 1-minute move with the EMA trend against it, at minutes 1–4, and sells at entry +8¢. Over 220 past
+scalps it won 90% but averaged −2.3¢ per scalp after fees. It is shown because it was asked for, with those
+numbers next to it.
+
+**Your-scalps tracker** (site). Every scalp tracked with *Track my scalp* is scored when it cashes out, stops or
+settles, against the 80–85% goal. It is stored in that browser.
 
 **Starting point.** The 85% track, before any forward data: of 605 historical rules that won at least 85% of
 their scalps, only 3 were profitable after fees (0.5%, about what luck produces). On average they lost

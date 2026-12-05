@@ -200,6 +200,7 @@ footer{max-width:1500px;margin:0 auto;padding:0 16px 30px;color:var(--ink3);font
 .tape tr.new td{animation:flash 1s ease-out} @keyframes flash{from{background:color-mix(in srgb,var(--accent) 25%,transparent)}to{background:transparent}}
 .scbar{height:8px;border-radius:99px;background:var(--surface2);border:1px solid var(--border2);position:relative;margin:8px 0 4px;overflow:hidden}.scbar i{position:absolute;top:0;bottom:0;left:0;background:var(--accent)}
 .signal.flash{animation:scflash 1s ease-in-out 3}@keyframes scflash{50%{background:color-mix(in srgb,var(--warn) 30%,var(--surface2))}}
+.scctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-bottom:10px}
 </style>
 </head>
 <body>
@@ -290,13 +291,15 @@ footer{max-width:1500px;margin:0 auto;padding:0 16px 30px;color:var(--ink3);font
       </div>
 
       <div class="panel" id="scalpPanel">
-        <div class="ph">⚡ Scalp <span class="sub" id="scAge"></span>
-          <div class="seg" id="tpSeg" style="margin-left:auto" aria-label="Take-profit target"><button data-tp="0.65">65¢</button><button data-tp="0.70" aria-pressed="true">70¢</button><button data-tp="0.75">75¢</button><button data-tp="0.80">80¢</button></div></div>
+        <div class="ph">⚡ Scalp <span class="sub" id="scAge"></span></div>
         <div class="pb">
+          <div class="scctl"><div class="seg" id="modeSeg" aria-label="Scalp mode"><button data-mode="best" aria-pressed="true" title="The lab's champion rule, or the baseline while none is proven">Best rule</button><button data-mode="hit" aria-pressed="false" title="The rule that wins 80%+ of scalps">80%+ wins</button></div>
+          <div class="seg" id="tpSeg" aria-label="Take-profit target"><button data-tp="0.65">65¢</button><button data-tp="0.70" aria-pressed="true">70¢</button><button data-tp="0.75">75¢</button><button data-tp="0.80">80¢</button></div></div>
           <div class="signal" id="scBox"><div class="act" id="scAct">Loading…</div><div class="why" id="scWhy"></div></div>
           <div class="fine" id="scChecks" style="margin-top:8px"></div>
           <ol class="plan" id="scPlan"></ol>
           <div id="scPos"></div>
+          <div id="scJournal"></div>
           <div class="fine" id="scStats"></div>
         </div>
       </div>
