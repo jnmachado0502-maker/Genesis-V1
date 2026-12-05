@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-05 17:42:25+00:00",
- "windows": 3199,
+ "updated": "2026-12-05 18:06:36+00:00",
+ "windows": 3201,
  "data_from": "2026-11-01 23:45:00+00:00",
- "data_to": "2026-12-05 17:15:00+00:00",
- "tried_total": 4640,
- "ever_forward": 20,
- "active": 20,
+ "data_to": "2026-12-05 17:45:00+00:00",
+ "tried_total": 5569,
+ "ever_forward": 25,
+ "active": 25,
  "retired": 0,
  "min_forward": 100,
- "alpha": 0.0025,
+ "alpha": 0.002,
  "champion": null,
  "champion_hit": null,
  "hit_target": 0.8,
  "hit_search": {
-  "tried": 1119,
-  "win80": 314
+  "tried": 1218,
+  "win80": 350
  },
  "hit_mode": {
   "id": "4bce9d1ae9",
@@ -255,7 +255,12 @@
     "sl": null
    },
    "forward": {
-    "n": 0
+    "n": 1,
+    "per_c": 43.442,
+    "total": 0.434,
+    "win": 1.0,
+    "lower_c": null,
+    "upper_c": null
    },
    "selection": {
     "n": 393,
@@ -500,10 +505,10 @@
     "sl": null
    },
    "forward": {
-    "n": 1,
-    "per_c": -38.632,
-    "total": -0.386,
-    "win": 0.0,
+    "n": 2,
+    "per_c": 5.036,
+    "total": 0.101,
+    "win": 0.5,
     "lower_c": null,
     "upper_c": null
    },
@@ -606,21 +611,26 @@
   }
  ],
  "last_run": {
-  "at": "2026-12-05 17:42:25+00:00",
-  "windows": 3199,
-  "last_window": "2026-12-05 17:15:00+00:00",
-  "tried": 922,
-  "passed_history": 59,
+  "at": "2026-12-05 18:06:36+00:00",
+  "windows": 3201,
+  "last_window": "2026-12-05 17:45:00+00:00",
+  "tried": 929,
+  "passed_history": 48,
   "passed_hit": 0,
   "registered": [
-   "1a567758ee",
-   "75f366f962",
-   "c9a78be1cc",
-   "9daed12116",
-   "dcddcb6d09"
+   "e772be89f6",
+   "8d1a39ba4b",
+   "2a2e5763d6",
+   "a64324a9bf",
+   "120ff63127"
   ],
   "champion": null,
   "champion_hit": null,
-  "seconds": 7
+  "seconds": 6
+ },
+ "seconds": {
+  "windows": 1,
+  "since": "2026-12-05",
+  "note": "1-second Kalshi + BTC per window; every-second rules get tested once ~1,000 windows exist"
  }
 }
