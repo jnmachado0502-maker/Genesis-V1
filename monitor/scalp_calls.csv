@@ -76,3 +76,4 @@ window,rule,spec_id,side,minute,entry,exit,pnl,result
 2026-12-05 16:15:00+00:00,best,b6bff21f6e,DOWN,4,0.38,settle,-0.3965,1
 2026-12-05 16:15:00+00:00,hit80,4bce9d1ae9,UP,1,0.78,tp,0.0596,1
 2026-12-05 18:15:00+00:00,hit80,4bce9d1ae9,DOWN,3,0.85,tp,0.0665,0
+2026-12-05 19:15:00+00:00,best,b6bff21f6e,UP,8,0.27,settle,-0.2838,0
