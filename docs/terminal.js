@@ -71,6 +71,12 @@
     for (let i = barsB.t.length - 1; i >= 0 && d.length < 5; i--) if (byT.has(barsB.t[i]) && !barsB.stale[i]) d.push(barsB.c[i] - byT.get(barsB.t[i]));
     d.sort((a, b) => a - b); S.offset = d.length ? d[Math.floor(d.length / 2)] : 0;
   }
+  function setGap(bs, cb) { // Coinbase minus Bitstamp, so the fast second feed lands on the primary feed's level
+    if (!bs || !cb || !bs.length || !cb.length) return;
+    const m = new Map(bs.map(r => [r.t, +r.close])), d = [];
+    for (let i = cb.length - 1; i >= 0 && d.length < 5; i--) if (m.has(cb[i].t)) d.push(+cb[i].close - m.get(cb[i].t));
+    if (d.length) { d.sort((a, b) => a - b); S.cbGap = d[Math.floor(d.length / 2)]; }
+  }
   async function loadHistory() {
     const need = E.WARMUP + 61 + 15 + 60;
     const {bs, cb} = await fetchBoth(need + 30);
@@ -79,7 +85,7 @@
     S.source = okB ? "Bitstamp" : "Coinbase";                      // live trade feed
     S.mix = okB && okC;
     S.B = E.normalizeBars(S.mix ? E.compositeRows([bs, cb]) : (okB ? bs : cb));
-    setOffset(okB ? bs : cb, S.B);
+    setOffset(okB ? bs : cb, S.B); setGap(bs, cb);
     $("exch").textContent = S.mix ? "Bitstamp + Coinbase" : S.source;
     return true;
   }
@@ -95,7 +101,7 @@
       const raw = [];
       for (let i = 0; i < base.t.length; i++) raw.push({t: base.t[i], open: base.o[i], high: base.h[i], low: base.l[i], close: base.c[i], volume: base.v[i]});
       S.B = E.normalizeBars(raw.concat(done));
-      setOffset(feed, S.B);
+      setOffset(feed, S.B); setGap(bs, cb);
     } catch (e) { appendForming(); }
   }
   function appendForming() { // fallback when REST is unavailable: use the trade-built bar
@@ -107,7 +113,7 @@
   function pushBar(t, c, v) { S.B.t.push(t); S.B.o.push(c); S.B.h.push(c); S.B.l.push(c); S.B.c.push(c); S.B.v.push(v); S.B.stale.push(true); }
 
   function onTrade(price, size, tMs, side) {
-    S.prevPrice = S.price; S.price = price; S.lastMsg = Date.now();
+    S.prevPrice = S.price; S.price = price; S.lastMsg = Date.now(); S.lastTradeT = Math.max(S.lastTradeT || 0, tMs);
     if (side && size > 0) { S.btcTape.push({t: tMs, p: price, v: size, side}); if (S.btcTape.length > 400) S.btcTape.splice(0, S.btcTape.length - 400); }
     const m = Math.floor(tMs / MIN) * MIN;
     if (!S.forming || S.forming.t !== m) S.forming = {t: m, o: price, h: price, l: price, c: price, v: 0};
@@ -162,6 +168,24 @@
       ws.onclose = () => { S.ws = null; setTimeout(connectWS, Math.min(30000, 1000 * 2 ** S.wsTries++)); };
       ws.onerror = () => ws.close();
     } catch (e) { console.warn("ws", e); }
+  }
+  // Second, faster feed: Coinbase (the most-traded BTC/USD book) next to Bitstamp. Every trade from either
+  // exchange updates the live price, so the price, 1-second candles and every-second checks move sooner.
+  function connectFast() {
+    if (S.source !== "Bitstamp") return;            // already on Coinbase
+    try {
+      const ws = new WebSocket("wss://ws-feed.exchange.coinbase.com");
+      S.wsFast = ws;
+      ws.onopen = () => { S.fastTries = 0; ws.send(JSON.stringify({type: "subscribe", product_ids: ["BTC-USD"], channels: ["matches"]})); };
+      ws.onmessage = ev => {
+        const m = JSON.parse(ev.data);
+        if (m.type !== "match" || S.cbGap == null) return;
+        const t = Date.parse(m.time); if (!(t > (S.lastTradeT || 0) - 1500)) return;   // ignore stale/out-of-order prints
+        onTrade(+m.price - S.cbGap, +m.size, t, null); S.fastN = (S.fastN || 0) + 1;
+      };
+      ws.onclose = () => { S.wsFast = null; setTimeout(connectFast, Math.min(30000, 1000 * 2 ** (S.fastTries = (S.fastTries || 0) + 1))); };
+      ws.onerror = () => ws.close();
+    } catch (e) { console.warn("fast ws", e); }
   }
   async function pollTicker() { // fallback when the websocket is quiet
     if (Date.now() - S.lastMsg < 8000) return;
@@ -1095,7 +1119,7 @@
   async function boot() {
     if (!$("kInUse").dataset.bound) { $("kInUse").dataset.bound = "1"; bindKalshiInput(); }
     if (!$("posBody").dataset.form) { $("posBody").dataset.form = $("posBody").innerHTML; $("posBody").dataset.mode = "form"; bindPosForm(); }
-    if (booted) { if (await loadHistory()) { connectWS(); setInterval(tick, 1000); tick(); setInterval(pollKalshi, 4000); setInterval(pollTicker, 5000); setInterval(() => { settle().then(settleChecks); renderSession(); }, 5000); } else setTimeout(boot, 30000); return; }
+    if (booted) { if (await loadHistory()) { connectWS(); connectFast(); setInterval(tick, 1000); tick(); setInterval(pollKalshi, 4000); setInterval(pollTicker, 5000); setInterval(() => { settle().then(settleChecks); renderSession(); }, 5000); } else setTimeout(boot, 30000); return; }
     booted = true;
     chart = new window.CandleChart($("chart"), {onHover: (b, fp, fv) => {
       const ch = b.c - b.o, col = ch >= 0 ? "var(--up)" : "var(--down)";
@@ -1123,7 +1147,7 @@
     document.querySelectorAll("#obSeg button").forEach(b => b.onclick = () => { S.obView = b.dataset.ob; S._obAt = 0; renderBook(Date.now()); });
     if (!S.relay) { try { const cfg = await getJSON("config.json"); if (cfg && cfg.kalshi_relay) S.relay = cfg.kalshi_relay; } catch (e) { /* optional */ } }
     loadNews(); loadMonitor(); loadLab(); setInterval(loadLab, 30 * 60000); pollKalshi().then(pollKalshiFlow);   // independent of the price feed
-    setInterval(pollKalshiFlow, 1500);
+    setInterval(pollKalshiFlow, 1000);
     setInterval(loadNews, 5 * 60000);
     setInterval(loadMonitor, 5 * 60000);
     if (!(await loadHistory())) {
@@ -1132,7 +1156,7 @@
       setTimeout(boot, 30000); return;
     }
     seedSeconds();
-    connectWS();
+    connectWS(); connectFast();
     setInterval(tick, 1000); tick();
     setInterval(pollKalshi, 4000);
     setInterval(pollTicker, 5000);
