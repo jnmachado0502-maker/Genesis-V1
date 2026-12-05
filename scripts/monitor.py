@@ -40,6 +40,8 @@ LEDGER = ROOT / "monitor" / "ledger.csv"
 CANDLES = ROOT / "monitor" / "kalshi_candles.csv"   # Kalshi 1-min bid/ask per window, for the scalp lab
 BTC1M = ROOT / "monitor" / "btc_1m.csv"             # BTC index minutes (Bitstamp+Coinbase), for the scalp lab
 CANDLE_ROWS = []
+CALLS = ROOT / "monitor" / "scalp_calls.csv"       # every call the site's scalp rules made, scored on Kalshi prices
+CALL_ROWS = []
 SECONDS_DIR = ROOT / "monitor" / "seconds"         # 1-second Kalshi + BTC per window, for every-second scalp rules
 _BTC_TRADES = {}
 EMBARGO = pd.Timedelta("1D")
@@ -123,6 +125,12 @@ def process(markets, m, arts, kalshi, cal=None):
     strikes = pd.Series({T: pm["strike"] for T, (_, pm) in by_T.items() if pm["strike"]}, dtype=float)
     rows = features.build_rows(m, features.minute_features(m), ks=KS, strike_override=strikes)
     rows = rows[rows["window"].isin(list(by_T))].reset_index(drop=True)
+    try:
+        mf_all = features.minute_features(m)
+        lab_rules = _lab_rules()
+    except Exception as e:
+        print("scalp calls setup failed", repr(e)[:120], flush=True)
+        mf_all, lab_rules = None, []
     for T, g in rows.groupby("window"):
         mk, pm = by_T[T]
         art = pick_model(arts, T)
@@ -147,6 +155,8 @@ def process(markets, m, arts, kalshi, cal=None):
         if cs:
             CANDLE_ROWS.extend(scalplab.candle_rows(cs, T, pm["ticker"]))
         save_seconds(kalshi, pm["ticker"], T)
+        if cs and mf_all is not None:
+            _scalp_calls(cs, T, pm["ticker"], 1 if pm["result"] == "yes" else 0, mf_all, lab_rules)
         try:  # live paper test of the momentum scalp (btc15m/scalp.py), on Kalshi's real 1-minute bid/ask
             sc = scalp.paper_trade(scalp.candle_grid(cs, T), scalp.momentum3(m.loc[T - pd.Timedelta(hours=6): T + pd.Timedelta(minutes=16)], T), outcome) if cs else {}
         except Exception as e:
@@ -239,6 +249,17 @@ def summarize(led: pd.DataFrame) -> dict:
                                    win_rate=float((t.scalp_pnl > 0).mean()), tp_rate=float((t.scalp_exit == "tp").mean()),
                                    since=str(t.window.min()), recent=t.sort_values("window").tail(12)[["window", "scalp_side", "scalp_k", "scalp_entry", "scalp_exit", "scalp_exit_k", "scalp_pnl"]]
                                    .assign(window=lambda x: x.window.astype(str)).to_dict("records"))
+    calls = None
+    if CALLS.exists():
+        c = pd.read_csv(CALLS)
+        if len(c):
+            c["window"] = pd.to_datetime(c.window, utc=True)
+            today = c[c.window >= pd.Timestamp.now(tz="UTC") - pd.Timedelta(hours=24)]
+            def st(x):
+                return dict(n=int(len(x)), win=float((x.pnl > 0).mean()) if len(x) else None, pnl=float(x.pnl.sum()), tp=int((x.exit == "tp").sum()))
+            calls = dict(last24={r: st(today[today.rule == r]) for r in sorted(c.rule.unique())},
+                         all={r: st(c[c.rule == r]) for r in sorted(c.rule.unique())},
+                         recent=c.sort_values("window").tail(30).assign(window=lambda x: x.window.astype(str)).to_dict("records"))
     day = led.assign(d=led["window"].dt.strftime("%Y-%m-%d")).groupby("d")
     daily = []
     for d_, g in day:
@@ -253,7 +274,33 @@ def summarize(led: pd.DataFrame) -> dict:
     last = last.assign(window=last.window.astype(str)).replace({np.nan: None}).to_dict("records")
     return dict(updated=str(pd.Timestamp.now(tz="UTC").floor("s")), windows=int(led.window.nunique()), rows=int(len(led)),
                 first=str(led.window.min()), last=str(led.window.max()), scores=sc, trades=trades, daily=daily,
-                proxy_label_agreement=agree, models=sorted(led.model_file.dropna().unique().tolist()), recent=last)
+                proxy_label_agreement=agree, models=sorted(led.model_file.dropna().unique().tolist()), recent=last, scalp_calls=calls)
+
+
+def _lab_rules():
+    """The rules the website runs: the lab's champion (or the baseline) and the 80%+ wins rule."""
+    lab = json.loads((ROOT / "docs" / "scalp_lab.json").read_text()) if (ROOT / "docs" / "scalp_lab.json").exists() else {}
+    out = [("best", (lab.get("champion") or {}).get("spec") or (lab.get("base") or {}).get("spec") or dict(scalplab.BASE))]
+    if (lab.get("hit_mode") or {}).get("spec"):
+        out.append(("hit80", lab["hit_mode"]["spec"]))
+    return out
+
+
+def _scalp_calls(cs, T, ticker, outcome, mf_all, rules):
+    try:
+        K = pd.DataFrame(scalplab.candle_rows(cs, T, ticker))
+        K["window"] = pd.to_datetime(K.window, utc=True); K["end"] = pd.to_datetime(K.end, utc=True)
+        arr = scalplab.grid(K, [T]); F = scalplab.window_features(mf_all, [T]); res = np.array([outcome])
+        for name, spec in rules:
+            pnl, side, ej, kind = scalplab.simulate(spec, arr, F, res)
+            if side[0] == 0:
+                continue
+            up = side[0] == 1
+            entry = arr["ac"][0, ej[0]] if up else 1 - arr["bc"][0, ej[0]]
+            CALL_ROWS.append(dict(window=str(T), rule=name, spec_id=scalplab.spec_id(spec), side="UP" if up else "DOWN", minute=int(ej[0]),
+                                  entry=round(float(entry), 4), exit=kind[0], pnl=round(float(pnl[0]), 4), result=outcome))
+    except Exception as e:
+        print("scalp calls failed", ticker, repr(e)[:160], flush=True)
 
 
 def _btc_trades_last_hour():
@@ -313,6 +360,13 @@ def save_lab_data(m):
                 new = new[~new.window.isin(seen)]
             if len(new):
                 new.to_csv(CANDLES, mode="a", header=not CANDLES.exists(), index=False)
+        if CALL_ROWS:
+            new = pd.DataFrame(CALL_ROWS)
+            if CALLS.exists():
+                old_c = pd.read_csv(CALLS)
+                new = new[~(new.window + new.rule).isin(old_c.window + old_c.rule)]
+            if len(new):
+                new.to_csv(CALLS, mode="a", header=not CALLS.exists(), index=False)
         last = None
         if BTC1M.exists():
             tail = pd.read_csv(BTC1M, usecols=["timestamp"]).timestamp

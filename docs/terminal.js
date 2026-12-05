@@ -412,7 +412,7 @@
     const {spec, champion, hit} = scalpSpec();
     document.querySelectorAll("#modeSeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === S.scMode));
     document.querySelectorAll("#everySeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.every === S.scEvery));
-    settleJournalPos(now); renderJournal();
+    settleJournalPos(now); renderJournal(); renderCalls();
     $("tpSeg").style.display = champion || hit ? "none" : "";
     document.querySelectorAll("#tpSeg button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.tp === S.scTP));
     const q = quotesFor(T, S._fair ?? 0.5), real = q.src === "Kalshi";
@@ -420,6 +420,11 @@
     const lastT = S.B.t[S.B.t.length - 1];
     if (!S._scF || S._scF.t !== lastT) { try { S._scF = {t: lastT, F: E.featuresNow(S.B).F, m: momentum()}; } catch (e) { S._scF = {t: lastT, F: null, m: null}; } }
     const Fm = S._scF.F, au = q.yes_ask, ad = q.no_ask;
+    // Kalshi price momentum: Yes mid now vs 2 minutes ago (kept per second while the page is open)
+    const midNow = (q.yes_bid + q.yes_ask) / 2;
+    if (Number.isFinite(midNow)) { S.kq = (S.kq || []).filter(x => x.T === T && now - x.t < 300000); S.kq.push({t: now, T, mid: midNow}); }
+    const ago = (S.kq || []).find(x => now - x.t >= 120000 && now - x.t < 130000) || (S.kq || []).filter(x => now - x.t >= 120000).pop();
+    const kd2 = ago ? midNow - ago.mid : NaN;
     const box = $("scBox"), act = $("scAct"), why = $("scWhy"), plan = $("scPlan");
     const pct = x => Math.round(x * 100) + "¢", srcTxt = real ? (q.manual ? "Kalshi (typed)" : "Kalshi live") : "estimated (connect the relay for real prices)";
     $("scStats").innerHTML = labText(spec, champion, hit);
@@ -457,7 +462,7 @@
     if (!S.scSig || S.scSig.T !== T || S.scSig.stamp !== stamp || S.scSig.key !== key) {
       let Fx = Fm;
       if (perSec) { try { Fx = E.featuresNow(barsWithForming(now)).F; } catch (e) { Fx = Fm; } S._scFx = Fx; }
-      let side = jNow >= 1 && jNow <= 12 && Fx ? E.scalpEntry(spec, Fx, au, ad, jNow) : "";
+      let side = jNow >= 1 && jNow <= 12 && Fx ? E.scalpEntry(spec, Fx, au, ad, jNow, kd2) : "";
       const prev = S.scSig && S.scSig.T === T ? S.scSig : null;
       // every-second mode: a signal stays up for 30 s (time to place the order) unless the price leaves the band
       if (perSec && !side && prev && prev.side && now - prev.at < 30000 && (prev.side === "UP" ? au : ad) <= spec.hi + 0.02) {
@@ -496,6 +501,20 @@
       plan.innerHTML = `<li><span class="n">·</span><span>Now: UP ${pct(au)} · DOWN ${pct(ad)} (${srcTxt}) · BTC ${spec.mom_k}-min ${momTxt}</span></li><li><span class="n">·</span><span>Checked ${perSec ? "every second (live forming minute)" : "at every minute close"}. You'll get an alert when it triggers.</span></li>`;
     }
     $("scAge").textContent = `minute ${Math.max(0, Math.min(15, barMin))}`;
+  }
+  function renderCalls() {
+    const el = $("scCalls"); if (!el) return;
+    const C = S.monitor && S.monitor.calls;
+    if (!C || !C.recent || !C.recent.length) { el.innerHTML = `<div class="fine">Recent calls: none recorded yet. The monitor scores every call on Kalshi's real prices every 15 minutes.</div>`; return; }
+    const cur = S.scMode === "hit" ? "hit80" : "best", lab = r => r === "hit80" ? "80%+" : "Best";
+    const st = C.last24 || {}, line = r => { const x = st[r]; return x && x.n ? `${lab(r)}: <b>${x.n}</b> calls, <b>${Math.round(x.win * 100)}%</b> won, <b style="color:${x.pnl >= 0 ? "var(--up)" : "var(--down)"}">${x.pnl >= 0 ? "+" : "−"}$${Math.abs(x.pnl).toFixed(2)}</b>` : `${lab(r)}: no calls`; };
+    const rows = C.recent.slice().reverse().slice(0, 10).map(c => {
+      const t = new Date(c.window).getTime() + c.minute * MIN, out = c.exit === "tp" ? "cashed out ✓" : c.exit === "stop" ? "stopped" : c.pnl > 0 ? "settled $1 ✓" : "settled $0 ✗";
+      return `<tr style="${c.rule === cur ? "" : "opacity:.55"}"><td>${new Date(t).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"})}</td><td>${lab(c.rule)}</td><td style="color:${c.side === "UP" ? "var(--up)" : "var(--down)"};font-weight:700">${c.side}</td><td class="r">${Math.round(c.entry * 100)}¢</td><td>${out}</td><td class="r" style="color:${c.pnl > 0 ? "var(--up)" : "var(--down)"}">${c.pnl >= 0 ? "+" : "−"}${Math.abs(c.pnl * 100).toFixed(0)}¢</td></tr>`;
+    }).join("");
+    el.innerHTML = `<div class="obhead" style="margin-top:12px"><span>Recent scalp calls (scored on Kalshi's real prices)</span><span></span></div>
+      <div class="fine" style="margin:0 0 4px">Last 24 h — ${line("best")} · ${line("hit80")}</div>
+      <table class="tape num"><tbody>${rows}</tbody></table>`;
   }
   function labText(spec, champion, hit) {
     const L = S.lab, f = (x, d = 2) => (x >= 0 ? "+" : "") + x.toFixed(d);
@@ -1056,7 +1075,7 @@
     $("monUpd").textContent = "updated " + new Date(js.updated).toLocaleString([], {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"});
     const better = d && d.mean < 0;
     const edgeOK = better && d.hi < 0 && (tr.pnl || 0) > 0;
-    S.monitor = {edgeOK, pnl: tr.pnl || 0, n: tr.n || 0, trades: js.trades || {}};
+    S.monitor = {edgeOK, pnl: tr.pnl || 0, n: tr.n || 0, trades: js.trades || {}, calls: js.scalp_calls || null};
     box.innerHTML = `<div class="alert ${edgeOK ? "" : "hot"}" style="margin:0 0 10px">${edgeOK ? "✅" : "⚠️"} <span><b>Verdict so far:</b> ${edgeOK
         ? "the model has beaten Kalshi's prices after fees."
         : "no reliable edge over Kalshi's real prices yet. Kalshi's traders already price most of what the model sees, so treat signals as experimental."}</span></div>

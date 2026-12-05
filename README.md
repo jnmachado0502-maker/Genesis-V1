@@ -97,6 +97,12 @@ for minute-close checks, so every-second entries are **untested**. To make them 
 1-second record of every window: Kalshi ask/bid from who paid what, taker volume, and the BTC last trade, in
 `monitor/seconds/DATE/HHMM.csv.gz`. Once about 1,000 windows exist, every-second rules join the lab.
 
+**More readings and a call feed** (Dec 5). Rules can now also require **Kalshi price momentum**: the side's
+price up or down at least 2¢ over the last 2 minutes. They can also require a **volatility regime**: fast
+(≥ 1.5× usual) or calm (≤ 0.8×). The monitor scores every call the site's two rules make (Best, 80%+) on
+Kalshi's real prices and appends it to `monitor/scalp_calls.csv`. The last 24 hours and the latest calls appear
+in the ⚡ Scalp panel. The feed is seeded with the last 72 hours of calls, computed on Kalshi's recorded prices.
+
 **Your-scalps tracker** (site). Every scalp tracked with *Track my scalp* is scored when it cashes out, stops or
 settles, against the 80–85% goal. It is stored in that browser.
 

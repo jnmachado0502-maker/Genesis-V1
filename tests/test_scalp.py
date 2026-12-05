@@ -57,6 +57,8 @@ def test_scalplab_entry_matches_js():
         F[k] = (rng.random((W, 16)) < 0.2).astype(float)
     bid = np.clip(rng.uniform(0.05, 0.9, (W, 16)), 0.01, 0.98)
     arr = {"bc": bid, "ac": bid + 0.01}
+    F["rv_ratio"] = rng.uniform(0.3, 2.5, (W, 16))
+    F["kd2"] = L.kalshi_mid_change(arr)
     specs = [L.random_spec(rng) for _ in range(40)] + [L.random_hit_spec(rng) for _ in range(20)] + [dict(L.BASE)]
     want = []
     for s in specs:
@@ -66,9 +68,10 @@ def test_scalplab_entry_matches_js():
     js = f"""
 const E = require({json.dumps(str(root / 'docs' / 'engine.js'))});
 const inp = JSON.parse(require('fs').readFileSync(0, 'utf8'));
-const out = inp.specs.map(s => inp.rows.map(r => r.F.map((f, j) => E.scalpEntry(s, f, r.au[j], r.ad[j], j))));
+const out = inp.specs.map(s => inp.rows.map(r => r.F.map((f, j) => E.scalpEntry(s, f, r.au[j], r.ad[j], j, r.kd[j] == null ? NaN : r.kd[j]))));
 process.stdout.write(JSON.stringify(out));
 """
-    rows = [dict(F=[{k: float(F[k][w, j]) for k in L.KEYS} for j in range(16)], au=arr["ac"][w].tolist(), ad=(1 - arr["bc"][w]).tolist()) for w in range(0, W, 20)]
+    rows = [dict(F=[{k: float(F[k][w, j]) for k in L.KEYS} for j in range(16)], au=arr["ac"][w].tolist(), ad=(1 - arr["bc"][w]).tolist(),
+                 kd=[None if np.isnan(x) else float(x) for x in F["kd2"][w]]) for w in range(0, W, 20)]
     got = json.loads(subprocess.run([node, "-e", js], input=json.dumps(dict(specs=specs, rows=rows)), capture_output=True, text=True, check=True).stdout)
     assert got == want

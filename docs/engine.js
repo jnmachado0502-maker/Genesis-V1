@@ -262,7 +262,7 @@
   /** All per-minute features for the latest completed bar (for the Market read panel). */
   // Scalp-lab rule check at one minute close (mirrors btc15m/scalplab.entry_mask + simulate's side order).
   // F: minute features at that close; askUp = Yes ask, askDn = No ask; j = minutes since the open.
-  function scalpEntry(spec, F, askUp, askDn, j) {
+  function scalpEntry(spec, F, askUp, askDn, j, kd2Up) {  // kd2Up: Yes mid change over the last 2 minutes
     if (j < spec.jmin || j > spec.jmax) return "";
     const ok = (up, ask) => {
       if (!Number.isFinite(ask) || !(ask >= spec.lo && ask <= spec.hi)) return false;
@@ -270,6 +270,9 @@
       const mom = s * g("mom_" + spec.mom_k); if (!(mom >= spec.mom)) return false;
       const ema = s * g("ema_gap"); if (spec.ema === 1 && !(ema > 0)) return false; if (spec.ema === -1 && !(ema < 0)) return false;
       const t15 = s * g("mom_15"); if (spec.trend15 === 1 && !(t15 > 0.5)) return false; if (spec.trend15 === -1 && !(t15 < -0.5)) return false;
+      const km = (spec.kmom || 0), kd = s * kd2Up;
+      if (km === 1 && !(kd >= 0.02)) return false; if (km === -1 && !(kd <= -0.02)) return false;
+      const vr = g("rv_ratio"); if ((spec.vol || 0) === 1 && !(vr >= 1.5)) return false; if ((spec.vol || 0) === -1 && !(vr <= 0.8)) return false;
       const behindRej = up ? g("rej_sup_60") : g("rej_res_60"), aheadRej = up ? g("rej_res_60") : g("rej_sup_60");
       const behindFb = up ? g("fail_bo_dn_60") : g("fail_bo_up_60"), room = up ? g("to_res_60") : g("to_sup_60");
       if (spec.pattern === "rej_behind" && !(behindRej >= 1)) return false;

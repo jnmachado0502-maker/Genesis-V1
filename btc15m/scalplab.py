@@ -8,6 +8,8 @@ A scalp rule ("spec") says when to buy a side and when to sell it back:
   pattern     "" | "rej_behind" (price was rejected at the level behind the side, e.g. floor for UP)
               | "fb_behind" (failed break of the level behind) | "room" (>= 0.5 sigma to the level ahead)
               | "no_rej_ahead" (no rejection at the level ahead)
+  kmom        0 ignore | 1 the side's Kalshi price rose >= 2c over the last 2 minutes | -1 fell >= 2c
+  vol         0 ignore | 1 fast market (volatility >= 1.5x its usual) | -1 calm (<= 0.8x)
   jmin, jmax  entry minutes allowed (1..12)
   tp_abs      sell at this price, or tp_plus: sell at entry + tp_plus
   sl          optional stop: sell if the bid touches entry - sl
@@ -30,8 +32,8 @@ import pandas as pd
 NM = 16
 LAST_EXIT = 14
 KEYS = ["mom_1", "mom_3", "mom_5", "mom_15", "ema_gap", "rej_res_60", "rej_sup_60", "fail_bo_up_60", "fail_bo_dn_60",
-        "to_res_60", "to_sup_60"]
-FLIPS = ["mom_1", "mom_3", "mom_5", "mom_15", "ema_gap"]
+        "to_res_60", "to_sup_60", "rv_ratio"]
+FLIPS = ["mom_1", "mom_3", "mom_5", "mom_15", "ema_gap", "kd2"]
 SWAPS = [("rej_res_60", "rej_sup_60"), ("fail_bo_up_60", "fail_bo_dn_60"), ("to_res_60", "to_sup_60")]
 
 BASE = dict(lo=0.25, hi=0.40, mom_k=3, mom=0.5, ema=0, trend15=0, pattern="", jmin=1, jmax=12, tp_abs=0.70, tp_plus=None, sl=None)
@@ -51,6 +53,10 @@ def describe(spec) -> str:
         s += ", EMA trend " + ("agrees" if spec["ema"] > 0 else "against")
     if spec["trend15"]:
         s += ", 15-min trend " + ("agrees" if spec["trend15"] > 0 else "against")
+    if spec.get("kmom"):
+        s += ", Kalshi price " + ("rising" if spec["kmom"] > 0 else "falling") + " (2 min)"
+    if spec.get("vol"):
+        s += ", " + ("fast market" if spec["vol"] > 0 else "calm market")
     s += {"": "", "rej_behind": ", rejected at the level behind", "fb_behind": ", failed break of the level behind",
           "room": ", room to the level ahead", "no_rej_ahead": ", no rejection ahead"}[spec["pattern"]]
     s += f", minutes {spec['jmin']}-{spec['jmax']}"
@@ -149,6 +155,14 @@ def entry_mask(spec, G, ask):
             m &= G["mom_15"] > 0.5
         elif spec["trend15"] == -1:
             m &= G["mom_15"] < -0.5
+        if spec.get("kmom", 0) == 1:
+            m &= G["kd2"] >= 0.02
+        elif spec.get("kmom", 0) == -1:
+            m &= G["kd2"] <= -0.02
+        if spec.get("vol", 0) == 1:
+            m &= G["rv_ratio"] >= 1.5
+        elif spec.get("vol", 0) == -1:
+            m &= G["rv_ratio"] <= 0.8
         p = spec["pattern"]
         if p == "rej_behind":
             m &= G["rej_sup_60"] >= 1
@@ -163,10 +177,19 @@ def entry_mask(spec, G, ask):
     return m & np.isfinite(ask)
 
 
+def kalshi_mid_change(arr, back=2):
+    """Yes mid at each minute close minus the mid `back` minutes earlier (UP orientation)."""
+    mid = (arr["bc"] + arr["ac"]) / 2
+    out = np.full_like(mid, np.nan)
+    out[..., back:] = mid[..., back:] - mid[..., :-back]
+    return out
+
+
 def simulate(spec, arr, F, res):
     """Run one rule on every window. Returns pnl (W,) NaN = no trade, plus side (+1/-1), entry minute, exit kind."""
     W = res.shape[0]
     q = {up: side_quotes(arr, up) for up in (True, False)}
+    F = dict(F, kd2=kalshi_mid_change(arr))
     sig = {up: entry_mask(spec, oriented(F, up), q[up][3]) for up in (True, False)}
     pnl = np.full(W, np.nan); side = np.zeros(W, int); ej = np.full(W, -1); kind = np.full(W, "", object)
     done = np.zeros(W, bool)
@@ -207,6 +230,7 @@ def random_spec(rng) -> dict:
     jmin = int(rng.choice([1, 1, 2, 3, 5]))
     return dict(lo=lo, hi=hi, mom_k=int(rng.choice([1, 3, 5])), mom=round(float(rng.choice([0.0, 0.25, 0.5, 0.75, 1.0, 1.5, 2.0])), 2),
                 ema=int(rng.choice([0, 0, 1, -1])), trend15=int(rng.choice([0, 0, 1, -1])),
+                kmom=int(rng.choice([0, 0, 0, 1, -1])), vol=int(rng.choice([0, 0, 0, 1, -1])),
                 pattern=str(rng.choice(["", "", "rej_behind", "fb_behind", "room", "no_rej_ahead"])),
                 jmin=jmin, jmax=int(rng.choice([j for j in (4, 6, 8, 10, 12) if j >= jmin])),
                 tp_abs=tp_abs, tp_plus=None if use_abs else round(float(rng.choice([0.05, 0.08, 0.10, 0.15, 0.20, 0.30])), 2),
@@ -226,7 +250,7 @@ def random_hit_spec(rng) -> dict:
 def mutate(spec, rng) -> dict:
     s = dict(spec)
     for _ in range(int(rng.integers(1, 3))):
-        f = str(rng.choice(["band", "mom", "mom_k", "ema", "trend15", "pattern", "minutes", "target", "sl"]))
+        f = str(rng.choice(["band", "mom", "mom_k", "ema", "trend15", "pattern", "minutes", "target", "sl", "kmom", "vol"]))
         if f == "band":
             d = float(rng.choice([-0.05, 0.05]))
             s["lo"] = round(min(0.75, max(0.10, s["lo"] + d)), 2); s["hi"] = round(min(0.85, max(s["lo"] + 0.05, s["hi"] + d)), 2)
@@ -238,6 +262,10 @@ def mutate(spec, rng) -> dict:
             s["ema"] = int(rng.choice([0, 1, -1]))
         elif f == "trend15":
             s["trend15"] = int(rng.choice([0, 1, -1]))
+        elif f == "kmom":
+            s["kmom"] = int(rng.choice([0, 1, -1]))
+        elif f == "vol":
+            s["vol"] = int(rng.choice([0, 1, -1]))
         elif f == "pattern":
             s["pattern"] = str(rng.choice(["", "rej_behind", "fb_behind", "room", "no_rej_ahead"]))
         elif f == "minutes":
