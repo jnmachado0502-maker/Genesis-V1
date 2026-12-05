@@ -38,3 +38,37 @@ def test_no_trade_without_momentum_or_outside_band():
     assert scalp.paper_trade(g, np.full(16, 0.2), 1) == {}
     g2 = scalp.candle_grid(candles([0.50] * 15), T)
     assert scalp.paper_trade(g2, np.full(16, 2.0), 1) == {}
+
+
+def test_scalplab_entry_matches_js():
+    """The website's scalpEntry (docs/engine.js) must agree with btc15m.scalplab on every rule shape."""
+    import json, shutil, subprocess
+    from pathlib import Path
+    from btc15m import scalplab as L
+    node = shutil.which("node")
+    if node is None:
+        import pytest; pytest.skip("node not installed")
+    rng = np.random.default_rng(3)
+    W = 400
+    F = {k: rng.normal(0, 1.2, (W, 16)) for k in L.KEYS}
+    for k in ("rej_res_60", "rej_sup_60"):
+        F[k] = rng.integers(0, 3, (W, 16)).astype(float)
+    for k in ("fail_bo_up_60", "fail_bo_dn_60"):
+        F[k] = (rng.random((W, 16)) < 0.2).astype(float)
+    bid = np.clip(rng.uniform(0.05, 0.9, (W, 16)), 0.01, 0.98)
+    arr = {"bc": bid, "ac": bid + 0.01}
+    specs = [L.random_spec(rng) for _ in range(40)] + [L.random_hit_spec(rng) for _ in range(20)] + [dict(L.BASE)]
+    want = []
+    for s in specs:
+        su = L.entry_mask(s, L.oriented(F, True), arr["ac"]); sd = L.entry_mask(s, L.oriented(F, False), 1 - arr["bc"])
+        want.append([["UP" if su[w, j] else "DOWN" if sd[w, j] else "" for j in range(16)] for w in range(0, W, 20)])
+    root = Path(__file__).resolve().parents[1]
+    js = f"""
+const E = require({json.dumps(str(root / 'docs' / 'engine.js'))});
+const inp = JSON.parse(require('fs').readFileSync(0, 'utf8'));
+const out = inp.specs.map(s => inp.rows.map(r => r.F.map((f, j) => E.scalpEntry(s, f, r.au[j], r.ad[j], j))));
+process.stdout.write(JSON.stringify(out));
+"""
+    rows = [dict(F=[{k: float(F[k][w, j]) for k in L.KEYS} for j in range(16)], au=arr["ac"][w].tolist(), ad=(1 - arr["bc"][w]).tolist()) for w in range(0, W, 20)]
+    got = json.loads(subprocess.run([node, "-e", js], input=json.dumps(dict(specs=specs, rows=rows)), capture_output=True, text=True, check=True).stdout)
+    assert got == want

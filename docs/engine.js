@@ -260,7 +260,27 @@
     return rstd(r, n - 15, n - 1) / Math.max(rstd(r, n - 1440, n - 1), VOL_FLOOR);
   }
   /** All per-minute features for the latest completed bar (for the Market read panel). */
+  // Scalp-lab rule check at one minute close (mirrors btc15m/scalplab.entry_mask + simulate's side order).
+  // F: minute features at that close; askUp = Yes ask, askDn = No ask; j = minutes since the open.
+  function scalpEntry(spec, F, askUp, askDn, j) {
+    if (j < spec.jmin || j > spec.jmax) return "";
+    const ok = (up, ask) => {
+      if (!Number.isFinite(ask) || !(ask >= spec.lo && ask <= spec.hi)) return false;
+      const s = up ? 1 : -1, g = k => F[k];
+      const mom = s * g("mom_" + spec.mom_k); if (!(mom >= spec.mom)) return false;
+      const ema = s * g("ema_gap"); if (spec.ema === 1 && !(ema > 0)) return false; if (spec.ema === -1 && !(ema < 0)) return false;
+      const t15 = s * g("mom_15"); if (spec.trend15 === 1 && !(t15 > 0.5)) return false; if (spec.trend15 === -1 && !(t15 < -0.5)) return false;
+      const behindRej = up ? g("rej_sup_60") : g("rej_res_60"), aheadRej = up ? g("rej_res_60") : g("rej_sup_60");
+      const behindFb = up ? g("fail_bo_dn_60") : g("fail_bo_up_60"), room = up ? g("to_res_60") : g("to_sup_60");
+      if (spec.pattern === "rej_behind" && !(behindRej >= 1)) return false;
+      if (spec.pattern === "fb_behind" && !(behindFb >= 1)) return false;
+      if (spec.pattern === "room" && !(room >= 0.5)) return false;
+      if (spec.pattern === "no_rej_ahead" && !(aheadRej < 1)) return false;
+      return true;
+    };
+    return ok(true, askUp) ? "UP" : ok(false, askDn) ? "DOWN" : "";
+  }
   function featuresNow(B) { return minuteFeatures(B, B.c.length - 1, {}); }
-  const api = {featuresNow, normalizeBars, compositeRows, ewmStd, decisionRow, predict, baseline, liveFair, takerFee, logNdtr, ndtr, avgPx, volNow, sliceBars, volRatio, WARMUP, MIN};
+  const api = {featuresNow, scalpEntry, normalizeBars, compositeRows, ewmStd, decisionRow, predict, baseline, liveFair, takerFee, logNdtr, ndtr, avgPx, volNow, sliceBars, volRatio, WARMUP, MIN};
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.GenesisEngine = api;
 })(typeof window !== "undefined" ? window : globalThis);

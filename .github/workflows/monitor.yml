@@ -52,6 +52,12 @@ jobs:
             git commit -q -m "monitor: $(date -u +%Y-%m-%dT%H:%MZ)"
             for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
           fi
+      - name: Start the scalp lab's daily learning run (around 05:00 UTC)
+        if: always() && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(date -u +%H)" = "05" ] && [ "$(date -u +%M)" -lt 15 ]; then gh workflow run scalp_learn.yml --ref main -R "$GITHUB_REPOSITORY" || true; fi
       - name: Start the next run at the next quarter hour
         if: always() && github.ref == 'refs/heads/main' && hashFiles('monitor/STOP') == ''
         env:

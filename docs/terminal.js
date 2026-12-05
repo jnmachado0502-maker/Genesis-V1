@@ -347,29 +347,35 @@
     }
   }
 
-  // ---------------------------------------------------------------- momentum scalp (mirrors btc15m/scalp.py)
-  // Buy the side priced 25-40c when BTC's 3-minute move toward it is >= 0.5 sigma; limit-sell at the target;
-  // if it never fills, hold to the close. Tested on 3,193 real Kalshi windows: about break-even after fees.
-  const SC = {lo: 0.25, hi: 0.40, mom: 0.5, firstMin: 1, lastMin: 12,
-    tested: {0.65: {n: 818, win: 53, per: -0.82}, 0.7: {n: 818, win: 50, per: -0.10}, 0.75: {n: 818, win: 46, per: 0.03}, 0.8: {n: 818, win: 44, per: 0.81}},
-    unfiltered: -3.08};
+  // ---------------------------------------------------------------- scalp lab (rules from btc15m/scalplab.py)
+  // The site runs the lab's CHAMPION rule (proven on forward windows), or the baseline rule while there is none.
+  // docs/scalp_lab.json is rewritten daily by the scalp-learn workflow.
+  const BASE_SPEC = {lo: 0.25, hi: 0.40, mom_k: 3, mom: 0.5, ema: 0, trend15: 0, pattern: "", jmin: 1, jmax: 12, tp_abs: 0.70, tp_plus: null, sl: null};
   const scFee = p => 0.07 * p * (1 - p);
-  function momentum3() { // BTC 3-minute move in 3-minute sigmas at the last completed minute (EWM vol, halflife 30)
-    const c = S.B.c, n = c.length; if (n < 40) return NaN;
-    const from = Math.max(1, n - 600), r = [];
-    for (let i = from; i < n; i++) r.push(Math.log(c[i]) - Math.log(c[i - 1]));
-    const v = E.ewmStd(r, 30, 30)[r.length - 1];
-    return v > 0 ? Math.log(c[n - 1] / c[n - 4]) / (v * Math.sqrt(3)) : NaN;
+  async function loadLab() {
+    for (const u of [REPO_RAW + "scalp_lab.json?" + Date.now(), "scalp_lab.json"]) {
+      try { const js = await getJSON(u); if (js && js.base && js.base.spec) { S.lab = js; return; } } catch (e) { /* next */ }
+    }
   }
+  function scalpSpec() {
+    const ch = S.lab && S.lab.champion;
+    if (ch && ch.spec) return {spec: ch.spec, champion: ch};
+    const base = (S.lab && S.lab.base && S.lab.base.spec) || BASE_SPEC;
+    return {spec: {...base, tp_abs: S.scTP, tp_plus: null}, champion: null};
+  }
+  const targetFor = (spec, entry) => spec.tp_abs ? spec.tp_abs : Math.min(0.97, entry + spec.tp_plus);
   function renderScalp(T, tMin, now) {
+    const {spec, champion} = scalpSpec();
+    $("tpSeg").style.display = champion ? "none" : "";
     document.querySelectorAll("#tpSeg button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.tp === S.scTP));
-    const q = quotesFor(T, S._fair ?? 0.5), real = q.src === "Kalshi", TP = S.scTP;
-    const j = Math.floor(tMin), lastBarT = S.B.t[S.B.t.length - 1], barMin = Math.round((lastBarT + MIN - T) / MIN); // minute close of the last completed bar
-    const m3 = momentum3(), au = q.yes_ask, ad = q.no_ask;
+    const q = quotesFor(T, S._fair ?? 0.5), real = q.src === "Kalshi";
+    const lastBarT = S.B.t[S.B.t.length - 1], barMin = Math.round((lastBarT + MIN - T) / MIN);
+    const lastT = S.B.t[S.B.t.length - 1];
+    if (!S._scF || S._scF.t !== lastT) { try { S._scF = {t: lastT, F: E.featuresNow(S.B).F, m: momentum()}; } catch (e) { S._scF = {t: lastT, F: null, m: null}; } }
+    const Fm = S._scF.F, au = q.yes_ask, ad = q.no_ask;
     const box = $("scBox"), act = $("scAct"), why = $("scWhy"), plan = $("scPlan");
     const pct = x => Math.round(x * 100) + "¢", srcTxt = real ? (q.manual ? "Kalshi (typed)" : "Kalshi live") : "estimated (connect the relay for real prices)";
-    const t = SC.tested[TP];
-    $("scStats").innerHTML = `Tested on 3,193 real Kalshi windows (Nov 1 – Dec 5): with a ${pct(TP)} target, ${t.n} scalps, <b>${t.win}% hit</b>, average <b>${t.per >= 0 ? "+" : ""}${t.per.toFixed(2)}¢ per contract after fees</b> — about break-even, not a proven edge. The same scalp without the momentum filter lost ${Math.abs(SC.unfiltered).toFixed(1)}¢ per trade. High win rates are easy; profit isn't (a 20% loser can cost more than four wins).` + scalpRecord();
+    $("scStats").innerHTML = labText(spec, champion);
     // an open scalp: manage the exit
     const P = S.scalpPos && S.scalpPos.T === T ? S.scalpPos : null;
     if (S.scalpPos && S.scalpPos.T !== T && now > S.scalpPos.T + 15 * MIN + 90000) { S.scalpPos = null; saveScalpPos(); }
@@ -382,50 +388,72 @@
         act.textContent = `💰 CASH OUT ${P.side} NOW · bid ${pct(bid)}`;
         why.textContent = `Your target ${pct(P.tp)} is reached. Sell on Kalshi (or your limit order has filled). Locks in about ${net >= 0 ? "+" : ""}${(net * 100).toFixed(1)}¢ per contract.`;
         if (!P.alerted) { P.alerted = true; saveScalpPos(); box.classList.add("flash"); alertUser(`Cash out ${P.side}: bid ${pct(bid)} hit your ${pct(P.tp)} target`); }
+      } else if (P.sl && bid <= P.sl) {
+        act.textContent = `✂️ CUT ${P.side} · bid ${pct(bid)} hit the stop`;
+        why.textContent = `The rule's stop is ${pct(P.sl)}. Sell now to limit the loss (about ${(net * 100).toFixed(1)}¢ per contract).`;
+        if (!P.stopAlerted) { P.stopAlerted = true; saveScalpPos(); alertUser(`Stop: sell ${P.side}, bid ${pct(bid)}`); }
       } else {
         act.textContent = `⏳ HOLDING ${P.side} · bid ${pct(bid)} → target ${pct(P.tp)}`;
-        why.textContent = tMin < 14.9 ? `Bought at ${pct(P.entry)}. Keep a limit sell at ${pct(P.tp)} on Kalshi. If it never fills, it settles at the close: ${up ? "UP" : "DOWN"} pays $1, otherwise $0. Selling now would be ${net >= 0 ? "+" : ""}${(net * 100).toFixed(1)}¢.` : "Settling now.";
+        why.textContent = tMin < 14.9 ? `Bought at ${pct(P.entry)}. Keep a limit sell at ${pct(P.tp)} on Kalshi.${P.sl ? ` Stop: sell if the bid falls to ${pct(P.sl)}.` : ""} If neither happens, it settles at the close: ${up ? "UP" : "DOWN"} pays $1, otherwise $0. Selling now would be ${net >= 0 ? "+" : ""}${(net * 100).toFixed(1)}¢.` : "Settling now.";
       }
       plan.innerHTML = "";
-      $("scPos").innerHTML = `<div class="scbar"><i style="width:${(prog * 100).toFixed(0)}%"></i></div><div class="fine" style="margin-top:2px">${pct(P.entry)} entry → ${pct(P.tp)} target · ${srcTxt} · <a href="#" id="scClear">clear</a></div>`;
+      $("scPos").innerHTML = `<div class="scbar"><i style="width:${(prog * 100).toFixed(0)}%"></i></div><div class="fine" style="margin-top:2px">${pct(P.entry)} entry → ${pct(P.tp)} target${P.sl ? " · stop " + pct(P.sl) : ""} · ${srcTxt} · <a href="#" id="scClear">clear</a></div>`;
       $("scClear").onclick = e => { e.preventDefault(); S.scalpPos = null; saveScalpPos(); };
+      $("scAge").textContent = `minute ${Math.max(0, Math.min(15, barMin))}`;
       return;
     }
     box.classList.remove("flash");
     $("scPos").innerHTML = "";
-    // a new signal is decided at each minute close (as in the test) and stays valid while the price is in band
-    if (!S.scSig || S.scSig.T !== T || S.scSig.min !== barMin) {
-      let side = "";
-      if (barMin >= SC.firstMin && barMin <= SC.lastMin && Number.isFinite(m3)) {
-        if (au >= SC.lo && au <= SC.hi && m3 >= SC.mom) side = "UP";
-        else if (ad >= SC.lo && ad <= SC.hi && m3 <= -SC.mom) side = "DOWN";
-      }
+    // a new signal is decided at each minute close (as in the lab) and stays valid while the price stays in the band
+    const key = JSON.stringify(spec);
+    if (!S.scSig || S.scSig.T !== T || S.scSig.min !== barMin || S.scSig.key !== key) {
+      const side = barMin >= 1 && barMin <= 12 && Fm ? E.scalpEntry(spec, Fm, au, ad, barMin) : "";
       const prev = S.scSig && S.scSig.T === T && S.scSig.side;
-      S.scSig = {T, min: barMin, side, m3, price: side === "UP" ? au : side === "DOWN" ? ad : null};
-      if (side && side !== prev) alertUser(`SCALP ${side}: buy ${side === "UP" ? "Yes" : "No"} at ≤ ${pct(S.scSig.price + 0.02)}, sell at ${pct(TP)}`);
+      S.scSig = {T, min: barMin, side, key, mom: Fm ? Fm["mom_" + spec.mom_k] : NaN, price: side === "UP" ? au : side === "DOWN" ? ad : null};
+      if (side && side !== prev) { const tp = targetFor(spec, S.scSig.price); alertUser(`SCALP ${side}: buy ${side === "UP" ? "Yes" : "No"} at ≤ ${pct(Math.min(spec.hi, S.scSig.price + 0.02))}, sell at ${pct(tp)}`); }
     }
-    const sig = S.scSig, momTxt = Number.isFinite(m3) ? `${m3 >= 0 ? "+" : ""}${m3.toFixed(1)}σ ${m3 >= 0 ? "↗" : "↘"}` : "—";
+    const sig = S.scSig, mNow = Fm ? Fm["mom_" + spec.mom_k] : NaN;
+    const momTxt = Number.isFinite(mNow) ? `${mNow >= 0 ? "+" : ""}${mNow.toFixed(1)}σ ${mNow >= 0 ? "↗" : "↘"}` : "—";
     const live = sig.side === "UP" ? au : sig.side === "DOWN" ? ad : null;
-    if (sig.side && live <= SC.hi + 0.02) {
-      const maxPay = Math.min(SC.hi, sig.price + 0.02), up = sig.side === "UP";
+    if (sig.side && live <= spec.hi + 0.02) {
+      const maxPay = Math.min(spec.hi, sig.price + 0.02), up = sig.side === "UP", tp = targetFor(spec, live), sl = spec.sl ? live - spec.sl : null, sm = up ? sig.mom : -sig.mom;
       box.className = "signal " + (up ? "up" : "down");
       act.textContent = `⚡ SCALP ${sig.side} · buy ${up ? "Yes" : "No"} at ≤ ${pct(maxPay)}`;
-      const sm = sig.m3; why.textContent = `${up ? "UP" : "DOWN"} is cheap (${pct(live)}) and BTC moved toward it (${sm >= 0 ? "+" : ""}${sm.toFixed(1)}σ in the 3 minutes to ${tLocal(T + sig.min * MIN)}). Valid until the next minute close.`;
+      why.textContent = `${champion ? "Champion rule" : "Baseline rule"}: ${up ? "UP" : "DOWN"} is at ${pct(live)} and BTC moved toward it (${sm >= 0 ? "+" : ""}${sm.toFixed(1)}σ over ${spec.mom_k} min to ${tLocal(T + sig.min * MIN)}). Valid until the next minute close.`;
       plan.innerHTML = [`<b>Buy ${up ? "Yes (UP)" : "No (DOWN)"}</b> on Kalshi at <b>${pct(maxPay)} or less</b> (ask now ${pct(live)}, ${srcTxt}).`,
-        `Right after it fills, place a <b>limit sell at ${pct(TP)}</b>. That's your cash-out, even if the window ends the other way.`,
-        `If ${pct(TP)} never comes, it settles at the close ($1 or $0). No stop-loss: stops made results worse in testing.`,
+        `Right after it fills, place a <b>limit sell at ${pct(tp)}</b>. That's your cash-out, even if the window ends the other way.`,
+        sl ? `<b>Stop:</b> if the bid drops to ${pct(sl)}, sell.` : `If ${pct(tp)} never comes, it settles at the close ($1 or $0). No stop: this rule tested better without one.`,
         `<span class="kinrow" style="margin:0">Bought? at <input id="scIn" class="cin" type="number" min="1" max="99" value="${Math.round(live * 100)}">¢ <button class="posbtn" id="scGo" type="button">Track my scalp</button></span>`]
         .map((x, i) => `<li><span class="n">${i + 1}</span><span>${x}</span></li>`).join("");
       $("scGo").onclick = () => { const c = Math.round(+$("scIn").value); if (!(c >= 1 && c <= 99)) { toast("Type your fill price in cents"); return; }
-        S.scalpPos = {T, side: sig.side, entry: c / 100, tp: TP, at: Date.now()}; saveScalpPos(); toast(`Tracking ${sig.side} from ${c}¢ to ${pct(TP)}`); };
+        const e = c / 100; S.scalpPos = {T, side: sig.side, entry: e, tp: +targetFor(spec, e).toFixed(2), sl: spec.sl ? +(e - spec.sl).toFixed(2) : null, at: Date.now()}; saveScalpPos(); toast(`Tracking ${sig.side} from ${c}¢ to ${pct(S.scalpPos.tp)}`); };
     } else {
       box.className = "signal";
-      const why2 = barMin < SC.firstMin ? "Kalshi's book opens empty; first look at minute 1." : barMin > SC.lastMin ? "Too late for a new scalp in this window." : "Waiting for a side priced 25–40¢ and BTC moving toward it (≥ 0.5σ in 3 min).";
-      act.textContent = barMin > SC.lastMin ? "⏸ NO NEW SCALPS · next window" : "👀 NO SCALP YET · watching";
+      const why2 = barMin < 1 ? "Kalshi's book opens empty; first look at minute 1." : barMin > Math.min(12, spec.jmax) ? "Too late for a new scalp in this window." :
+        `Waiting for: a side priced ${pct(spec.lo)}–${pct(spec.hi)} and BTC's ${spec.mom_k}-min move toward it ≥ ${spec.mom}σ${spec.ema ? ", EMA trend " + (spec.ema > 0 ? "agreeing" : "against") : ""}${spec.trend15 ? ", 15-min trend " + (spec.trend15 > 0 ? "agreeing" : "against") : ""}${spec.pattern ? ", " + ({rej_behind: "a rejection at the level behind", fb_behind: "a failed break of the level behind", room: "room to the next level", no_rej_ahead: "no rejection ahead"})[spec.pattern] : ""} (minutes ${spec.jmin}–${spec.jmax}).`;
+      act.textContent = barMin > Math.min(12, spec.jmax) ? "⏸ NO NEW SCALPS · next window" : "👀 NO SCALP YET · watching";
       why.textContent = why2;
-      plan.innerHTML = `<li><span class="n">·</span><span>Now: UP ${pct(au)} · DOWN ${pct(ad)} (${srcTxt}) · BTC 3-min ${momTxt}</span></li><li><span class="n">·</span><span>Checks at every minute close, minutes ${SC.firstMin}–${SC.lastMin}. You'll get an alert when one triggers.</span></li>`;
+      plan.innerHTML = `<li><span class="n">·</span><span>Now: UP ${pct(au)} · DOWN ${pct(ad)} (${srcTxt}) · BTC ${spec.mom_k}-min ${momTxt}</span></li><li><span class="n">·</span><span>Checked at every minute close. You'll get an alert when it triggers.</span></li>`;
     }
     $("scAge").textContent = `minute ${Math.max(0, Math.min(15, barMin))}`;
+  }
+  function labText(spec, champion) {
+    const L = S.lab, f = (x, d = 2) => (x >= 0 ? "+" : "") + x.toFixed(d);
+    if (!L || !L.base) return "Scalp lab loading…";
+    let h = "";
+    if (champion) {
+      const fw = champion.forward;
+      h += `<b>Champion rule</b> (proven on ${fw.n} forward scalps it was never chosen on): ${champion.desc}. Forward: <b>${f(fw.per_c)}¢ per scalp after fees, ${Math.round(fw.win * 100)}% won</b>.`;
+    } else {
+      const bt = (L.base.by_target || {})[String(S.scTP)] || L.base.history;
+      h += `<b>No rule has proven itself yet</b>, so this runs the baseline: ${L.base.desc.replace(/sell at \d+c/, "sell at " + Math.round(S.scTP * 100) + "c")}. ` +
+        `On ${bt.n} past scalps: ${Math.round(bt.win * 100)}% won, <b>${f(bt.per_c)}¢ per scalp after fees</b> (95% range ${f(bt.lower_c, 1)} to ${f(bt.upper_c, 1)}¢) — break-even, not an edge.`;
+    }
+    const hs = L.hit_search || {}, top = (L.leaderboard || []).filter(r => (r.forward || {}).n >= 1).slice(0, 3);
+    h += `<br><b>Lab:</b> ${L.tried_total.toLocaleString()} rules tried, ${L.active} in forward testing, ${L.retired} retired. A rule is promoted after ≥ ${L.min_forward} forward scalps with profit proven after fees (corrected for every rule tested). ` +
+      `85%+ win-rate track: ${(hs.tried || 0).toLocaleString()} rules checked, ${(hs.win85 || 0).toLocaleString()} won ≥ 85% of the time, but ${L.champion_hit ? "one" : "none"} ${L.champion_hit ? "is" : "has been"} profitable on new data${L.champion_hit ? "" : " yet"}. Updated ${new Date(L.updated).toLocaleString([], {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"})}.`;
+    if (top.length) h += "<br>Leading forward tests: " + top.map(r => `${r.forward.n} scalps, ${f(r.forward.per_c)}¢ (${r.track === "hit" ? "85% track" : "profit track"})`).join(" · ") + ".";
+    return h;
   }
   function chartChecks(side) { // every candle reading, marked for or against the side (context, not the trigger)
     const lastT = S.B.t[S.B.t.length - 1];
@@ -452,11 +480,7 @@
     return `<b>Chart check${side ? " for " + side : " (for UP)"}:</b> ${items.map(chip).join(" · ")} — ${fav} for, ${against} against. ` +
       `<span title="A model using all 69 readings (rejections, failed breakouts, ceilings/floors, EMA, RSI, momentum, volume, time) was tested on 33,228 past scalps: it lost 6.2c per scalp out of sample, worse than the simple trigger.">Shown for context: using every reading as the trigger was tested and lost more (−6.2¢ per scalp).</span>`;
   }
-  function scalpRecord() {
-    const s = S.monitor && S.monitor.trades && S.monitor.trades.scalp;
-    if (!s || !s.n) return " <br>Live paper record: starts with today's windows (the monitor paper-trades every scalp on Kalshi's real prices).";
-    return ` <br>Live paper record since ${new Date(s.since).toLocaleDateString()}: <b>${s.n} scalps, ${Math.round(s.win_rate * 100)}% won, ${s.pnl >= 0 ? "+" : "−"}$${Math.abs(s.pnl).toFixed(2)}</b> per 1 contract (at the 70¢ target).`;
-  }
+
 
   // ---------------------------------------------------------------- model + guidance
   function quotesFor(T, pFair) {
@@ -1010,7 +1034,7 @@
     document.querySelectorAll("#tpSeg button").forEach(b => b.onclick = () => { S.scTP = +b.dataset.tp; try { localStorage.setItem("genesis-tp", S.scTP); } catch (e) {} });
     document.querySelectorAll("#obSeg button").forEach(b => b.onclick = () => { S.obView = b.dataset.ob; S._obAt = 0; renderBook(Date.now()); });
     if (!S.relay) { try { const cfg = await getJSON("config.json"); if (cfg && cfg.kalshi_relay) S.relay = cfg.kalshi_relay; } catch (e) { /* optional */ } }
-    loadNews(); loadMonitor(); pollKalshi().then(pollKalshiFlow);   // independent of the price feed
+    loadNews(); loadMonitor(); loadLab(); setInterval(loadLab, 30 * 60000); pollKalshi().then(pollKalshiFlow);   // independent of the price feed
     setInterval(pollKalshiFlow, 1500);
     setInterval(loadNews, 5 * 60000);
     setInterval(loadMonitor, 5 * 60000);

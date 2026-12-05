@@ -51,6 +51,44 @@ unfiltered scalp into roughly zero. Its settings were chosen after seeing these 
 paper-trades it every window on Kalshi's real prices** (`scalp_*` ledger columns, `trades.scalp` in
 `docs/live.json`). That live record is the real test.
 
+### Round 5c: the scalp lab, a self-running learning loop
+
+The user asked for the system to keep learning until it finds profitable scalps, ideally ones that win 85–90%
+of the time. Searching the same history over and over always "finds" a winner by luck, so the lab only trusts
+results on data a rule has never seen.
+
+**Daily learning run.** `scripts/scalp_search.py` runs as workflow `scalp-learn`, started daily by the monitor
+around 05:00 UTC, with cron as a backup. Each run does three things.
+
+1. **Forward test.** Every registered rule is re-run on the windows that closed *after* it was registered.
+   The monitor saves Kalshi's real 1-minute bid/ask (`monitor/kalshi_candles.csv`) and the BTC index minutes
+   (`monitor/btc_1m.csv`) for every window. Promotion requires all of the following:
+   - at least 100 forward scalps;
+   - a day-bootstrap lower bound on profit per scalp after fees above zero, at a Bonferroni-corrected level over
+     every rule ever forward-tested;
+   - for the 85% track, a forward win rate of at least 85%.
+
+   A rule is retired once it has at least 60 forward scalps and its forward 95% upper bound is below zero.
+2. **Search.** Each run tries about 950 rules: random rules, mutations of the best current ones, and rules
+   biased toward small targets for the 85% track. A rule has these parts:
+   - a price band;
+   - 1/3/5-minute BTC momentum;
+   - EMA trend and 15-minute trend, each agreeing or against;
+   - a pattern: rejection behind, failed break behind, room ahead, or no rejection ahead;
+   - entry minutes;
+   - a fixed or relative target;
+   - an optional stop.
+
+   A rule is registered only if it is profitable after fees on older history *and* separately on the last
+   7 days. The 85% track also requires at least 85% wins on both.
+3. **Publish.** It writes the memory (`monitor/scalp_registry.json`) and the website feed (`docs/scalp_lab.json`).
+   The ⚡ Scalp panel runs the champion rule, or the baseline while there is none. All rule checks live in
+   `btc15m/scalplab.py`, and `docs/engine.js` has a parity-tested `scalpEntry`.
+
+**Starting point.** The 85% track, before any forward data: of 605 historical rules that won at least 85% of
+their scalps, only 3 were profitable after fees (0.5%, about what luck produces). On average they lost
+4.9¢ per scalp. Small targets win often, but one loss costs 10–15 wins.
+
 ### Round 5b: a scalp trigger that uses every candle reading (rejected)
 
 `scripts/scalp_ml.py` turns every (window, minute 1–12, side) into a candidate scalp. Each candidate carries

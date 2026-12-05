@@ -31,12 +31,15 @@ import pandas as pd
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from btc15m import scalp, data, features, live, livecal, retrain, validation as V  # noqa: E402
+from btc15m import scalp, scalplab, data, features, live, livecal, retrain, validation as V  # noqa: E402
 from btc15m.settlement import taker_fee  # noqa: E402
 
 KS = (0, 5, 8, 10)
 ENTRY_KS = (5, 8, 10)  # Kalshi's book is empty at the open: no fair price to enter at minute 0
 LEDGER = ROOT / "monitor" / "ledger.csv"
+CANDLES = ROOT / "monitor" / "kalshi_candles.csv"   # Kalshi 1-min bid/ask per window, for the scalp lab
+BTC1M = ROOT / "monitor" / "btc_1m.csv"             # BTC index minutes (Bitstamp+Coinbase), for the scalp lab
+CANDLE_ROWS = []
 EMBARGO = pd.Timedelta("1D")
 
 
@@ -139,6 +142,8 @@ def process(markets, m, arts, kalshi, cal=None):
             print("trades failed", pm["ticker"], repr(e)[:120], flush=True)
             trades = None
         outcome = 1 if pm["result"] == "yes" else 0
+        if cs:
+            CANDLE_ROWS.extend(scalplab.candle_rows(cs, T, pm["ticker"]))
         try:  # live paper test of the momentum scalp (btc15m/scalp.py), on Kalshi's real 1-minute bid/ask
             sc = scalp.paper_trade(scalp.candle_grid(cs, T), scalp.momentum3(m.loc[T - pd.Timedelta(hours=6): T + pd.Timedelta(minutes=16)], T), outcome) if cs else {}
         except Exception as e:
@@ -248,6 +253,30 @@ def summarize(led: pd.DataFrame) -> dict:
                 proxy_label_agreement=agree, models=sorted(led.model_file.dropna().unique().tolist()), recent=last)
 
 
+def save_lab_data(m):
+    """Append this run's Kalshi candles and completed BTC minutes for the scalp lab (scripts/scalp_search.py)."""
+    try:
+        if CANDLE_ROWS:
+            new = pd.DataFrame(CANDLE_ROWS)
+            if CANDLES.exists():
+                seen = set(pd.read_csv(CANDLES, usecols=["window"]).window)
+                new = new[~new.window.isin(seen)]
+            if len(new):
+                new.to_csv(CANDLES, mode="a", header=not CANDLES.exists(), index=False)
+        last = None
+        if BTC1M.exists():
+            tail = pd.read_csv(BTC1M, usecols=["timestamp"]).timestamp
+            last = pd.Timestamp(tail.iloc[-1]) if len(tail) else None
+        b = m[["open", "high", "low", "close", "volume"]]
+        b = b[b.index <= pd.Timestamp.now(tz="UTC").floor("min") - pd.Timedelta(minutes=1)]
+        if last is not None:
+            b = b[b.index > last]
+        if len(b):
+            b.reset_index(names="timestamp").to_csv(BTC1M, mode="a", header=not BTC1M.exists(), index=False)
+    except Exception as e:
+        print("lab data save failed", repr(e)[:200], flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--models", nargs="+", default=["models/champion.joblib", "models/backfill_2026-11.joblib"])
@@ -295,6 +324,7 @@ def main():
             led.to_csv(LEDGER, index=False)
             old = led
             print(f"scored {new.window.nunique()} windows", flush=True)
+        save_lab_data(m)
     snap = livecal.news_snapshot()
     nl = ROOT / "monitor" / "news_log.csv"
     cols = ["ts", "news_n", "news_mood", "news_source", "news_error", "fng", "fng_label"]
