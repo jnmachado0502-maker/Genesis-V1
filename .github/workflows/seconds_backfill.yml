@@ -1,0 +1,31 @@
+name: seconds-backfill
+# Manual: 1-second Kalshi + Kraken history for recent windows (speed-scalp study). Pushed to research-seconds-<shard>.
+on:
+  workflow_dispatch:
+    inputs:
+      days: {description: "days back", default: "10"}
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q -r requirements-lock.txt
+      - run: python scripts/seconds_backfill.py --days ${{ inputs.days }} --shard ${{ matrix.shard }} --nshards 8
+      - name: push
+        if: always()
+        run: |
+          git config user.name "genesis-bot"; git config user.email "genesis-bot@users.noreply.github.com"
+          tar czf seconds_${{ matrix.shard }}.tgz -C out seconds || true
+          git checkout --orphan research-seconds-${{ matrix.shard }}
+          git rm -rq --cached . ; mkdir -p research; mv seconds_${{ matrix.shard }}.tgz research/ || true
+          git add research; git commit -qm "seconds shard ${{ matrix.shard }} $(date -u +%FT%H:%MZ)"
+          git push -f origin research-seconds-${{ matrix.shard }}
