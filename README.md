@@ -110,6 +110,22 @@ settles, against the 80–85% goal. It is stored in that browser.
 their scalps, only 3 were profitable after fees (0.5%, about what luck produces). On average they lost
 4.9¢ per scalp. Small targets win often, but one loss costs 10–15 wins.
 
+### Round 5d: speed scalps (rejected)
+
+`scripts/seconds_backfill.py` (workflow `seconds-backfill`) pulled a 1-second record of **817 windows** from
+Nov 25 to Dec 5. Each record has every Kalshi trade (who paid the ask, who sold at the bid) and every Kraken
+BTC trade; Kraken is one of the exchanges in Kalshi's index. `scripts/speed_study.py` then checked two things.
+
+**Does Kalshi lag BTC?** No. Across 47,484 sharp BTC bursts (≥ 2σ in 5 seconds), Kalshi's mid moved
+**5.4¢ in the same direction during those same 5 seconds**. Over the next 1–30 seconds it moved −0.03¢ to
+−0.28¢, a slight give-back rather than any catch-up. A gap between fair value and Kalshi closes by less than 1.3%
+within a minute, which means the gap is noise in the BTC-based fair value, not Kalshi being slow. Kalshi's market
+makers react within the same second.
+
+**Speed scalps.** 232 rules tested: buying on a fair-value gap or on a BTC burst, entering 1–2 seconds later,
+and exiting after 5–120 seconds or at a +3/5/10¢ target. **None** had a positive average. Walk-forward over 8 days:
+1,059 scalps, 45% won, **−2.8¢ per scalp** (95% CI −$46.40 to −$11.00).
+
 ### Round 5b: a scalp trigger that uses every candle reading (rejected)
 
 `scripts/scalp_ml.py` turns every (window, minute 1–12, side) into a candidate scalp. Each candidate carries
