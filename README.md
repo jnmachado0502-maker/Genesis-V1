@@ -91,6 +91,12 @@ on a 1.5σ 1-minute move with the EMA trend against it, at minutes 1–4, and se
 scalps it won 90% but averaged −2.3¢ per scalp after fees. It is shown because it was asked for, with those
 numbers next to it.
 
+**Every-second checks** (site default since Dec 5, user's choice). The site re-checks the rule every second on the
+minute bar that is still forming, built from live 1-second trades. A signal stays up for 30 s. All lab results are
+for minute-close checks, so every-second entries are **untested**. To make them testable, the monitor now saves a
+1-second record of every window: Kalshi ask/bid from who paid what, taker volume, and the BTC last trade, in
+`monitor/seconds/DATE/HHMM.csv.gz`. Once about 1,000 windows exist, every-second rules join the lab.
+
 **Your-scalps tracker** (site). Every scalp tracked with *Track my scalp* is scored when it cashes out, stops or
 settles, against the 80–85% goal. It is stored in that browser.
 

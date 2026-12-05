@@ -12,7 +12,7 @@
     model: null, B: null, forming: null, source: null, lastMsg: 0, ws: null, wsTries: 0,
     price: null, prevPrice: null, mix: false, offset: 0, kalshi: null, kalshiOK: null, kalshiErr: 0,
     decisions: {}, strikes: {}, finalSamples: [], session: loadSession(), news: [], liveCal: null, prob: {}, lastProbSample: 0, sec: [], checks: loadChecks(), myPos: loadMyPos(), posState: null, manualQ: null,
-    relay: loadRelay(), scTP: loadTP(), scMode: (() => { try { return localStorage.getItem("genesis-scmode") === "hit" ? "hit" : "best"; } catch (e) { return "best"; } })(), journal: (() => { try { return JSON.parse(localStorage.getItem("genesis-journal") || "[]"); } catch (e) { return []; } })(), scalpPos: loadScalpPos(), scSig: null, kbook: null, ktape: [], ktapeTicker: null, kflowOK: null, btcBook: null, btcTape: [], obView: null,
+    relay: loadRelay(), scEvery: (() => { try { return localStorage.getItem("genesis-scevery") === "minute" ? "minute" : "second"; } catch (e) { return "second"; } })(), scTP: loadTP(), scMode: (() => { try { return localStorage.getItem("genesis-scmode") === "hit" ? "hit" : "best"; } catch (e) { return "best"; } })(), journal: (() => { try { return JSON.parse(localStorage.getItem("genesis-journal") || "[]"); } catch (e) { return []; } })(), scalpPos: loadScalpPos(), scSig: null, kbook: null, ktape: [], ktapeTicker: null, kflowOK: null, btcBook: null, btcTape: [], obView: null,
   };
   const fmt = v => v == null || isNaN(v) ? "—" : v.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
   const cents = p => p == null ? "—" : Math.round(p * 100) + "¢";
@@ -365,6 +365,20 @@
     const base = (S.lab && S.lab.base && S.lab.base.spec) || BASE_SPEC;
     return {spec: {...base, tp_abs: S.scTP, tp_plus: null}, champion: null};
   }
+  // minute bars plus the minute that is forming right now (from 1-second trades), so rules can be checked every second
+  function barsWithForming(now) {
+    const m0 = Math.floor(now / MIN) * MIN, n = S.B.t.length;
+    if (S.B.t[n - 1] >= m0) return S.B;
+    const secs = S.sec.filter(b => b.t >= m0); if (!secs.length) return S.B;
+    const off = S.offset || 0, B = {};
+    for (const k in S.B) B[k] = Array.isArray(S.B[k]) ? S.B[k].slice() : S.B[k];
+    const push = (k, v) => { if (Array.isArray(B[k])) B[k].push(v); };
+    push("t", Math.floor(now / 1000) * 1000);           // unique per second so cached features refresh
+    push("o", secs[0].o + off); push("h", Math.max(...secs.map(b => b.h)) + off); push("l", Math.min(...secs.map(b => b.l)) + off);
+    push("c", secs[secs.length - 1].c + off); push("v", secs.reduce((a, b) => a + b.v, 0) || 1e-9);
+    for (const k in B) if (Array.isArray(B[k]) && B[k].length === n) B[k].push(k === "stale" ? false : B[k][n - 1]);
+    return B;
+  }
   const targetFor = (spec, entry) => spec.tp_abs ? spec.tp_abs : Math.min(0.97, entry + spec.tp_plus);
   // every scalp you track is recorded here (this browser) and scored when it cashes out, stops or settles
   function journalAdd(P, how, exitPx) {
@@ -397,6 +411,7 @@
   function renderScalp(T, tMin, now, strike) {
     const {spec, champion, hit} = scalpSpec();
     document.querySelectorAll("#modeSeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === S.scMode));
+    document.querySelectorAll("#everySeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.every === S.scEvery));
     settleJournalPos(now); renderJournal();
     $("tpSeg").style.display = champion || hit ? "none" : "";
     document.querySelectorAll("#tpSeg button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.tp === S.scTP));
@@ -437,21 +452,34 @@
     box.classList.remove("flash");
     $("scPos").innerHTML = "";
     // a new signal is decided at each minute close (as in the lab) and stays valid while the price stays in the band
-    const key = JSON.stringify(spec);
-    if (!S.scSig || S.scSig.T !== T || S.scSig.min !== barMin || S.scSig.key !== key) {
-      const side = barMin >= 1 && barMin <= 12 && Fm ? E.scalpEntry(spec, Fm, au, ad, barMin) : "";
-      const prev = S.scSig && S.scSig.T === T && S.scSig.side;
-      S.scSig = {T, min: barMin, side, key, mom: Fm ? Fm["mom_" + spec.mom_k] : NaN, price: side === "UP" ? au : side === "DOWN" ? ad : null};
-      if (side && side !== prev) { const tp = targetFor(spec, S.scSig.price); alertUser(`SCALP ${side}: buy ${side === "UP" ? "Yes" : "No"} at ≤ ${pct(Math.min(spec.hi, S.scSig.price + 0.02))}, sell at ${pct(tp)}`); }
+    const key = JSON.stringify(spec), perSec = S.scEvery === "second";
+    const jNow = perSec ? Math.floor(tMin) : barMin, stamp = perSec ? Math.floor(now / 1000) : barMin;
+    if (!S.scSig || S.scSig.T !== T || S.scSig.stamp !== stamp || S.scSig.key !== key) {
+      let Fx = Fm;
+      if (perSec) { try { Fx = E.featuresNow(barsWithForming(now)).F; } catch (e) { Fx = Fm; } S._scFx = Fx; }
+      let side = jNow >= 1 && jNow <= 12 && Fx ? E.scalpEntry(spec, Fx, au, ad, jNow) : "";
+      const prev = S.scSig && S.scSig.T === T ? S.scSig : null;
+      // every-second mode: a signal stays up for 30 s (time to place the order) unless the price leaves the band
+      if (perSec && !side && prev && prev.side && now - prev.at < 30000 && (prev.side === "UP" ? au : ad) <= spec.hi + 0.02) {
+        S.scSig = {...prev, stamp}; Fx = null;
+      } else {
+        const fresh = side && !(prev && prev.side === side);
+        S.scSig = {T, min: jNow, stamp, side, key, at: fresh ? now : (prev && prev.at) || now, mom: Fx ? Fx["mom_" + spec.mom_k] : NaN,
+                   price: side === "UP" ? au : side === "DOWN" ? ad : null};
+        if (fresh && (!S._scAlert || S._scAlert !== T + side + jNow)) {
+          S._scAlert = T + side + jNow;
+          const tp = targetFor(spec, S.scSig.price); alertUser(`SCALP ${side}: buy ${side === "UP" ? "Yes" : "No"} at ≤ ${pct(Math.min(spec.hi, S.scSig.price + 0.02))}, sell at ${pct(tp)}`);
+        }
+      }
     }
-    const sig = S.scSig, mNow = Fm ? Fm["mom_" + spec.mom_k] : NaN;
+    const sig = S.scSig, Fd = perSec && S._scFx ? S._scFx : Fm, mNow = Fd ? Fd["mom_" + spec.mom_k] : NaN;
     const momTxt = Number.isFinite(mNow) ? `${mNow >= 0 ? "+" : ""}${mNow.toFixed(1)}σ ${mNow >= 0 ? "↗" : "↘"}` : "—";
     const live = sig.side === "UP" ? au : sig.side === "DOWN" ? ad : null;
     if (sig.side && live <= spec.hi + 0.02) {
       const maxPay = Math.min(spec.hi, sig.price + 0.02), up = sig.side === "UP", tp = targetFor(spec, live), sl = spec.sl ? live - spec.sl : null, sm = up ? sig.mom : -sig.mom;
       box.className = "signal " + (up ? "up" : "down");
       act.textContent = `⚡ SCALP ${sig.side} · buy ${up ? "Yes" : "No"} at ≤ ${pct(maxPay)}`;
-      why.textContent = `${hit ? "80%+ wins rule" : champion ? "Champion rule" : "Baseline rule"}: ${up ? "UP" : "DOWN"} is at ${pct(live)} and BTC moved toward it (${sm >= 0 ? "+" : ""}${sm.toFixed(1)}σ over ${spec.mom_k} min to ${tLocal(T + sig.min * MIN)}). Valid until the next minute close.`;
+      why.textContent = `${hit ? "80%+ wins rule" : champion ? "Champion rule" : "Baseline rule"}: ${up ? "UP" : "DOWN"} is at ${pct(live)} and BTC moved toward it (${sm >= 0 ? "+" : ""}${sm.toFixed(1)}σ ${perSec ? ` over the last ${spec.mom_k} min, checked at ${new Date(sig.at).toLocaleTimeString([], {hour: "numeric", minute: "2-digit", second: "2-digit"})}). Act within ~30 s.` : ` over ${spec.mom_k} min to ${tLocal(T + sig.min * MIN)}). Valid until the next minute close.`}`;
       plan.innerHTML = [`<b>Buy ${up ? "Yes (UP)" : "No (DOWN)"}</b> on Kalshi at <b>${pct(maxPay)} or less</b> (ask now ${pct(live)}, ${srcTxt}).`,
         `Right after it fills, place a <b>limit sell at ${pct(tp)}</b>. That's your cash-out, even if the window ends the other way.`,
         sl ? `<b>Stop:</b> if the bid drops to ${pct(sl)}, sell.` : `If ${pct(tp)} never comes, it settles at the close ($1 or $0). No stop: this rule tested better without one.`,
@@ -465,7 +493,7 @@
         `Waiting for: a side priced ${pct(spec.lo)}–${pct(spec.hi)} and BTC's ${spec.mom_k}-min move toward it ≥ ${spec.mom}σ${spec.ema ? ", EMA trend " + (spec.ema > 0 ? "agreeing" : "against") : ""}${spec.trend15 ? ", 15-min trend " + (spec.trend15 > 0 ? "agreeing" : "against") : ""}${spec.pattern ? ", " + ({rej_behind: "a rejection at the level behind", fb_behind: "a failed break of the level behind", room: "room to the next level", no_rej_ahead: "no rejection ahead"})[spec.pattern] : ""} (minutes ${spec.jmin}–${spec.jmax}).`;
       act.textContent = barMin > Math.min(12, spec.jmax) ? "⏸ NO NEW SCALPS · next window" : "👀 NO SCALP YET · watching";
       why.textContent = why2;
-      plan.innerHTML = `<li><span class="n">·</span><span>Now: UP ${pct(au)} · DOWN ${pct(ad)} (${srcTxt}) · BTC ${spec.mom_k}-min ${momTxt}</span></li><li><span class="n">·</span><span>Checked at every minute close. You'll get an alert when it triggers.</span></li>`;
+      plan.innerHTML = `<li><span class="n">·</span><span>Now: UP ${pct(au)} · DOWN ${pct(ad)} (${srcTxt}) · BTC ${spec.mom_k}-min ${momTxt}</span></li><li><span class="n">·</span><span>Checked ${perSec ? "every second (live forming minute)" : "at every minute close"}. You'll get an alert when it triggers.</span></li>`;
     }
     $("scAge").textContent = `minute ${Math.max(0, Math.min(15, barMin))}`;
   }
@@ -486,6 +514,8 @@
       h += `<b>No rule has proven itself yet</b>, so this runs the baseline: ${L.base.desc.replace(/sell at \d+c/, "sell at " + Math.round(S.scTP * 100) + "c")}. ` +
         `On ${bt.n} past scalps: ${Math.round(bt.win * 100)}% won, <b>${f(bt.per_c)}¢ per scalp after fees</b> (95% range ${f(bt.lower_c, 1)} to ${f(bt.upper_c, 1)}¢) — break-even, not an edge.`;
     }
+    if (S.scEvery === "second") h += `<br><b>Every-second checks</b> use the minute that is still forming. The lab's results above are for minute-close checks; second-level data is being collected from Dec 5 so every-second rules can be tested too (see "Second-level data").`;
+    if (L.seconds) h += ` Second-level data: ${L.seconds.windows.toLocaleString()} windows saved.`;
     const hs = L.hit_search || {}, top = (L.leaderboard || []).filter(r => (r.forward || {}).n >= 1).slice(0, 3);
     h += `<br><b>Lab:</b> ${L.tried_total.toLocaleString()} rules tried, ${L.active} in forward testing, ${L.retired} retired. A rule is promoted after ≥ ${L.min_forward} forward scalps with profit proven after fees (corrected for every rule tested). ` +
       `80%+ win-rate track: ${(hs.tried || 0).toLocaleString()} rules checked, ${(hs.win80 || 0).toLocaleString()} won ≥ 80% of the time; ${L.champion_hit ? "one is proven profitable on new data" : "none is proven profitable on new data yet"}. Updated ${new Date(L.updated).toLocaleString([], {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"})}.`;
@@ -1068,6 +1098,7 @@
     try { S.model = await getJSON("model.json"); } catch (e) { $("sigAct").textContent = "Model file failed to load."; return; }
     if (S.model.live_calibration && S.model.live_calibration.adopted) S.liveCal = S.model.live_calibration;
     window.GenesisApp && window.GenesisApp.modelInfo(S.model);
+    document.querySelectorAll("#everySeg button").forEach(b => b.onclick = () => { S.scEvery = b.dataset.every; S.scSig = null; try { localStorage.setItem("genesis-scevery", S.scEvery); } catch (e) {} });
     document.querySelectorAll("#modeSeg button").forEach(b => b.onclick = () => { S.scMode = b.dataset.mode; S.scSig = null; try { localStorage.setItem("genesis-scmode", S.scMode); } catch (e) {} });
     document.querySelectorAll("#tpSeg button").forEach(b => b.onclick = () => { S.scTP = +b.dataset.tp; try { localStorage.setItem("genesis-tp", S.scTP); } catch (e) {} });
     document.querySelectorAll("#obSeg button").forEach(b => b.onclick = () => { S.obView = b.dataset.ob; S._obAt = 0; renderBook(Date.now()); });

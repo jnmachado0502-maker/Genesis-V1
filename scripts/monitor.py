@@ -40,6 +40,8 @@ LEDGER = ROOT / "monitor" / "ledger.csv"
 CANDLES = ROOT / "monitor" / "kalshi_candles.csv"   # Kalshi 1-min bid/ask per window, for the scalp lab
 BTC1M = ROOT / "monitor" / "btc_1m.csv"             # BTC index minutes (Bitstamp+Coinbase), for the scalp lab
 CANDLE_ROWS = []
+SECONDS_DIR = ROOT / "monitor" / "seconds"         # 1-second Kalshi + BTC per window, for every-second scalp rules
+_BTC_TRADES = {}
 EMBARGO = pd.Timedelta("1D")
 
 
@@ -144,6 +146,7 @@ def process(markets, m, arts, kalshi, cal=None):
         outcome = 1 if pm["result"] == "yes" else 0
         if cs:
             CANDLE_ROWS.extend(scalplab.candle_rows(cs, T, pm["ticker"]))
+        save_seconds(kalshi, pm["ticker"], T)
         try:  # live paper test of the momentum scalp (btc15m/scalp.py), on Kalshi's real 1-minute bid/ask
             sc = scalp.paper_trade(scalp.candle_grid(cs, T), scalp.momentum3(m.loc[T - pd.Timedelta(hours=6): T + pd.Timedelta(minutes=16)], T), outcome) if cs else {}
         except Exception as e:
@@ -251,6 +254,53 @@ def summarize(led: pd.DataFrame) -> dict:
     return dict(updated=str(pd.Timestamp.now(tz="UTC").floor("s")), windows=int(led.window.nunique()), rows=int(len(led)),
                 first=str(led.window.min()), last=str(led.window.max()), scores=sc, trades=trades, daily=daily,
                 proxy_label_agreement=agree, models=sorted(led.model_file.dropna().unique().tolist()), recent=last)
+
+
+def _btc_trades_last_hour():
+    """Bitstamp's public trades for the last hour (one request), cached per run."""
+    if "t" not in _BTC_TRADES:
+        try:
+            import requests
+            js = requests.get("https://www.bitstamp.net/api/v2/transactions/btcusd/", params={"time": "hour"}, timeout=15).json()
+            _BTC_TRADES["t"] = pd.DataFrame({"ts": pd.to_datetime([int(x["date"]) for x in js], unit="s", utc=True),
+                                             "p": [float(x["price"]) for x in js], "v": [float(x["amount"]) for x in js]}).sort_values("ts")
+        except Exception as e:
+            print("bitstamp trades failed", repr(e)[:120], flush=True)
+            _BTC_TRADES["t"] = None
+    return _BTC_TRADES["t"]
+
+
+def save_seconds(kalshi, ticker, T):
+    """1-second record of one window: Kalshi ask/bid (from who paid what), Kalshi taker volume by side, and the
+    BTC last trade. Only for windows that closed within the last ~45 minutes (Bitstamp keeps one hour)."""
+    if pd.Timestamp.now(tz="UTC") - (T + pd.Timedelta(minutes=15)) > pd.Timedelta(minutes=45):
+        return
+    out = SECONDS_DIR / T.strftime("%Y-%m-%d") / (T.strftime("%H%M") + ".csv.gz")
+    if out.exists():
+        return
+    try:
+        tr = kalshi.trades(ticker, min_ts=T.timestamp() - 60, max_ts=T.timestamp() + 900, max_pages=80)
+    except Exception as e:
+        print("seconds: kalshi trades failed", ticker, repr(e)[:120], flush=True)
+        return
+    sec = np.arange(-300, 900)
+    df = pd.DataFrame(index=sec)
+    if tr:
+        k = pd.DataFrame(tr)
+        k["s"] = ((k.ts - T).dt.total_seconds() // 1).astype(int)
+        y, n = k[k.taker == "yes"], k[k.taker == "no"]
+        df["k_ask"] = y.groupby("s").yes_price.last().reindex(sec)     # a YES taker paid the ask
+        df["k_bid"] = n.groupby("s").yes_price.last().reindex(sec)     # a NO taker sold YES at the bid
+        df["k_vy"] = y.groupby("s")["count"].sum().reindex(sec).fillna(0)
+        df["k_vn"] = n.groupby("s")["count"].sum().reindex(sec).fillna(0)
+    b = _btc_trades_last_hour()
+    if b is not None and len(b):
+        bb = b[(b.ts >= T - pd.Timedelta(seconds=300)) & (b.ts < T + pd.Timedelta(seconds=900))].copy()
+        bb["s"] = ((bb.ts - T).dt.total_seconds() // 1).astype(int)
+        df["btc"] = bb.groupby("s").p.last().reindex(sec)
+        df["btc_v"] = bb.groupby("s").v.sum().reindex(sec).fillna(0)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    df.reset_index(names="sec").to_csv(out, index=False, float_format="%.6g")
 
 
 def save_lab_data(m):

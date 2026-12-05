@@ -222,7 +222,9 @@ def main():
                champion_hit=reg.get("champion_hit"), hit_target=HIT, hit_search=reg.get("hit_search"), hit_mode=reg.get("hit_mode"),
                base=dict(spec=L.BASE, desc=L.describe(L.BASE), history=stats(pb, days, np.ones(len(days), bool), 0.05),
                          since_dec5=stats(pb, days, W >= pd.Timestamp("2026-12-05T16:15Z"), 0.05), by_target=base_tp),
-               leaderboard=board[:12], last_run=run)
+               leaderboard=board[:12], last_run=run,
+               seconds=dict(windows=sum(1 for _ in (ROOT / "monitor" / "seconds").rglob("*.csv.gz")) if (ROOT / "monitor" / "seconds").exists() else 0,
+                            since="2026-12-05", note="1-second Kalshi + BTC per window; every-second rules get tested once ~1,000 windows exist"))
     LAB.write_text(json.dumps(lab, indent=1, default=str))
     print(json.dumps(run, indent=1, default=str))
     for b in board[:8]:
