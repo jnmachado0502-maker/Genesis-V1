@@ -1,0 +1,35 @@
+name: scalp-data
+# Manual: Kalshi 1-minute bid/ask candles for every ledger window + BTC candles (Bitstamp, Coinbase),
+# for the scalping study. Pushed to the research-scalp-<shard> branches.
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q -r requirements-lock.txt
+      - run: mkdir -p out && python scripts/kalshi_candles.py --shard ${{ matrix.shard }} --nshards 4 --out out/kalshi_candles_${{ matrix.shard }}.csv.gz
+      - name: BTC candles (shard 0 only)
+        if: matrix.shard == 0
+        run: |
+          for s in coinbase bitstamp; do
+            python scripts/fetch_data.py --source $s --minutes 52000 --out out/$s.csv.gz || echo "$s failed"
+          done
+      - name: push
+        if: always()
+        run: |
+          git config user.name "genesis-bot"; git config user.email "genesis-bot@users.noreply.github.com"
+          git checkout --orphan research-scalp-${{ matrix.shard }}
+          git rm -rq --cached . ; mkdir -p research; cp out/* research/ || true
+          git add research; git commit -qm "scalp data shard ${{ matrix.shard }} $(date -u +%FT%H:%MZ)"
+          git push -f origin research-scalp-${{ matrix.shard }}
