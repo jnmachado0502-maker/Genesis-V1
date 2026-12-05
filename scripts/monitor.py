@@ -31,7 +31,7 @@ import pandas as pd
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from btc15m import data, features, live, livecal, retrain, validation as V  # noqa: E402
+from btc15m import scalp, data, features, live, livecal, retrain, validation as V  # noqa: E402
 from btc15m.settlement import taker_fee  # noqa: E402
 
 KS = (0, 5, 8, 10)
@@ -139,6 +139,11 @@ def process(markets, m, arts, kalshi, cal=None):
             print("trades failed", pm["ticker"], repr(e)[:120], flush=True)
             trades = None
         outcome = 1 if pm["result"] == "yes" else 0
+        try:  # live paper test of the momentum scalp (btc15m/scalp.py), on Kalshi's real 1-minute bid/ask
+            sc = scalp.paper_trade(scalp.candle_grid(cs, T), scalp.momentum3(m.loc[T - pd.Timedelta(hours=6): T + pd.Timedelta(minutes=16)], T), outcome) if cs else {}
+        except Exception as e:
+            print("scalp failed", pm["ticker"], repr(e)[:120], flush=True)
+            sc = {}
         # Kalshi's book is empty at the very open, so for k=0 use the quote at the end of the
         # first minute. That quote has 1 more minute of information than the model: it favours Kalshi.
         quotes = {int(k): live.quote_at(cs, T + pd.Timedelta(minutes=max(int(k), 1))) for k in g["k_int"]}
@@ -172,7 +177,7 @@ def process(markets, m, arts, kalshi, cal=None):
                         p_live=round(float(p[i]), 6),
                         p_baseline=round(float(pb[i]), 6), yes_bid=q.get("yes_bid"), yes_ask=q.get("yes_ask"),
                         kalshi_mid=round((q["yes_bid"] + q["yes_ask"]) / 2, 4) if q else None,
-                        **_flow_cols(trades, T, k)))
+                        **_flow_cols(trades, T, k), **(sc if k == min(KS) else {})))
             if pos:
                 tag = "" if policy == "edge2" else "0"
                 for rec in recs[-len(g):]:
@@ -219,6 +224,13 @@ def summarize(led: pd.DataFrame) -> dict:
             trades[nm] = dict(n=int(len(t)), pnl=float(t[col].sum()), per_trade=float(t[col].mean()) if len(t) else None,
                               win_rate=float((t[col] > 0).mean()) if len(t) else None,
                               early_exits=int(t[f"exit_k{tag}"].notna().sum()) if f"exit_k{tag}" in t else 0)
+    if "scalp_pnl" in led:  # live paper test of the momentum scalp (starts 2026-12-05)
+        t = led[led["scalp_pnl"].notna()]
+        if len(t):
+            trades["scalp"] = dict(n=int(len(t)), pnl=float(t.scalp_pnl.sum()), per_trade=float(t.scalp_pnl.mean()),
+                                   win_rate=float((t.scalp_pnl > 0).mean()), tp_rate=float((t.scalp_exit == "tp").mean()),
+                                   since=str(t.window.min()), recent=t.sort_values("window").tail(12)[["window", "scalp_side", "scalp_k", "scalp_entry", "scalp_exit", "scalp_exit_k", "scalp_pnl"]]
+                                   .assign(window=lambda x: x.window.astype(str)).to_dict("records"))
     day = led.assign(d=led["window"].dt.strftime("%Y-%m-%d")).groupby("d")
     daily = []
     for d_, g in day:

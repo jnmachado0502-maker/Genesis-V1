@@ -261,6 +261,6 @@
   }
   /** All per-minute features for the latest completed bar (for the Market read panel). */
   function featuresNow(B) { return minuteFeatures(B, B.c.length - 1, {}); }
-  const api = {featuresNow, normalizeBars, compositeRows, decisionRow, predict, baseline, liveFair, takerFee, logNdtr, ndtr, avgPx, volNow, sliceBars, volRatio, WARMUP, MIN};
+  const api = {featuresNow, normalizeBars, compositeRows, ewmStd, decisionRow, predict, baseline, liveFair, takerFee, logNdtr, ndtr, avgPx, volNow, sliceBars, volRatio, WARMUP, MIN};
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.GenesisEngine = api;
 })(typeof window !== "undefined" ? window : globalThis);

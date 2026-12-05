@@ -7,6 +7,50 @@ A research and **paper-testing** toolkit for Kalshi's 15-minute Bitcoin market,
 > or cancels orders, and none that handles API keys. A test (`tests/test_live_and_paper.py::test_no_order_or_credential_code`)
 > fails the build if any order or credential code appears.
 
+## Round 5 (2026-12-05): scalping (buy a side, sell it back before the close)
+
+**Data.** Kalshi's real 1-minute yes bid/ask candles for **3,193 windows** (Nov 1 – Dec 5,
+`scripts/kalshi_candles.py`, workflow `scalp-data`), Kalshi's strike and result for each, and
+Bitstamp+Coinbase BTC minutes.
+
+**Simulator** (`scripts/scalp_study.py`):
+- Buy at the ask at a minute close, paying the taker fee.
+- A resting take-profit sell fills only if the bid trades at least 1¢ *through* it.
+- Stops sell 1¢ below the stop level. If a minute touches both the stop and the target, the stop is counted
+  first.
+- Time stops sell at the closing bid.
+- Anything still held settles at $1 / $0.
+- **540 rules in 6 families:** price band → fixed target (yours), Kalshi lagging BTC, BTC momentum bursts,
+  fading big Kalshi swings, and EMA trend. Each family picks its rule on earlier days and is scored on the next
+  day (25 test days).
+
+**Your rules (pre-specified, so every window is out of sample):**
+
+| rule | scalps | win rate | per contract after fees |
+|---|---|---|---|
+| buy the side at 30–37¢, sell at 70¢, no stop | 2,671 | 46% | **−3.1¢** |
+| same, 15¢ stop | 2,671 | 33% | −5.0¢ |
+| buy at 50–57¢, cash out at 65¢ | 2,308 | **79%** | −5.6¢ |
+| buy at 55–62¢, cash out at 70¢ | 2,519 | **80%** | −5.0¢ |
+
+A **high win rate is not a profit.** The cash-out-at-65–70¢ scalps win about 4 in 5, much like the 20-out-of-23
+someone reported, yet still lose: the 1-in-5 losers ride to $0. Twenty-three trades can't tell these apart
+(95% range for a 20/23 hit rate: 66–97%).
+
+**Walk-forward by family:** momentum −4.7¢ and −4.9¢ per trade, fade −4.0¢, EMA −6.1¢ (all significantly
+negative). Lag −3.1¢ (29 trades). Band +1.9¢ (313 trades, 95% CI −$11 to +$24).
+
+**Shipped as an experiment: the momentum scalp** (`btc15m/scalp.py`, site panel ⚡ Scalp). At a minute close
+(minutes 1–12), buy a side priced **25–40¢** when BTC's 3-minute move toward it is **≥ 0.5σ**. Rest a limit sell
+at the target (65/70/75/80¢; 70¢ by default). If it never fills, hold to the close. No stop.
+- With a 70¢ target: 818 scalps, 50% hit, −0.1¢ per contract (95% CI −$23 to +$21).
+- With an 80¢ target: +0.8¢ per contract.
+
+This is **break-even, not an edge**. The momentum filter is the one consistent finding: it turns the −3.1¢
+unfiltered scalp into roughly zero. Its settings were chosen after seeing these windows, so **the monitor now
+paper-trades it every window on Kalshi's real prices** (`scalp_*` ledger columns, `trades.scalp` in
+`docs/live.json`). That live record is the real test.
+
 ## Round 4 (2026-12-04): chart reading, order book and tape, and an order-flow test
 
 **Site.**

@@ -198,6 +198,8 @@ footer{max-width:1500px;margin:0 auto;padding:0 16px 30px;color:var(--ink3);font
 .obhead{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.06em;color:var(--ink3);font-weight:700;text-transform:uppercase;margin:8px 0 4px}
 .tape{font-size:12px;width:100%;border-collapse:collapse} .tape td{padding:2px 6px;white-space:nowrap} .tape td.r{text-align:right}
 .tape tr.new td{animation:flash 1s ease-out} @keyframes flash{from{background:color-mix(in srgb,var(--accent) 25%,transparent)}to{background:transparent}}
+.scbar{height:8px;border-radius:99px;background:var(--surface2);border:1px solid var(--border2);position:relative;margin:8px 0 4px;overflow:hidden}.scbar i{position:absolute;top:0;bottom:0;left:0;background:var(--accent)}
+.signal.flash{animation:scflash 1s ease-in-out 3}@keyframes scflash{50%{background:color-mix(in srgb,var(--warn) 30%,var(--surface2))}}
 </style>
 </head>
 <body>
@@ -284,6 +286,17 @@ footer{max-width:1500px;margin:0 auto;padding:0 16px 30px;color:var(--ink3);font
             <div class="bar2"><i class="u" id="gBarU" style="width:50%"></i><i class="d" id="gBarD" style="width:50%"></i></div>
             <div class="fine">Live fair chance (random walk), recomputed every second from price, time left and volatility.</div>
           </div>
+        </div>
+      </div>
+
+      <div class="panel" id="scalpPanel">
+        <div class="ph">⚡ Scalp <span class="sub" id="scAge"></span>
+          <div class="seg" id="tpSeg" style="margin-left:auto" aria-label="Take-profit target"><button data-tp="0.65">65¢</button><button data-tp="0.70" aria-pressed="true">70¢</button><button data-tp="0.75">75¢</button><button data-tp="0.80">80¢</button></div></div>
+        <div class="pb">
+          <div class="signal" id="scBox"><div class="act" id="scAct">Loading…</div><div class="why" id="scWhy"></div></div>
+          <ol class="plan" id="scPlan"></ol>
+          <div id="scPos"></div>
+          <div class="fine" id="scStats"></div>
         </div>
       </div>
 
