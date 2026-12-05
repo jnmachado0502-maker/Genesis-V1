@@ -9,9 +9,11 @@ A scalp rule ("spec") says when to buy a side and when to sell it back:
               | "fb_behind" (failed break of the level behind) | "room" (>= 0.5 sigma to the level ahead)
               | "no_rej_ahead" (no rejection at the level ahead)
   kmom        0 ignore | 1 the side's Kalshi price rose >= 2c over the last 2 minutes | -1 fell >= 2c
+  mom1        optional: BTC 1-minute move toward the side at least this many sigmas
   vol         0 ignore | 1 fast market (volatility >= 1.5x its usual) | -1 calm (<= 0.8x)
   jmin, jmax  entry minutes allowed (1..12)
   tp_abs      sell at this price, or tp_plus: sell at entry + tp_plus
+  hold        optional time stop: sell at the bid after this many minutes if the target hasn't filled
   sl          optional stop: sell if the bid touches entry - sl
 Every chart reading used here is a column of btc15m.features.minute_features, which the website's engine.js
 reproduces exactly, so a rule found here runs identically in the browser.
@@ -37,6 +39,11 @@ FLIPS = ["mom_1", "mom_3", "mom_5", "mom_15", "ema_gap", "kd2"]
 SWAPS = [("rej_res_60", "rej_sup_60"), ("fail_bo_up_60", "fail_bo_dn_60"), ("to_res_60", "to_sup_60")]
 
 BASE = dict(lo=0.25, hi=0.40, mom_k=3, mom=0.5, ema=0, trend15=0, pattern="", jmin=1, jmax=12, tp_abs=0.70, tp_plus=None, sl=None)
+# "Active" mode (user's request: 2-5 calls a window). Any side at 30-70c while BTC's last minute moves toward it;
+# sell at 70c, or at the bid after 2 minutes; up to 5 calls a window. Tested: about 2.5 calls a window, loses ~5c a scalp.
+ACTIVE = dict(lo=0.30, hi=0.70, mom_k=3, mom=-9.0, mom1=0.0, ema=0, trend15=0, pattern="", jmin=1, jmax=12, tp_abs=0.70, tp_plus=None,
+              sl=None, hold=2)
+ACTIVE_MAX = 5
 
 
 def fee(p):
@@ -155,6 +162,8 @@ def entry_mask(spec, G, ask):
             m &= G["mom_15"] > 0.5
         elif spec["trend15"] == -1:
             m &= G["mom_15"] < -0.5
+        if spec.get("mom1") is not None:
+            m &= G["mom_1"] >= spec["mom1"]
         if spec.get("kmom", 0) == 1:
             m &= G["kd2"] >= 0.02
         elif spec.get("kmom", 0) == -1:
@@ -217,6 +226,41 @@ def simulate(spec, arr, F, res):
             out = (1.0 if res[w] == (1 if up else 0) else 0.0, "settle")
         pnl[w] = out[0] - a - fee(a); kind[w] = out[1]
     return pnl, side, ej, kind
+
+
+def simulate_multi(spec, arr, F, res, max_trades=3):
+    """Like simulate, but after a position cashes out at its target the rule may enter again (up to max_trades
+    per window, one position at a time). Returns a list of (window index, pnl, side, entry minute, exit kind)."""
+    F = dict(F, kd2=kalshi_mid_change(arr))
+    q = {up: side_quotes(arr, up) for up in (True, False)}
+    sig = {up: entry_mask(spec, oriented(F, up), q[up][3]) for up in (True, False)}
+    out = []
+    for w in range(res.shape[0]):
+        j, n = 1, 0
+        while j <= 12 and n < max_trades:
+            up = True if sig[True][w, j] else False if sig[False][w, j] else None
+            if up is None:
+                j += 1; continue
+            bc, bh, bl, ac = q[up]; a = ac[w, j]
+            T = spec["tp_abs"] if spec["tp_abs"] else min(0.97, a + spec["tp_plus"])
+            S = (a - spec["sl"]) if spec["sl"] else None
+            done = None
+            H = spec.get("hold")
+            for t in range(j + 1, LAST_EXIT + 1):
+                hi, lo, cl = bh[w, t], bl[w, t], bc[w, t]
+                if not np.isfinite(cl):
+                    continue
+                if S is not None and S > 0 and lo <= S:
+                    px = max(min(S - 0.01, cl if cl < S else S - 0.01), lo, 0.01); done = (t, px - fee(px), "stop"); break
+                if T < 1 and hi >= T + 0.01:
+                    done = (t, T - fee(T), "tp"); break
+                if H and t >= j + H:
+                    done = (t, cl - fee(cl), "time"); break
+            n += 1
+            if done is None:
+                out.append((w, float(res[w] == (1 if up else 0)) - a - fee(a), 1 if up else -1, j, "settle")); break
+            out.append((w, done[1] - a - fee(a), 1 if up else -1, j, done[2])); j = done[0] + 1
+    return out
 
 
 # ---------------------------------------------------------------- random rules and mutations

@@ -12,7 +12,7 @@
     model: null, B: null, forming: null, source: null, lastMsg: 0, ws: null, wsTries: 0,
     price: null, prevPrice: null, mix: false, offset: 0, kalshi: null, kalshiOK: null, kalshiErr: 0,
     decisions: {}, strikes: {}, finalSamples: [], session: loadSession(), news: [], liveCal: null, prob: {}, lastProbSample: 0, sec: [], checks: loadChecks(), myPos: loadMyPos(), posState: null, manualQ: null,
-    relay: loadRelay(), scEvery: (() => { try { return localStorage.getItem("genesis-scevery") === "minute" ? "minute" : "second"; } catch (e) { return "second"; } })(), scTP: loadTP(), scMode: (() => { try { return localStorage.getItem("genesis-scmode") === "hit" ? "hit" : "best"; } catch (e) { return "best"; } })(), journal: (() => { try { return JSON.parse(localStorage.getItem("genesis-journal") || "[]"); } catch (e) { return []; } })(), scalpPos: loadScalpPos(), scSig: null, kbook: null, ktape: [], ktapeTicker: null, kflowOK: null, btcBook: null, btcTape: [], obView: null,
+    relay: loadRelay(), scEvery: (() => { try { return localStorage.getItem("genesis-scevery") === "minute" ? "minute" : "second"; } catch (e) { return "second"; } })(), scTP: loadTP(), scMode: (() => { try { const v = localStorage.getItem("genesis-scmode"); return ["hit", "active"].includes(v) ? v : "best"; } catch (e) { return "best"; } })(), journal: (() => { try { return JSON.parse(localStorage.getItem("genesis-journal") || "[]"); } catch (e) { return []; } })(), scalpPos: loadScalpPos(), scSig: null, kbook: null, ktape: [], ktapeTicker: null, kflowOK: null, btcBook: null, btcTape: [], obView: null,
   };
   const fmt = v => v == null || isNaN(v) ? "—" : v.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
   const cents = p => p == null ? "—" : Math.round(p * 100) + "¢";
@@ -383,6 +383,7 @@
   }
   function saveJournal() { try { localStorage.setItem("genesis-journal", JSON.stringify(S.journal.slice(-300))); } catch (e) {} }
   function scalpSpec() {
+    if (S.scMode === "active" && S.lab && S.lab.active_mode && S.lab.active_mode.spec) return {spec: S.lab.active_mode.spec, champion: null, hit: null, active: S.lab.active_mode};
     if (S.scMode === "hit" && S.lab && S.lab.hit_mode && S.lab.hit_mode.spec) return {spec: S.lab.hit_mode.spec, champion: null, hit: S.lab.hit_mode};
     const ch = S.lab && S.lab.champion;
     if (ch && ch.spec) return {spec: ch.spec, champion: ch};
@@ -433,11 +434,11 @@
   }
   const confirm2 = () => { S._jc = (S._jc || 0) + 1; if (S._jc >= 2) { S._jc = 0; return true; } toast("Tap reset again to clear your scalp record"); setTimeout(() => { S._jc = 0; }, 4000); return false; };
   function renderScalp(T, tMin, now, strike) {
-    const {spec, champion, hit} = scalpSpec();
+    const {spec, champion, hit, active} = scalpSpec();
     document.querySelectorAll("#modeSeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === S.scMode));
     document.querySelectorAll("#everySeg button").forEach(b => b.setAttribute("aria-pressed", b.dataset.every === S.scEvery));
     settleJournalPos(now); renderJournal(); renderCalls();
-    $("tpSeg").style.display = champion || hit ? "none" : "";
+    $("tpSeg").style.display = champion || hit || active ? "none" : "";
     document.querySelectorAll("#tpSeg button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.tp === S.scTP));
     const q = quotesFor(T, S._fair ?? 0.5), real = q.src === "Kalshi";
     const lastBarT = S.B.t[S.B.t.length - 1], barMin = Math.round((lastBarT + MIN - T) / MIN);
@@ -451,8 +452,9 @@
     const kd2 = ago ? midNow - ago.mid : NaN;
     const box = $("scBox"), act = $("scAct"), why = $("scWhy"), plan = $("scPlan");
     const pct = x => Math.round(x * 100) + "¢", srcTxt = real ? (q.manual ? "Kalshi (typed)" : "Kalshi live") : "estimated (connect the relay for real prices)";
-    $("scStats").innerHTML = labText(spec, champion, hit);
+    $("scStats").innerHTML = labText(spec, champion, hit, active);
     // an open scalp: manage the exit
+    if (S.scalpPos && S.journal.some(j => j.at === S.scalpPos.at) && now - (S.scalpPos.doneAt || (S.scalpPos.doneAt = now)) > 20000) { S.scalpPos = null; saveScalpPos(); }
     const P = S.scalpPos && S.scalpPos.T === T ? S.scalpPos : null;
     if (S.scalpPos && S.scalpPos.T !== T && now > S.scalpPos.T + 15 * MIN + 90000) { S.scalpPos = null; saveScalpPos(); }
     $("scChecks").innerHTML = chartChecks(P ? P.side : (S.scSig && S.scSig.T === T && S.scSig.side) || "");
@@ -464,13 +466,17 @@
         act.textContent = `💰 CASH OUT ${P.side} NOW · bid ${pct(bid)}`;
         why.textContent = `Your target ${pct(P.tp)} is reached. Sell on Kalshi (or your limit order has filled). Locks in about ${net >= 0 ? "+" : ""}${(net * 100).toFixed(1)}¢ per contract.`;
         if (!P.alerted) { P.alerted = true; saveScalpPos(); box.classList.add("flash"); alertUser(`Cash out ${P.side}: bid ${pct(bid)} hit your ${pct(P.tp)} target`); journalAdd(P, "tp", P.tp); }
+      } else if (P.until && now >= P.until) {
+        act.textContent = `⏱ TIME'S UP · sell ${P.side} now · bid ${pct(bid)}`;
+        why.textContent = `The rule's ${P.hold}-minute limit is up and ${pct(P.tp)} didn't come. Sell at the bid now (about ${net >= 0 ? "+" : ""}${(net * 100).toFixed(1)}¢ per contract); the next call can come right after.`;
+        if (!P.timeAlerted) { P.timeAlerted = true; saveScalpPos(); alertUser(`Time's up: sell ${P.side} at the bid (${pct(bid)})`); journalAdd(P, "time", Math.max(0.01, bid)); }
       } else if (P.sl && bid <= P.sl) {
         act.textContent = `✂️ CUT ${P.side} · bid ${pct(bid)} hit the stop`;
         why.textContent = `The rule's stop is ${pct(P.sl)}. Sell now to limit the loss (about ${(net * 100).toFixed(1)}¢ per contract).`;
         if (!P.stopAlerted) { P.stopAlerted = true; saveScalpPos(); alertUser(`Stop: sell ${P.side}, bid ${pct(bid)}`); journalAdd(P, "stop", Math.max(0.01, bid)); }
       } else {
         act.textContent = `⏳ HOLDING ${P.side} · bid ${pct(bid)} → target ${pct(P.tp)}`;
-        why.textContent = tMin < 14.9 ? `Bought at ${pct(P.entry)}. Keep a limit sell at ${pct(P.tp)} on Kalshi.${P.sl ? ` Stop: sell if the bid falls to ${pct(P.sl)}.` : ""} If neither happens, it settles at the close: ${up ? "UP" : "DOWN"} pays $1, otherwise $0. Selling now would be ${net >= 0 ? "+" : ""}${(net * 100).toFixed(1)}¢.` : "Settling now.";
+        why.textContent = tMin < 14.9 ? `Bought at ${pct(P.entry)}. Keep a limit sell at ${pct(P.tp)} on Kalshi.${P.sl ? ` Stop: sell if the bid falls to ${pct(P.sl)}.` : ""}${P.until ? ` If it hasn't filled by ${new Date(P.until).toLocaleTimeString([], {hour: "numeric", minute: "2-digit", second: "2-digit"})}, sell at the bid.` : ""} If neither happens, it settles at the close: ${up ? "UP" : "DOWN"} pays $1, otherwise $0. Selling now would be ${net >= 0 ? "+" : ""}${(net * 100).toFixed(1)}¢.` : "Settling now.";
       }
       plan.innerHTML = "";
       $("scPos").innerHTML = `<div class="scbar"><i style="width:${(prog * 100).toFixed(0)}%"></i></div><div class="fine" style="margin-top:2px">${pct(P.entry)} entry → ${pct(P.tp)} target${P.sl ? " · stop " + pct(P.sl) : ""} · ${srcTxt} · <a href="#" id="scClear">clear</a></div>`;
@@ -508,14 +514,15 @@
       const maxPay = Math.min(spec.hi, sig.price + 0.02), up = sig.side === "UP", tp = targetFor(spec, live), sl = spec.sl ? live - spec.sl : null, sm = up ? sig.mom : -sig.mom;
       box.className = "signal " + (up ? "up" : "down");
       act.textContent = `⚡ SCALP ${sig.side} · buy ${up ? "Yes" : "No"} at ≤ ${pct(maxPay)}`;
-      why.textContent = `${hit ? "80%+ wins rule" : champion ? "Champion rule" : "Baseline rule"}: ${up ? "UP" : "DOWN"} is at ${pct(live)} and BTC moved toward it (${sm >= 0 ? "+" : ""}${sm.toFixed(1)}σ ${perSec ? ` over the last ${spec.mom_k} min, checked at ${new Date(sig.at).toLocaleTimeString([], {hour: "numeric", minute: "2-digit", second: "2-digit"})}). Act within ~30 s.` : ` over ${spec.mom_k} min to ${tLocal(T + sig.min * MIN)}). Valid until the next minute close.`}`;
+      why.textContent = `${active ? "Active rule" : hit ? "80%+ wins rule" : champion ? "Champion rule" : "Baseline rule"}: ${up ? "UP" : "DOWN"} is at ${pct(live)} and BTC moved toward it (${sm >= 0 ? "+" : ""}${sm.toFixed(1)}σ ${perSec ? ` over the last ${spec.mom_k} min, checked at ${new Date(sig.at).toLocaleTimeString([], {hour: "numeric", minute: "2-digit", second: "2-digit"})}). Act within ~30 s.` : ` over ${spec.mom_k} min to ${tLocal(T + sig.min * MIN)}). Valid until the next minute close.`}`;
       plan.innerHTML = [`<b>Buy ${up ? "Yes (UP)" : "No (DOWN)"}</b> on Kalshi at <b>${pct(maxPay)} or less</b> (ask now ${pct(live)}, ${srcTxt}).`,
         `Right after it fills, place a <b>limit sell at ${pct(tp)}</b>. That's your cash-out, even if the window ends the other way.`,
-        sl ? `<b>Stop:</b> if the bid drops to ${pct(sl)}, sell.` : `If ${pct(tp)} never comes, it settles at the close ($1 or $0). No stop: this rule tested better without one.`,
+        spec.hold ? `If ${pct(tp)} hasn't filled within <b>${spec.hold} minutes</b>, sell at the bid. Then wait for the next call.` : sl ? `<b>Stop:</b> if the bid drops to ${pct(sl)}, sell.` : `If ${pct(tp)} never comes, it settles at the close ($1 or $0). No stop: this rule tested better without one.`,
         `<span class="kinrow" style="margin:0">Bought? at <input id="scIn" class="cin" type="number" min="1" max="99" value="${Math.round(live * 100)}">¢ <button class="posbtn" id="scGo" type="button">Track my scalp</button></span>`]
         .map((x, i) => `<li><span class="n">${i + 1}</span><span>${x}</span></li>`).join("");
       $("scGo").onclick = () => { const c = Math.round(+$("scIn").value); if (!(c >= 1 && c <= 99)) { toast("Type your fill price in cents"); return; }
-        const e = c / 100; S.scalpPos = {T, side: sig.side, entry: e, tp: +targetFor(spec, e).toFixed(2), sl: spec.sl ? +(e - spec.sl).toFixed(2) : null, at: Date.now(), strike, mode: S.scMode}; saveScalpPos(); toast(`Tracking ${sig.side} from ${c}¢ to ${pct(S.scalpPos.tp)}`); };
+        const e = c / 100; S.scalpPos = {T, side: sig.side, entry: e, tp: +targetFor(spec, e).toFixed(2), sl: spec.sl ? +(e - spec.sl).toFixed(2) : null, at: Date.now(), strike, mode: S.scMode,
+          hold: spec.hold || null, until: spec.hold ? Date.now() + spec.hold * MIN : null}; saveScalpPos(); toast(`Tracking ${sig.side} from ${c}¢ to ${pct(S.scalpPos.tp)}`); };
     } else {
       box.className = "signal";
       const why2 = barMin < 1 ? "Kalshi's book opens empty; first look at minute 1." : barMin > Math.min(12, spec.jmax) ? "Too late for a new scalp in this window." :
@@ -530,21 +537,26 @@
     const el = $("scCalls"); if (!el) return;
     const C = S.monitor && S.monitor.calls;
     if (!C || !C.recent || !C.recent.length) { el.innerHTML = `<div class="fine">Recent calls: none recorded yet. The monitor scores every call on Kalshi's real prices every 15 minutes.</div>`; return; }
-    const cur = S.scMode === "hit" ? "hit80" : "best", lab = r => r === "hit80" ? "80%+" : "Best";
+    const cur = S.scMode === "hit" ? "hit80" : S.scMode === "active" ? "active" : "best", lab = r => r === "hit80" ? "80%+" : r === "active" ? "Active" : "Best";
     const st = C.last24 || {}, line = r => { const x = st[r]; return x && x.n ? `${lab(r)}: <b>${x.n}</b> calls, <b>${Math.round(x.win * 100)}%</b> won, <b style="color:${x.pnl >= 0 ? "var(--up)" : "var(--down)"}">${x.pnl >= 0 ? "+" : "−"}$${Math.abs(x.pnl).toFixed(2)}</b>` : `${lab(r)}: no calls`; };
     const rows = C.recent.slice().reverse().slice(0, 10).map(c => {
-      const t = new Date(c.window).getTime() + c.minute * MIN, out = c.exit === "tp" ? "cashed out ✓" : c.exit === "stop" ? "stopped" : c.pnl > 0 ? "settled $1 ✓" : "settled $0 ✗";
+      const t = new Date(c.window).getTime() + c.minute * MIN, out = c.exit === "tp" ? "cashed out ✓" : c.exit === "stop" ? "stopped" : c.exit === "time" ? "time's up, sold" : c.pnl > 0 ? "settled $1 ✓" : "settled $0 ✗";
       return `<tr style="${c.rule === cur ? "" : "opacity:.55"}"><td>${new Date(t).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"})}</td><td>${lab(c.rule)}</td><td style="color:${c.side === "UP" ? "var(--up)" : "var(--down)"};font-weight:700">${c.side}</td><td class="r">${Math.round(c.entry * 100)}¢</td><td>${out}</td><td class="r" style="color:${c.pnl > 0 ? "var(--up)" : "var(--down)"}">${c.pnl >= 0 ? "+" : "−"}${Math.abs(c.pnl * 100).toFixed(0)}¢</td></tr>`;
     }).join("");
     el.innerHTML = `<div class="obhead" style="margin-top:12px"><span>Recent scalp calls (scored on Kalshi's real prices)</span><span></span></div>
-      <div class="fine" style="margin:0 0 4px">Last 24 h — ${line("best")} · ${line("hit80")}</div>
+      <div class="fine" style="margin:0 0 4px">Last 24 h — ${line("best")} · ${line("hit80")}${st.active ? " · " + line("active") : ""}</div>
       <table class="tape num"><tbody>${rows}</tbody></table>`;
   }
-  function labText(spec, champion, hit) {
+  function labText(spec, champion, hit, active) {
     const L = S.lab, f = (x, d = 2) => (x >= 0 ? "+" : "") + x.toFixed(d);
     if (!L || !L.base) return "Scalp lab loading…";
     let h = "";
-    if (hit) {
+    if (active) {
+      const a = active.history;
+      h += `<b>Active mode</b> (2–5 calls a window): ${active.desc}. On ${a.n.toLocaleString()} past scalps it called <b>${a.per_window} times a window</b> (at least once in ${Math.round(a.windows_with_call * 100)}% of windows), ` +
+        `won ${Math.round(a.win * 100)}%, and averaged <b style="color:var(--down)">${f(a.per_c)}¢ per scalp after fees</b> (95% range ${f(a.lower_c, 1)} to ${f(a.upper_c, 1)}¢). ` +
+        `That's about <b>${f(a.per_c * a.per_window, 0)}¢ per window per contract</b>: frequent calls, but a steady loss. Use small size, or switch to <b>Best rule</b> for fewer, break-even calls.`;
+    } else if (hit) {
       const hh = hit.history, fw = hit.forward || {};
       h += `<b>80%+ wins mode:</b> ${hit.desc}. On ${hh.n} past scalps it <b>won ${Math.round(hh.win * 100)}%</b> of the time, but averaged <b>${f(hh.per_c)}¢ per scalp after fees</b>: the few losses cost more than the many small wins. ` +
         (fw.n ? `Live since ${new Date(hit.chosen).toLocaleDateString()}: ${fw.n} scalps, ${Math.round(fw.win * 100)}% won, ${f(fw.per_c)}¢ per scalp.` : `Live tracking started ${new Date(hit.chosen).toLocaleString([], {month: "short", day: "numeric", hour: "numeric", minute: "2-digit"})}; results appear after the next daily lab run.`) +

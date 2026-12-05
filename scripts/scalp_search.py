@@ -199,6 +199,12 @@ def main():
 
     # baseline (the rule the site runs while there is no champion), for reference
     pb, *_ = L.simulate(L.BASE, arr, F, res)
+    act = L.simulate_multi(L.ACTIVE, arr, F, res, max_trades=L.ACTIVE_MAX)
+    ax = np.array([x[1] for x in act]); ad = days[[x[0] for x in act]]
+    active = dict(spec=L.ACTIVE, max_trades=L.ACTIVE_MAX, desc="any side at 30-70c while BTC's last minute moves toward it; sell at 70c or after 2 minutes; up to 5 calls a window",
+                  history=dict(n=int(len(ax)), per_window=round(len(ax) / len(days), 2), windows_with_call=round(len({x[0] for x in act}) / len(days), 3),
+                               win=round(float((ax > 0).mean()), 3), per_c=round(float(ax.mean() * 100), 3),
+                               lower_c=round(L.day_boot_lower(ad, ax, 0.025) * 100, 3), upper_c=round(L.day_boot_lower(ad, ax, 0.975) * 100, 3)))
     base_tp = {}
     for tp in (0.65, 0.70, 0.75, 0.80):
         pt, *_ = L.simulate(dict(L.BASE, tp_abs=tp), arr, F, res)
@@ -219,7 +225,7 @@ def main():
                retired=sum(1 for r in reg["rules"].values() if r["status"] == "retired"), min_forward=MIN_FWD,
                alpha=0.05 / max(1, reg["ever_forward"]),
                champion=dict(id=reg["champion"], spec=champ["spec"], desc=champ["desc"], forward=champ["forward"], track=champ.get("track")) if champ else None,
-               champion_hit=reg.get("champion_hit"), hit_target=HIT, hit_search=reg.get("hit_search"), hit_mode=reg.get("hit_mode"),
+               champion_hit=reg.get("champion_hit"), hit_target=HIT, hit_search=reg.get("hit_search"), hit_mode=reg.get("hit_mode"), active_mode=active,
                base=dict(spec=L.BASE, desc=L.describe(L.BASE), history=stats(pb, days, np.ones(len(days), bool), 0.05),
                          since_dec5=stats(pb, days, W >= pd.Timestamp("2026-12-05T16:15Z"), 0.05), by_target=base_tp),
                leaderboard=board[:12], last_run=run,

@@ -283,6 +283,7 @@ def _lab_rules():
     out = [("best", (lab.get("champion") or {}).get("spec") or (lab.get("base") or {}).get("spec") or dict(scalplab.BASE))]
     if (lab.get("hit_mode") or {}).get("spec"):
         out.append(("hit80", lab["hit_mode"]["spec"]))
+    out.append(("active", (lab.get("active_mode") or {}).get("spec") or dict(scalplab.ACTIVE)))
     return out
 
 
@@ -292,13 +293,11 @@ def _scalp_calls(cs, T, ticker, outcome, mf_all, rules):
         K["window"] = pd.to_datetime(K.window, utc=True); K["end"] = pd.to_datetime(K.end, utc=True)
         arr = scalplab.grid(K, [T]); F = scalplab.window_features(mf_all, [T]); res = np.array([outcome])
         for name, spec in rules:
-            pnl, side, ej, kind = scalplab.simulate(spec, arr, F, res)
-            if side[0] == 0:
-                continue
-            up = side[0] == 1
-            entry = arr["ac"][0, ej[0]] if up else 1 - arr["bc"][0, ej[0]]
-            CALL_ROWS.append(dict(window=str(T), rule=name, spec_id=scalplab.spec_id(spec), side="UP" if up else "DOWN", minute=int(ej[0]),
-                                  entry=round(float(entry), 4), exit=kind[0], pnl=round(float(pnl[0]), 4), result=outcome))
+            for (_, pnl, side, j, kind) in scalplab.simulate_multi(spec, arr, F, res, max_trades=scalplab.ACTIVE_MAX if name == "active" else 1):
+                up = side == 1
+                entry = arr["ac"][0, j] if up else 1 - arr["bc"][0, j]
+                CALL_ROWS.append(dict(window=str(T), rule=name, spec_id=scalplab.spec_id(spec), side="UP" if up else "DOWN", minute=int(j),
+                                      entry=round(float(entry), 4), exit=kind, pnl=round(float(pnl), 4), result=outcome))
     except Exception as e:
         print("scalp calls failed", ticker, repr(e)[:160], flush=True)
 
@@ -364,7 +363,7 @@ def save_lab_data(m):
             new = pd.DataFrame(CALL_ROWS)
             if CALLS.exists():
                 old_c = pd.read_csv(CALLS)
-                new = new[~(new.window + new.rule).isin(old_c.window + old_c.rule)]
+                new = new[~(new.window + new.rule + new.minute.astype(str)).isin(old_c.window + old_c.rule + old_c.minute.astype(str))]
             if len(new):
                 new.to_csv(CALLS, mode="a", header=not CALLS.exists(), index=False)
         last = None

@@ -270,6 +270,7 @@
       const mom = s * g("mom_" + spec.mom_k); if (!(mom >= spec.mom)) return false;
       const ema = s * g("ema_gap"); if (spec.ema === 1 && !(ema > 0)) return false; if (spec.ema === -1 && !(ema < 0)) return false;
       const t15 = s * g("mom_15"); if (spec.trend15 === 1 && !(t15 > 0.5)) return false; if (spec.trend15 === -1 && !(t15 < -0.5)) return false;
+      if (spec.mom1 != null && !(s * g("mom_1") >= spec.mom1)) return false;
       const km = (spec.kmom || 0), kd = s * kd2Up;
       if (km === 1 && !(kd >= 0.02)) return false; if (km === -1 && !(kd <= -0.02)) return false;
       const vr = g("rv_ratio"); if ((spec.vol || 0) === 1 && !(vr >= 1.5)) return false; if ((spec.vol || 0) === -1 && !(vr <= 0.8)) return false;

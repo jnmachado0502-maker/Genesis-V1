@@ -110,6 +110,26 @@ settles, against the 80–85% goal. It is stored in that browser.
 their scalps, only 3 were profitable after fees (0.5%, about what luck produces). On average they lost
 4.9¢ per scalp. Small targets win often, but one loss costs 10–15 wins.
 
+### Round 5e: Active mode, 2–5 calls a window (user's request)
+
+The user asked for at least 2 and at most 4–5 scalp calls in every 15-minute window. Looking back after the fact,
+66% of windows had a side that could be bought at 50¢ or less and later reached 70¢, so opportunities exist. The
+problem is spotting them as they happen.
+
+`scalplab.ACTIVE` is the site's **Active** mode. It buys any side at 30–70¢ while BTC's last minute moves toward
+it, and sells at 70¢, or at the bid after 2 minutes. It allows up to 5 calls a window, one position at a time
+(`simulate_multi`). Over 8,069 past scalps it called **2.5 times a window** (at least once in 95% of windows) and
+won 42%. It averaged **−4.6¢ per scalp after fees** (95% range −4.9 to −4.3¢), about −12¢ per window per contract.
+
+Stricter versions called less often and lost less, but every version lost:
+
+| version | calls per window | per scalp |
+|---|---|---|
+| 35–65¢, with BTC momentum filters | 1.0 | −4.1¢ |
+| 35–65¢, with BTC momentum filters | 1.5 | −4.0¢ |
+
+The mode is shown with those numbers beside it. The monitor scores its calls in the live feed as rule `active`.
+
 ### Round 5d: speed scalps (rejected)
 
 `scripts/seconds_backfill.py` (workflow `seconds-backfill`) pulled a 1-second record of **817 windows** from
