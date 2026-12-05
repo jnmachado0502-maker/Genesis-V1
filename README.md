@@ -51,6 +51,27 @@ unfiltered scalp into roughly zero. Its settings were chosen after seeing these 
 paper-trades it every window on Kalshi's real prices** (`scalp_*` ledger columns, `trades.scalp` in
 `docs/live.json`). That live record is the real test.
 
+### Round 5b: a scalp trigger that uses every candle reading (rejected)
+
+`scripts/scalp_ml.py` turns every (window, minute 1–12, side) into a candidate scalp. Each candidate carries
+all 59 chart readings from `btc15m/features.py`, plus EMA 9/21, RSI 14, flip σ, fair value vs ask, and Kalshi's
+price, spread and 1–3-minute changes. The chart readings include momentum from 1 minute to 1 day, ceilings and
+floors at 15 min / 1 h / 4 h / 1 day, touches, **rejections**, **failed breakouts**, breakouts, wicks, volume
+surprises, flow proxies, round numbers and time of day. All readings are oriented toward the side being bought.
+A gradient-boosted model predicts each scalp's profit after fees, walk-forward by day. A scalp is taken when
+the predicted profit clears a threshold, and that threshold is also picked on earlier days.
+
+| target | candidates | taken blindly | model, walk-forward | 95% CI |
+|---|---|---|---|---|
+| sell at 70¢ (entries 20–60¢) | 33,228 | −3.5¢ | **−6.2¢ per scalp** (627 scalps, 48% won) | −$59.86 to −$20.79 |
+| sell at 65¢ (entries 20–55¢) | 28,877 | −3.9¢ | −4.3¢ (590 scalps, 52% won) | −$38.76 to −$12.84 |
+| sell at entry +15¢ (entries 20–80¢) | 48,307 | −5.1¢ | −5.6¢ (256 scalps, 71% won) | −$30.21 to −$0.69 |
+
+The model's predictions don't sort good scalps from bad ones out of sample. For the 70¢ target, the top fifth
+of predicted scalps earned −3.9¢ and the bottom fifth −2.5¢. With 69 readings it fits noise in past windows.
+**So the site does not trigger scalps on every reading.** The ⚡ Scalp panel lists them as a "chart check"
+(✓ for / ✗ against the side) next to each signal, for context.
+
 ## Round 4 (2026-12-04): chart reading, order book and tape, and an order-flow test
 
 **Site.**

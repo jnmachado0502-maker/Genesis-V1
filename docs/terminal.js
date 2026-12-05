@@ -373,6 +373,7 @@
     // an open scalp: manage the exit
     const P = S.scalpPos && S.scalpPos.T === T ? S.scalpPos : null;
     if (S.scalpPos && S.scalpPos.T !== T && now > S.scalpPos.T + 15 * MIN + 90000) { S.scalpPos = null; saveScalpPos(); }
+    $("scChecks").innerHTML = chartChecks(P ? P.side : (S.scSig && S.scSig.T === T && S.scSig.side) || "");
     if (P) {
       const up = P.side === "UP", bid = up ? q.yes_bid : q.no_bid, net = bid - scFee(bid) - P.entry - scFee(P.entry);
       const prog = Math.max(0, Math.min(1, (bid - P.entry) / (P.tp - P.entry)));
@@ -425,6 +426,31 @@
       plan.innerHTML = `<li><span class="n">·</span><span>Now: UP ${pct(au)} · DOWN ${pct(ad)} (${srcTxt}) · BTC 3-min ${momTxt}</span></li><li><span class="n">·</span><span>Checks at every minute close, minutes ${SC.firstMin}–${SC.lastMin}. You'll get an alert when one triggers.</span></li>`;
     }
     $("scAge").textContent = `minute ${Math.max(0, Math.min(15, barMin))}`;
+  }
+  function chartChecks(side) { // every candle reading, marked for or against the side (context, not the trigger)
+    const lastT = S.B.t[S.B.t.length - 1];
+    if (!S._scF || S._scF.t !== lastT) { try { S._scF = {t: lastT, F: E.featuresNow(S.B).F, m: momentum()}; } catch (e) { S._scF = {t: lastT, F: null, m: null}; } }
+    const {F, m} = S._scF; if (!F) return "";
+    const up = side !== "DOWN", items = [];
+    const add = (label, dir) => items.push({label, dir});           // dir: +1 favours UP, -1 favours DOWN
+    if (m) { add(`EMA 9 ${m.e9 >= m.e21 ? ">" : "<"} 21`, m.e9 >= m.e21 ? 1 : -1); if (m.rsi > 70) add(`RSI ${m.rsi.toFixed(0)} stretched up`, -1); else if (m.rsi < 30) add(`RSI ${m.rsi.toFixed(0)} stretched down`, 1); }
+    if (Math.abs(F.mom_15) >= 0.5) add(F.mom_15 > 0 ? "15-min climb" : "15-min drop", F.mom_15 > 0 ? 1 : -1);
+    if (Math.abs(F.mom_60) >= 1) add(F.mom_60 > 0 ? "1-hour climb" : "1-hour drop", F.mom_60 > 0 ? 1 : -1);
+    if (F.rej_res_60 >= 1) add(`rejected at ceiling${F.rej_res_60 >= 2 ? " ×" + F.rej_res_60 : ""}`, -1);
+    if (F.rej_sup_60 >= 1) add(`rejected at floor${F.rej_sup_60 >= 2 ? " ×" + F.rej_sup_60 : ""}`, 1);
+    if (F.fail_bo_up_60 === 1) add("failed breakout up", -1);
+    if (F.fail_bo_dn_60 === 1) add("failed breakdown", 1);
+    if (F.bo_up_60 === 1) add("broke above ceiling", 1);
+    if (F.bo_dn_60 === 1) add("broke below floor", -1);
+    if (F.to_res_60 < 0.3 && F.bo_up_60 !== 1) add("pressing the ceiling", -1);
+    if (F.to_sup_60 < 0.3 && F.bo_dn_60 !== 1) add("pressing the floor", 1);
+    if (F.rv_ratio > 2) add("fast market", 0);
+    if (!items.length) return `Chart: nothing notable.`;
+    const fav = items.filter(x => x.dir === (up ? 1 : -1)).length, against = items.filter(x => x.dir === (up ? -1 : 1)).length;
+    const chip = x => { const ok = x.dir === 0 ? "" : x.dir === (up ? 1 : -1) ? "✓" : "✗"; const col = x.dir === 0 ? "var(--ink2)" : ok === "✓" ? "var(--up)" : "var(--down)";
+      return `<span style="color:${col};white-space:nowrap">${ok} ${x.label}</span>`; };
+    return `<b>Chart check${side ? " for " + side : " (for UP)"}:</b> ${items.map(chip).join(" · ")} — ${fav} for, ${against} against. ` +
+      `<span title="A model using all 69 readings (rejections, failed breakouts, ceilings/floors, EMA, RSI, momentum, volume, time) was tested on 33,228 past scalps: it lost 6.2c per scalp out of sample, worse than the simple trigger.">Shown for context: using every reading as the trigger was tested and lost more (−6.2¢ per scalp).</span>`;
   }
   function scalpRecord() {
     const s = S.monitor && S.monitor.trades && S.monitor.trades.scalp;
