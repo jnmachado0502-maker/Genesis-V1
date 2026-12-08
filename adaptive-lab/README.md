@@ -8,8 +8,19 @@ A research application that asks one question honestly:
 It is a **simulation-only** research tool. There is no order routing, no exchange credential handling and no
 execution code anywhere in this project. Every "return" is a paper calculation.
 
-**Headline result so far:** see [RESULTS.md](RESULTS.md). These are the real numbers from the run in this repository,
-including the parts that did not work.
+**Headline result** ([RESULTS.md](RESULTS.md), real data 2022-01 → 2026-12, 166,111 decisions): simple statistical
+models (momentum and logistic regression) show a statistically detectable but tiny edge on 3.7 years of
+walk-forward validation, about 52.3% accuracy. **The adaptive/online models did worse than the base rate.** On the
+locked 90-day hold-out, **no model is distinguishable from the base rate.** The best gross edge (~0.1–0.25 bps
+per trade) is 40–100× smaller than a 10 bps trading cost.
+
+To view the published run in the dashboard without re-running it (the slim ledger has every hold-out prediction
+of every model, plus all metrics and drift events):
+
+```bash
+gunzip -k results/ledger.sqlite.gz
+AL_DB=results/ledger.sqlite AL_RUNS=results uvicorn adaptive_lab.api:app --port 8000
+```
 
 ---
 
@@ -26,7 +37,7 @@ including the parts that did not work.
 | Every simulated prediction recorded, wrong ones included | `ledger.py`: SQLite `predictions` table with one row per model per decision, outcome, `correct` flag and regime |
 | Accuracy, calibration, uncertainty, returns after costs, drawdowns | `evaluation.py`: accuracy with day-block bootstrap CIs, log loss and Δ vs base rate with CIs, Brier, ECE, AUC, reliability tables, uncertainty-error correlation, long/short/flat strategy after costs with Sharpe, max drawdown and CI, per-regime breakdown |
 | Browser dashboard | `frontend/`: React 19, bundled to one file, served by the API |
-| Tests, reproducible runs, checkpoints, error handling | `tests/` (55 tests), YAML configs + seeds + data fingerprint per run, SHA-256-verified joblib checkpoints, failed runs recorded with their traceback, JSON error responses |
+| Tests, reproducible runs, checkpoints, error handling | `tests/` (57 tests; the 2 API tests skip where FastAPI is absent), YAML configs + seeds + data fingerprint per run, SHA-256-verified joblib checkpoints, failed runs recorded with their traceback, JSON error responses |
 
 ## Install
 

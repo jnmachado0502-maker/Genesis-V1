@@ -56,3 +56,13 @@ def test_coinbase_is_opt_in():
 def test_sources_document_licences():
     for k, s in data.SOURCES.items():
         assert s.licence and s.url, k
+
+
+def test_existing_stale_flags_survive_revalidation():
+    """A file that was already gap-filled must keep its flags (re-validating a full grid finds no new gaps)."""
+    d = frame(10).drop(frame(10).index[[3, 4]])
+    v = data.validate(d)
+    v2 = data.validate(v)
+    assert v2.stale.tolist() == v.stale.tolist() and v2.stale.sum() == 2
+    v3 = data.validate(v, fill_gaps=False)
+    assert v3.stale.sum() == 2

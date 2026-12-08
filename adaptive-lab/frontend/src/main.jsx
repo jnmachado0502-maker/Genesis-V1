@@ -26,6 +26,7 @@ function useApi(path, deps) {
 }
 
 const pct = (v, d = 1) => (v === null || v === undefined ? "–" : (100 * v).toFixed(d) + "%");
+const bps = (total, n) => (total === null || total === undefined || !n ? "–" : ((total / n) * 1e4).toFixed(2) + " bps");
 const ci = (c, f = (v) => fmt(v, 4)) => (c ? `[${f(c[0])}, ${f(c[1])}]` : "");
 const Err = ({ e }) => (e ? <div className="err">⚠ {e}</div> : null);
 
@@ -54,8 +55,8 @@ function Verdict({ sel }) {
       <div className="kpis">
         <div className="kpi"><div className="v">{fmt(sel.validation_logloss, 4)}</div><div className="l">validation log loss</div></div>
         <div className="kpi"><div className="v">{fmt(sel.holdout_logloss, 4)}</div><div className="l">hold-out log loss (ln 2 = 0.6931)</div></div>
-        {s && <div className="kpi"><div className="v">{pct(s.total_return, 2)}</div><div className="l">hold-out simulated return after {s.cost_bps} bps costs · {s.trades} trades · CI {ci(s.total_return_ci, (v) => pct(v, 1))}</div></div>}
-        {s && <div className="kpi"><div className="v">{pct(s.max_drawdown, 2)}</div><div className="l">hold-out max drawdown</div></div>}
+        {s && <div className="kpi"><div className="v">{bps(s.gross_return, s.trades)}</div><div className="l">hold-out gross per trade (before costs) · {s.trades} trades</div></div>}
+        {s && <div className="kpi"><div className="v">{bps(s.total_return, s.trades)}</div><div className="l">per trade after {s.cost_bps} bps costs · summed log return {fmt(s.total_return, 3)} (CI {ci(s.total_return_ci, (v) => fmt(v, 2))})</div></div>}
       </div>
     </>
   );
@@ -69,7 +70,7 @@ function ModelTable({ rows, phase, selected, onPick, pick }) {
       <table>
         <thead>
           <tr><th>model</th><th>n</th><th>accuracy</th><th>95% CI</th><th>log loss</th><th>Δ vs base</th><th>Δ 95% CI</th>
-            <th>Brier</th><th>ECE</th><th>AUC</th><th>return @0 thr, after costs</th><th>max DD</th></tr>
+            <th>Brier</th><th>ECE</th><th>AUC</th><th>gross / trade</th><th>net / trade after costs</th></tr>
         </thead>
         <tbody>
           {r.map((x) => {
@@ -83,13 +84,13 @@ function ModelTable({ rows, phase, selected, onPick, pick }) {
                 <td className={sig}>{x.model === "base_rate" ? "—" : fmt(x.logloss_vs_base, 5)}</td>
                 <td className="muted">{ci(x.logloss_vs_base_ci, (v) => fmt(v, 5))}</td>
                 <td>{fmt(x.brier, 4)}</td><td>{fmt(x.ece, 4)}</td><td>{fmt(x.auc, 3)}</td>
-                <td className={s0.total_return > 0 ? "ok" : "bad"}>{pct(s0.total_return, 1)}</td><td>{pct(s0.max_drawdown, 1)}</td>
+                <td>{bps(s0.gross_return, s0.trades)}</td><td className={s0.total_return > 0 ? "ok" : "bad"}>{bps(s0.total_return, s0.trades)}</td>
               </tr>
             );
           })}
         </tbody>
       </table>
-      <p className="sub">★ = chosen on validation folds only. Δ vs base &lt; 0 means better probabilities than the base rate; green only when the whole 95% interval is below 0. Click a row to inspect that model below.</p>
+      <p className="sub">★ = chosen on validation folds only. Δ vs base &lt; 0 means better probabilities than the base rate; green only when the whole 95% interval is below 0. Click a row to inspect that model below. Trade columns: long if P &gt; 0.5 else short, one 15-minute trade per decision.</p>
     </div>
   );
 }
@@ -201,7 +202,7 @@ function App() {
       <main>
         {runs.error && <section className="card"><Err e={runs.error} /></section>}
         {runs.data && !runs.data.length && <section className="card"><p>No runs yet. Run <code>python -m adaptive_lab.run --config configs/quick.yaml --source bitstamp_mirror</code>, then reload.</p></section>}
-        {R && R.status === "failed" && <section className="card"><h2>Run failed</h2><pre className="mono">{R.error}</pre></section>}
+        {R && (R.status === "failed" || R.status === "invalid") && <section className="card"><h2>{R.status === "failed" ? "Run failed" : "Run marked invalid – do not use these numbers"}</h2><pre className="mono" style={{ whiteSpace: "pre-wrap" }}>{R.error}</pre></section>}
 
         {!isPaper && (
           <section className="card">
@@ -245,9 +246,10 @@ function App() {
             <span className="muted">long if P&gt;0.5+thr, short if P&lt;0.5−thr, flat otherwise; each 15-min trade pays the cost.</span>
           </div>
           <Err e={eq.error} />
-          <LineChart series={[{ name: "cumulative log return", color: "var(--series-1)", points: pts(eq.data, "equity") }]} refY={0} yFmt={(v) => pct(v, 1)} height={220} />
+          <p className="sub">Summed log return of all simulated trades (−1.0 ≈ −63%, −2.0 ≈ −86%).</p>
+          <LineChart series={[{ name: "summed log return", color: "var(--series-1)", points: pts(eq.data, "equity") }]} refY={0} yFmt={(v) => fmt(v, 2)} height={220} />
           <h2 style={{ marginTop: 8 }}>Drawdown</h2>
-          <LineChart series={[{ name: "drawdown", color: "var(--series-2)", fill: true, points: pts(eq.data, "drawdown") }]} yFmt={(v) => pct(v, 1)} height={140} />
+          <LineChart series={[{ name: "drawdown", color: "var(--series-2)", fill: true, points: pts(eq.data, "drawdown") }]} yFmt={(v) => fmt(v, 2)} height={140} />
         </section>
 
         <section className="card">

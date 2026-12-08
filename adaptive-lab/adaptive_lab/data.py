@@ -81,6 +81,7 @@ def validate(df: pd.DataFrame, fill_gaps: bool = True) -> pd.DataFrame:
         d.index = ts
     if d.index.tz is None:
         d.index = d.index.tz_localize("UTC")
+    prior_stale = d["stale"].astype(bool) if "stale" in d.columns else None   # keep flags from an earlier validation
     d = d[COLUMNS].apply(pd.to_numeric, errors="coerce")
     d = d[~d.index.duplicated(keep="last")].sort_index()
     bad = d[COLUMNS[:4]].isna().any(axis=1) | (d[COLUMNS[:4]] <= 0).any(axis=1)
@@ -92,8 +93,13 @@ def validate(df: pd.DataFrame, fill_gaps: bool = True) -> pd.DataFrame:
     d.index = d.index.floor("min")
     d = d[~d.index.duplicated(keep="last")]
     d["volume"] = d["volume"].fillna(0).clip(lower=0)
+    def merge_prior(flags):
+        if prior_stale is None:
+            return flags
+        p = prior_stale.copy(); p.index = p.index.floor("min"); p = p[~p.index.duplicated(keep="last")]
+        return flags | p.reindex(d.index).fillna(False).astype(bool).to_numpy()
     if not fill_gaps:
-        d["stale"] = False
+        d["stale"] = merge_prior(np.zeros(len(d), bool))
         return d
     full = pd.date_range(d.index[0], d.index[-1], freq="1min", tz="UTC")
     stale = ~full.isin(d.index)
@@ -103,7 +109,7 @@ def validate(df: pd.DataFrame, fill_gaps: bool = True) -> pd.DataFrame:
         d[c] = d[c].fillna(close)
     d["close"] = close
     d["volume"] = d["volume"].fillna(0)
-    d["stale"] = stale.astype(bool)
+    d["stale"] = merge_prior(np.asarray(stale, bool))
     return d
 
 
