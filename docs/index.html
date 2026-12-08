@@ -201,6 +201,7 @@ footer{max-width:1500px;margin:0 auto;padding:0 16px 30px;color:var(--ink3);font
 .scbar{height:8px;border-radius:99px;background:var(--surface2);border:1px solid var(--border2);position:relative;margin:8px 0 4px;overflow:hidden}.scbar i{position:absolute;top:0;bottom:0;left:0;background:var(--accent)}
 .signal.flash{animation:scflash 1s ease-in-out 3}@keyframes scflash{50%{background:color-mix(in srgb,var(--warn) 30%,var(--surface2))}}
 .scctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;margin-bottom:10px}
+.leadbar{margin:-4px 0 12px;padding:9px 14px;border-radius:10px;font-size:14px;border:1px solid var(--border2);background:var(--surface2)}.leadbar.up{border-color:var(--up);background:color-mix(in srgb,var(--up) 12%,var(--surface))}.leadbar.down{border-color:var(--down);background:color-mix(in srgb,var(--down) 12%,var(--surface))}
 </style>
 </head>
 <body>
@@ -237,6 +238,7 @@ footer{max-width:1500px;margin:0 auto;padding:0 16px 30px;color:var(--ink3);font
     <div class="tile"><div class="lab" id="rdFlowLab">BTC flow 10s</div><div class="mid" id="rdFlow">—</div><div class="flowbar"><i id="rdFlowU" style="width:50%;background:var(--up)"></i><i id="rdFlowD" style="width:50%;background:var(--down)"></i></div><div class="sm" id="rdFlowSub">—</div></div>
     <div class="rprog"><i id="rdProg"></i></div>
   </div>
+  <div class="leadbar" id="leadBar" style="display:none" role="status" aria-live="polite"></div>
   <div class="live">
     <div class="grid">
       <div class="panel">
