@@ -464,3 +464,4 @@ ts,news_n,news_mood,news_source,news_error,fng,fng_label
 2026-12-07 19:04:57+00:00,85,-0.09940870639727871,google_news,cryptocompare: empty | gdelt: JSONDecodeError('Expecting value: line 1 column 1 (char 0)'),6,Extreme Fear
 2026-12-08 04:56:47+00:00,0,0.0,,"cryptocompare: empty | gdelt: ReadTimeout(ReadTimeoutError(""HTTPSConnectionPool(host='api.gdeltproject.org', p | google_news: ParseError('not well-formed (invalid token): line 1, column 252')",7,Extreme Fear
 2026-12-08 05:05:06+00:00,35,-0.0884362761671387,google_news,cryptocompare: empty | gdelt: JSONDecodeError('Expecting value: line 1 column 1 (char 0)'),7,Extreme Fear
+2026-12-08 05:20:14+00:00,37,-0.06230780555596405,google_news,cryptocompare: empty | gdelt: JSONDecodeError('Expecting value: line 1 column 1 (char 0)'),7,Extreme Fear
