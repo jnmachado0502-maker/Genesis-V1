@@ -98,6 +98,10 @@ API: `GET /api/health`, `/api/runs`, `/api/runs/{id}`, `/metrics`, `/calibration
 `/regimes`, `/drift`, `/predictions?model=&phase=&correct=false&limit=&offset=`, `/api/live/status`.
 Interactive docs at `/docs`.
 
+A read-only copy of the published run is hosted with the Genesis site at `docs/lab/` (no server needed). It was built by
+`python scripts/export_static.py --run real-15m-v2 --db results/ledger.sqlite --runs results --out ../docs/lab/data`.
+It only shows what was exported, and the cost box is fixed.
+
 ## Paper (forward) loop
 
 ```bash

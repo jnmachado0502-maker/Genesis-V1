@@ -15,9 +15,13 @@
     stocks: ["SPY", "QQQ", "AAPL", "MSFT", "NVDA", "TSLA", "AMD", "META", "AMZN", "GOOGL", "PLTR", "COIN"],
   };
   const COST_DEFAULT = {crypto: 10, stocks: 2};   // bps per side
+  // crypto: Coinbase serves 1m/5m/15m/1h/6h/1d candles; other timeframes are built by aggregating a finer one
+  const CB_BASE = {1: 1, 3: 1, 5: 5, 15: 15, 30: 15, 60: 60, 240: 60, 1440: 1440};
+  const CHART_DEFAULT = {tf: 1, style: "candles", count: 120, log: false,
+    show: {ema: true, vwap: false, bb: false, ma: false, levels: false, rejections: false, rsi: true, vol: true}};
   const S = {
     asset: store.get("trade-asset", "crypto"), lists: store.get("trade-lists", DEFAULTS), sel: null, tf: 1,
-    px: {}, chg: {}, raw: [], live: false, ws: null, poll: null, scan: [], sortK: "oosBps", sortDir: -1, dirty: false,
+    px: {}, chg: {}, raw: [], live: false, cs: Object.assign({}, CHART_DEFAULT, store.get("trade-chart", {})), ws: null, poll: null, scan: [], sortK: "oosBps", sortDir: -1, dirty: false,
     acct: store.get("trade-paper", null) || freshAcct(),
   };
   function freshAcct() { return {cash: 100000, start: 100000, pos: {}, journal: []}; }
@@ -92,7 +96,7 @@
 
   const AL = "https://data.alpaca.markets";
   const keyHdr = () => { const k = store.get("alpaca-key", null); return k ? {"APCA-API-KEY-ID": k.id, "APCA-API-SECRET-KEY": k.secret} : null; };
-  const alpTf = g => (g >= 60 ? `${g / 60}Hour` : `${g}Min`);
+  const alpTf = g => (g >= 1440 ? "1Day" : g >= 60 ? `${g / 60}Hour` : `${g}Min`);
   const stocks = {
     label: "Alpaca IEX feed (your key)",
     async barsMulti(list, gMin, startMs) {
@@ -108,7 +112,7 @@
       return out;
     },
     async bars(sym, gMin, n) {
-      const span = n * gMin * MIN * (gMin >= 60 ? 4 : 5);   // markets are closed most of the day: ask for extra calendar time
+      const span = n * gMin * MIN * (gMin >= 1440 ? 1.6 : gMin >= 60 ? 4 : 5);   // markets are closed much of the time: ask for extra calendar time
       const r = await stocks.barsMulti([sym], gMin, Date.now() - span);
       return (r[sym] || []).slice(-n);
     },
@@ -283,36 +287,37 @@
   async function loadChart() {
     const sym = S.sel, g = S.tf, n = g === 1 ? 600 : 400;
     $("symName").textContent = sym; $("symPx").textContent = fmtP(S.px[sym]);
+    chart.setDrawKey(`trade-draw-${S.asset}-${sym}`);
     try {
-      const B = await P().bars(sym, g, n);
+      const base = S.asset === "crypto" ? CB_BASE[g] || g : g;
+      const B = await P().bars(sym, base, Math.min(1800, Math.ceil(n * g / base)));
       if (sym !== S.sel || g !== S.tf) return;                  // the user switched while loading
       if (!B.length) throw new Error("no bars returned");
-      S.raw = B;
+      S.raw = B; S.baseG = base;
       chart.setTf(g); chart.setBars(B);
       readout();
     } catch (e) { toast(`${sym}: ${e.message}`); }
   }
   function onTick(p, t, size) {
-    const g = S.tf * MIN, B = S.raw; if (!B.length) return;
+    const g = (S.baseG || S.tf) * MIN, B = S.raw; if (!B.length) return;   // ticks go into the fetched (base) bars
     const bt = Math.floor(t / g) * g, last = B[B.length - 1];
     if (bt > last.t) B.push({t: bt, o: p, h: p, l: p, c: p, v: size});
     else if (bt === last.t) { last.c = p; last.h = Math.max(last.h, p); last.l = Math.min(last.l, p); last.v += size; }
   }
   function readout() {
-    const B = S.raw; if (B.length < 30) return;
+    const B = chart.bars || []; if (B.length < 30) return;          // the bars actually displayed
+    const tfl = S.tf >= 1440 ? "1D" : S.tf >= 60 ? S.tf / 60 + "h" : S.tf + "m";
     const c = B.map(b => b.c), last = S.px[S.sel] || c[c.length - 1];
     const e9 = ema(c, 9), e21 = ema(c, 21), r = rsi(c), a = atr(B), vw = vwap(B);
     const k = B.length - 1;
-    const v30 = B.slice(-Math.max(1, Math.round(30 / S.tf))).reduce((s, b) => s + b.v, 0);
-    const per = Math.max(1, Math.round(30 / S.tf)), chunks = Math.floor(B.length / per) - 1;
-    const vAvg = chunks > 0 ? B.slice(0, chunks * per).reduce((s, b) => s + b.v, 0) / chunks : null;
+    const prev = B.slice(-21, -1), vAvg = prev.length ? prev.reduce((s, b) => s + b.v, 0) / prev.length : null, vLast = B[k].v;
     const items = [
       ["trend (EMA 9 vs 21)", e9[k] > e21[k] ? `<span class="pos">up</span>` : `<span class="neg">down</span>`],
       ["vs session VWAP", `<span class="${cls(last - vw[k])}">${fmtPct(last / vw[k] - 1)}</span>`],
-      [`RSI 14 (${S.tf}m)`, r[k] == null ? "—" : r[k].toFixed(0) + (r[k] > 70 ? " · stretched" : r[k] < 30 ? " · washed out" : "")],
-      [`ATR 14 (${S.tf}m)`, a[k] ? fmtPct(a[k] / last).replace("+", "") : "—"],
-      ["volume, last 30 min", vAvg ? (v30 / vAvg).toFixed(2) + "× normal" : "—"],
-      ["range shown", `${fmtP(Math.min(...B.slice(-120).map(b => b.l)))} – ${fmtP(Math.max(...B.slice(-120).map(b => b.h)))}`],
+      [`RSI 14 (${tfl})`, r[k] == null ? "—" : r[k].toFixed(0) + (r[k] > 70 ? " · stretched" : r[k] < 30 ? " · washed out" : "")],
+      [`ATR 14 (${tfl})`, a[k] ? fmtPct(a[k] / last).replace("+", "") : "—"],
+      ["volume, this bar", vAvg ? (vLast / vAvg).toFixed(2) + "× last 20 avg" : "—"],
+      ["range shown", `${fmtP(Math.min(...B.slice(-chart.count).map(b => b.l)))} – ${fmtP(Math.max(...B.slice(-chart.count).map(b => b.h)))}`],
     ];
     $("readout").innerHTML = items.map(([l, v]) => `<div class="stat"><div class="l">${l}</div><div class="v num">${v}</div></div>`).join("");
   }
@@ -392,12 +397,31 @@
     loadChart();
   }
   function init() {
-    chart = new window.CandleChart($("chart"), {});
-    chart.show.slope = false; chart.show.levels = false; chart.show.rejections = false;
+    chart = new window.CandleChart($("chart"), {drawKey: "trade-draw-tmp", onHover: (b, fp, fv) => {
+      const ch = b.c / b.o - 1;
+      $("ohlc").innerHTML = `<span class="mut">${new Date(b.t).toLocaleString([], {month: "short", day: "numeric", hour: "2-digit", minute: "2-digit"})}</span> &nbsp;` +
+        `O <b>${fmtP(b.o)}</b>H <b>${fmtP(b.h)}</b>L <b>${fmtP(b.l)}</b>C <b>${fmtP(b.c)}</b><span class="${cls(ch)}">${fmtPct(ch)}</span> &nbsp; Vol <b>${fv(b.v)}</b>`;
+    }});
+    chart.show.slope = false; chart.show.trend = false;
+    applyChartSettings();
+    document.querySelectorAll("#ovSeg button").forEach(b => b.onclick = () => { S.cs.show[b.dataset.ov] = !S.cs.show[b.dataset.ov]; saveCs(); applyChartSettings(); });
+    $("styleSel").onchange = () => { S.cs.style = $("styleSel").value; saveCs(); applyChartSettings(); };
+    $("countSel").onchange = () => { S.cs.count = +$("countSel").value; saveCs(); chart.setCount(S.cs.count); };
+    $("zoomIn").onclick = () => chart.zoom(1 / 1.4); $("zoomOut").onclick = () => chart.zoom(1.4);
+    $("logBtn").onclick = () => { S.cs.log = !S.cs.log; saveCs(); applyChartSettings(); };
+    $("resetView").onclick = () => { chart.offset = 0; chart.render(); };
+    $("fsBtn").onclick = () => { const c = $("chartCard"); if (document.fullscreenElement) document.exitFullscreen(); else if (c.requestFullscreen) c.requestFullscreen().catch(() => toast("Full screen is not available here.")); };
+    document.addEventListener("fullscreenchange", () => setTimeout(() => chart.render(), 50));
+    chart.onMode = m => document.querySelectorAll("#drawSeg button").forEach(x => x.setAttribute("aria-pressed", x.dataset.draw === m));
+    document.querySelectorAll("#drawSeg button").forEach(b => b.onclick = () => {
+      const a = b.dataset.draw;
+      if (a === "h" || a === "t") chart.setMode(chart.mode === a ? null : a);
+      else if (a === "del") { if (chart.sel) chart.remove(chart.sel); else toast("Click a drawing first, then Delete."); }
+      else if (a === "clear") { if (!chart.drawings.length) return; if (clearArmed.t && Date.now() - clearArmed.t < 4000) { clearArmed.t = 0; chart.clearDrawings(); } else { clearArmed.t = Date.now(); toast("Click Clear again to remove all drawings on " + S.sel); } }
+    });
     document.querySelectorAll("#assetSeg button").forEach(b => b.onclick = () => setAsset(b.dataset.a));
     document.querySelectorAll("#tfSeg button").forEach(b => b.onclick = () => {
-      document.querySelectorAll("#tfSeg button").forEach(x => x.setAttribute("aria-pressed", x === b));
-      S.tf = +b.dataset.tf; S.raw = []; loadChart();
+      S.tf = S.cs.tf = +b.dataset.tf; saveCs(); markTf(); S.raw = []; loadChart();
     });
     $("buyBtn").onclick = () => trade(1); $("sellBtn").onclick = () => trade(-1); $("flatBtn").onclick = flatten;
     $("resetBtn").onclick = () => { if (confirmReset()) { S.acct = freshAcct(); saveAcct(); renderAcct(); } };
@@ -417,10 +441,22 @@
     $("keyClear").onclick = () => { store.del("alpaca-key"); $("akey").value = ""; $("asec").value = ""; setAsset("stocks"); };
     $("themeBtn").onclick = () => { const t = document.documentElement.dataset.theme === "light" ? "dark" : "light"; document.documentElement.dataset.theme = t; store.set("genesis-theme", t); chart.render(); };
     const k = store.get("alpaca-key", null); if (k) $("akey").value = k.id;
+    S.tf = S.cs.tf || 1; markTf();
     setAsset(S.asset); renderAcct(); renderScan();
     setInterval(() => { if (!S.dirty) return; S.dirty = false; $("symPx").textContent = fmtP(S.px[S.sel]); const c = S.chg[S.sel]; $("symChg").innerHTML = `<span class="${cls(c)}">${fmtPct(c)}</span> <span class="mut">24h</span>`; renderWl(); renderAcct(); if (S.raw.length) { chart.setBars(S.raw); } }, 300);
     setInterval(readout, 5000);
     window.addEventListener("resize", () => chart.render());
+  }
+  const clearArmed = {t: 0};
+  const saveCs = () => store.set("trade-chart", S.cs);
+  function markTf() { document.querySelectorAll("#tfSeg button").forEach(x => x.setAttribute("aria-pressed", +x.dataset.tf === S.tf)); }
+  function applyChartSettings() {
+    const cs = S.cs;
+    for (const [k, v] of Object.entries(cs.show)) chart.show[k] = !!v;
+    chart.style = cs.style; chart.log = !!cs.log; chart.count = cs.count;
+    document.querySelectorAll("#ovSeg button").forEach(b => b.setAttribute("aria-pressed", !!cs.show[b.dataset.ov]));
+    $("styleSel").value = cs.style; $("countSel").value = String(cs.count); $("logBtn").setAttribute("aria-pressed", !!cs.log);
+    chart.render();
   }
   // a two-click reset avoids blocking browser dialogs
   function confirmReset() { if (confirmReset.armed && Date.now() - confirmReset.armed < 4000) { confirmReset.armed = 0; return true; } confirmReset.armed = Date.now(); toast("Click reset again within 4 s to wipe the paper account."); return false; }

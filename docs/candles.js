@@ -8,16 +8,20 @@
   const fmtPx = v => v.toLocaleString("en-US", {minimumFractionDigits: pxDp(v), maximumFractionDigits: pxDp(v)});
   const fmtVol = v => v >= 100 ? v.toFixed(0) : v >= 10 ? v.toFixed(1) : v.toFixed(2);
   function niceStep(range, n) { const raw = range / n, mag = Math.pow(10, Math.floor(Math.log10(raw))); return [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= raw); }
-  const timeLbl = (t, sec) => { const d = new Date(t); return d.toLocaleTimeString([], sec ? {hour: "2-digit", minute: "2-digit", second: "2-digit"} : {hour: "2-digit", minute: "2-digit"}); };
+  const timeLbl = (t, sec, tf) => { const d = new Date(t);
+    if (tf >= 1440) return d.toLocaleDateString([], {month: "short", day: "numeric"});
+    if (tf >= 60) return d.toLocaleDateString([], {month: "numeric", day: "numeric"}) + " " + d.toLocaleTimeString([], {hour: "2-digit", minute: "2-digit"});
+    return d.toLocaleTimeString([], sec ? {hour: "2-digit", minute: "2-digit", second: "2-digit"} : {hour: "2-digit", minute: "2-digit"}); };
 
   class CandleChart {
-    constructor(host, {onHover} = {}) {
-      this.host = host; this.onHover = onHover;
+    constructor(host, {onHover, drawKey = "genesis-drawings"} = {}) {
+      this.host = host; this.onHover = onHover; this.drawKey = drawKey;
+      this.style = "candles"; this.log = false;   // opt-in extras (trading desk): style, log scale, more overlays
       this.raw = []; this.tf = 1; this.count = 120; this.offset = 0; // offset = bars hidden on the right
       this.markers = []; this.strike = null; this.win = null; this.hoverI = null;
       this.show = {trend: false, ema: true, levels: true, rejections: true, slope: true, rsi: true};
       this.mode = null; this.pending = null; this.sel = null; this.drag = null; this.onDraw = null;
-      try { this.drawings = JSON.parse(localStorage.getItem("genesis-drawings") || "[]"); } catch (e) { this.drawings = []; }
+      try { this.drawings = JSON.parse(localStorage.getItem(this.drawKey) || "[]"); } catch (e) { this.drawings = []; }
       window.addEventListener("keydown", e => { if ((e.key === "Delete" || e.key === "Backspace") && this.sel && document.activeElement === document.body) { this.remove(this.sel); e.preventDefault(); } });
       host.addEventListener("wheel", e => { e.preventDefault(); this.zoom(e.deltaY > 0 ? 1.15 : 1 / 1.15); }, {passive: false});
       let drag = null, pinch = null;
@@ -67,12 +71,15 @@
     setMode(m) { this.mode = m; this.pending = null; this.host.style.cursor = m ? "crosshair" : ""; if (this.onMode) this.onMode(m); }
     add(d) { d.id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6); this.drawings.push(d); this.sel = d.id; this.save(); }
     remove(id) { this.drawings = this.drawings.filter(d => d.id !== id); if (this.sel === id) this.sel = null; this.save(); this.render(); }
+    setDrawKey(k) { this.drawKey = k; this.sel = null; this.pending = null; try { this.drawings = JSON.parse(localStorage.getItem(k) || "[]"); } catch (e) { this.drawings = []; } this.render(); }
+    setStyle(st) { this.style = st; this.render(); }
+    setLog(on) { this.log = !!on; this.render(); }
     clearDrawings() { this.drawings = []; this.sel = null; this.save(); this.render(); }
-    save() { try { localStorage.setItem("genesis-drawings", JSON.stringify(this.drawings)); } catch (e) { /* storage unavailable */ } if (this.onDraw) this.onDraw(this.drawings); }
+    save() { try { localStorage.setItem(this.drawKey, JSON.stringify(this.drawings)); } catch (e) { /* storage unavailable */ } if (this.onDraw) this.onDraw(this.drawings); }
     xToT(x) { const m = this._m; return m.t0 + (x - m.x0) / m.bw * m.tfms; }
     tToX(t) { const m = this._m; return m.x0 + (t - m.t0) / m.tfms * m.bw; }
-    yToP(y) { const m = this._m; return m.hi - (y - m.top) / (m.priceB - m.top) * (m.hi - m.lo); }
-    pToY(p) { const m = this._m; return m.top + (m.hi - p) / (m.hi - m.lo) * (m.priceB - m.top); }
+    yToP(y) { const m = this._m, f = m.log ? Math.log : (v => v), u = f(m.hi) - (y - m.top) / (m.priceB - m.top) * (f(m.hi) - f(m.lo)); return m.log ? Math.exp(u) : u; }
+    pToY(p) { const m = this._m, f = m.log ? Math.log : (v => v); return m.top + (f(m.hi) - f(p)) / (f(m.hi) - f(m.lo)) * (m.priceB - m.top); }
     hitTest(x, y) {
       if (!this._m) return null;
       for (const d of this.drawings.slice().reverse()) {
@@ -105,7 +112,8 @@
     overlays() {
       const B = this.bars, n = B.length, sec = this.tf < 1;
       const L1 = sec ? 60 : Math.max(2, Math.round(60 / this.tf)), L4 = sec ? 300 : Math.max(4, Math.round(240 / this.tf));
-      this.lvlNames = sec ? ["1m", "5m"] : ["1h", "4h"];
+      const span = m => (m >= 1440 ? Math.round(m / 1440) + "d" : m >= 60 ? Math.round(m / 60) + "h" : m + "m");
+      this.lvlNames = sec ? ["1m", "5m"] : [span(L1 * this.tf), span(L4 * this.tf)];
       const a = 2 / (20 + 1); let e = null, num = 0, den = 0;
       for (let i = 0; i < n; i++) { num = B[i].c + (1 - a) * num; den = 1 + (1 - a) * den; B[i].ema = num / den; }
       for (const [key, L] of [["e9", 9], ["e21", 21]]) {   // EMA 9 / 21 (standard recursive, seeded at the first close)
@@ -118,6 +126,21 @@
           const d = B[i].c - B[i - 1].c, g = Math.max(d, 0), l = Math.max(-d, 0);
           if (i <= 14) { ag += g / 14; al += l / 14; B[i].rsi = i < 14 ? null : (al ? 100 - 100 / (1 + ag / al) : 100); }
           else { ag = (ag * 13 + g) / 14; al = (al * 13 + l) / 14; B[i].rsi = al ? 100 - 100 / (1 + ag / al) : 100; }
+        }
+      }
+      { let pv = 0, vv = 0, day = null, s20 = 0, q20 = 0, s50 = 0, s200 = 0;   // VWAP (UTC session), Bollinger 20/2, SMA 50/200, Heikin-Ashi
+        for (let i = 0; i < n; i++) {
+          const b = B[i], d = Math.floor(b.t / 86400000);
+          if (d !== day) { pv = 0; vv = 0; day = d; }
+          const tp = (b.h + b.l + b.c) / 3; pv += tp * b.v; vv += b.v; b.vwap = vv > 0 ? pv / vv : null;
+          s20 += b.c; q20 += b.c * b.c; s50 += b.c; s200 += b.c;
+          if (i >= 20) { s20 -= B[i - 20].c; q20 -= B[i - 20].c ** 2; }
+          if (i >= 50) s50 -= B[i - 50].c;
+          if (i >= 200) s200 -= B[i - 200].c;
+          if (i >= 19) { const m = s20 / 20, sd = Math.sqrt(Math.max(0, q20 / 20 - m * m)); b.bbm = m; b.bbu = m + 2 * sd; b.bbl = m - 2 * sd; } else b.bbm = b.bbu = b.bbl = null;
+          b.sma50 = i >= 49 ? s50 / 50 : null; b.sma200 = i >= 199 ? s200 / 200 : null;
+          b.hc = (b.o + b.h + b.l + b.c) / 4; b.ho = i ? (B[i - 1].ho + B[i - 1].hc) / 2 : (b.o + b.c) / 2;
+          b.hh = Math.max(b.h, b.ho, b.hc); b.hl = Math.min(b.l, b.ho, b.hc);
         }
       }
       if (sec) for (let i = 0; i < n; i++) {                   // 1s view: rolling 60-second average (what Kalshi settles on)
@@ -144,7 +167,7 @@
       if (!W || !H || !this.bars || !this.bars.length) return;
       const axR = 70, axB = 22, top = 8, rsiH = this.show.rsi ? Math.round((H - axB - top) * 0.14) : 0, slopeH = this.show.slope ? Math.round((H - axB - top) * 0.15) : 0;
       const paneH = slopeH + rsiH + (slopeH ? 8 : 0) + (rsiH ? 8 : 0);
-      const volH = Math.round((H - axB - top) * 0.11), priceB = H - axB - volH - paneH - 6;
+      const volH = this.show.vol === false ? 0 : Math.round((H - axB - top) * 0.11), priceB = H - axB - volH - paneH - 6;
       const volBottom = H - axB - paneH;
       const plotW = W - axR; this.plotW = plotW;
       const n = this.bars.length, end = n - this.offset, start = Math.max(0, end - this.count);
@@ -155,8 +178,10 @@
         if (this.strike && this.offset < 5) { lo = Math.min(lo, this.strike); hi = Math.max(hi, this.strike); }
         if (this.show.levels && lastVis && lastVis.ceil1 != null) { hi = Math.max(hi, lastVis.ceil1); lo = Math.min(lo, lastVis.floor1); }
       } else if (hi - lo < 4) { const mid = (hi + lo) / 2; hi = mid + 2; lo = mid - 2; }  // 1s: fit the candles, at least $4 tall
+      if (this.show.bb) for (const b of vis) if (b.bbu != null) { hi = Math.max(hi, b.bbu); lo = Math.min(lo, b.bbl); }
       const pad = (hi - lo) * 0.08 || 1; lo -= pad; hi += pad;
-      const ys = v => top + (hi - v) / (hi - lo) * (priceB - top);
+      const logY = this.log && lo > 0, fy = logY ? Math.log : (v => v), fhi = fy(hi), flo = fy(lo);
+      const ys = v => top + (fhi - fy(v)) / (fhi - flo) * (priceB - top);
       const xi = i => (i - start + 0.5) * bw + (this.count - (end - start)) * bw; // right-aligned
       const vmax = Math.max(...vis.map(b => b.v)) || 1, vy0 = volBottom;
       const up = css("--up"), dn = css("--down"), grid = css("--grid"), ink2 = css("--ink2"), surf = css("--surface");
@@ -175,7 +200,7 @@
         const i = start + j, x = xi(i);
         if (i % every === 0) {
           el("line", {x1: x, x2: x, y1: top, y2: H - axB, stroke: grid}, svg);
-          const t = el("text", {x, y: H - 6, "text-anchor": "middle", "font-size": 11, fill: ink2}, svg); t.textContent = timeLbl(b.t, this.tf < 1);
+          const t = el("text", {x, y: H - 6, "text-anchor": "middle", "font-size": 11, fill: ink2}, svg); t.textContent = timeLbl(b.t, this.tf < 1, this.tf);
         }
       });
       el("line", {x1: plotW, x2: plotW, y1: 0, y2: H - axB, stroke: css("--axis")}, svg);
@@ -191,15 +216,30 @@
       }
       // candles + volume (up = hollow, down = filled: shape encodes direction too)
       const cw = Math.max(1, Math.min(14, bw * 0.7));
-      vis.forEach((b, j) => {
+      const style = this.style || "candles";
+      if (style === "line" || style === "area") {
+        let d = ""; vis.forEach((b, j) => { d += (d ? "L" : "M") + xi(start + j).toFixed(1) + "," + ys(b.c).toFixed(1); });
+        const col = css("--accent");
+        if (style === "area") el("path", {d: d + `L${xi(end - 1)},${priceB}L${xi(start)},${priceB}Z`, fill: col, opacity: 0.12}, svg);
+        el("path", {d, fill: "none", stroke: col, "stroke-width": 2, "stroke-linejoin": "round"}, svg);
+      }
+      vis.forEach((b0, j) => {
+        const ha = style === "heikin", b = ha ? {o: b0.ho, h: b0.hh, l: b0.hl, c: b0.hc, v: b0.v} : b0;
         const i = start + j, x = xi(i), isUp = b.c >= b.o, col = isUp ? up : dn;
+        const vol = () => { if (volH) { const vh = b.v / vmax * (volH - 2); el("rect", {x: x - cw / 2, y: vy0 - vh, width: cw, height: vh, fill: col, opacity: 0.35}, svg); } };
+        if (style === "line" || style === "area") { vol(); return; }
+        if (style === "ohlc") {
+          el("line", {x1: x, x2: x, y1: ys(b.h), y2: ys(b.l), stroke: col, "stroke-width": 1.4}, svg);
+          el("line", {x1: x - cw / 2, x2: x, y1: ys(b.o), y2: ys(b.o), stroke: col, "stroke-width": 1.4}, svg);
+          el("line", {x1: x, x2: x + cw / 2, y1: ys(b.c), y2: ys(b.c), stroke: col, "stroke-width": 1.4}, svg);
+          vol(); return;
+        }
         if (b.v === 0 && b.h === b.l) { el("line", {x1: x - Math.max(1, cw / 2), x2: x + Math.max(1, cw / 2), y1: ys(b.c), y2: ys(b.c), stroke: css("--ink3"), "stroke-width": 1}, svg); return; }
         el("line", {x1: x, x2: x, y1: ys(b.h), y2: ys(b.l), stroke: col, "stroke-width": 1}, svg);
         const y1 = ys(Math.max(b.o, b.c)), y2 = ys(Math.min(b.o, b.c)), h = Math.max(1, y2 - y1);
         if (isUp && cw > 3) el("rect", {x: x - cw / 2 + 0.5, y: y1 + 0.5, width: cw - 1, height: Math.max(0, h - 1), fill: surf, stroke: col, "stroke-width": 1}, svg);
         else el("rect", {x: x - cw / 2, y: y1, width: cw, height: h, fill: col}, svg);
-        const vh = b.v / vmax * (volH - 2);
-        el("rect", {x: x - cw / 2, y: vy0 - vh, width: cw, height: vh, fill: col, opacity: 0.35}, svg);
+        vol();
       });
       const clipY = v => Math.max(top, Math.min(priceB, ys(v)));
       // ceilings & floors (stair-step history + labelled current level)
@@ -246,6 +286,26 @@
         if (sec) poly("a60", css("--accent"), 2, "5 3");
         const lg = el("text", {x: plotW - 8, y: top + 12, "text-anchor": "end", "font-size": 10.5, "font-weight": 700, fill: ink2}, svg);
         lg.innerHTML = `<tspan fill="${css("--ema9")}">— EMA 9</tspan>  <tspan fill="${css("--ema21")}">— EMA 21</tspan>${sec ? `  <tspan fill="${css("--accent")}">‒ ‒ 60s avg (settles)</tspan>` : ""}`;
+      }
+      { // extra overlays (off unless enabled): Bollinger bands, VWAP, SMA 50 / 200
+        const poly = (key, col, w, dash, op) => {
+          let d = ""; vis.forEach((b, j) => { if (b[key] == null) return; d += (d ? "L" : "M") + xi(start + j) + "," + clipY(b[key]); });
+          if (d) el("path", {d, fill: "none", stroke: col, "stroke-width": w, "stroke-dasharray": dash || "", opacity: op || 0.95}, svg);
+          return d;
+        };
+        const leg = [];
+        if (this.show.bb) {
+          const pts = vis.map((b, j) => [xi(start + j), b.bbu, b.bbl]).filter(p => p[1] != null);
+          if (pts.length > 1) el("path", {d: "M" + pts.map(p => p[0] + "," + clipY(p[1])).join("L") + "L" + pts.slice().reverse().map(p => p[0] + "," + clipY(p[2])).join("L") + "Z", fill: css("--s1"), opacity: 0.07}, svg);
+          poly("bbu", css("--s1"), 1, "", 0.6); poly("bbl", css("--s1"), 1, "", 0.6); poly("bbm", css("--s1"), 1, "4 3", 0.6);
+          leg.push([css("--s1"), "BB 20/2"]);
+        }
+        if (this.show.vwap) { poly("vwap", css("--ink"), 1.6, "6 3", 0.85); leg.push([css("--ink"), "VWAP"]); }
+        if (this.show.ma) { poly("sma50", css("--up"), 1.5, "", 0.8); poly("sma200", css("--down"), 1.5, "", 0.8); leg.push([css("--up"), "SMA 50"], [css("--down"), "SMA 200"]); }
+        if (leg.length) {
+          const t = el("text", {x: plotW - 8, y: top + (this.show.ema ? 26 : 12), "text-anchor": "end", "font-size": 10.5, "font-weight": 700, fill: ink2}, svg);
+          t.innerHTML = leg.map(([c, l]) => `<tspan fill="${c}">— ${l}</tspan>`).join("  ");
+        }
       }
       // rejections and failed breakouts
       if (this.show.rejections) {
@@ -313,7 +373,7 @@
       }
       // mapping for drawings / tools
       const tfms = this.tf * 60000;
-      this._m = {x0: xi(start), t0: this.bars[start].t, bw, tfms, lo, hi, top, priceB, plotW};
+      this._m = {x0: xi(start), t0: this.bars[start].t, bw, tfms, lo, hi, top, priceB, plotW, log: logY};
       // user drawings: horizontal lines and trend lines (drag to move, Delete to remove)
       const dcol = css("--s2");
       for (const d of this.drawings) {
@@ -361,7 +421,7 @@
         el("line", {x1: x, x2: x, y1: top, y2: H - axB, stroke: cr, "stroke-dasharray": "3 3"}, svg);
         if (this.hoverY > top && this.hoverY < priceB) {
           el("line", {x1: 0, x2: plotW, y1: this.hoverY, y2: this.hoverY, stroke: cr, "stroke-dasharray": "3 3"}, svg);
-          tag(svg, plotW, this.hoverY, fmtPx(hi - (this.hoverY - top) / (priceB - top) * (hi - lo)), css("--surface2"), css("--ink"));
+          tag(svg, plotW, this.hoverY, fmtPx(this.yToP(this.hoverY)), css("--surface2"), css("--ink"));
         }
       }
       if (this.onHover && hb) this.onHover(hb, fmtPx, fmtVol);

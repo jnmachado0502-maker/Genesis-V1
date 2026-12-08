@@ -55,7 +55,13 @@ tbody tr:hover{background:var(--hover)}
 tr.sel td{background:var(--surface2)}
 .wl tr{cursor:pointer}
 .pos{color:var(--good-text)}.neg{color:var(--bad-text)}.mut{color:var(--ink2)}
-#chart{height:460px;position:relative;touch-action:none;user-select:none}
+#chart{height:500px;position:relative;touch-action:none;user-select:none}
+.toolbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 6px}
+.toolbar .seg button,.toolbar>button,.toolbar select{padding:4px 8px;font-size:12px}
+.ohlc{font-size:12px;color:var(--ink2);min-height:18px;margin-bottom:2px}
+.ohlc b{color:var(--ink);font-weight:600;margin-right:10px}
+#chartCard:fullscreen{background:var(--page);padding:12px;overflow:auto}
+#chartCard:fullscreen #chart{height:calc(100vh - 190px)}
 .sym{font-size:20px;font-weight:600}
 .px{font-size:20px}
 .stats{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
@@ -87,6 +93,7 @@ details summary{cursor:pointer;color:var(--ink2)}
   </span>
   <span id="feed" class="pill"><span class="dot"></span>connecting…</span>
   <span style="flex:1"></span>
+  <a href="lab/">Research lab results</a>
   <a href="index.html">← BTC 15-min terminal</a>
   <button id="themeBtn" title="Toggle theme">◐</button>
 </header>
@@ -109,19 +116,39 @@ details summary{cursor:pointer;color:var(--ink2)}
     </div>
   </section>
 
-  <section class="card">
+  <section class="card" id="chartCard">
     <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:baseline">
       <span class="sym" id="symName">—</span>
       <span class="px num" id="symPx">—</span>
       <span class="num" id="symChg"></span>
       <span style="flex:1"></span>
       <span class="seg" id="tfSeg">
-        <button data-tf="1" aria-pressed="true">1m</button><button data-tf="5">5m</button><button data-tf="15">15m</button><button data-tf="60">1h</button>
+        <button data-tf="1" aria-pressed="true">1m</button><button data-tf="3">3m</button><button data-tf="5">5m</button><button data-tf="15">15m</button><button data-tf="30">30m</button><button data-tf="60">1h</button><button data-tf="240">4h</button><button data-tf="1440">1D</button>
       </span>
     </div>
     <div class="stats" id="readout"></div>
-    <div id="chart" aria-label="candlestick chart"></div>
-    <p class="note">EMA 9 / 21 overlays, volume and RSI panes. Scroll to zoom, drag to pan, double-click to reset. Readouts describe the chart; they are not buy or sell advice.</p>
+    <div class="toolbar">
+      <select id="styleSel" aria-label="chart style" title="Chart style">
+        <option value="candles">Candles</option><option value="heikin">Heikin-Ashi</option><option value="ohlc">OHLC bars</option><option value="line">Line</option><option value="area">Area</option>
+      </select>
+      <span class="seg" id="ovSeg" aria-label="Indicators">
+        <button data-ov="ema" title="Exponential moving averages 9 and 21">EMA 9/21</button><button data-ov="vwap" title="Volume-weighted average price, resets each UTC day">VWAP</button><button data-ov="bb" title="Bollinger bands: 20-bar average ± 2 standard deviations">Bollinger</button><button data-ov="ma" title="Simple moving averages 50 and 200">SMA 50/200</button><button data-ov="levels" title="Recent highs/lows acting as ceilings and floors">S/R levels</button><button data-ov="rejections" title="Wicks rejected at a level, failed breakouts">Rejections</button><button data-ov="rsi" title="RSI 14 pane">RSI</button><button data-ov="vol" title="Volume pane">Volume</button>
+      </span>
+      <span class="seg" id="drawSeg" aria-label="Drawing tools">
+        <button data-draw="h" title="Click the chart to place a horizontal price line">＋ Line</button><button data-draw="t" title="Click two points to draw a trend line">＋ Trend</button><button data-draw="del" title="Delete the selected drawing (or press Delete)">Delete</button><button data-draw="clear" title="Remove all drawings on this symbol">Clear</button>
+      </span>
+      <span class="seg">
+        <button id="zoomOut" title="Show more bars">−</button>
+        <select id="countSel" aria-label="bars shown" title="Bars shown"><option>60</option><option selected>120</option><option>250</option><option>500</option></select>
+        <button id="zoomIn" title="Show fewer bars">＋</button>
+      </span>
+      <button id="logBtn" aria-pressed="false" title="Logarithmic price scale">Log</button>
+      <button id="resetView" title="Back to the latest bar">⟲ Latest</button>
+      <button id="fsBtn" title="Full screen chart">⛶</button>
+    </div>
+    <div class="ohlc num" id="ohlc">&nbsp;</div>
+    <div id="chart" aria-label="price chart"></div>
+    <p class="note">Scroll or pinch to zoom, drag to pan, double-click to jump to the latest bar. Drawings are saved per symbol in this browser. Settings are remembered. Readouts describe the chart; they are not buy or sell advice.</p>
   </section>
 
   <section class="card ticket">

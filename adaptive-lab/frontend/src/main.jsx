@@ -3,8 +3,28 @@ import { createRoot } from "react-dom/client";
 import { CIDots, DriftStrip, Heat, LineChart, Reliability, fmt } from "./charts.jsx";
 
 const API = (window.AL_API || "") + "/api";
+const STATIC = window.AL_STATIC || null;      // read-only snapshot mode (no server), e.g. on GitHub Pages
+
+function staticFile(path) {
+  const u = new URL(path, "http://x"), q = u.searchParams, parts = u.pathname.slice(1).split("/");
+  if (parts[0] === "runs" && parts.length === 1) return "runs.json";
+  if (parts[0] === "live") return "live.json";
+  const id = parts[1], ep = parts[2], m = q.get("model") || "", ph = q.get("phase") || "";
+  if (!ep) return `runs/${id}/run.json`;
+  if (ep === "metrics" || ep === "drift") return `runs/${id}/${ep}.json`;
+  if (ep === "calibration" || ep === "regimes") return `runs/${id}/${ep}/${m}__${ph}.json`;
+  if (ep === "equity") return `runs/${id}/equity/${m}__${ph}__${q.get("threshold") || "0"}.json`;
+  if (ep === "rolling") return `runs/${id}/rolling/${m}.json`;
+  if (ep === "predictions") return `runs/${id}/predictions/${m || "all"}__${ph || "all"}__${q.get("correct") || "any"}__${q.get("offset") || 0}.json`;
+  return "missing.json";
+}
 
 async function get(path) {
+  if (STATIC) {
+    const r = await fetch(STATIC + staticFile(path));
+    if (!r.ok) throw new Error("Not included in this read-only snapshot (run the app locally to see everything).");
+    return r.json();
+  }
   const r = await fetch(API + path);
   let body;
   try { body = await r.json(); } catch { body = { error: `HTTP ${r.status}` }; }
@@ -191,6 +211,7 @@ function App() {
       <header className="top">
         <h1>Adaptive BTC Research Lab</h1>
         <span className="badge sim">SIMULATION ONLY · no real-money execution</span>
+        {STATIC && <span className="badge">read-only snapshot</span>}
         <select value={runId || ""} onChange={(e) => setRunId(e.target.value)} aria-label="run">
           {(runs.data || []).map((r) => <option key={r.run_id} value={r.run_id}>{r.run_id} · {r.status}</option>)}
         </select>
@@ -241,7 +262,7 @@ function App() {
               </select>
             </label>
             <label className="muted">cost per trade (bps)
-              <input type="number" min="0" step="1" value={cost} placeholder={R && R.config ? String(R.config.cost_bps) : "10"} onChange={(e) => setCost(e.target.value)} style={{ width: 70, marginLeft: 6 }} />
+              <input type="number" min="0" step="1" value={cost} disabled={!!STATIC} title={STATIC ? "fixed in the read-only snapshot" : ""} placeholder={R && R.config ? String(R.config.cost_bps) : "10"} onChange={(e) => setCost(e.target.value)} style={{ width: 70, marginLeft: 6 }} />
             </label>
             <span className="muted">long if P&gt;0.5+thr, short if P&lt;0.5−thr, flat otherwise; each 15-min trade pays the cost.</span>
           </div>
