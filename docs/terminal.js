@@ -185,7 +185,7 @@
         if (m.type !== "match" || S.cbGap == null) return;
         const t = Date.parse(m.time); if (!(t > (S.lastTradeT || 0) - 1500)) return;   // ignore stale/out-of-order prints
         onTrade(+m.price - S.cbGap, +m.size, t, null); S.fastN = (S.fastN || 0) + 1;
-        S.cbTape = (S.cbTape || []); S.cbTape.push({t, v: +m.size, side: m.side === "sell" ? "buy" : "sell"});   // Coinbase "side" = maker side
+        S.cbTape = (S.cbTape || []); S.cbTape.push({t, v: +m.size, p: +m.price, side: m.side === "sell" ? "buy" : "sell"});   // Coinbase "side" = maker side
         if (S.cbTape.length > 3000) S.cbTape.splice(0, S.cbTape.length - 3000);
       };
       ws.onclose = () => { S.wsFast = null; setTimeout(connectFast, Math.min(30000, 1000 * 2 ** (S.fastTries = (S.fastTries || 0) + 1))); };
@@ -216,7 +216,7 @@
             const g = x.p - S.anchorPx; V.gap = V.n ? V.gap * 0.98 + g * 0.02 : g; V.n = (V.n || 0) + 1;
           }
           if ((V.n || 0) < 30) continue;                                 // not calibrated yet
-          (S.xTape || (S.xTape = [])).push({t: x.t, v: x.v, side: x.side}); if (S.xTape.length > 6000) S.xTape.splice(0, S.xTape.length - 6000);
+          (S.xTape || (S.xTape = [])).push({t: x.t, v: x.v, p: x.p, side: x.side}); if (S.xTape.length > 6000) S.xTape.splice(0, S.xTape.length - 6000);
           if (x.t <= (S.lastTradeT || 0) - 1500) continue;               // stale print
           S.venueTicks = S.venueTicks || {}; S.venueTicks[V.id] = (S.venueTicks[V.id] || 0) + 1;
           onTrade(x.p - V.gap, x.v, Math.min(x.t, Date.now()), null, false);
@@ -338,10 +338,12 @@
       S.kflowOK = true;
     } catch (e) { S.kflowOK = false; }
   }
-  function flowOf(list, sinceMs, isUp) {
-    let u = 0, d = 0; for (const x of list) if (x.t >= sinceMs) { if (isUp(x)) u += x.v; else d += x.v; }
-    return {u, d, tot: u + d, imb: u + d ? (u - d) / (u + d) : 0};
+  function flowOf(list, sinceMs, isUp, usdOf) {   // usdOf(x): dollars that trade cost the aggressor
+    let u = 0, d = 0, uu = 0, du = 0;
+    for (const x of list) if (x.t >= sinceMs) { const usd = usdOf ? usdOf(x) : 0; if (isUp(x)) { u += x.v; uu += usd; } else { d += x.v; du += usd; } }
+    return {u, d, tot: u + d, imb: u + d ? (u - d) / (u + d) : 0, uUsd: uu, dUsd: du};
   }
+  const usdShort = v => v >= 1e6 ? "$" + (v / 1e6).toFixed(2) + "M" : v >= 1e3 ? "$" + (v / 1e3).toFixed(1) + "K" : "$" + v.toFixed(0);
   const probit = p => { // inverse normal CDF (Acklam), for "flip needs" in sigma
     p = Math.min(1 - 1e-9, Math.max(1e-9, p));
     const a = [-39.6968302866538, 220.946098424521, -275.928510446969, 138.357751867269, -30.6647980661472, 2.50662827745924],
@@ -398,18 +400,35 @@
     if (k && k.yes_ask && k.no_ask) { $("rdUp").textContent = cents(k.yes_ask); $("rdDn").textContent = cents(k.no_ask); $("rdPxSrc").textContent = "Kalshi asks (live)"; $("rdPxLab").textContent = "UP / DOWN"; }
     else if (typed) { const q = quotesFor(T, S._fair || 0.5); $("rdUp").textContent = cents(q.yes_ask); $("rdDn").textContent = cents(q.no_ask); $("rdPxSrc").textContent = "Kalshi (you typed)"; $("rdPxLab").textContent = "UP / DOWN"; }
     else if (S._fair != null) { $("rdUp").textContent = cents(S._fair); $("rdDn").textContent = cents(1 - S._fair); $("rdPxSrc").textContent = "fair value, no Kalshi feed"; $("rdPxLab").textContent = "UP / DOWN (fair)"; }
-    // flow: Kalshi taker flow if available, else BTC spot taker flow
-    const kf = S.kflowOK && S.ktapeTicker === (k && k.ticker) ? flowOf(S.ktape, now - 60000, x => x.side === "yes") : null;
-    // BTC flow: last 10 seconds of taker buys vs sells on every connected exchange
-    const f = kf && kf.tot > 0 ? kf : flowOf(S.btcTape.concat(S.cbTape || [], S.xTape || []), now - 10000, x => x.side === "buy");
+    // flow: Kalshi taker flow if available, else BTC spot taker flow. Measured in DOLLARS (what the aggressors
+    // paid), so one big sell counts more than many tiny buys. Lopsided flow (>= 2x one way) is flagged.
+    const kUsd = x => x.side === "yes" ? x.v * x.p : x.v * (1 - x.p);
+    const kf = S.kflowOK && S.ktapeTicker === (k && k.ticker) ? flowOf(S.ktape, now - 60000, x => x.side === "yes", kUsd) : null;
+    const btcAll = S.btcTape.concat(S.cbTape || [], S.xTape || []), bUsd = x => x.v * (x.p || price);
+    const f = kf && kf.tot > 0 ? kf : flowOf(btcAll, now - 10000, x => x.side === "buy", bUsd);
     const isK = f === kf;
-    $("rdFlowLab").textContent = isK ? "Kalshi flow 60s" : "BTC flow 10s";
-    if (f.tot > 0) {
-      const pu = f.u / f.tot;
-      $("rdFlow").innerHTML = `<span class="${pu >= 0.5 ? "up" : "down"}">${pu >= 0.5 ? (isK ? "UP" : "BUYERS") : (isK ? "DOWN" : "SELLERS")} ${Math.round(Math.max(pu, 1 - pu) * 100)}%</span>`;
+    $("rdFlowLab").textContent = isK ? "Kalshi flow 60s ($)" : "BTC flow 10s ($)";
+    const tile = $("rdFlow").closest(".tile");
+    if (f.uUsd + f.dUsd > 0) {
+      const pu = f.uUsd / (f.uUsd + f.dUsd), big = Math.max(f.uUsd, f.dUsd), small = Math.min(f.uUsd, f.dUsd), ratio = small > 0 ? big / small : Infinity;
+      const buyers = pu >= 0.5, who = buyers ? (isK ? "UP" : "BUYERS") : (isK ? "DOWN" : "SELLERS");
+      const strong = ratio >= 2 && big >= (isK ? 200 : 50000);       // ignore tiny samples
+      const rTxt = ratio === Infinity ? "all" : ratio.toFixed(1) + "×";
+      $("rdFlow").innerHTML = strong ? `<span class="${buyers ? "up" : "down"}">${buyers ? "⬆" : "⬇"} ${who} ${rTxt}</span>` : `<span class="${buyers ? "up" : "down"}">${who} ${Math.round(Math.max(pu, 1 - pu) * 100)}%</span>`;
       $("rdFlowU").style.width = (pu * 100) + "%"; $("rdFlowD").style.width = ((1 - pu) * 100) + "%";
-      $("rdFlowSub").textContent = isK ? `${Math.round(f.u).toLocaleString()} UP vs ${Math.round(f.d).toLocaleString()} DOWN contracts` : `${f.u.toFixed(2)} BTC bought vs ${f.d.toFixed(2)} sold (aggressor)`;
-    } else { $("rdFlow").textContent = "quiet"; $("rdFlowSub").textContent = isK ? "no trades in the last minute" : "no trades in the last 10 seconds"; $("rdFlowU").style.width = "50%"; $("rdFlowD").style.width = "50%"; }
+      $("rdFlowSub").textContent = isK ? `${usdShort(f.uUsd)} into UP vs ${usdShort(f.dUsd)} into DOWN` : `${usdShort(f.uUsd)} bought vs ${usdShort(f.dUsd)} sold`;
+      $("rdFlowSub").title = isK ? `${Math.round(f.u).toLocaleString()} UP vs ${Math.round(f.d).toLocaleString()} DOWN contracts` : `${f.u.toFixed(3)} BTC bought vs ${f.d.toFixed(3)} sold by aggressors`;
+      if (tile) { tile.style.boxShadow = strong ? `inset 0 0 0 2px var(${buyers ? "--up" : "--down"})` : ""; }
+      const dir = (isK ? "k" : "b") + (buyers ? "U" : "D");
+      if (strong) {   // one toast per burst of one-sided flow
+        if (S._flowDir !== dir) toast(`${buyers ? "⬆ Buying" : "⬇ Selling"} pressure: ${usdShort(big)} ${buyers ? "bought" : "sold"} vs ${usdShort(small)} the other way (${rTxt}, ${isK ? "Kalshi, 60 s" : "BTC, 10 s"})`);
+        S._flowDir = dir; S._flowAt = now;
+      } else if (S._flowDir && now - S._flowAt > 5000) S._flowDir = null;
+    } else {
+      $("rdFlow").textContent = "quiet"; $("rdFlowSub").textContent = isK ? "no trades in the last minute" : "no trades in the last 10 seconds";
+      $("rdFlowU").style.width = "50%"; $("rdFlowD").style.width = "50%"; if (tile) tile.style.boxShadow = "";
+      if (S._flowDir && now - S._flowAt > 5000) S._flowDir = null;
+    }
   }
   function renderBook(now) {
     const host = $("obBody"); if (!host) return;
