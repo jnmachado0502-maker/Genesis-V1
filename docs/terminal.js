@@ -182,6 +182,8 @@
         if (m.type !== "match" || S.cbGap == null) return;
         const t = Date.parse(m.time); if (!(t > (S.lastTradeT || 0) - 1500)) return;   // ignore stale/out-of-order prints
         onTrade(+m.price - S.cbGap, +m.size, t, null); S.fastN = (S.fastN || 0) + 1;
+        S.cbTape = (S.cbTape || []); S.cbTape.push({t, v: +m.size, side: m.side === "sell" ? "buy" : "sell"});   // Coinbase "side" = maker side
+        if (S.cbTape.length > 3000) S.cbTape.splice(0, S.cbTape.length - 3000);
       };
       ws.onclose = () => { S.wsFast = null; setTimeout(connectFast, Math.min(30000, 1000 * 2 ** (S.fastTries = (S.fastTries || 0) + 1))); };
       ws.onerror = () => ws.close();
@@ -312,15 +314,16 @@
     else if (S._fair != null) { $("rdUp").textContent = cents(S._fair); $("rdDn").textContent = cents(1 - S._fair); $("rdPxSrc").textContent = "fair value, no Kalshi feed"; $("rdPxLab").textContent = "UP / DOWN (fair)"; }
     // flow: Kalshi taker flow if available, else BTC spot taker flow
     const kf = S.kflowOK && S.ktapeTicker === (k && k.ticker) ? flowOf(S.ktape, now - 60000, x => x.side === "yes") : null;
-    const f = kf && kf.tot > 0 ? kf : flowOf(S.btcTape, now - 60000, x => x.side === "buy");
+    // BTC flow: last 10 seconds of taker buys vs sells on Bitstamp + Coinbase
+    const f = kf && kf.tot > 0 ? kf : flowOf(S.btcTape.concat(S.cbTape || []), now - 10000, x => x.side === "buy");
     const isK = f === kf;
-    $("rdFlowLab").textContent = isK ? "Kalshi flow 60s" : "BTC flow 60s";
+    $("rdFlowLab").textContent = isK ? "Kalshi flow 60s" : "BTC flow 10s";
     if (f.tot > 0) {
       const pu = f.u / f.tot;
       $("rdFlow").innerHTML = `<span class="${pu >= 0.5 ? "up" : "down"}">${pu >= 0.5 ? (isK ? "UP" : "BUYERS") : (isK ? "DOWN" : "SELLERS")} ${Math.round(Math.max(pu, 1 - pu) * 100)}%</span>`;
       $("rdFlowU").style.width = (pu * 100) + "%"; $("rdFlowD").style.width = ((1 - pu) * 100) + "%";
       $("rdFlowSub").textContent = isK ? `${Math.round(f.u).toLocaleString()} UP vs ${Math.round(f.d).toLocaleString()} DOWN contracts` : `${f.u.toFixed(2)} BTC bought vs ${f.d.toFixed(2)} sold (aggressor)`;
-    } else { $("rdFlow").textContent = "quiet"; $("rdFlowSub").textContent = "no trades in the last minute"; $("rdFlowU").style.width = "50%"; $("rdFlowD").style.width = "50%"; }
+    } else { $("rdFlow").textContent = "quiet"; $("rdFlowSub").textContent = isK ? "no trades in the last minute" : "no trades in the last 10 seconds"; $("rdFlowU").style.width = "50%"; $("rdFlowD").style.width = "50%"; }
   }
   function renderBook(now) {
     const host = $("obBody"); if (!host) return;
