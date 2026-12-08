@@ -1,0 +1,52 @@
+name: adaptive-lab
+# Unit + API tests for the adaptive research lab, and (on demand) a full experiment on the CC-licensed Bitstamp mirror.
+on:
+  push:
+    paths: ["adaptive-lab/**", ".github/workflows/adaptive_lab.yml"]
+  pull_request:
+    paths: ["adaptive-lab/**"]
+  workflow_dispatch:
+    inputs:
+      experiment:
+        description: "Also run an experiment (quick or default config)"
+        required: false
+        default: "none"
+        type: choice
+        options: [none, quick, default]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults: {run: {working-directory: adaptive-lab}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip, cache-dependency-path: adaptive-lab/requirements.txt}
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q -W ignore::UserWarning
+      - name: Check the committed dashboard bundle is up to date
+        run: |
+          cd frontend && npm install --no-audit --no-fund && npm run build && git diff --stat --exit-code dist/app.js || \
+            (echo "::warning::frontend/dist/app.js differs from a fresh build (esbuild/React patch versions); rebuild and commit if this persists")
+        continue-on-error: true
+  experiment:
+    if: github.event_name == 'workflow_dispatch' && inputs.experiment != 'none'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    defaults: {run: {working-directory: adaptive-lab}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip, cache-dependency-path: adaptive-lab/requirements.txt}
+      - run: pip install -r requirements.txt
+      - run: python -m adaptive_lab.run --config configs/${{ inputs.experiment }}.yaml --source bitstamp_mirror --run-id ci-${{ inputs.experiment }}-${{ github.run_id }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: adaptive-lab-run-${{ github.run_id }}
+          path: |
+            adaptive-lab/runs/ledger.sqlite
+            adaptive-lab/runs/*/results.json
+          retention-days: 30

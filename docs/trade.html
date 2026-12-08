@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1117">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Genesis · Day-trading desk (paper)</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='4' fill='%23338ced'/><path d='M3 11l3-4 3 2 4-5' stroke='white' stroke-width='1.7' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<script>try{const t=localStorage.getItem("genesis-theme");if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+<style>
+:root, :root[data-theme="dark"]{
+  color-scheme:dark;
+  --page:#0e1117; --surface:#131821; --surface2:#1a202b; --hover:#202734; --border:#252c39; --border2:#2f3746;
+  --ink:#e6e9ef; --ink2:#8b93a3; --ink3:#5f6878;
+  --grid:#1d232e; --axis:#323a49; --cross:#6b7486;
+  --up:#00a888; --down:#eb6263; --s1:#338ced; --s2:#e76624; --accent:#338ced;
+  --warn:#fbb315; --good:#0aac23; --good-text:#53c556; --bad-text:#eb6263;
+  --ema9:#fbb315; --ema21:#c084fc; --shadow:0 8px 30px rgba(0,0,0,.35);
+}
+:root[data-theme="light"]{
+  color-scheme:light;
+  --page:#f3f5f8; --surface:#ffffff; --surface2:#f7f8fa; --hover:#eef1f5; --border:#e3e7ee; --border2:#d5dbe4;
+  --ink:#131722; --ink2:#5d6577; --ink3:#8a93a4;
+  --grid:#eef1f5; --axis:#c9cfd9; --cross:#8a93a4;
+  --up:#00b894; --down:#ec4647; --s1:#257de0; --s2:#f47230; --accent:#257de0;
+  --warn:#fbb315; --good:#0aac23; --good-text:#006c10; --bad-text:#c22f30;
+  --ema9:#b7791f; --ema21:#8b3fd9; --shadow:0 8px 30px rgba(15,23,42,.10);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:13px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.num{font-variant-numeric:tabular-nums}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 14px;background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
+header h1{font-size:15px;margin:0 8px 0 0}
+.pill{border:1px solid var(--border2);border-radius:999px;padding:2px 9px;font-size:11.5px;color:var(--ink2)}
+.pill.paper{border-color:var(--warn);color:var(--ink)}
+button,select,input{background:var(--surface2);color:var(--ink);border:1px solid var(--border2);border-radius:6px;padding:5px 9px;font:inherit}
+button{cursor:pointer}
+button:hover{background:var(--hover)}
+button[aria-pressed="true"]{border-color:var(--accent);color:var(--ink)}
+.seg{display:inline-flex;gap:4px}
+.grid{display:grid;grid-template-columns:250px minmax(0,1fr) 300px;gap:10px;padding:10px;max-width:1700px;margin:0 auto}
+@media(max-width:1100px){.grid{grid-template-columns:1fr}}
+@media(max-width:700px){header{position:static}#chart{height:380px}}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 12px;min-width:0}
+.card h2{font-size:12.5px;margin:0 0 8px;color:var(--ink2);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.wide{grid-column:1/-1}
+table{border-collapse:collapse;width:100%}
+th,td{padding:5px 6px;border-bottom:1px solid var(--grid);text-align:right;white-space:nowrap}
+th{color:var(--ink2);font-weight:500;font-size:11.5px;cursor:default}
+th.sort{cursor:pointer}
+th:first-child,td:first-child{text-align:left}
+tbody tr:hover{background:var(--hover)}
+tr.sel td{background:var(--surface2)}
+.wl tr{cursor:pointer}
+.pos{color:var(--good-text)}.neg{color:var(--bad-text)}.mut{color:var(--ink2)}
+#chart{height:460px;position:relative;touch-action:none;user-select:none}
+.sym{font-size:20px;font-weight:600}
+.px{font-size:20px}
+.stats{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.stat{background:var(--surface2);border-radius:7px;padding:5px 9px;min-width:92px}
+.stat .l{font-size:11px;color:var(--ink2)}.stat .v{font-size:14px}
+.ticket label{display:block;color:var(--ink2);font-size:11.5px;margin:8px 0 3px}
+.ticket input,.ticket select{width:100%}
+.buysell{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.buy{background:var(--up);border-color:var(--up);color:#06130f;font-weight:600}
+.sell{background:var(--down);border-color:var(--down);color:#1a0707;font-weight:600}
+.note{color:var(--ink2);font-size:11.5px;margin:6px 0 0}
+.warnbox{border-left:3px solid var(--warn);background:var(--surface2);padding:8px 10px;border-radius:6px;color:var(--ink2);font-size:12px;margin:6px 0}
+.scroll{overflow-x:auto}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ink3);margin-right:5px;vertical-align:middle}
+.dot.live{background:var(--good)}
+details summary{cursor:pointer;color:var(--ink2)}
+.bar{height:6px;background:var(--surface2);border-radius:3px;overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--accent)}
+.toast{position:fixed;right:14px;bottom:14px;background:var(--surface2);border:1px solid var(--border2);border-radius:8px;padding:9px 12px;box-shadow:var(--shadow);z-index:50;max-width:340px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Genesis · Day-trading desk</h1>
+  <span class="pill paper">PAPER TRADING · simulated fills, no real orders</span>
+  <span class="seg" id="assetSeg">
+    <button data-a="crypto" aria-pressed="true">Crypto</button>
+    <button data-a="stocks" aria-pressed="false">Stocks</button>
+  </span>
+  <span id="feed" class="pill"><span class="dot"></span>connecting…</span>
+  <span style="flex:1"></span>
+  <a href="index.html">← BTC 15-min terminal</a>
+  <button id="themeBtn" title="Toggle theme">◐</button>
+</header>
+
+<div class="grid">
+  <section class="card">
+    <h2>Watchlist</h2>
+    <div class="scroll"><table class="wl"><thead><tr><th>symbol</th><th>last</th><th>24h</th></tr></thead><tbody id="wl"></tbody></table></div>
+    <details style="margin-top:8px"><summary>edit list</summary>
+      <input id="wlEdit" style="width:100%;margin-top:6px" spellcheck="false">
+      <button id="wlSave" style="margin-top:6px">Save list</button>
+      <p class="note" id="wlHint"></p>
+    </details>
+    <div id="keyBox" hidden>
+      <div class="warnbox">Stock data needs your own <b>free Alpaca market-data key</b> (IEX feed). Create one at alpaca.markets → API keys. It is stored only in this browser and sent only to data.alpaca.markets.</div>
+      <label class="mut">Key ID<input id="akey" style="width:100%" autocomplete="off"></label>
+      <label class="mut">Secret<input id="asec" type="password" style="width:100%" autocomplete="off"></label>
+      <button id="keySave" style="margin-top:6px">Save key</button>
+      <button id="keyClear" style="margin-top:6px">Forget key</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:baseline">
+      <span class="sym" id="symName">—</span>
+      <span class="px num" id="symPx">—</span>
+      <span class="num" id="symChg"></span>
+      <span style="flex:1"></span>
+      <span class="seg" id="tfSeg">
+        <button data-tf="1" aria-pressed="true">1m</button><button data-tf="5">5m</button><button data-tf="15">15m</button><button data-tf="60">1h</button>
+      </span>
+    </div>
+    <div class="stats" id="readout"></div>
+    <div id="chart" aria-label="candlestick chart"></div>
+    <p class="note">EMA 9 / 21 overlays, volume and RSI panes. Scroll to zoom, drag to pan, double-click to reset. Readouts describe the chart; they are not buy or sell advice.</p>
+  </section>
+
+  <section class="card ticket">
+    <h2>Paper order ticket</h2>
+    <div class="mut" id="acct"></div>
+    <label>Order size (USD)</label>
+    <input id="qtyUsd" type="number" min="1" step="50" value="1000">
+    <label>Assumed costs per side (fee + spread + slippage, bps)</label>
+    <input id="costBps" type="number" min="0" step="1">
+    <div class="buysell"><button class="buy" id="buyBtn">Buy</button><button class="sell" id="sellBtn">Sell / short</button></div>
+    <button id="flatBtn" style="width:100%;margin-top:8px">Close position</button>
+    <p class="note">Fills at the last live price, worse by the cost above. Stocks fill only while the feed is live.</p>
+    <h2 style="margin-top:14px">Positions</h2>
+    <div class="scroll"><table><thead><tr><th>symbol</th><th>qty</th><th>avg</th><th>P&amp;L</th></tr></thead><tbody id="posT"></tbody></table></div>
+    <h2 style="margin-top:14px">Journal</h2>
+    <div class="scroll" style="max-height:220px;overflow-y:auto"><table><thead><tr><th>time</th><th>side</th><th>sym</th><th>px</th><th>realised</th></tr></thead><tbody id="jT"></tbody></table></div>
+    <button id="resetBtn" style="margin-top:8px">Reset paper account</button>
+  </section>
+
+  <section class="card wide">
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+      <h2 style="margin:0">Scanner · what has actually been working</h2>
+      <button id="scanBtn">Run scan</button>
+      <label class="mut">history <select id="scanDays"><option value="5">5 days</option><option value="10" selected>10 days</option><option value="20">20 days</option></select></label>
+      <label class="mut">hold <select id="scanHold"><option value="3">15 min</option><option value="6" selected>30 min</option><option value="12">60 min</option></select></label>
+      <label class="mut"><input type="checkbox" id="longOnly"> long only</label>
+      <span class="mut" id="scanStatus"></span>
+    </div>
+    <div class="warnbox">For every symbol, four common day-trading rules are replayed on 5-minute bars, after your cost setting (trend: EMA 9/21 cross; VWAP cross; RSI-14 reversion at 30/70; 1-hour breakout). The <b>best rule is picked on the first two thirds</b> of the history. Only its result on the <b>last third</b>, which it never saw, counts as evidence. Fewer than 30 trades is noise. Strong past moves do not reliably continue.</div>
+    <div class="scroll"><table id="scanT"><thead><tr>
+      <th class="sort" data-k="sym">symbol</th><th class="sort" data-k="chg1">24h</th><th class="sort" data-k="chgN">period</th>
+      <th class="sort" data-k="atr">ATR % (5m)</th><th class="sort" data-k="rvol">rel. volume</th><th class="sort" data-k="trend">trend</th>
+      <th>rule picked (first ⅔)</th><th class="sort" data-k="isBps">in-sample net/trade</th>
+      <th class="sort" data-k="oosBps">unseen ⅓ net/trade</th><th class="sort" data-k="oosN">unseen trades</th><th class="sort" data-k="oosWin">unseen win %</th><th>verdict</th>
+    </tr></thead><tbody id="scanB"></tbody></table></div>
+    <p class="note" id="scanFoot"></p>
+  </section>
+</div>
+<div class="toast" id="toast" hidden></div>
+<script src="candles.js"></script>
+<script src="trade.js"></script>
+</body>
+</html>

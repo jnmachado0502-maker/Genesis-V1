@@ -1,0 +1,17 @@
+# Small, fast configuration (tests, synthetic data, a first look).
+horizon: 15
+since: "2024-01-01"
+min_train_days: 20
+fold_days: 7
+holdout_days: 10
+models: [base_rate, momentum_logit, logistic, gbm, mlp, online_logistic, online_mlp, sliding_gbm]
+model_params:
+  mlp: {epochs: 8}
+  online_mlp: {warm_epochs: 2}
+  sliding_gbm: {window: 3000, every: 672}
+ensemble: {eta: 2.0, discount: 0.99, window: 300}
+online_batch: 96
+cost_bps: 10
+thresholds: [0.0, 0.02]
+drift_check_every: 336
+seed: 0

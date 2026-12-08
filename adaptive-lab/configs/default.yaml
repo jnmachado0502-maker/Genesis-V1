@@ -1,0 +1,12 @@
+# Full experiment on real data (CC-licensed Bitstamp mirror). roughly 1 hour on a laptop.
+horizon: 15              # minutes ahead; one decision every 15 minutes
+since: "2022-01-01"
+min_train_days: 365      # first validation fold starts after one year of training data (2023-01)
+fold_days: 30            # batch models refit monthly
+holdout_days: 90         # locked final hold-out (never used for any choice)
+models: [base_rate, momentum_logit, logistic, gbm, mlp, online_logistic, online_mlp, sliding_gbm]
+ensemble: {eta: 2.0, discount: 0.995, window: 500}
+online_batch: 96
+cost_bps: 10             # round-trip cost per trade (fees + spread), in basis points
+thresholds: [0.0, 0.02, 0.05]
+seed: 0

@@ -1,7 +1,7 @@
 // Genesis service worker: makes the site installable and opens instantly.
 // Network first for everything (prices and the model must be fresh); the cache is only a fallback when offline.
-const CACHE = "genesis-v1";
-const SHELL = ["./", "index.html", "terminal.js", "engine.js", "candles.js", "charts.js", "app.js", "model.json", "patterns.json", "manifest.webmanifest", "icon-192.png"];
+const CACHE = "genesis-v2";
+const SHELL = ["./", "index.html", "terminal.js", "engine.js", "candles.js", "charts.js", "app.js", "trade.html", "trade.js", "model.json", "patterns.json", "manifest.webmanifest", "icon-192.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {})); self.skipWaiting(); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {

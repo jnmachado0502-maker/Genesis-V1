@@ -4,7 +4,8 @@
   const NS = "http://www.w3.org/2000/svg";
   const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
   const el = (tag, a, p) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
-  const fmtPx = v => v.toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  const pxDp = v => (Math.abs(v) >= 10 ? 2 : Math.abs(v) >= 1 ? 3 : Math.abs(v) >= 0.01 ? 5 : 7);   // BTC keeps 2 decimals; cheap coins get more
+  const fmtPx = v => v.toLocaleString("en-US", {minimumFractionDigits: pxDp(v), maximumFractionDigits: pxDp(v)});
   const fmtVol = v => v >= 100 ? v.toFixed(0) : v >= 10 ? v.toFixed(1) : v.toFixed(2);
   function niceStep(range, n) { const raw = range / n, mag = Math.pow(10, Math.floor(Math.log10(raw))); return [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= raw); }
   const timeLbl = (t, sec) => { const d = new Date(t); return d.toLocaleTimeString([], sec ? {hour: "2-digit", minute: "2-digit", second: "2-digit"} : {hour: "2-digit", minute: "2-digit"}); };

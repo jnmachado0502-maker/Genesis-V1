@@ -1,0 +1,17 @@
+{
+  "name": "adaptive-lab-dashboard",
+  "private": true,
+  "version": "1.0.0",
+  "description": "React dashboard for the Adaptive BTC Research Lab (simulation only)",
+  "scripts": {
+    "build": "esbuild src/main.jsx --bundle --minify --jsx=automatic --target=es2020 --define:process.env.NODE_ENV=\\\"production\\\" --outfile=dist/app.js",
+    "watch": "esbuild src/main.jsx --bundle --jsx=automatic --target=es2020 --define:process.env.NODE_ENV=\\\"development\\\" --outfile=dist/app.js --watch"
+  },
+  "dependencies": {
+    "react": "19.2.8",
+    "react-dom": "19.2.8"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
