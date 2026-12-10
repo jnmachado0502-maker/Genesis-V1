@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10 08:49:59+00:00",
+ "updated": "2026-12-10 09:04:56+00:00",
  "windows": 3640,
  "rows": 11610,
  "first": "2026-11-01 23:45:00+00:00",
@@ -2900,15 +2900,15 @@
  "scalp_calls": {
   "last24": {
    "active": {
-    "n": 264,
-    "win": 0.38636363636363635,
-    "pnl": -15.1246,
+    "n": 263,
+    "win": 0.38783269961977185,
+    "pnl": -15.0513,
     "tp": 81
    },
    "best": {
-    "n": 28,
-    "win": 0.5357142857142857,
-    "pnl": 0.2108999999999998,
+    "n": 27,
+    "win": 0.5555555555555556,
+    "pnl": 0.5869999999999997,
     "tp": 15
    },
    "hit80": {
@@ -3272,8 +3272,22 @@
   ]
  },
  "news": {
-  "ts": "2026-12-10 08:49:46+00:00",
+  "ts": "2026-12-10 09:04:42+00:00",
   "headlines": [
+   {
+    "title": "Remixpoint Buys 127.5 Bitcoin for $6.2M, Boosts Holdings 8.4%",
+    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPdFFjNGg2R2J3cW9xT2lhTi1mdjg1TGpLSDhfTXg1dmZOUXNUMURmLWRkUmNzUjNmOWp3RFNtLWNOVDFKRnBlM3kxWjNpbnE2RndGOTE1Ti1UUTNHV3ZfNFAxdVVNSmtwdnlnX0FZRVRLVEJRamdOLUg2SHhVdmhnZmN0OEFncmRNWjBXRVdLQmF1dlNtcGlV?oc=5",
+    "source": "Bitcoin News",
+    "t": 1796892751.0,
+    "score": 0
+   },
+   {
+    "title": "Bitcoin Holds $50K as Fed Delivers Expected 25 bp Hike",
+    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNSTBXdjdIU3FYcU8wSlBQZTNHNFZlVTZWWW9ZeS1saERXYnNlYnZuUFp5RUkxNHBjZU9CLVFnQ1ZOOERMUEgwN01ITThxLWlzajJMLWRweko3SGctZ1YwREhJZ0t5WWhCQ0hpNzM0cHdST2VkYVBBeF9ocnE2VkNoYzVzSU9DcW1uMTlFNERwcjFaVjJRQS1ySy1R?oc=5",
+    "source": "TradingPedia",
+    "t": 1796892646.0,
+    "score": 0
+   },
    {
     "title": "Bitcoin slips as Fed signals potential for more rate hikes",
     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPeTFabmtSOG1SWmxKOEFtcjRqNS03Tno1M1Z6dEhPY1BCMWVDcGg0d1daeVR5aURBYXlYaU1aRXdyME5sYVZubDdjQnIxZDZvNnhCWm1sMzMwam5iQjRvWDhxOTR2SUkwWHNZQUVpcEFTSlhtcGt1QXNwMmZzOU9OczliYW4wU29Wd2lsWWFrVQ?oc=5",
@@ -3317,13 +3331,6 @@
     "score": 0
    },
    {
-    "title": "GameStop Sells Entire Bitcoin Holdings for $150 Million, Takes a Loss",
-    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQTzNEMzZhcWRKeEN2TWJfSmZjNUJUeFpKaHZxc2FDUVBkNzJFWklnMDJNSXROb185NXRnYUtkZENIY3NfNU1HSGpFUzg2c2YxU0tBN2IxS183M19vM0g4RGxSZW03MVR0YmVRRXotZW9pRkYyVUEyaHZGYk1tRm90MHFBUERhOEthNllZUm9qRVBvbkpCS1hiMzI0b2FXa000cDE3XzNrUExDNGpTOEphbjFYeWZ3UXc?oc=5",
-    "source": "Tech Times",
-    "t": 1796888420.0,
-    "score": 0
-   },
-   {
     "title": "Crypto stocks fall as Fed signals further rate hikes; Bitcoin at $48.5K (BTC-USD:Cryptocurrency)",
     "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPX0QtQ0dsamlHeG16TUNuRU5EbDRZRlBjT0dhZElITzczdEIwTHp5Qm9KVXkxNkhTaHNGUlJET0IwYTlJZ0ZzNGJPYWJRcldWdXJMdFNDNE1Uc09JVjdKeGZ5SWdDWGhTS09DMnN2U0Vaa2lQRElTc1JIZHMya0xUV1VuM09rRGhPM0lkbTE3TTBMNmRlc3lQUy1yaU1nNTdoWmNsMHFGSVltUQ?oc=5",
     "source": "Seeking Alpha",
@@ -3345,13 +3352,6 @@
     "score": 0
    },
    {
-    "title": "Bitcoin\u2019s rebound to $50,000 falters as Fed signals more hikes",
-    "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNTWM2UEdEa0Z2YlZiTTZGWXkyS2VKZlduZlZ4aDFHLTJuLVdpRV96dlRQR003THI5T25wSy1VWUNiOGNDdjVCVHprN2FBZUJYMzR5NFVuTERNT2lqTE0tV0hVMUpIRkQ1SlRNQ2JHZ0dOT3NWOVlHTzQzWDhrbWZpYVh6cGlibnI2ZGhLWEd5WTV0REt6ZUpDaFlELWtpVzBtdGZvOEtLaVo5RmE2cFh1VnNTNXpfWUJSWlJLMkY0RWYwdw?oc=5",
-    "source": "TradingView",
-    "t": 1796887380.0,
-    "score": 1
-   },
-   {
     "title": "\u2018What\u2019s Real and What\u2019s Not\u2019: Strike CEO Jack Mallers Labels Bitcoin Quantum Fears \u2018Overblown\u2019",
     "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPMFJmM0lockpnTnZfbklRVUtuSVhicHhENHFHc2gzRURnX1d2RFhzdHg4QXRqX2xMUlhXb0puTUYwVFAtWkRJakJrOVFxT25QdFBKdExTQkpZRmRyQW9tWFUzaW5QWmpCVU1OQWdkV1o2UWt3cUdCdkxIOVpKMy1LbTlTWXh3RTdUbmVQSkhZWnU1eUtZWldCSFFVLXpPX09CTjUxZXJCODRyeG82ejYzenVvRzZJR0pONXVXdnFnZ0lGSnJSRi1uZnRZQlpNMmxmaVJndEVkZ1BLNURCcS1rYmNlOA?oc=5",
     "source": "Benzinga",
@@ -3364,6 +3364,20 @@
     "source": "TradingView",
     "t": 1796886480.0,
     "score": -1
+   },
+   {
+    "title": "Bitcoin Flashes Rare Bottom Signal for Only the Fourth Time Since 2010",
+    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNNXVYVmEzX29uTmFITlZVbmIxbUhaNy1Pb2k4TnVmQTV2RHBUbDRHd3RfXy12QVpRYnhReVNIb25NNFBia3I4b19FMVNDRkRTYW00bEZFbDhlVHFfbEVYbG9WbUV2Z2Jfd2xsdDkwZ194R3U2eXFFS1BocncyMXlPX2FSU0JjMERnX1VxdHZiSEYxOHdscDBrMmtMNlZfM0h4UFlJY3l3UXJZdEhI?oc=5",
+    "source": "CryptoRank",
+    "t": 1796886323.0,
+    "score": 0
+   },
+   {
+    "title": "Early Bitcoin Miner Just Moved 19,300 BTC: Here\u2019s the Good News",
+    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxORy1LVjBpVG9TRnRCeXRXMEI2QVhiblpLaTlUTG01Q0k2Y1BfTTBlZ2hEd0lkQUNBNGIzdkRDRTJnRVk0Wmx1aFNnSmZaUG90ZGVFVDBoQXZfRUUwYXl5QTItTFRzYi1TamtueTlGNmJMSks5bTNNLWV3RFZTVUFvcHZQWHJiVHo4TWZMbVA4NTA0bVBPamxjNlQya0ZIMW8?oc=5",
+    "source": "CryptoRank",
+    "t": 1796886323.0,
+    "score": 0
    },
    {
     "title": "BTC price at 2 AM CST on Dec 10, 2026",
@@ -3399,26 +3413,12 @@
     "source": "BigGo Finance",
     "t": 1796883960.0,
     "score": -1
-   },
-   {
-    "title": "These Altcoins Buck the Market Downturn as Bitcoin Sheds 21% in a Week",
-    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBsMEVVNnVzSGxWd1lhalV6d3FJSl9mNXBybVJmRnllanF6UUpzSWdHMXc1T3dBRnIyaGZRNnpPaXJaY282dEJ4c1gxMEVHYjFjblg1RWQ2Yzg?oc=5",
-    "source": "Cryptonews.net",
-    "t": 1796882863.0,
-    "score": 0
-   },
-   {
-    "title": "This $137 desktop bitcoin miner offers a one-in-25,400 annual shot at $150,000",
-    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQUmpwMmxXTzZjNGhwZFdBajlFanNYbzFLbVVDdDBfYklWVWRvLUZmcEtLMTlwdzg2LTdOYm5DbXAxdDZLbkx3aGlUTS1ucFRmMElMczNqZ2oyZFVvNHI5VEJpSksya3A5RjJ3Z3R2Mks3VEstWXphaS1XS0xXWXViZGVoVWpVMVA4OFEwSDd6T1dSR3kySFg3YkY1Yl83Ri1Wc3RKUlRaY2E4TUFqdE82dU5wY0RBM0RuTVF5QktvUUs?oc=5",
-    "source": "CoinDesk",
-    "t": 1796882634.0,
-    "score": 0
    }
   ],
-  "news_n": 42,
-  "news_mood": -0.17740624072478942,
+  "news_n": 46,
+  "news_mood": -0.16984183971725306,
   "news_source": "google_news",
-  "news_error": "cryptocompare: empty | gdelt: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+  "news_error": "cryptocompare: empty",
   "fng": 5,
   "fng_label": "Extreme Fear"
  },
