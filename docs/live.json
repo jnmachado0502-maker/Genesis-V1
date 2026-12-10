@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10 09:50:00+00:00",
+ "updated": "2026-12-10 10:04:51+00:00",
  "windows": 3640,
  "rows": 11610,
  "first": "2026-11-01 23:45:00+00:00",
@@ -2900,9 +2900,9 @@
  "scalp_calls": {
   "last24": {
    "active": {
-    "n": 253,
-    "win": 0.391304347826087,
-    "pnl": -14.668899999999999,
+    "n": 252,
+    "win": 0.39285714285714285,
+    "pnl": -14.431899999999999,
     "tp": 77
    },
    "best": {
@@ -2912,10 +2912,10 @@
     "tp": 15
    },
    "hit80": {
-    "n": 4,
-    "win": 0.75,
-    "pnl": -0.6016,
-    "tp": 3
+    "n": 3,
+    "win": 0.6666666666666666,
+    "pnl": -0.665,
+    "tp": 2
    }
   },
   "all": {
@@ -3272,8 +3272,36 @@
   ]
  },
  "news": {
-  "ts": "2026-12-10 09:49:48+00:00",
+  "ts": "2026-12-10 10:04:39+00:00",
   "headlines": [
+   {
+    "title": "BTC price at 5 AM CST on Dec 10, 2026",
+    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOcW9Oek9MMFhFelpxVUx1eE9YMUNILUMwOElPY1ZmT3pXdmVPUzNhNUdDbHhENjVFbW1JNm5yUnZITUZrX3VCSGVoLUs2d3o4U0JBR3pRRkZRM09CcElXdEppQUx0QXdjU19vMEZQcDhHNF9acUFZLWpiakpaMzhVN2ZVNXdtX2x3UVJ5QWY1cG42YnFjOGVNQUNoakNucmNqN3UxdDBZWFF6R1Z3QXpn?oc=5",
+    "source": "Robinhood",
+    "t": 1796897023.0,
+    "score": 0
+   },
+   {
+    "title": "Live Updates: Bitcoin Slips Under $48,000 as Traders Brace for CPI After Fed Hike",
+    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNZVFEcmk3RUJlSUJMUFBabXZYU21FZVk2N250NEJJOE5LY2hpYm9MWl9tLXFvclJkb1V5eERjUjlhUGpfSG5OQThmX0VEZmJtYlV4bENxaV9iUU44dC1WLXBObUdFZjRmTzNVRDVsTmFNTHZvOFJoVW03T0plaFI3TzJmdVVVcllZYU91ejNhRmpDaFU2MkdHcTg5cFVGXzR1dl9zX1JR?oc=5",
+    "source": "Moomoo",
+    "t": 1796896734.0,
+    "score": -1
+   },
+   {
+    "title": "\"Trading Turds\": Charlie Munger Was Never Shy About Bashing Bitcoin, Calling It \"Noxious Poison.\" Will The Latest Fed Hike Prove Munger Right With BTC Already About 60% Below Its Record?",
+    "url": "https://news.google.com/rss/articles/CBMiwwJBVV95cUxNb3ZoSWpzNnNmRzhucy1pQWZjOUpsYktTMTFSakFRQVN4LWE0UkltVUtuNzVvUVFHLUJTbkkxY0I5bFRSVW9QMmVzVlJSZmRBanZvbmw3NVZoakZuaENiRmJkVmRXa0t6X0hiVlE1MGZ1b1FETHJQNUN4T3o3TkZ4T0JRbjVISFR6dlpxU1JFa3FwVWN3b0RrR3FobGp2LVpXREVTaU9BQ18tYm5mWk9UMDI2bF9zaWFlbjlsTG5FMEt1UEFiTi1uMW0tdVcwYThfUnNwUjl1NGY4X3MzOF9MR0t5eTRwd0phYjR0M0xkRjQyNHZlMXpaQVBEem14RFVic0NkZkF1QnNXeVc3dndlZzU2UlJKc210NGxMWHo5MW5EUmZYZmVyX25iRVVfc0RqQVNDdG1qVngwZjduMUZyTjY5SQ?oc=5",
+    "source": "24/7 Wall St.",
+    "t": 1796896620.0,
+    "score": 0
+   },
+   {
+    "title": "Fed Dot Plot Signals Two More Hikes in 2027",
+    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNcG5jd0xac0VKUWxXNXZtY2YyRkZzbnJYUUNYbFE5ckJodWI5aU5ZLXVzcUc2UzhKTHFnVFNNSzRMLWhyYTZ3Ul84X0lGOTE2MllXOXBWRzJMcXk4bDZDeVNrVnBBZXU4TjYySUJmc3JHNHhuU0duWDRTTDQ5ck9RaXRLZEthUDNzODRBOVM5MmhGSmx2MldxbElfcl9uaC0tek9mQU5CcFJFSDhnSXNHcGlqM2hKZkdT?oc=5",
+    "source": "Bitcoin Foundation",
+    "t": 1796896344.0,
+    "score": 0
+   },
    {
     "title": "An Early Miner Transferred 568.2 BTC, Possibly to Subscribe to Shares of Fidelity's Spot Bitcoin ETF FBTC.",
     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOak5HSERSLWotVW5oS2NPd3JuLWpjSVFBZ3BGN1BNYjBZWDZCQlBoSFVxQlZvSDEyQ3dxMGRGd0VkVHpTQy1IM0tua2F1OU9oSXpEZEFCbWY2akwxMFNacmF0ZkpDSmRYWTBZZUwtQ1pkaHAzU29kWUV2SnpZUm1FazA1YjQ4cm0xajU4bm92Y1dPX0pFZGtQSkM2UmhGdnQyX0NSYlZB?oc=5",
@@ -3286,6 +3314,13 @@
     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOcmJpSFRTdnk5Qkg2VlgwWEdjcEdTbGdxX3dGaEF2VUs4S1ZDODhjeHhUYS1FeGdqREhwMHV1b1FVaUFINHBEemJQTk1yS3B5amY3czliV3Jpc3VfWl9ld25OenZmc1hFakk4bUY2My1ISkowX0IwV2N6T3V1WGtRek93RkdOdEt2WGNMckEzT1hZOUVuUEYzQjhQd0QwZw?oc=5",
     "source": "Moomoo",
     "t": 1796895791.0,
+    "score": 0
+   },
+   {
+    "title": "BTC BTC Dominance and Its Denominator for BINGX:BTCUSDT.P by CryptoLancelotTradeIdeas",
+    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOMjBUd3kzZ3V5MGZhM3dhQjFXMUw5S29YMUl3djJUTncxMmgyRXlSSlMzMnBLUlgxdG9HYzB3aFNxb3lSYXZ1cDVMcDdzZ3Z3SDV5LUdoX3ZFNEU3VTV3M3ZXcklkTloyaTNYRVVnbnFwOFEwNVpVQ0hCdWJJYnhzY0RIdmc1MGRQOWhNRXFTNHl2YlhfaGc?oc=5",
+    "source": "TradingView",
+    "t": 1796895750.0,
     "score": 0
    },
    {
@@ -3345,6 +3380,13 @@
     "score": 1
    },
    {
+    "title": "Remixpoint Buys 127.5 Bitcoin for $6.2M, Boosts Holdings 8.4%",
+    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPdFFjNGg2R2J3cW9xT2lhTi1mdjg1TGpLSDhfTXg1dmZOUXNUMURmLWRkUmNzUjNmOWp3RFNtLWNOVDFKRnBlM3kxWjNpbnE2RndGOTE1Ti1UUTNHV3ZfNFAxdVVNSmtwdnlnX0FZRVRLVEJRamdOLUg2SHhVdmhnZmN0OEFncmRNWjBXRVdLQmF1dlNtcGlV?oc=5",
+    "source": "Bitcoin News",
+    "t": 1796892751.0,
+    "score": 0
+   },
+   {
     "title": "Bitcoin Holds $50K as Fed Delivers Expected 25 bp Hike",
     "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNSTBXdjdIU3FYcU8wSlBQZTNHNFZlVTZWWW9ZeS1saERXYnNlYnZuUFp5RUkxNHBjZU9CLVFnQ1ZOOERMUEgwN01ITThxLWlzajJMLWRweko3SGctZ1YwREhJZ0t5WWhCQ0hpNzM0cHdST2VkYVBBeF9ocnE2VkNoYzVzSU9DcW1uMTlFNERwcjFaVjJRQS1ySy1R?oc=5",
     "source": "TradingPedia",
@@ -3359,13 +3401,6 @@
     "score": -1
    },
    {
-    "title": "Bitcoin forecast: quantum computing fears drag BTC to $50,000",
-    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOWl9LWjFNdXRoNmxjSEJlS2Y5a0d0Ui1lZ2JsOHNSQWxxVlVTOXl6RWVIaWFKV1dwZGZxeE10SXJveDJobWdtdHdidGpyV29UODR6akRJQlVFaXhKYmU3dVRtVEVpaGN0S21Sa0RpTzBKdW1qWFU1OG4zMTMyMzl4UUJiNFJWd1pXS3dJeVVjdTY1NVpBcGlyTU9mWDlLX3JHa09lcWVFRzd3YVU?oc=5",
-    "source": "StoneX",
-    "t": 1796891028.0,
-    "score": -1
-   },
-   {
     "title": "Bitcoin Mined in May 2009 Moves After Over 17 Years Dormant",
     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNX0JfWGRZX0tNcDN4WVAtMS1Ea3VSekl4blFraEJtZHg5QWxXN3g3Z2JIM2Z3RGNoY3gyX2lOcTJWMVJpR3Rja3gxVmoxNWM1Vkt1WXJCaklReXMxQUJJRC1oTC1QWVpDS2hCY3JmdGtTTUhaZHFMOVBpUVgxeWtPQkxoeWMxb0xhVUFoWEpUd0JRdFhqV1NkN3JZSER4U2N1YUpKUUF3?oc=5",
     "source": "Bitcoin Foundation",
@@ -3373,50 +3408,15 @@
     "score": 0
    },
    {
-    "title": "GameStop\u2019s Bitcoin exit shows what covered calls did to its treasury",
-    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOVWZGbmJ2RjUwU0NIbG1NajBBNEEtTExJWWdmVEdzcUViYTdlMi1GZUhkMi1pZHFkRVRBVDlGa0dONV9oT2hoRmNRdlpsTU84cjd5bHpyWnduSEtvSGlrRG9RU09RVHpaRmxidFJraXBjMTg0dEliMC1NZmJ1emhPMXZXNjltdjJhRlRtSDlQMGhMUQ?oc=5",
-    "source": "Crypto News",
-    "t": 1796889600.0,
-    "score": 0
-   },
-   {
-    "title": "Key facts: Bitcoin Holdings About $22B Below Cost; MSTR Target $230.71",
-    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOXzFyVWd3WGZzVkRLMXM5N2JRSHpPajJoN3ZDOFlrb2VHcG5CWjFodFFKM0t6ZzYxcHk4d2dLbFIxdVVaMENhWWlCWXVlaVJIQk8zUzhkVUU0cTB4alJ0UTBHOGVVX2tEZGZqX09wa2RoNlcyVmZpTHNickJPMGZUUGdsLV9uNjF1Wm9lbVlaTTc3WGZ2UzN3bkRtaUNDMjAxWWQycDVZNFF6S3hDMDFxSTdRand1WlpCanNJLVVFTTBSWXk5MWRv?oc=5",
-    "source": "TradingView",
-    "t": 1796889600.0,
-    "score": 0
-   },
-   {
-    "title": "Bitcoin ETFs Draw $632 Million in Two Sessions as Fidelity's FBTC Outpaces the Pack",
-    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9HZHNra3psdnlnMXZ6UzRmZmozTURSdEF1RXB5YUNzRm15RWczeHRrbHJQRDFUc0tJMmtPZTNyNm5KT1NFWHBTRzdWbkY0Z284NFZId01valhZLXd4cHdIc0thaVM2V1Y2VmlBUjRjWlBuMjlTQ0E?oc=5",
-    "source": "BigGo Finance",
-    "t": 1796889360.0,
-    "score": 0
-   },
-   {
-    "title": "Crypto stocks fall as Fed signals further rate hikes; Bitcoin at $48.5K (BTC-USD:Cryptocurrency)",
-    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPX0QtQ0dsamlHeG16TUNuRU5EbDRZRlBjT0dhZElITzczdEIwTHp5Qm9KVXkxNkhTaHNGUlJET0IwYTlJZ0ZzNGJPYWJRcldWdXJMdFNDNE1Uc09JVjdKeGZ5SWdDWGhTS09DMnN2U0Vaa2lQRElTc1JIZHMya0xUV1VuM09rRGhPM0lkbTE3TTBMNmRlc3lQUy1yaU1nNTdoWmNsMHFGSVltUQ?oc=5",
-    "source": "Seeking Alpha",
-    "t": 1796888418.0,
-    "score": -1
-   },
-   {
-    "title": "Crypto stocks fall as Fed signals further rate hikes; Bitcoin at $48.5K",
-    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNejN0ZXVRTldCUnZ4REM5SDZpOHdnMWhmV1l0OEFCU1Byd3Z6cmNUX2lhaFRHaXFfR1JsVkJnc3NrRHJwQXc2M2c5Q0tvaWdTMnhfczEzblBhRFVqeHJfbHp6a0J5bWowRUwwSGFONVhMbUJhZ3l6OGJkSTFCLVdxNTJaLUNxcnRJQXVZcm5yRUJXU2tIMEVsX3VfSTVTSTZKSEd4bHk5b0d3TmNiamhlTGhTY0hraVc5ekEwUjVWeWkyUG5IOVk2QmFUSTc?oc=5",
-    "source": "TradingView",
-    "t": 1796888400.0,
-    "score": -1
-   },
-   {
-    "title": "Bitcoin Stuck Around $48,000 Despite 'Historic Undervaluation' as New Buying Interest Vanishes",
-    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBYc1RZYkhyUUtNWEw0ME5BRHMyNEJIWUdPaWxfMTNaZlMyNDVMRFlib0Z4SGlKODlzWGhzU0xvZ1ZDaUxmT0ROU0ZUYkFzVmNWdDV2SWNKdkd2LWYwNEt1NGNWWmhwZ1RuTjhmeHlLcy04VjNKR1E?oc=5",
-    "source": "BigGo Finance",
-    "t": 1796887560.0,
+    "title": "Bitcoin Price Outlook: Fed Rate Hike Puts CPI In Focus & Cowen Starts Buying?",
+    "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxObFJBSXdMU1BTcS01QWpYeDZVQUVDODQ1bEVnREJnaFFDdVZEcUgycWp3bGtobWVTWk1TTDNrWE80QjZ5Y1ZPWmFuaUNpSFh3ekh0UEhJWm5Td295ZEFpRHI1ckFka0h2Vm5JZDdYSmx6OUctenZPYmE1ZGRsN2FWcUNqUG5YQ3J5NHJibkVpeFF0RFFVMU1rcDBpNXZNZmFsaGY00gGoAUFVX3lxTFBTN051djB0TWZoSjhjZGRUU0hWWDMwMkhRZDd2Y1VqNnBIdVpkZHpDLUtQTXdGOWt4dVZodS1NbzBxX2ZsQm05UTlMOWRYRkNXSjBKdjZoc0k3NXJEb0JyVnZMaGVXMU5ER2dTbThkYUYwcGg5SGprQk5TVDJUNzY2ank4WE05bFVqNW1tODYwemlLZ0I0aFZ5d29mOWZHTDc4YUNKN3ZvSw?oc=5",
+    "source": "Coinpedia",
+    "t": 1796890319.0,
     "score": 0
    }
   ],
-  "news_n": 45,
-  "news_mood": -0.06947997995186403,
+  "news_n": 48,
+  "news_mood": -0.06545674142625879,
   "news_source": "google_news",
   "news_error": "cryptocompare: empty | gdelt: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
   "fng": 5,
