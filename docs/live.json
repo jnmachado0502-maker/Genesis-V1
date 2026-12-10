@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10 09:19:56+00:00",
+ "updated": "2026-12-10 09:35:07+00:00",
  "windows": 3640,
  "rows": 11610,
  "first": "2026-11-01 23:45:00+00:00",
@@ -2900,10 +2900,10 @@
  "scalp_calls": {
   "last24": {
    "active": {
-    "n": 260,
-    "win": 0.38461538461538464,
-    "pnl": -15.127699999999999,
-    "tp": 79
+    "n": 256,
+    "win": 0.38671875,
+    "pnl": -14.8985,
+    "tp": 78
    },
    "best": {
     "n": 27,
@@ -3272,10 +3272,17 @@
   ]
  },
  "news": {
-  "ts": "2026-12-10 09:19:45+00:00",
+  "ts": "2026-12-10 09:34:43+00:00",
   "headlines": [
    {
-    "title": "Bitcoin price falls below $48,000 amid market pressures",
+    "title": "Upbit confirms large Bitcoin transfers as exchange upgrades cold wallet security",
+    "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1oTDVPVHhHOE5vUkhmX2Vfc3dHOEhWNjIzVzJkeHdvaUgxa2tOa1ZCZ1NjWmxQZ0lhTnl3VXQ1YmpOaDFQRDZObWgxanczM2F5M2xsU19OU1c4dXVnRXUzZTJucENSMkpBSDlteHRTMWtlZ0dzclpVV0lVZHFzUQ?oc=5",
+    "source": "Crypto News",
+    "t": 1796894115.0,
+    "score": 1
+   },
+   {
+    "title": "Bitcoin price drops below $48,000 as market pressures mount",
     "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1HTlNITE9DRnVhM09saGNRZ2RUR2NCSldQbVJKZ2xwRWk1dGVWZFJtUzNlaTFLSllIUHhTZ0lmYmVmSkFtbWtrUGdyaV85YlpfbFpsSGxqeG9LTmpzbHV5dnRldnRQNGFOZThmMUFHZE9Lc1pTa1g4Rk9YRQ?oc=5",
     "source": "UkrMedia News",
     "t": 1796893828.0,
@@ -3286,6 +3293,20 @@
     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNb0NUWXpwVnJKVDlNbTBZMFJaS0VMeVpwTlVxVFBWbDQ5eUNXWTNSWlhxMlE5VGFGTXI2WG16OTVObGhsMjlpbVhLQ1R0bFJXemZjUmluNHhKeFpIbVQtSWJYT2djNUtISFJyM25PdFZ0M2RnQmhNZEpHVzRXZWROVFJISEowZ0huOHRVeUdYWDE3aDY1cUNIb01GajBSVDFWLWfSAaIBQVVfeXFMTW9DVFl6cFZySlQ5TW0wWTBSWktFTHlacE5VcVRQVmw0OXlDV1kzUlpYcTJROVRhRk1yNlhtejk1TmxobDI5aW1YS0NUdGxSV3pmY1JpbjR4SnhaSG1ULUliWE9nYzVLSEhScjNuT3RWdDNkZ0JoTWRKR1c0V2VkTlRSSEhKMGdIbjh0VXlHWFgxN2g2NXFDSG9NRmowUlQxVi1n?oc=5",
     "source": "Coinpedia",
     "t": 1796893476.0,
+    "score": 0
+   },
+   {
+    "title": "Hong Kong expands tax breaks to Bitcoin and Ethereum investments",
+    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5VeEJiMVVlOWRBU1g2cXRGc2o3TWVCSXRBU0FVYVNnem40UlFFOTR4Sy0zZUhMN2NZLVBKYXdTblAzeEpnNTNjY0hKWVg2WG1HVjBnQ3NPamJsZVQ3WHpVZnlKNWNLQmYtdndnelpoRTc1dUx2WEMwRA?oc=5",
+    "source": "Crypto News",
+    "t": 1796893200.0,
+    "score": 0
+   },
+   {
+    "title": "Remixpoint Buys 127.5 Bitcoin for $6.2M, Boosts Holdings 8.4%",
+    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPdFFjNGg2R2J3cW9xT2lhTi1mdjg1TGpLSDhfTXg1dmZOUXNUMURmLWRkUmNzUjNmOWp3RFNtLWNOVDFKRnBlM3kxWjNpbnE2RndGOTE1Ti1UUTNHV3ZfNFAxdVVNSmtwdnlnX0FZRVRLVEJRamdOLUg2SHhVdmhnZmN0OEFncmRNWjBXRVdLQmF1dlNtcGlV?oc=5",
+    "source": "Bitcoin News",
+    "t": 1796892751.0,
     "score": 0
    },
    {
@@ -3387,38 +3408,17 @@
     "score": 0
    },
    {
-    "title": "Early Bitcoin Miner Just Moved 19,300 BTC: Here\u2019s the Good News",
-    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxORy1LVjBpVG9TRnRCeXRXMEI2QVhiblpLaTlUTG01Q0k2Y1BfTTBlZ2hEd0lkQUNBNGIzdkRDRTJnRVk0Wmx1aFNnSmZaUG90ZGVFVDBoQXZfRUUwYXl5QTItTFRzYi1TamtueTlGNmJMSks5bTNNLWV3RFZTVUFvcHZQWHJiVHo4TWZMbVA4NTA0bVBPamxjNlQya0ZIMW8?oc=5",
-    "source": "CryptoRank",
-    "t": 1796886323.0,
-    "score": 0
-   },
-   {
     "title": "BTC price at 2 AM CST on Dec 10, 2026",
     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNNFlBN2NvakVfZmtUOW8yV3A3MEZ3SWR2VXFtd1QxUV9uUkhJWHdvbmo0OE1EQ3phbEw1X2hoV0pFdEtqV1VDQzhTUTNJTDBsR2N2OTlCb1M3SnFyRklvVGNOdjF4TzNWcjlYTFRua0s1ZE9NOEJ4cFdrZVlyUFM1OF9KMno4N0pzaFlKMUsxT0VMYnJEZWd4dG15dmFKTDI3YkNFbEx5TFgtMGpOemtz?oc=5",
     "source": "Robinhood",
     "t": 1796886183.0,
     "score": 0
-   },
-   {
-    "title": "REG - Smarter Web Company Smarter Web MORE - Bitcoin Purchase and ATM Update",
-    "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNTzlBUF9VUk5kX2N2Smk0dGR0OFdhV21fdThnSDNlRHZMQm4tcjZfRThqcWw3bjRINFZhc2FDVnB1MWozUlBPS2ZrRDlDUGcyNUc2MlNfNTMtSnc5MUhodE45dThNMDIwT251UVJxRmJ1WnY1bDNHMjFISXpxM2d0ZzJPQXpRTnl0MnMxMm51V3hFSnNqU1J2TlJPZ0RsZkNPYjI3UFBuM0FRR3VYYnYzd3NnRV9uU29YYldEMm11cmRtLWtPWmJRTzZ1NmdCclZHY2xTRkVFcWxCWDROek01cmZR?oc=5",
-    "source": "TradingView",
-    "t": 1796886000.0,
-    "score": 0
-   },
-   {
-    "title": "Bitcoin\u2019s Rebound to $50,000 Falters as Fed Signals More Hikes",
-    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQZHhNMHI5ZVBXbGhPN1dISURHNHU5QWIwMFJra1RUeGZaUi04VHFvWlBUdmMxUUJ5RkdaQ2RXY3czcEZHUmh5eUxaSm5NTGpDMU5qZjlKQlJTR0VWZFViWW9QWVRUbFVUSUg5OGdJLWZOSkZoeVFRU0xEbzRnWE5QcDd3aDF3XzFmcG1YMm4zOXJ4cEY1dVd6T0s4NGpxTUpUVHAtSmdzZUxzQ19KSzZaUGhB?oc=5",
-    "source": "Bloomberg.com",
-    "t": 1796884740.0,
-    "score": 1
    }
   ],
-  "news_n": 46,
-  "news_mood": -0.2617478228450672,
+  "news_n": 45,
+  "news_mood": -0.14280769137611551,
   "news_source": "google_news",
-  "news_error": "cryptocompare: empty | gdelt: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+  "news_error": "cryptocompare: empty",
   "fng": 5,
   "fng_label": "Extreme Fear"
  },
