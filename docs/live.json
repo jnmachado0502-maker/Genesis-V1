@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10 08:19:57+00:00",
+ "updated": "2026-12-10 08:34:56+00:00",
  "windows": 3640,
  "rows": 11610,
  "first": "2026-11-01 23:45:00+00:00",
@@ -2900,10 +2900,10 @@
  "scalp_calls": {
   "last24": {
    "active": {
-    "n": 268,
-    "win": 0.3880597014925373,
-    "pnl": -15.161000000000001,
-    "tp": 83
+    "n": 267,
+    "win": 0.3857677902621723,
+    "pnl": -15.170599999999999,
+    "tp": 82
    },
    "best": {
     "n": 28,
@@ -3272,12 +3272,40 @@
   ]
  },
  "news": {
-  "ts": "2026-12-10 08:19:45+00:00",
+  "ts": "2026-12-10 08:34:44+00:00",
   "headlines": [
+   {
+    "title": "Remixpoint Buys 127.5 Bitcoin for $6.2M, Boosts Holdings 8.4%",
+    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPdFFjNGg2R2J3cW9xT2lhTi1mdjg1TGpLSDhfTXg1dmZOUXNUMURmLWRkUmNzUjNmOWp3RFNtLWNOVDFKRnBlM3kxWjNpbnE2RndGOTE1Ti1UUTNHV3ZfNFAxdVVNSmtwdnlnX0FZRVRLVEJRamdOLUg2SHhVdmhnZmN0OEFncmRNWjBXRVdLQmF1dlNtcGlV?oc=5",
+    "source": "Bitcoin News",
+    "t": 1796891496.0,
+    "score": 0
+   },
+   {
+    "title": "Bitcoin Mined in May 2009 Moves After Over 17 Years Dormant",
+    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNX0JfWGRZX0tNcDN4WVAtMS1Ea3VSekl4blFraEJtZHg5QWxXN3g3Z2JIM2Z3RGNoY3gyX2lOcTJWMVJpR3Rja3gxVmoxNWM1Vkt1WXJCaklReXMxQUJJRC1oTC1QWVpDS2hCY3JmdGtTTUhaZHFMOVBpUVgxeWtPQkxoeWMxb0xhVUFoWEpUd0JRdFhqV1NkN3JZSER4U2N1YUpKUUF3?oc=5",
+    "source": "Bitcoin Foundation",
+    "t": 1796890930.0,
+    "score": 0
+   },
+   {
+    "title": "Trump Says Fed Is Killing Economy After Rate Hike While Bitcoin Holds Near $50,000",
+    "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1zUkFRa19neG1saTVvYktzNXdFdEdSbHhfOW5fLU83Q1N0bDBXXy05U2s0OXg5TGRPb3VsSlU1RWUzSjFiLW1MSFFqdGY2ZFQ5VW5yY25uNlhTTG1sckMzZDV2alZYSkVjTkxR?oc=5",
+    "source": "BeInCrypto",
+    "t": 1796889600.0,
+    "score": 0
+   },
    {
     "title": "GameStop\u2019s Bitcoin exit shows what covered calls did to its treasury",
     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOVWZGbmJ2RjUwU0NIbG1NajBBNEEtTExJWWdmVEdzcUViYTdlMi1GZUhkMi1pZHFkRVRBVDlGa0dONV9oT2hoRmNRdlpsTU84cjd5bHpyWnduSEtvSGlrRG9RU09RVHpaRmxidFJraXBjMTg0dEliMC1NZmJ1emhPMXZXNjltdjJhRlRtSDlQMGhMUQ?oc=5",
     "source": "Crypto News",
+    "t": 1796889600.0,
+    "score": 0
+   },
+   {
+    "title": "Key facts: Bitcoin Holdings About $22B Below Cost; MSTR Target $230.71",
+    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOXzFyVWd3WGZzVkRLMXM5N2JRSHpPajJoN3ZDOFlrb2VHcG5CWjFodFFKM0t6ZzYxcHk4d2dLbFIxdVVaMENhWWlCWXVlaVJIQk8zUzhkVUU0cTB4alJ0UTBHOGVVX2tEZGZqX09wa2RoNlcyVmZpTHNickJPMGZUUGdsLV9uNjF1Wm9lbVlaTTc3WGZ2UzN3bkRtaUNDMjAxWWQycDVZNFF6S3hDMDFxSTdRand1WlpCanNJLVVFTTBSWXk5MWRv?oc=5",
+    "source": "TradingView",
     "t": 1796889600.0,
     "score": 0
    },
@@ -3324,11 +3352,11 @@
     "score": 1
    },
    {
-    "title": "Bitcoin Fails To Hold $50,000: Speculative Long Positioning In BTC Futures Near Record High Despite Crypto Downturn",
-    "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxQU2hwU2F1THJ0WV9LWGhlNUhVR1hhcHRqQmN4TklDVC1FRFNlYTI4SXdHRGtYOGU3bTZTZTNPQldndllXWURkWFRVdE1xSl9RSURVelUxTVN1N0pPUEJtMERuWjR6RUotejAxa3VIMzZ1THRWSXhRM3ByenVQQjY4aHVpam05bG1jcDRTRlpNbWdJRWQ4MlBEeGN0ZHFidm9CN0RNNGpzMzhidzVqX1pIUVFubWVlb2JCWV9YU3huM2lkcGV2TXE1Y2dncW1DbjZWZlZDTEZnVTBRbWFtSnFJSTdyQjZBRVE0YUVSeFlQVlh4WFZqRldrUkZWLUhpZi1tTFdjQg?oc=5",
-    "source": "TradingView",
-    "t": 1796886720.0,
-    "score": 1
+    "title": "Bitcoin Slides After Fed Rate Hike, But One Futures Metric Is Flashing A Contrarian Signal",
+    "url": "https://news.google.com/rss/articles/CBMikwJBVV95cUxPbEY4T0dsM1BncmlWeG5sNTJyYl80T0tTbFpVVzdUbjFMbTBCMjF3ekJQenhVTE9rVVFhWXhuREpEOTEtaU0tVEszUWV2Ym13OTFhMkhXNEdvUGRSbDlKVEdnNW8zS1VwODVTYmpfcUNFbE4zM3JCOXRSYy04UnpiWHRxU2RZMFRkNWc4RjN5MXI3bW44SEZGaFhMcXFUdk9Xa25peVpzMm1iQURhYW1zZWJWYXk4bVdRS3N4YlBfZFpZTkpCdXdoQlFUQXpIVDQxdGJCOS1rczNnSXNBSFViVlhvM3JQdEVpc1ZqcElfS1p5V3BxZTliajdEb0RpeW91YlAwMEh3NC11X0pMVmdkX0ZOWQ?oc=5",
+    "source": "Stocktwits",
+    "t": 1796886887.0,
+    "score": -1
    },
    {
     "title": "\u2018What\u2019s Real and What\u2019s Not\u2019: Strike CEO Jack Mallers Labels Bitcoin Quantum Fears \u2018Overblown\u2019",
@@ -3342,6 +3370,20 @@
     "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQUzdOdXYwdE1maEo4Y2RkVFNIVlgzMDJIUWQ3dmNVajZwSHVaZGR6Qy1LUE13RjlreHVWaHUtTW8wcV9mbEJtOVE5TDlkWEZDV0owSnY2aHNJNzVyRG9CclZ2TGhlVzFOREdnU204ZGFGMHBoOUhqa0JOU1QyVDc2Nmp5OFhNOWxVajVtbTg2MHppS2dCNGhWeXdvZjlmR0w3OGFDSjd2b0vSAagBQVVfeXFMUFM3TnV2MHRNZmhKOGNkZFRTSFZYMzAySFFkN3ZjVWo2cEh1WmRkekMtS1BNd0Y5a3h1Vmh1LU1vMHFfZmxCbTlROUw5ZFhGQ1dKMEp2NmhzSTc1ckRvQnJWdkxoZVcxTkRHZ1NtOGRhRjBwaDlIamtCTlNUMlQ3NjZqeThYTTlsVWo1bW04NjB6aUtnQjRoVnl3b2Y5ZkdMNzhhQ0o3dm9L?oc=5",
     "source": "Coinpedia",
     "t": 1796886484.0,
+    "score": 0
+   },
+   {
+    "title": "\u2018What\u2019s Real and What\u2019s Not\u2019: Strike CEO Jack Mallers Labels Bitcoin Quantum Fears \u2018Overblown\u2019",
+    "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPb3pCZlJ1cE8yQjh5V01mSTBTWU1vTEdvdWZMNnozWHZZdGx0cFNUQXNXTWhtMHB1Ulp1WU5YbU4xZFVNdU5od2ludEJ2TGNoNk8yOTZLMGZRaHAzSlJVVmVlVTl1QUEzOW5BaUJaeV9sa25TaXhQajA2ZVZTWFhlQVFfdFZVRm9MUVEzZDBzN1VjdFFJMDhwS2o0TG5nYWdkMU4yOEhqQ0h0QlBiS2JPckdfUFFPMjhISFpJb0NlMXVsWWc2OTVKcjZKNmZDZThLVWtxNE9XMlNTWE0za1ZsaDF3?oc=5",
+    "source": "TradingView",
+    "t": 1796886480.0,
+    "score": -1
+   },
+   {
+    "title": "Bitcoin Flashes Rare Bottom Signal for Only the Fourth Time Since 2010",
+    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNNXVYVmEzX29uTmFITlZVbmIxbUhaNy1Pb2k4TnVmQTV2RHBUbDRHd3RfXy12QVpRYnhReVNIb25NNFBia3I4b19FMVNDRkRTYW00bEZFbDhlVHFfbEVYbG9WbUV2Z2Jfd2xsdDkwZ194R3U2eXFFS1BocncyMXlPX2FSU0JjMERnX1VxdHZiSEYxOHdscDBrMmtMNlZfM0h4UFlJY3l3UXJZdEhI?oc=5",
+    "source": "CryptoRank",
+    "t": 1796886323.0,
     "score": 0
    },
    {
@@ -3359,13 +3401,6 @@
     "score": 0
    },
    {
-    "title": "Remixpoint approves \u00a5500 million in additional Bitcoin purchases",
-    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPa05nSzBpMk5qZ2x5OW5RSmN2Z0Z3ZGM0Umx2cHRjNy1tVEN6OFZWMG5WNHZyZ0JXZFBXdzBMQTlLNkRmN0xYUGNrTkZqM2NTZFVZTEx2VjhSdmxHb1pvdU50REF3TWVpbHA3bXZwVWVFSDVPZ1o0SnBmNlMxYjNtRlFZcjYyaFZfNk51eXVNdVBFRVlv?oc=5",
-    "source": "Crypto News",
-    "t": 1796885820.0,
-    "score": 1
-   },
-   {
     "title": "Bitcoin\u2019s Rebound to $50,000 Falters as Fed Signals More Hikes",
     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQZHhNMHI5ZVBXbGhPN1dISURHNHU5QWIwMFJra1RUeGZaUi04VHFvWlBUdmMxUUJ5RkdaQ2RXY3czcEZHUmh5eUxaSm5NTGpDMU5qZjlKQlJTR0VWZFViWW9QWVRUbFVUSUg5OGdJLWZOSkZoeVFRU0xEbzRnWE5QcDd3aDF3XzFmcG1YMm4zOXJ4cEY1dVd6T0s4NGpxTUpUVHAtSmdzZUxzQ19KSzZaUGhB?oc=5",
     "source": "Bloomberg.com",
@@ -3378,45 +3413,10 @@
     "source": "BigGo Finance",
     "t": 1796883960.0,
     "score": -1
-   },
-   {
-    "title": "These Altcoins Buck the Market Downturn as Bitcoin Sheds 21% in a Week",
-    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBsMEVVNnVzSGxWd1lhalV6d3FJSl9mNXBybVJmRnllanF6UUpzSWdHMXc1T3dBRnIyaGZRNnpPaXJaY282dEJ4c1gxMEVHYjFjblg1RWQ2Yzg?oc=5",
-    "source": "Cryptonews.net",
-    "t": 1796882863.0,
-    "score": 0
-   },
-   {
-    "title": "This $137 desktop bitcoin miner offers a one-in-25,400 annual shot at $150,000",
-    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQUmpwMmxXTzZjNGhwZFdBajlFanNYbzFLbVVDdDBfYklWVWRvLUZmcEtLMTlwdzg2LTdOYm5DbXAxdDZLbkx3aGlUTS1ucFRmMElMczNqZ2oyZFVvNHI5VEJpSksya3A5RjJ3Z3R2Mks3VEstWXphaS1XS0xXWXViZGVoVWpVMVA4OFEwSDd6T1dSR3kySFg3YkY1Yl83Ri1Wc3RKUlRaY2E4TUFqdE82dU5wY0RBM0RuTVF5QktvUUs?oc=5",
-    "source": "CoinDesk",
-    "t": 1796882634.0,
-    "score": 0
-   },
-   {
-    "title": "CASE STUDY | Why a 2009-Era Bitcoin Miner Moved Over $1 Billion in BTC to SegWit Addresses",
-    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1CNWZubS1QMUZYb0NhdlVRR013OVhfcTc5cTR3RWlZN3RnU2ExNlBtNTlsUnRLSG43cDdHc3U5QkVrR2VBWkJ6Y1JaSGw4aWd4RTZCM2NQQWkyWGRVbV9qOWx5SkM1OXJ3NjlxUTF2dw?oc=5",
-    "source": "BitKE",
-    "t": 1796882410.0,
-    "score": 0
-   },
-   {
-    "title": "Bitcoin, Ethereum, XRP, Dogecoin Rally as New Findings Calm Security Worries: Analyst Says This Major Crypto Is About to \u2018Bounce Hard\u2019",
-    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1TSTJNN1d0b0ExT1lSVzZ5Ymt6V0ZuREh5cFltOUZIamU2N1BERkZ0a2xNUE03M0NXV2plZnlMLWV6aGRhTXEwZlNRWWh1SHE2TEg5SDh4Qng?oc=5",
-    "source": "Cryptonews.net",
-    "t": 1796882409.0,
-    "score": 1
-   },
-   {
-    "title": "New Lummis bill would bar bitcoin ETFs from ditching coins after a quantum fork",
-    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQc2NVd3o2N0d4cGc0bENtRGFPX2hEWEFZeUtaa2dyQUR3VmttdzNMY245ZmNtdjdxZ1FOZXNmWGItUEM4TXRjSk5XT0RhaEFvOHpidmtDZDFZZWxKTWw2ZzNvQlFERnNISGdjYUt4enpuTW5NakExUENXWnZiOUhYVjZkZFZLcEdMQ1pkYkYyeXFSc2VER3RsVl9fbU5kWmFCSExrOEh0VGVhTy0zZVo3UHU3dzRvbndZTXg0ekZJRUM?oc=5",
-    "source": "CoinDesk",
-    "t": 1796882104.0,
-    "score": 0
    }
   ],
-  "news_n": 45,
-  "news_mood": -0.02120810152394309,
+  "news_n": 42,
+  "news_mood": -0.13079066196893926,
   "news_source": "google_news",
   "news_error": "cryptocompare: empty | gdelt: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
   "fng": 5,
