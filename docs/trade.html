@@ -60,6 +60,26 @@ tr.sel td{background:var(--surface2)}
 .toolbar .seg button,.toolbar>button,.toolbar select{padding:4px 8px;font-size:12px}
 .ohlc{font-size:12px;color:var(--ink2);min-height:18px;margin-bottom:2px}
 .ohlc b{color:var(--ink);font-weight:600;margin-right:10px}
+.book{grid-column:2/4}
+@media(max-width:1100px){.book{grid-column:auto}}
+.bookgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:14px}
+@media(max-width:800px){.bookgrid{grid-template-columns:1fr}}
+.ladder td{padding:2px 6px;position:relative;font-size:12px}
+.ladder tr.ask td.px{color:var(--bad-text)} .ladder tr.bid td.px{color:var(--good-text)}
+.ladder td.barc{width:34%;padding:2px 0}
+.ladder td.barc i{display:block;height:12px;border-radius:2px;opacity:.35}
+.ladder tr.ask td.barc i{background:var(--down);margin-left:auto} .ladder tr.bid td.barc i{background:var(--up)}
+.ladder tr.wall td{font-weight:700} .ladder tr.wall td.barc i{opacity:.75}
+.ladder tr.spread td{text-align:center;color:var(--ink2);background:var(--surface2);font-size:11.5px;padding:4px}
+#bookInd h3{font-size:12px;color:var(--ink2);margin:12px 0 4px;font-weight:600}
+#bookInd table td{padding:3px 6px}
+table.imb td:first-child{color:var(--ink2);width:110px}
+.meter{display:inline-block;position:relative;width:140px;height:8px;background:var(--surface2);border-radius:4px;vertical-align:middle}
+.meter::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:1px;background:var(--ink3)}
+.meter i{position:absolute;top:0;bottom:0;border-radius:4px} .meter i.b{background:var(--up)} .meter i.a{background:var(--down)}
+svg.depth{display:block;max-width:100%}
+svg.depth text{fill:var(--ink2);font-size:10.5px}
+.check{background:var(--surface2);border-radius:8px;padding:8px 10px;margin-top:10px;font-size:12.5px}
 #chartCard:fullscreen{background:var(--page);padding:12px;overflow:auto}
 #chartCard:fullscreen #chart{height:calc(100vh - 190px)}
 .sym{font-size:20px;font-weight:600}
@@ -132,7 +152,7 @@ details summary{cursor:pointer;color:var(--ink2)}
         <option value="candles">Candles</option><option value="heikin">Heikin-Ashi</option><option value="ohlc">OHLC bars</option><option value="line">Line</option><option value="area">Area</option>
       </select>
       <span class="seg" id="ovSeg" aria-label="Indicators">
-        <button data-ov="ema" title="Exponential moving averages 9 and 21">EMA 9/21</button><button data-ov="vwap" title="Volume-weighted average price, resets each UTC day">VWAP</button><button data-ov="bb" title="Bollinger bands: 20-bar average ± 2 standard deviations">Bollinger</button><button data-ov="ma" title="Simple moving averages 50 and 200">SMA 50/200</button><button data-ov="levels" title="Recent highs/lows acting as ceilings and floors">S/R levels</button><button data-ov="rejections" title="Wicks rejected at a level, failed breakouts">Rejections</button><button data-ov="rsi" title="RSI 14 pane">RSI</button><button data-ov="vol" title="Volume pane">Volume</button>
+        <button data-ov="ema" title="Exponential moving averages 9 and 21">EMA 9/21</button><button data-ov="vwap" title="Volume-weighted average price, resets each UTC day">VWAP</button><button data-ov="bb" title="Bollinger bands: 20-bar average ± 2 standard deviations">Bollinger</button><button data-ov="ma" title="Simple moving averages 50 and 200">SMA 50/200</button><button data-ov="levels" title="Recent highs/lows acting as ceilings and floors">S/R levels</button><button data-ov="rejections" title="Wicks rejected at a level, failed breakouts">Rejections</button><button data-ov="rsi" title="RSI 14 pane">RSI</button><button data-ov="vol" title="Volume pane">Volume</button><button data-ov="book" title="Order-book walls (large resting orders) as lines on the chart">Book walls</button>
       </span>
       <span class="seg" id="drawSeg" aria-label="Drawing tools">
         <button data-draw="h" title="Click the chart to place a horizontal price line">＋ Line</button><button data-draw="t" title="Click two points to draw a trend line">＋ Trend</button><button data-draw="del" title="Delete the selected drawing (or press Delete)">Delete</button><button data-draw="clear" title="Remove all drawings on this symbol">Clear</button>
@@ -168,6 +188,20 @@ details summary{cursor:pointer;color:var(--ink2)}
     <button id="resetBtn" style="margin-top:8px">Reset paper account</button>
   </section>
 
+  <section class="card book" id="bookCard">
+    <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px">
+      <h2 style="margin:0">Order book</h2>
+      <span class="pill" id="bookStatus">idle</span>
+      <span style="flex:1"></span>
+      <label class="mut">group <select id="bookGroup" title="Price grouping (multiples of about 1 basis point of the price)"><option value="1">≈1 bp</option><option value="5" selected>≈5 bp</option><option value="10">≈10 bp</option><option value="50">≈50 bp</option></select></label>
+      <label class="mut">levels <select id="bookRows"><option>8</option><option selected>14</option><option>20</option><option>30</option></select></label>
+    </div>
+    <div class="bookgrid">
+      <div class="scroll"><table class="ladder" id="bookLadder"></table></div>
+      <div id="bookInd"></div>
+    </div>
+  </section>
+
   <section class="card wide">
     <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">
       <h2 style="margin:0">Scanner · what has actually been working</h2>
@@ -189,6 +223,7 @@ details summary{cursor:pointer;color:var(--ink2)}
 </div>
 <div class="toast" id="toast" hidden></div>
 <script src="candles.js"></script>
+<script src="book.js"></script>
 <script src="trade.js"></script>
 </body>
 </html>

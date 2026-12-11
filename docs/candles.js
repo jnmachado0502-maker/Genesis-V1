@@ -307,6 +307,14 @@
           t.innerHTML = leg.map(([c, l]) => `<tspan fill="${c}">— ${l}</tspan>`).join("  ");
         }
       }
+      if (this.show.book && this.extLevels && this.extLevels.length) {   // order-book walls supplied by the page (opt-in)
+        for (const L of this.extLevels) {
+          const y = ys(L.p); if (y < top || y > priceB) continue;
+          const col = L.side === "bid" ? up : dn;
+          el("line", {x1: 0, x2: plotW, y1: y, y2: y, stroke: col, "stroke-width": 1, "stroke-dasharray": "1 3", opacity: 0.9}, svg);
+          const t = el("text", {x: plotW - 8, y: y - 3, "text-anchor": "end", "font-size": 10, "font-weight": 700, fill: col}, svg); t.textContent = L.label;
+        }
+      }
       // rejections and failed breakouts
       if (this.show.rejections) {
         vis.forEach((b, j) => {

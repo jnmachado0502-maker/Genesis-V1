@@ -18,7 +18,7 @@
   // crypto: Coinbase serves 1m/5m/15m/1h/6h/1d candles; other timeframes are built by aggregating a finer one
   const CB_BASE = {1: 1, 3: 1, 5: 5, 15: 15, 30: 15, 60: 60, 240: 60, 1440: 1440};
   const CHART_DEFAULT = {tf: 1, style: "candles", count: 120, log: false,
-    show: {ema: true, vwap: false, bb: false, ma: false, levels: false, rejections: false, rsi: true, vol: true}};
+    show: {ema: true, vwap: false, bb: false, ma: false, levels: false, rejections: false, rsi: true, vol: true, book: false}};
   const S = {
     asset: store.get("trade-asset", "crypto"), lists: store.get("trade-lists", DEFAULTS), sel: null, tf: 1,
     px: {}, chg: {}, raw: [], live: false, cs: Object.assign({}, CHART_DEFAULT, store.get("trade-chart", {})), ws: null, poll: null, scan: [], sortK: "oosBps", sortDir: -1, dirty: false,
@@ -125,6 +125,7 @@
         if (p) S.px[s] = p;
         if (p && v.prevDailyBar) S.chg[s] = p / v.prevDailyBar.c - 1;
         if (s === S.sel && v.latestTrade) onTick(v.latestTrade.p, Date.parse(v.latestTrade.t), 0);
+        if (s === S.sel && v.latestQuote && window.GenesisBook) window.GenesisBook.quote(s, v.latestQuote);
       }
     },
     live(list) {
@@ -378,7 +379,7 @@
   }
   function select(sym) {
     if (!curList().includes(sym)) return;
-    S.sel = sym; store.set("trade-sel-" + S.asset, sym); S.raw = []; renderWl(); loadChart();
+    S.sel = sym; store.set("trade-sel-" + S.asset, sym); S.raw = []; renderWl(); loadChart(); bookConnect();
   }
   function setAsset(a) {
     S.asset = a; store.set("trade-asset", a);
@@ -391,6 +392,7 @@
     const list = curList();
     S.sel = list.includes(store.get("trade-sel-" + a, null)) ? store.get("trade-sel-" + a, null) : list[0];
     renderWl();
+    bookConnect();
     if (a === "stocks" && !keyHdr()) { stopLive(); setFeed(false, "add an Alpaca key"); $("symName").textContent = S.sel; return; }
     P().quotes(list).then(renderWl).catch(e => toast(e.message));
     P().live(list);
@@ -441,13 +443,27 @@
     $("keyClear").onclick = () => { store.del("alpaca-key"); $("akey").value = ""; $("asec").value = ""; setAsset("stocks"); };
     $("themeBtn").onclick = () => { const t = document.documentElement.dataset.theme === "light" ? "dark" : "light"; document.documentElement.dataset.theme = t; store.set("genesis-theme", t); chart.render(); };
     const k = store.get("alpaca-key", null); if (k) $("akey").value = k.id;
-    S.tf = S.cs.tf || 1; markTf();
+    S.tf = S.cs.tf || 1; markTf(); wireBook();
     setAsset(S.asset); renderAcct(); renderScan();
     setInterval(() => { if (!S.dirty) return; S.dirty = false; $("symPx").textContent = fmtP(S.px[S.sel]); const c = S.chg[S.sel]; $("symChg").innerHTML = `<span class="${cls(c)}">${fmtPct(c)}</span> <span class="mut">24h</span>`; renderWl(); renderAcct(); if (S.raw.length) { chart.setBars(S.raw); } }, 300);
     setInterval(readout, 5000);
     window.addEventListener("resize", () => chart.render());
   }
   const clearArmed = {t: 0};
+  function bookConnect() { if (window.GenesisBook && S.sel) window.GenesisBook.connect(S.sel, S.asset); }
+  let wallKey = "";
+  function wireBook() {
+    const GB = window.GenesisBook; if (!GB) return;
+    $("bookGroup").onchange = () => GB.setGroup(+$("bookGroup").value);
+    $("bookRows").onchange = () => GB.setRows(+$("bookRows").value);
+    GB.B.group = +$("bookGroup").value; GB.B.rows = +$("bookRows").value;
+    GB.B.onWalls = walls => {
+      chart.extLevels = walls.map(w => ({p: w.p, side: w.side, label: `${w.side === "bid" ? "bid" : "ask"} wall ${fmtUsdShort(w.usd)}`}));
+      const k = walls.map(w => w.p + ":" + Math.round(w.usd / 1000)).join("|");
+      if (chart.show.book && k !== wallKey) { wallKey = k; chart.render(); }
+    };
+  }
+  const fmtUsdShort = v => (v >= 1e6 ? "$" + (v / 1e6).toFixed(1) + "M" : "$" + (v / 1e3).toFixed(0) + "k");
   const saveCs = () => store.set("trade-chart", S.cs);
   function markTf() { document.querySelectorAll("#tfSeg button").forEach(x => x.setAttribute("aria-pressed", +x.dataset.tf === S.tf)); }
   function applyChartSettings() {
