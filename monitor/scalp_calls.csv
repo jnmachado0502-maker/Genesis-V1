@@ -1917,3 +1917,4 @@ window,rule,spec_id,side,minute,entry,exit,pnl,result
 2026-12-12 07:30:00+00:00,best,b6bff21f6e,UP,4,0.25,settle,-0.2631,0
 2026-12-12 07:30:00+00:00,hit80,4bce9d1ae9,DOWN,1,0.85,tp,0.0665,0
 2026-12-12 07:30:00+00:00,active,863178764c,UP,11,0.36,time,-0.0908,0
+2026-12-12 07:45:00+00:00,active,863178764c,DOWN,1,0.51,tp,0.1578,0
