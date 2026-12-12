@@ -837,3 +837,4 @@ ts,news_n,news_mood,news_source,news_error,fng,fng_label
 2026-12-12 07:49:57+00:00,29,-0.10173705254712657,google_news,cryptocompare: empty | gdelt: JSONDecodeError('Expecting value: line 1 column 1 (char 0)'),7,Extreme Fear
 2026-12-12 08:05:02+00:00,31,-0.1240803140126722,google_news,cryptocompare: empty,7,Extreme Fear
 2026-12-12 08:19:56+00:00,31,-0.27765627977677887,google_news,cryptocompare: empty | gdelt: JSONDecodeError('Expecting value: line 1 column 1 (char 0)'),7,Extreme Fear
+2026-12-12 08:35:06+00:00,32,-0.19778940291173647,google_news,cryptocompare: empty,7,Extreme Fear
