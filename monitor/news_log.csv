@@ -945,3 +945,4 @@ ts,news_n,news_mood,news_source,news_error,fng,fng_label
 2026-12-13 10:49:46+00:00,34,-0.199346359648252,google_news,"cryptocompare: empty | gdelt: ReadTimeout(ReadTimeoutError(""HTTPSConnectionPool(host='api.gdeltproject.org', p",7,Extreme Fear
 2026-12-13 11:05:02+00:00,35,-0.12876458110600678,google_news,cryptocompare: empty | gdelt: JSONDecodeError('Expecting value: line 1 column 1 (char 0)'),7,Extreme Fear
 2026-12-13 11:19:56+00:00,40,-0.2240186594755454,google_news,cryptocompare: empty | gdelt: JSONDecodeError('Expecting value: line 1 column 1 (char 0)'),7,Extreme Fear
+2026-12-13 11:34:50+00:00,43,-0.2799455116682439,google_news,cryptocompare: empty,7,Extreme Fear
