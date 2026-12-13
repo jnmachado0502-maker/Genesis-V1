@@ -916,3 +916,4 @@ ts,news_n,news_mood,news_source,news_error,fng,fng_label
 2026-12-13 03:35:07+00:00,30,-0.16739948688134615,google_news,cryptocompare: empty | gdelt: JSONDecodeError('Expecting value: line 1 column 1 (char 0)'),7,Extreme Fear
 2026-12-13 03:50:10+00:00,27,-0.16891560850324366,google_news,cryptocompare: empty | gdelt: JSONDecodeError('Expecting value: line 1 column 1 (char 0)'),7,Extreme Fear
 2026-12-13 04:05:01+00:00,0,0.0,,"cryptocompare: empty | gdelt: JSONDecodeError('Expecting value: line 1 column 1 (char 0)') | google_news: ParseError('not well-formed (invalid token): line 1, column 252')",7,Extreme Fear
+2026-12-13 04:20:10+00:00,21,-0.1811701405346306,google_news,cryptocompare: empty | gdelt: JSONDecodeError('Expecting value: line 1 column 1 (char 0)'),7,Extreme Fear
