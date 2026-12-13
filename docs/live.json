@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13 02:50:19+00:00",
+ "updated": "2026-12-13 03:04:56+00:00",
  "windows": 3900,
  "rows": 12650,
  "first": "2026-11-01 23:45:00+00:00",
@@ -2918,10 +2918,10 @@
  "scalp_calls": {
   "last24": {
    "active": {
-    "n": 279,
-    "win": 0.35125448028673834,
-    "pnl": -16.2711,
-    "tp": 80
+    "n": 274,
+    "win": 0.35036496350364965,
+    "pnl": -15.9868,
+    "tp": 78
    },
    "best": {
     "n": 24,
@@ -3290,13 +3290,27 @@
   ]
  },
  "news": {
-  "ts": "2026-12-13 02:50:06+00:00",
+  "ts": "2026-12-13 03:04:43+00:00",
   "headlines": [
+   {
+    "title": "Taproot Configuration Error Vaporizes 23.2 BTC; Miner Nets approximately $1.1 Million Windfall",
+    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBBVzkyTGwyN1poVkJKUXU4Q0otUHNlNG5OOUJwZ28zX1pGbVdDUUdCTHRKemtWdTJLUUJrVXRKb1M2T3dObklTWTZEOHQxUGxGZ28weGRUSTlucDVNMVVwMVRNVVUxT2ROVnJRTFlQZWNRTHRiRVE?oc=5",
+    "source": "BigGo Finance",
+    "t": 1797130500.0,
+    "score": 0
+   },
    {
     "title": "Bitcoin Transfer Error Costs Holder 23.2 BTC as Miner Reaps $1.1 Million",
     "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9SQ2h6dE0yQVl4YWFXVW8wLWVWUDdHSDlqMWF4aVY3U0YzaUE4cWw0Q0VFN1djU2c4VjNBdk5uNnZ2Y1FMQ3pXRGtWSW9NVVVGQzdGVQ?oc=5",
     "source": "bloomingbit",
     "t": 1797129624.0,
+    "score": 0
+   },
+   {
+    "title": "Is the Bitcoin Bottom In? Key Metric Nears Its 2022 Low",
+    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBuTHBDdDVTU0pKMjgtUkg4TEdNSFljQjdyOHJNb0k0R2JXckxOWVVza3JFWXB3S2dQQUFoTmJFYXRLcmdES3BGaEkxUmFWa0M0em1LU1dzdDQ?oc=5",
+    "source": "Cryptonews.net",
+    "t": 1797128984.0,
     "score": 0
    },
    {
@@ -3321,13 +3335,6 @@
     "score": 0
    },
    {
-    "title": "Is the Bitcoin Bottom In? Key Metric Nears Its 2022 Low",
-    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNZGMwWVpockhNX1pmN0M3RDFTaTJzS3hZZHc4a1dfWkFvbGZVWnpDWm5adHhSd2V1MUxYOUs5ci1UcE1CdDJ3U0k2eUsyWTJZRDVybGlXMWQ0SlZaTjMzZDNCNFMxQkZQUnh5Z1pyS013dmRpaDRtM0N2T3I5Q1dyOWNsTV91X2l2RjQ4RFRuM1dOX3VKWjFFYlFOVXgxYjVyUjJZV0doVGxZRUFwdm9nV2Vn?oc=5",
-    "source": "TradingView",
-    "t": 1797126780.0,
-    "score": 0
-   },
-   {
     "title": "Bitcoin Could Drop to Low $30,000 on Capitulation Selling",
     "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNdUZMMmQ3QWFYQTVvNDBFcXpoTkJOa3VOX1k5UHcyNWQtMC1tVXdxZnJWOHItUkcwbW03eEhDYlVXVGxBNXF1NEVxZVJXVnEydjJVcE05WDgyRXo1dDRuMlUxdjhDVEtpdVdwaG5ZQnVPNGJsYWpuV1R0MHBWaXB1czZqbzlNdUVyOEk5VEhB?oc=5",
     "source": "\uc870\uc120\uc77c\ubcf4",
@@ -3340,6 +3347,13 @@
     "source": "Nasdaq",
     "t": 1797123900.0,
     "score": -1
+   },
+   {
+    "title": "BTC price range on Dec 12, 2026 at 9pm EST Crypto Prediction Market",
+    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNVzh1ZnI3MklwME5OTk15OHY5Y25rbl9mMko1bEhiel9ucE4tcERhX0paWjVlWjFYcWVNaHV1bEZKSHlfOXpFRGMyUjVEV1hZSkhfMzhkbm5PYXVjYi1tSEtXWklkcVdfQnZEUERrS2tPVDJsTDlwVHVEYzducU9BQWRpRjhXSF9BSWlUMlktQXRIYWNTSGRXMUFzYVpYSVlPQk5xdm14VXhzSzQ4RDJKRnQxejZUQQ?oc=5",
+    "source": "Robinhood",
+    "t": 1797123858.0,
+    "score": 0
    },
    {
     "title": "AI Fears Push Bitcoin\u2019s Rebels Into an Unlikely Alliance With Wall Street",
@@ -3417,24 +3431,10 @@
     "source": "Yahoo Finance",
     "t": 1797113543.0,
     "score": 0
-   },
-   {
-    "title": "Muneeb Ali Warns Scientists Won't Share Crypto Flaws With BTC",
-    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBqdXVfQl9jeE1uY2JVbGlvdjNrUjljY1NnWlZzc2taX3gzbjdYRl9XRXdOMkZaWlh3eW5zNmp2U3Q3N2x3UmU5NWo3UktwQnI5dHJYd0U3UC0?oc=5",
-    "source": "Cryptonews.net",
-    "t": 1797113381.0,
-    "score": 0
-   },
-   {
-    "title": "How Much Bitcoin Would You Need to Become a Millionaire?",
-    "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPZjBkVy1rRTk4LU1ZLXZLNXpoVFdaU2hLczUzaXN2bWJISHJteG1HZDByeDVFZ2FaS2diekpURjl5RmkwY3dZT2FnSDRhUUR4S1NfY2wyTk9EUF9LNkNfOTl5RVpCS0F2SHFvVE9WSW1CUmlZQk81UDJmeko4WGpLUlJZVlFnYzBYLS1yTUtNYkpxS2JzbnBNN0o3amU?oc=5",
-    "source": "Yahoo Finance",
-    "t": 1797113365.0,
-    "score": 0
    }
   ],
-  "news_n": 38,
-  "news_mood": -0.2334151742100043,
+  "news_n": 34,
+  "news_mood": -0.1926495621291489,
   "news_source": "google_news",
   "news_error": "cryptocompare: empty | gdelt: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
   "fng": 7,
