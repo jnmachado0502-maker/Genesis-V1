@@ -1,6 +1,6 @@
 {
- "tried": 18500,
- "ever_forward": 101,
+ "tried": 19407,
+ "ever_forward": 102,
  "rules": {
   "f246a7de23": {
    "spec": {
@@ -1657,8 +1657,8 @@
     "per_c": -3.781,
     "total": -0.529,
     "win": 0.286,
-    "lower_c": -31.539,
-    "upper_c": 44.801
+    "lower_c": -31.547,
+    "upper_c": 44.831
    },
    "forward_90": {
     "n": 14,
@@ -1710,8 +1710,8 @@
     "per_c": -5.284,
     "total": -0.74,
     "win": 0.286,
-    "lower_c": -31.539,
-    "upper_c": 40.356
+    "lower_c": -31.547,
+    "upper_c": 40.381
    },
    "forward_90": {
     "n": 14,
@@ -1927,8 +1927,8 @@
     "per_c": -3.781,
     "total": -0.529,
     "win": 0.286,
-    "lower_c": -31.539,
-    "upper_c": 44.801
+    "lower_c": -31.547,
+    "upper_c": 44.831
    },
    "forward_90": {
     "n": 14,
@@ -1979,8 +1979,8 @@
     "per_c": -1.505,
     "total": -0.211,
     "win": 0.286,
-    "lower_c": -31.539,
-    "upper_c": 51.526
+    "lower_c": -31.547,
+    "upper_c": 51.565
    },
    "forward_90": {
     "n": 14,
@@ -2196,8 +2196,8 @@
     "per_c": 2.642,
     "total": 0.291,
     "win": 0.364,
-    "lower_c": -32.651,
-    "upper_c": 59.05
+    "lower_c": -32.667,
+    "upper_c": 59.159
    },
    "forward_90": {
     "n": 11,
@@ -2249,8 +2249,8 @@
     "per_c": 2.642,
     "total": 0.291,
     "win": 0.364,
-    "lower_c": -32.651,
-    "upper_c": 59.05
+    "lower_c": -32.667,
+    "upper_c": 59.159
    },
    "forward_90": {
     "n": 11,
@@ -2510,8 +2510,8 @@
     "per_c": -2.679,
     "total": -0.268,
     "win": 0.3,
-    "lower_c": -32.651,
-    "upper_c": 60.919
+    "lower_c": -32.667,
+    "upper_c": 61.142
    },
    "forward_90": {
     "n": 10,
@@ -2563,8 +2563,8 @@
     "per_c": -0.023,
     "total": -0.002,
     "win": 0.3,
-    "lower_c": -32.651,
-    "upper_c": 70.249
+    "lower_c": -32.667,
+    "upper_c": 70.518
    },
    "forward_90": {
     "n": 10,
@@ -2616,8 +2616,8 @@
     "per_c": -0.023,
     "total": -0.002,
     "win": 0.3,
-    "lower_c": -32.651,
-    "upper_c": 70.249
+    "lower_c": -32.667,
+    "upper_c": 70.518
    },
    "forward_90": {
     "n": 10,
@@ -2669,8 +2669,8 @@
     "per_c": -7.474,
     "total": -0.897,
     "win": 0.25,
-    "lower_c": -32.939,
-    "upper_c": 45.484
+    "lower_c": -32.949,
+    "upper_c": 46.068
    },
    "forward_90": {
     "n": 12,
@@ -4991,6 +4991,46 @@
    },
    "retired": "2026-12-12 20:15:00+00:00",
    "why": "pool full, weakest"
+  },
+  "f94e49da36": {
+   "spec": {
+    "lo": 0.15,
+    "hi": 0.35,
+    "mom_k": 1,
+    "mom": 1.5,
+    "ema": 0,
+    "trend15": 0,
+    "pattern": "",
+    "jmin": 1,
+    "jmax": 8,
+    "tp_abs": 0.95,
+    "tp_plus": null,
+    "sl": null,
+    "kmom": 0,
+    "vol": 0
+   },
+   "desc": "15-35c side, BTC 1-min move >= 1.5 sigma toward it, minutes 1-8; sell at 95c, no stop",
+   "status": "retired",
+   "track": "profit",
+   "registered": "2026-12-13 04:45:00+00:00",
+   "selection": {
+    "n": 178,
+    "per_c": 1.997,
+    "total": 3.555,
+    "win": 0.298,
+    "lower_c": -1.951,
+    "upper_c": 6.279
+   },
+   "validation": {
+    "n": 29,
+    "per_c": 1.444,
+    "total": 0.419,
+    "win": 0.31,
+    "lower_c": -6.499,
+    "upper_c": 10.052
+   },
+   "retired": "2026-12-13 04:45:00+00:00",
+   "why": "pool full, weakest"
   }
  },
  "champion": null,
@@ -5355,12 +5395,26 @@
    "champion": null,
    "champion_hit": null,
    "seconds": 10
+  },
+  {
+   "at": "2026-12-13 05:05:57+00:00",
+   "windows": 3909,
+   "last_window": "2026-12-13 04:45:00+00:00",
+   "tried": 907,
+   "passed_history": 1,
+   "passed_hit": 0,
+   "registered": [
+    "f94e49da36"
+   ],
+   "champion": null,
+   "champion_hit": null,
+   "seconds": 5
   }
  ],
  "champion_hit": null,
  "hit_search": {
-  "tried": 2745,
-  "win80": 944
+  "tried": 2856,
+  "win80": 988
  },
  "hit_mode": {
   "id": "4bce9d1ae9",
@@ -5389,12 +5443,12 @@
    "upper_c": 0.252
   },
   "forward": {
-   "n": 36,
-   "per_c": -0.84,
-   "total": -0.303,
-   "win": 0.917,
-   "lower_c": -5.566,
-   "upper_c": 3.821
+   "n": 37,
+   "per_c": -0.661,
+   "total": -0.245,
+   "win": 0.919,
+   "lower_c": -5.376,
+   "upper_c": 3.907
   }
  }
 }
