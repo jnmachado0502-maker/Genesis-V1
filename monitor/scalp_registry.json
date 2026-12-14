@@ -1,6 +1,6 @@
 {
- "tried": 21228,
- "ever_forward": 112,
+ "tried": 22137,
+ "ever_forward": 117,
  "rules": {
   "f246a7de23": {
    "spec": {
@@ -1653,20 +1653,20 @@
     "upper_c": 26.729
    },
    "forward": {
-    "n": 18,
-    "per_c": 0.228,
-    "total": 0.041,
-    "win": 0.333,
-    "lower_c": -30.444,
-    "upper_c": 45.563
+    "n": 22,
+    "per_c": 2.643,
+    "total": 0.581,
+    "win": 0.364,
+    "lower_c": -29.907,
+    "upper_c": 38.5
    },
    "forward_90": {
-    "n": 18,
-    "per_c": 0.228,
-    "total": 0.041,
-    "win": 0.333,
-    "lower_c": -19.506,
-    "upper_c": 21.85
+    "n": 22,
+    "per_c": 2.643,
+    "total": 0.581,
+    "win": 0.364,
+    "lower_c": -14.839,
+    "upper_c": 19.409
    }
   },
   "cc649baad2": {
@@ -1706,20 +1706,20 @@
     "upper_c": 23.566
    },
    "forward": {
-    "n": 18,
-    "per_c": -1.526,
-    "total": -0.275,
-    "win": 0.333,
-    "lower_c": -30.444,
-    "upper_c": 41.053
+    "n": 22,
+    "per_c": 0.729,
+    "total": 0.16,
+    "win": 0.364,
+    "lower_c": -29.907,
+    "upper_c": 34.407
    },
    "forward_90": {
-    "n": 18,
-    "per_c": -1.526,
-    "total": -0.275,
-    "win": 0.333,
-    "lower_c": -20.104,
-    "upper_c": 18.754
+    "n": 22,
+    "per_c": 0.729,
+    "total": 0.16,
+    "win": 0.364,
+    "lower_c": -15.591,
+    "upper_c": 16.503
    }
   },
   "ff68194946": {
@@ -1923,20 +1923,20 @@
     "upper_c": 30.392
    },
    "forward": {
-    "n": 18,
-    "per_c": 0.228,
-    "total": 0.041,
-    "win": 0.333,
-    "lower_c": -30.444,
-    "upper_c": 45.563
+    "n": 22,
+    "per_c": 2.643,
+    "total": 0.581,
+    "win": 0.364,
+    "lower_c": -29.907,
+    "upper_c": 38.5
    },
    "forward_90": {
-    "n": 18,
-    "per_c": 0.228,
-    "total": 0.041,
-    "win": 0.333,
-    "lower_c": -19.506,
-    "upper_c": 21.85
+    "n": 22,
+    "per_c": 2.643,
+    "total": 0.581,
+    "win": 0.364,
+    "lower_c": -14.839,
+    "upper_c": 19.409
    }
   },
   "e138e86a5d": {
@@ -1975,20 +1975,20 @@
     "upper_c": 24.761
    },
    "forward": {
-    "n": 18,
-    "per_c": 2.883,
-    "total": 0.519,
-    "win": 0.333,
-    "lower_c": -30.444,
-    "upper_c": 52.389
+    "n": 22,
+    "per_c": 5.297,
+    "total": 1.165,
+    "win": 0.364,
+    "lower_c": -29.907,
+    "upper_c": 44.694
    },
    "forward_90": {
-    "n": 18,
-    "per_c": 2.883,
-    "total": 0.519,
-    "win": 0.333,
-    "lower_c": -18.517,
-    "upper_c": 26.48
+    "n": 22,
+    "per_c": 5.297,
+    "total": 1.165,
+    "win": 0.364,
+    "lower_c": -13.604,
+    "upper_c": 23.713
    }
   },
   "51dc696579": {
@@ -2192,20 +2192,20 @@
     "upper_c": 23.683
    },
    "forward": {
-    "n": 15,
-    "per_c": 5.74,
-    "total": 0.861,
-    "win": 0.4,
-    "lower_c": -32.137,
-    "upper_c": 53.806
+    "n": 19,
+    "per_c": 7.376,
+    "total": 1.401,
+    "win": 0.421,
+    "lower_c": -30.765,
+    "upper_c": 42.529
    },
    "forward_90": {
-    "n": 15,
-    "per_c": 5.74,
-    "total": 0.861,
-    "win": 0.4,
-    "lower_c": -17.435,
-    "upper_c": 28.405
+    "n": 19,
+    "per_c": 7.376,
+    "total": 1.401,
+    "win": 0.421,
+    "lower_c": -11.255,
+    "upper_c": 25.575
    }
   },
   "ca68be2c88": {
@@ -2245,20 +2245,20 @@
     "upper_c": 23.683
    },
    "forward": {
-    "n": 15,
-    "per_c": 5.74,
-    "total": 0.861,
-    "win": 0.4,
-    "lower_c": -32.137,
-    "upper_c": 53.806
+    "n": 19,
+    "per_c": 7.376,
+    "total": 1.401,
+    "win": 0.421,
+    "lower_c": -30.765,
+    "upper_c": 42.529
    },
    "forward_90": {
-    "n": 15,
-    "per_c": 5.74,
-    "total": 0.861,
-    "win": 0.4,
-    "lower_c": -17.435,
-    "upper_c": 28.405
+    "n": 19,
+    "per_c": 7.376,
+    "total": 1.401,
+    "win": 0.421,
+    "lower_c": -11.255,
+    "upper_c": 25.575
    }
   },
   "6a94cd7554": {
@@ -2506,20 +2506,20 @@
     "upper_c": 26.975
    },
    "forward": {
-    "n": 14,
-    "per_c": 2.161,
-    "total": 0.302,
-    "win": 0.357,
-    "lower_c": -32.137,
-    "upper_c": 52.531
+    "n": 18,
+    "per_c": 4.683,
+    "total": 0.843,
+    "win": 0.389,
+    "lower_c": -30.765,
+    "upper_c": 38.245
    },
    "forward_90": {
-    "n": 14,
-    "per_c": 2.161,
-    "total": 0.302,
-    "win": 0.357,
-    "lower_c": -19.841,
-    "upper_c": 25.116
+    "n": 18,
+    "per_c": 4.683,
+    "total": 0.843,
+    "win": 0.389,
+    "lower_c": -13.333,
+    "upper_c": 21.601
    }
   },
   "6bdf144e9b": {
@@ -2559,20 +2559,20 @@
     "upper_c": 22.554
    },
    "forward": {
-    "n": 14,
-    "per_c": 5.195,
-    "total": 0.727,
-    "win": 0.357,
-    "lower_c": -32.137,
-    "upper_c": 61.165
+    "n": 18,
+    "per_c": 7.632,
+    "total": 1.374,
+    "win": 0.389,
+    "lower_c": -30.765,
+    "upper_c": 44.751
    },
    "forward_90": {
-    "n": 14,
-    "per_c": 5.195,
-    "total": 0.727,
-    "win": 0.357,
-    "lower_c": -18.734,
-    "upper_c": 30.424
+    "n": 18,
+    "per_c": 7.632,
+    "total": 1.374,
+    "win": 0.389,
+    "lower_c": -11.895,
+    "upper_c": 26.187
    }
   },
   "6307de9b4d": {
@@ -2612,20 +2612,20 @@
     "upper_c": 22.554
    },
    "forward": {
-    "n": 14,
-    "per_c": 5.195,
-    "total": 0.727,
-    "win": 0.357,
-    "lower_c": -32.137,
-    "upper_c": 61.165
+    "n": 18,
+    "per_c": 7.632,
+    "total": 1.374,
+    "win": 0.389,
+    "lower_c": -30.765,
+    "upper_c": 44.751
    },
    "forward_90": {
-    "n": 14,
-    "per_c": 5.195,
-    "total": 0.727,
-    "win": 0.357,
-    "lower_c": -18.734,
-    "upper_c": 30.424
+    "n": 18,
+    "per_c": 7.632,
+    "total": 1.374,
+    "win": 0.389,
+    "lower_c": -11.895,
+    "upper_c": 26.187
    }
   },
   "17bb66e846": {
@@ -2665,20 +2665,20 @@
     "upper_c": 25.155
    },
    "forward": {
-    "n": 17,
-    "per_c": -3.53,
-    "total": -0.6,
-    "win": 0.294,
-    "lower_c": -32.137,
-    "upper_c": 36.357
+    "n": 21,
+    "per_c": -0.284,
+    "total": -0.06,
+    "win": 0.333,
+    "lower_c": -30.903,
+    "upper_c": 28.492
    },
    "forward_90": {
-    "n": 17,
-    "per_c": -3.53,
-    "total": -0.6,
-    "win": 0.294,
-    "lower_c": -21.759,
-    "upper_c": 12.726
+    "n": 21,
+    "per_c": -0.284,
+    "total": -0.06,
+    "win": 0.333,
+    "lower_c": -14.895,
+    "upper_c": 13.385
    }
   },
   "a82d3221ca": {
@@ -2814,20 +2814,20 @@
     "upper_c": 30.926
    },
    "forward": {
-    "n": 13,
-    "per_c": -2.843,
-    "total": -0.37,
-    "win": 0.308,
-    "lower_c": -33.52,
-    "upper_c": 37.519
+    "n": 17,
+    "per_c": 1.005,
+    "total": 0.171,
+    "win": 0.353,
+    "lower_c": -31.819,
+    "upper_c": 35.273
    },
    "forward_90": {
-    "n": 13,
-    "per_c": -2.843,
-    "total": -0.37,
-    "win": 0.308,
-    "lower_c": -28.569,
-    "upper_c": 18.62
+    "n": 17,
+    "per_c": 1.005,
+    "total": 0.171,
+    "win": 0.353,
+    "lower_c": -18.088,
+    "upper_c": 17.258
    }
   },
   "0ec57ff89e": {
@@ -2866,20 +2866,20 @@
     "upper_c": 27.424
    },
    "forward": {
-    "n": 13,
-    "per_c": -0.393,
-    "total": -0.051,
-    "win": 0.308,
-    "lower_c": -33.52,
-    "upper_c": 43.821
+    "n": 17,
+    "per_c": 3.502,
+    "total": 0.595,
+    "win": 0.353,
+    "lower_c": -31.819,
+    "upper_c": 41.135
    },
    "forward_90": {
-    "n": 13,
-    "per_c": -0.393,
-    "total": -0.051,
-    "win": 0.308,
-    "lower_c": -28.569,
-    "upper_c": 23.134
+    "n": 17,
+    "per_c": 3.502,
+    "total": 0.595,
+    "win": 0.353,
+    "lower_c": -17.275,
+    "upper_c": 21.122
    }
   },
   "60e41eb559": {
@@ -2920,20 +2920,20 @@
     "upper_c": 27.424
    },
    "forward": {
-    "n": 13,
-    "per_c": -0.393,
-    "total": -0.051,
-    "win": 0.308,
-    "lower_c": -33.52,
-    "upper_c": 43.821
+    "n": 17,
+    "per_c": 3.502,
+    "total": 0.595,
+    "win": 0.353,
+    "lower_c": -31.819,
+    "upper_c": 41.135
    },
    "forward_90": {
-    "n": 13,
-    "per_c": -0.393,
-    "total": -0.051,
-    "win": 0.308,
-    "lower_c": -28.569,
-    "upper_c": 23.134
+    "n": 17,
+    "per_c": 3.502,
+    "total": 0.595,
+    "win": 0.353,
+    "lower_c": -17.275,
+    "upper_c": 21.122
    }
   },
   "8ffc90b94d": {
@@ -2954,7 +2954,7 @@
     "vol": 0
    },
    "desc": "15-35c side, BTC 1-min move >= 1.5 sigma toward it, minutes 2-6; sell at 90c, no stop",
-   "status": "forward",
+   "status": "retired",
    "track": "profit",
    "registered": "2026-12-08 04:45:00+00:00",
    "selection": {
@@ -2974,21 +2974,23 @@
     "upper_c": 28.616
    },
    "forward": {
-    "n": 16,
-    "per_c": -7.951,
-    "total": -1.272,
-    "win": 0.25,
-    "lower_c": -33.52,
-    "upper_c": 17.964
+    "n": 20,
+    "per_c": -3.659,
+    "total": -0.732,
+    "win": 0.3,
+    "lower_c": -32.075,
+    "upper_c": 18.718
    },
    "forward_90": {
-    "n": 16,
-    "per_c": -7.951,
-    "total": -1.272,
-    "win": 0.25,
-    "lower_c": -29.847,
-    "upper_c": 6.777
-   }
+    "n": 20,
+    "per_c": -3.659,
+    "total": -0.732,
+    "win": 0.3,
+    "lower_c": -19.484,
+    "upper_c": 8.777
+   },
+   "retired": "2026-12-14 22:15:00+00:00",
+   "why": "pool full, weakest"
   },
   "6692ed0f62": {
    "spec": {
@@ -3083,20 +3085,20 @@
     "upper_c": 15.133
    },
    "forward": {
-    "n": 10,
-    "per_c": 2.915,
-    "total": 0.292,
-    "win": 0.4,
-    "lower_c": -34.204,
-    "upper_c": 41.716
+    "n": 14,
+    "per_c": 5.191,
+    "total": 0.727,
+    "win": 0.429,
+    "lower_c": -32.836,
+    "upper_c": 39.979
    },
    "forward_90": {
-    "n": 10,
-    "per_c": 2.915,
-    "total": 0.292,
-    "win": 0.4,
-    "lower_c": -27.994,
-    "upper_c": 21.753
+    "n": 14,
+    "per_c": 5.191,
+    "total": 0.727,
+    "win": 0.429,
+    "lower_c": -13.801,
+    "upper_c": 18.579
    }
   },
   "cd1832f0d4": {
@@ -3137,20 +3139,20 @@
     "upper_c": 19.898
    },
    "forward": {
-    "n": 10,
-    "per_c": 5.02,
-    "total": 0.502,
-    "win": 0.4,
-    "lower_c": -34.204,
-    "upper_c": 46.394
+    "n": 14,
+    "per_c": 7.446,
+    "total": 1.042,
+    "win": 0.429,
+    "lower_c": -32.836,
+    "upper_c": 44.568
    },
    "forward_90": {
-    "n": 10,
-    "per_c": 5.02,
-    "total": 0.502,
-    "win": 0.4,
-    "lower_c": -27.994,
-    "upper_c": 25.262
+    "n": 14,
+    "per_c": 7.446,
+    "total": 1.042,
+    "win": 0.429,
+    "lower_c": -12.845,
+    "upper_c": 21.679
    }
   },
   "0947070930": {
@@ -3189,20 +3191,20 @@
     "upper_c": 22.845
    },
    "forward": {
-    "n": 10,
-    "per_c": 8.206,
-    "total": 0.821,
-    "win": 0.4,
-    "lower_c": -34.204,
-    "upper_c": 53.473
+    "n": 14,
+    "per_c": 10.478,
+    "total": 1.467,
+    "win": 0.429,
+    "lower_c": -32.836,
+    "upper_c": 51.514
    },
    "forward_90": {
-    "n": 10,
-    "per_c": 8.206,
-    "total": 0.821,
-    "win": 0.4,
-    "lower_c": -27.994,
-    "upper_c": 30.571
+    "n": 14,
+    "per_c": 10.478,
+    "total": 1.467,
+    "win": 0.429,
+    "lower_c": -11.688,
+    "upper_c": 26.136
    }
   },
   "9000e8f74f": {
@@ -3360,20 +3362,20 @@
     "upper_c": 20.722
    },
    "forward": {
-    "n": 10,
-    "per_c": 8.206,
-    "total": 0.821,
-    "win": 0.4,
-    "lower_c": -34.204,
-    "upper_c": 53.473
+    "n": 14,
+    "per_c": 10.478,
+    "total": 1.467,
+    "win": 0.429,
+    "lower_c": -32.836,
+    "upper_c": 51.514
    },
    "forward_90": {
-    "n": 10,
-    "per_c": 8.206,
-    "total": 0.821,
-    "win": 0.4,
-    "lower_c": -27.994,
-    "upper_c": 30.571
+    "n": 14,
+    "per_c": 10.478,
+    "total": 1.467,
+    "win": 0.429,
+    "lower_c": -11.688,
+    "upper_c": 26.136
    }
   },
   "37417b12c3": {
@@ -3413,20 +3415,20 @@
     "upper_c": 15.133
    },
    "forward": {
-    "n": 10,
-    "per_c": 2.915,
-    "total": 0.292,
-    "win": 0.4,
-    "lower_c": -34.204,
-    "upper_c": 41.716
+    "n": 14,
+    "per_c": 5.191,
+    "total": 0.727,
+    "win": 0.429,
+    "lower_c": -32.836,
+    "upper_c": 39.979
    },
    "forward_90": {
-    "n": 10,
-    "per_c": 2.915,
-    "total": 0.292,
-    "win": 0.4,
-    "lower_c": -27.994,
-    "upper_c": 21.753
+    "n": 14,
+    "per_c": 5.191,
+    "total": 0.727,
+    "win": 0.429,
+    "lower_c": -13.801,
+    "upper_c": 18.579
    }
   },
   "4b08e2e334": {
@@ -3466,20 +3468,20 @@
     "upper_c": 19.898
    },
    "forward": {
-    "n": 10,
-    "per_c": 5.02,
-    "total": 0.502,
-    "win": 0.4,
-    "lower_c": -34.204,
-    "upper_c": 46.394
+    "n": 14,
+    "per_c": 7.446,
+    "total": 1.042,
+    "win": 0.429,
+    "lower_c": -32.836,
+    "upper_c": 44.568
    },
    "forward_90": {
-    "n": 10,
-    "per_c": 5.02,
-    "total": 0.502,
-    "win": 0.4,
-    "lower_c": -27.994,
-    "upper_c": 25.262
+    "n": 14,
+    "per_c": 7.446,
+    "total": 1.042,
+    "win": 0.429,
+    "lower_c": -12.845,
+    "upper_c": 21.679
    }
   },
   "0396443e7e": {
@@ -3519,20 +3521,20 @@
     "upper_c": 22.845
    },
    "forward": {
-    "n": 10,
-    "per_c": 8.206,
-    "total": 0.821,
-    "win": 0.4,
-    "lower_c": -34.204,
-    "upper_c": 53.473
+    "n": 14,
+    "per_c": 10.478,
+    "total": 1.467,
+    "win": 0.429,
+    "lower_c": -32.836,
+    "upper_c": 51.514
    },
    "forward_90": {
-    "n": 10,
-    "per_c": 8.206,
-    "total": 0.821,
-    "win": 0.4,
-    "lower_c": -27.994,
-    "upper_c": 30.571
+    "n": 14,
+    "per_c": 10.478,
+    "total": 1.467,
+    "win": 0.429,
+    "lower_c": -11.688,
+    "upper_c": 26.136
    }
   },
   "6107180745": {
@@ -3613,20 +3615,20 @@
     "upper_c": 25.506
    },
    "forward": {
-    "n": 9,
-    "per_c": -0.513,
-    "total": -0.046,
-    "win": 0.333,
-    "lower_c": null,
-    "upper_c": null
+    "n": 13,
+    "per_c": 3.802,
+    "total": 0.494,
+    "win": 0.385,
+    "lower_c": -32.836,
+    "upper_c": 37.386
    },
    "forward_90": {
-    "n": 9,
-    "per_c": -0.513,
-    "total": -0.046,
-    "win": 0.333,
-    "lower_c": null,
-    "upper_c": null
+    "n": 13,
+    "per_c": 3.802,
+    "total": 0.494,
+    "win": 0.385,
+    "lower_c": -14.552,
+    "upper_c": 16.01
    }
   },
   "0bab6458dc": {
@@ -3666,20 +3668,20 @@
     "upper_c": 29.497
    },
    "forward": {
-    "n": 9,
-    "per_c": 1.845,
-    "total": 0.166,
-    "win": 0.333,
-    "lower_c": null,
-    "upper_c": null
+    "n": 13,
+    "per_c": 6.249,
+    "total": 0.812,
+    "win": 0.385,
+    "lower_c": -32.836,
+    "upper_c": 41.702
    },
    "forward_90": {
-    "n": 9,
-    "per_c": 1.845,
-    "total": 0.166,
-    "win": 0.333,
-    "lower_c": null,
-    "upper_c": null
+    "n": 13,
+    "per_c": 6.249,
+    "total": 0.812,
+    "win": 0.385,
+    "lower_c": -13.583,
+    "upper_c": 19.545
    }
   },
   "1edd924237": {
@@ -3718,20 +3720,20 @@
     "upper_c": 23.556
    },
    "forward": {
-    "n": 12,
-    "per_c": -7.906,
-    "total": -0.949,
-    "win": 0.25,
-    "lower_c": -34.204,
-    "upper_c": 10.741
+    "n": 16,
+    "per_c": -2.552,
+    "total": -0.408,
+    "win": 0.312,
+    "lower_c": -32.836,
+    "upper_c": 13.613
    },
    "forward_90": {
-    "n": 12,
-    "per_c": -7.906,
-    "total": -0.949,
-    "win": 0.25,
-    "lower_c": -30.143,
-    "upper_c": 3.801
+    "n": 16,
+    "per_c": -2.552,
+    "total": -0.408,
+    "win": 0.312,
+    "lower_c": -17.714,
+    "upper_c": 7.589
    }
   },
   "cde892fa19": {
@@ -3771,20 +3773,20 @@
     "upper_c": 27.559
    },
    "forward": {
-    "n": 9,
-    "per_c": -0.513,
-    "total": -0.046,
-    "win": 0.333,
-    "lower_c": null,
-    "upper_c": null
+    "n": 13,
+    "per_c": 3.802,
+    "total": 0.494,
+    "win": 0.385,
+    "lower_c": -32.836,
+    "upper_c": 37.386
    },
    "forward_90": {
-    "n": 9,
-    "per_c": -0.513,
-    "total": -0.046,
-    "win": 0.333,
-    "lower_c": null,
-    "upper_c": null
+    "n": 13,
+    "per_c": 3.802,
+    "total": 0.494,
+    "win": 0.385,
+    "lower_c": -14.552,
+    "upper_c": 16.01
    }
   },
   "735f8b786c": {
@@ -3903,20 +3905,20 @@
     "upper_c": 27.645
    },
    "forward": {
-    "n": 8,
-    "per_c": -7.302,
-    "total": -0.584,
-    "win": 0.25,
-    "lower_c": null,
-    "upper_c": null
+    "n": 12,
+    "per_c": -0.365,
+    "total": -0.044,
+    "win": 0.333,
+    "lower_c": -34.204,
+    "upper_c": 14.208
    },
    "forward_90": {
-    "n": 8,
-    "per_c": -7.302,
-    "total": -0.584,
-    "win": 0.25,
-    "lower_c": null,
-    "upper_c": null
+    "n": 12,
+    "per_c": -0.365,
+    "total": -0.044,
+    "win": 0.333,
+    "lower_c": -27.904,
+    "upper_c": 10.975
    }
   },
   "600a807172": {
@@ -3956,20 +3958,20 @@
     "upper_c": 31.783
    },
    "forward": {
-    "n": 8,
-    "per_c": -5.311,
-    "total": -0.425,
-    "win": 0.25,
-    "lower_c": null,
-    "upper_c": null
+    "n": 12,
+    "per_c": 1.845,
+    "total": 0.221,
+    "win": 0.333,
+    "lower_c": -34.204,
+    "upper_c": 18.099
    },
    "forward_90": {
-    "n": 8,
-    "per_c": -5.311,
-    "total": -0.425,
-    "win": 0.25,
-    "lower_c": null,
-    "upper_c": null
+    "n": 12,
+    "per_c": 1.845,
+    "total": 0.221,
+    "win": 0.333,
+    "lower_c": -27.904,
+    "upper_c": 14.095
    }
   },
   "f29108e32a": {
@@ -4009,20 +4011,20 @@
     "upper_c": 24.24
    },
    "forward": {
-    "n": 8,
-    "per_c": -8.618,
-    "total": -0.689,
-    "win": 0.25,
-    "lower_c": null,
-    "upper_c": null
+    "n": 12,
+    "per_c": -2.119,
+    "total": -0.254,
+    "win": 0.333,
+    "lower_c": -34.204,
+    "upper_c": 11.576
    },
    "forward_90": {
-    "n": 8,
-    "per_c": -8.618,
-    "total": -0.689,
-    "win": 0.25,
-    "lower_c": null,
-    "upper_c": null
+    "n": 12,
+    "per_c": -2.119,
+    "total": -0.254,
+    "win": 0.333,
+    "lower_c": -27.904,
+    "upper_c": 8.499
    }
   },
   "8dc4d5fdab": {
@@ -4061,20 +4063,20 @@
     "upper_c": 29.326
    },
    "forward": {
-    "n": 8,
-    "per_c": -7.302,
-    "total": -0.584,
-    "win": 0.25,
-    "lower_c": null,
-    "upper_c": null
+    "n": 12,
+    "per_c": -0.365,
+    "total": -0.044,
+    "win": 0.333,
+    "lower_c": -34.204,
+    "upper_c": 14.208
    },
    "forward_90": {
-    "n": 8,
-    "per_c": -7.302,
-    "total": -0.584,
-    "win": 0.25,
-    "lower_c": null,
-    "upper_c": null
+    "n": 12,
+    "per_c": -0.365,
+    "total": -0.044,
+    "win": 0.333,
+    "lower_c": -27.904,
+    "upper_c": 10.975
    }
   },
   "eaa6bdd066": {
@@ -4114,20 +4116,20 @@
     "upper_c": 17.908
    },
    "forward": {
-    "n": 8,
-    "per_c": -10.013,
-    "total": -0.801,
-    "win": 0.25,
-    "lower_c": null,
-    "upper_c": null
+    "n": 11,
+    "per_c": -0.735,
+    "total": -0.081,
+    "win": 0.364,
+    "lower_c": -37.101,
+    "upper_c": 24.009
    },
    "forward_90": {
-    "n": 8,
-    "per_c": -10.013,
-    "total": -0.801,
-    "win": 0.25,
-    "lower_c": null,
-    "upper_c": null
+    "n": 11,
+    "per_c": -0.735,
+    "total": -0.081,
+    "win": 0.364,
+    "lower_c": -32.877,
+    "upper_c": 16.209
    }
   },
   "fa509ee9df": {
@@ -5422,6 +5424,198 @@
    },
    "retired": "2026-12-14 04:45:00+00:00",
    "why": "pool full, weakest"
+  },
+  "6bb144b382": {
+   "spec": {
+    "lo": 0.15,
+    "hi": 0.35,
+    "mom_k": 1,
+    "mom": 1.5,
+    "ema": 0,
+    "trend15": 0,
+    "pattern": "room",
+    "jmin": 3,
+    "jmax": 6,
+    "tp_abs": 0.95,
+    "tp_plus": null,
+    "sl": null,
+    "vol": 0,
+    "kmom": 0
+   },
+   "desc": "15-35c side, BTC 1-min move >= 1.5 sigma toward it, room to the level ahead, minutes 3-6; sell at 95c, no stop",
+   "status": "forward",
+   "track": "profit",
+   "registered": "2026-12-14 22:15:00+00:00",
+   "selection": {
+    "n": 95,
+    "per_c": 10.615,
+    "total": 10.084,
+    "win": 0.389,
+    "lower_c": 4.332,
+    "upper_c": 17.229
+   },
+   "validation": {
+    "n": 17,
+    "per_c": 3.502,
+    "total": 0.595,
+    "win": 0.353,
+    "lower_c": -13.438,
+    "upper_c": 16.965
+   }
+  },
+  "64a8c7db75": {
+   "spec": {
+    "lo": 0.15,
+    "hi": 0.35,
+    "mom_k": 1,
+    "mom": 1.5,
+    "ema": 0,
+    "trend15": 0,
+    "pattern": "",
+    "jmin": 1,
+    "jmax": 8,
+    "tp_abs": 0.9,
+    "tp_plus": null,
+    "sl": null,
+    "kmom": 0,
+    "vol": 0
+   },
+   "desc": "15-35c side, BTC 1-min move >= 1.5 sigma toward it, minutes 1-8; sell at 90c, no stop",
+   "status": "retired",
+   "track": "profit",
+   "registered": "2026-12-14 22:15:00+00:00",
+   "selection": {
+    "n": 186,
+    "per_c": 3.322,
+    "total": 6.178,
+    "win": 0.328,
+    "lower_c": -0.378,
+    "upper_c": 7.457
+   },
+   "validation": {
+    "n": 34,
+    "per_c": 2.509,
+    "total": 0.853,
+    "win": 0.353,
+    "lower_c": -4.201,
+    "upper_c": 8.51
+   },
+   "retired": "2026-12-14 22:15:00+00:00",
+   "why": "pool full, weakest"
+  },
+  "469123f7fa": {
+   "spec": {
+    "lo": 0.15,
+    "hi": 0.35,
+    "mom_k": 1,
+    "mom": 1.5,
+    "ema": 0,
+    "trend15": 0,
+    "pattern": "no_rej_ahead",
+    "jmin": 1,
+    "jmax": 12,
+    "tp_abs": 0.95,
+    "tp_plus": null,
+    "sl": null
+   },
+   "desc": "15-35c side, BTC 1-min move >= 1.5 sigma toward it, no rejection ahead, minutes 1-12; sell at 95c, no stop",
+   "status": "retired",
+   "track": "profit",
+   "registered": "2026-12-14 22:15:00+00:00",
+   "selection": {
+    "n": 263,
+    "per_c": 3.078,
+    "total": 8.094,
+    "win": 0.308,
+    "lower_c": -0.43,
+    "upper_c": 6.718
+   },
+   "validation": {
+    "n": 59,
+    "per_c": 1.774,
+    "total": 1.046,
+    "win": 0.305,
+    "lower_c": -5.252,
+    "upper_c": 8.665
+   },
+   "retired": "2026-12-14 22:15:00+00:00",
+   "why": "pool full, weakest"
+  },
+  "6d642e2e7d": {
+   "spec": {
+    "lo": 0.15,
+    "hi": 0.35,
+    "mom_k": 1,
+    "mom": 1.5,
+    "ema": 0,
+    "trend15": 0,
+    "pattern": "",
+    "jmin": 5,
+    "jmax": 12,
+    "tp_abs": 0.95,
+    "tp_plus": null,
+    "sl": null
+   },
+   "desc": "15-35c side, BTC 1-min move >= 1.5 sigma toward it, minutes 5-12; sell at 95c, no stop",
+   "status": "retired",
+   "track": "profit",
+   "registered": "2026-12-14 22:15:00+00:00",
+   "selection": {
+    "n": 218,
+    "per_c": 2.503,
+    "total": 5.456,
+    "win": 0.298,
+    "lower_c": -1.53,
+    "upper_c": 6.629
+   },
+   "validation": {
+    "n": 48,
+    "per_c": 0.975,
+    "total": 0.468,
+    "win": 0.292,
+    "lower_c": -5.5,
+    "upper_c": 6.978
+   },
+   "retired": "2026-12-14 22:15:00+00:00",
+   "why": "pool full, weakest"
+  },
+  "ffb175d39b": {
+   "spec": {
+    "lo": 0.15,
+    "hi": 0.35,
+    "mom_k": 1,
+    "mom": 1.5,
+    "ema": 0,
+    "trend15": 0,
+    "pattern": "",
+    "jmin": 1,
+    "jmax": 10,
+    "tp_abs": 0.9,
+    "tp_plus": null,
+    "sl": null
+   },
+   "desc": "15-35c side, BTC 1-min move >= 1.5 sigma toward it, minutes 1-10; sell at 90c, no stop",
+   "status": "retired",
+   "track": "profit",
+   "registered": "2026-12-14 22:15:00+00:00",
+   "selection": {
+    "n": 236,
+    "per_c": 1.64,
+    "total": 3.869,
+    "win": 0.309,
+    "lower_c": -1.806,
+    "upper_c": 5.354
+   },
+   "validation": {
+    "n": 49,
+    "per_c": 1.772,
+    "total": 0.868,
+    "win": 0.327,
+    "lower_c": -2.922,
+    "upper_c": 5.867
+   },
+   "retired": "2026-12-14 22:15:00+00:00",
+   "why": "pool full, weakest"
   }
  },
  "champion": null,
@@ -5836,12 +6030,30 @@
    "champion": null,
    "champion_hit": null,
    "seconds": 6
+  },
+  {
+   "at": "2026-12-14 22:47:41+00:00",
+   "windows": 4075,
+   "last_window": "2026-12-14 22:15:00+00:00",
+   "tried": 909,
+   "passed_history": 9,
+   "passed_hit": 0,
+   "registered": [
+    "6bb144b382",
+    "64a8c7db75",
+    "469123f7fa",
+    "6d642e2e7d",
+    "ffb175d39b"
+   ],
+   "champion": null,
+   "champion_hit": null,
+   "seconds": 10
   }
  ],
  "champion_hit": null,
  "hit_search": {
-  "tried": 3091,
-  "win80": 1081
+  "tried": 3210,
+  "win80": 1121
  },
  "hit_mode": {
   "id": "4bce9d1ae9",
@@ -5870,12 +6082,12 @@
    "upper_c": 0.252
   },
   "forward": {
-   "n": 40,
-   "per_c": -2.267,
-   "total": -0.907,
-   "win": 0.9,
-   "lower_c": -7.553,
-   "upper_c": 2.405
+   "n": 42,
+   "per_c": -1.878,
+   "total": -0.789,
+   "win": 0.905,
+   "lower_c": -7.131,
+   "upper_c": 2.948
   }
  }
 }
