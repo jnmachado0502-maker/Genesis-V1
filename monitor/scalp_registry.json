@@ -1,6 +1,6 @@
 {
- "tried": 22137,
- "ever_forward": 117,
+ "tried": 23046,
+ "ever_forward": 122,
  "rules": {
   "f246a7de23": {
    "spec": {
@@ -1653,20 +1653,20 @@
     "upper_c": 26.729
    },
    "forward": {
-    "n": 22,
-    "per_c": 2.643,
-    "total": 0.581,
-    "win": 0.364,
-    "lower_c": -29.907,
-    "upper_c": 38.5
+    "n": 26,
+    "per_c": -2.005,
+    "total": -0.521,
+    "win": 0.308,
+    "lower_c": -29.908,
+    "upper_c": 35.971
    },
    "forward_90": {
-    "n": 22,
-    "per_c": 2.643,
-    "total": 0.581,
-    "win": 0.364,
-    "lower_c": -14.839,
-    "upper_c": 19.409
+    "n": 26,
+    "per_c": -2.005,
+    "total": -0.521,
+    "win": 0.308,
+    "lower_c": -16.477,
+    "upper_c": 14.896
    }
   },
   "cc649baad2": {
@@ -1686,7 +1686,7 @@
     "kmom": 0
    },
    "desc": "15-35c side, BTC 1-min move >= 1.5 sigma toward it, minutes 3-6; sell at 85c, no stop",
-   "status": "forward",
+   "status": "retired",
    "track": "profit",
    "registered": "2026-12-06 04:45:00+00:00",
    "selection": {
@@ -1706,21 +1706,23 @@
     "upper_c": 23.566
    },
    "forward": {
-    "n": 22,
-    "per_c": 0.729,
-    "total": 0.16,
-    "win": 0.364,
-    "lower_c": -29.907,
-    "upper_c": 34.407
+    "n": 26,
+    "per_c": -3.624,
+    "total": -0.942,
+    "win": 0.308,
+    "lower_c": -29.908,
+    "upper_c": 31.919
    },
    "forward_90": {
-    "n": 22,
-    "per_c": 0.729,
-    "total": 0.16,
-    "win": 0.364,
-    "lower_c": -15.591,
-    "upper_c": 16.503
-   }
+    "n": 26,
+    "per_c": -3.624,
+    "total": -0.942,
+    "win": 0.308,
+    "lower_c": -17.286,
+    "upper_c": 12.218
+   },
+   "retired": "2026-12-15 04:45:00+00:00",
+   "why": "pool full, weakest"
   },
   "ff68194946": {
    "spec": {
@@ -1923,20 +1925,20 @@
     "upper_c": 30.392
    },
    "forward": {
-    "n": 22,
-    "per_c": 2.643,
-    "total": 0.581,
-    "win": 0.364,
-    "lower_c": -29.907,
-    "upper_c": 38.5
+    "n": 26,
+    "per_c": -2.005,
+    "total": -0.521,
+    "win": 0.308,
+    "lower_c": -29.908,
+    "upper_c": 35.971
    },
    "forward_90": {
-    "n": 22,
-    "per_c": 2.643,
-    "total": 0.581,
-    "win": 0.364,
-    "lower_c": -14.839,
-    "upper_c": 19.409
+    "n": 26,
+    "per_c": -2.005,
+    "total": -0.521,
+    "win": 0.308,
+    "lower_c": -16.477,
+    "upper_c": 14.896
    }
   },
   "e138e86a5d": {
@@ -1975,20 +1977,20 @@
     "upper_c": 24.761
    },
    "forward": {
-    "n": 22,
-    "per_c": 5.297,
-    "total": 1.165,
-    "win": 0.364,
-    "lower_c": -29.907,
-    "upper_c": 44.694
+    "n": 26,
+    "per_c": 0.241,
+    "total": 0.063,
+    "win": 0.308,
+    "lower_c": -29.908,
+    "upper_c": 42.103
    },
    "forward_90": {
-    "n": 22,
-    "per_c": 5.297,
-    "total": 1.165,
-    "win": 0.364,
-    "lower_c": -13.604,
-    "upper_c": 23.713
+    "n": 26,
+    "per_c": 0.241,
+    "total": 0.063,
+    "win": 0.308,
+    "lower_c": -15.496,
+    "upper_c": 18.689
    }
   },
   "51dc696579": {
@@ -2192,20 +2194,20 @@
     "upper_c": 23.683
    },
    "forward": {
-    "n": 19,
-    "per_c": 7.376,
-    "total": 1.401,
-    "win": 0.421,
-    "lower_c": -30.765,
-    "upper_c": 42.529
+    "n": 23,
+    "per_c": 1.298,
+    "total": 0.299,
+    "win": 0.348,
+    "lower_c": -30.824,
+    "upper_c": 38.926
    },
    "forward_90": {
-    "n": 19,
-    "per_c": 7.376,
-    "total": 1.401,
-    "win": 0.421,
-    "lower_c": -11.255,
-    "upper_c": 25.575
+    "n": 23,
+    "per_c": 1.298,
+    "total": 0.299,
+    "win": 0.348,
+    "lower_c": -13.885,
+    "upper_c": 20.667
    }
   },
   "ca68be2c88": {
@@ -2245,20 +2247,20 @@
     "upper_c": 23.683
    },
    "forward": {
-    "n": 19,
-    "per_c": 7.376,
-    "total": 1.401,
-    "win": 0.421,
-    "lower_c": -30.765,
-    "upper_c": 42.529
+    "n": 23,
+    "per_c": 1.298,
+    "total": 0.299,
+    "win": 0.348,
+    "lower_c": -30.824,
+    "upper_c": 38.926
    },
    "forward_90": {
-    "n": 19,
-    "per_c": 7.376,
-    "total": 1.401,
-    "win": 0.421,
-    "lower_c": -11.255,
-    "upper_c": 25.575
+    "n": 23,
+    "per_c": 1.298,
+    "total": 0.299,
+    "win": 0.348,
+    "lower_c": -13.885,
+    "upper_c": 20.667
    }
   },
   "6a94cd7554": {
@@ -2506,20 +2508,20 @@
     "upper_c": 26.975
    },
    "forward": {
-    "n": 18,
-    "per_c": 4.683,
-    "total": 0.843,
-    "win": 0.389,
-    "lower_c": -30.765,
-    "upper_c": 38.245
+    "n": 22,
+    "per_c": -1.181,
+    "total": -0.26,
+    "win": 0.318,
+    "lower_c": -30.824,
+    "upper_c": 35.266
    },
    "forward_90": {
-    "n": 18,
-    "per_c": 4.683,
-    "total": 0.843,
-    "win": 0.389,
-    "lower_c": -13.333,
-    "upper_c": 21.601
+    "n": 22,
+    "per_c": -1.181,
+    "total": -0.26,
+    "win": 0.318,
+    "lower_c": -15.063,
+    "upper_c": 16.552
    }
   },
   "6bdf144e9b": {
@@ -2559,20 +2561,20 @@
     "upper_c": 22.554
    },
    "forward": {
-    "n": 18,
-    "per_c": 7.632,
-    "total": 1.374,
-    "win": 0.389,
-    "lower_c": -30.765,
-    "upper_c": 44.751
+    "n": 22,
+    "per_c": 1.232,
+    "total": 0.271,
+    "win": 0.318,
+    "lower_c": -30.824,
+    "upper_c": 41.462
    },
    "forward_90": {
-    "n": 18,
-    "per_c": 7.632,
-    "total": 1.374,
-    "win": 0.389,
-    "lower_c": -11.895,
-    "upper_c": 26.187
+    "n": 22,
+    "per_c": 1.232,
+    "total": 0.271,
+    "win": 0.318,
+    "lower_c": -13.905,
+    "upper_c": 21.037
    }
   },
   "6307de9b4d": {
@@ -2612,20 +2614,20 @@
     "upper_c": 22.554
    },
    "forward": {
-    "n": 18,
-    "per_c": 7.632,
-    "total": 1.374,
-    "win": 0.389,
-    "lower_c": -30.765,
-    "upper_c": 44.751
+    "n": 22,
+    "per_c": 1.232,
+    "total": 0.271,
+    "win": 0.318,
+    "lower_c": -30.824,
+    "upper_c": 41.462
    },
    "forward_90": {
-    "n": 18,
-    "per_c": 7.632,
-    "total": 1.374,
-    "win": 0.389,
-    "lower_c": -11.895,
-    "upper_c": 26.187
+    "n": 22,
+    "per_c": 1.232,
+    "total": 0.271,
+    "win": 0.318,
+    "lower_c": -13.905,
+    "upper_c": 21.037
    }
   },
   "17bb66e846": {
@@ -2645,7 +2647,7 @@
     "kmom": 0
    },
    "desc": "15-35c side, BTC 1-min move >= 1.5 sigma toward it, minutes 2-6; sell at 90c, no stop",
-   "status": "forward",
+   "status": "retired",
    "track": "profit",
    "registered": "2026-12-07 16:45:00+00:00",
    "selection": {
@@ -2665,21 +2667,23 @@
     "upper_c": 25.155
    },
    "forward": {
-    "n": 21,
-    "per_c": -0.284,
-    "total": -0.06,
-    "win": 0.333,
-    "lower_c": -30.903,
-    "upper_c": 28.492
+    "n": 25,
+    "per_c": -4.649,
+    "total": -1.162,
+    "win": 0.28,
+    "lower_c": -30.938,
+    "upper_c": 22.171
    },
    "forward_90": {
-    "n": 21,
-    "per_c": -0.284,
-    "total": -0.06,
-    "win": 0.333,
-    "lower_c": -14.895,
-    "upper_c": 13.385
-   }
+    "n": 25,
+    "per_c": -4.649,
+    "total": -1.162,
+    "win": 0.28,
+    "lower_c": -16.46,
+    "upper_c": 8.024
+   },
+   "retired": "2026-12-15 04:45:00+00:00",
+   "why": "pool full, weakest"
   },
   "a82d3221ca": {
    "spec": {
@@ -2794,7 +2798,7 @@
     "kmom": 0
    },
    "desc": "15-35c side, BTC 1-min move >= 1.5 sigma toward it, minutes 3-6; sell at 90c, no stop",
-   "status": "forward",
+   "status": "retired",
    "track": "profit",
    "registered": "2026-12-08 04:45:00+00:00",
    "selection": {
@@ -2814,21 +2818,23 @@
     "upper_c": 30.926
    },
    "forward": {
-    "n": 17,
-    "per_c": 1.005,
-    "total": 0.171,
-    "win": 0.353,
-    "lower_c": -31.819,
-    "upper_c": 35.273
+    "n": 21,
+    "per_c": -4.438,
+    "total": -0.932,
+    "win": 0.286,
+    "lower_c": -31.831,
+    "upper_c": 33.185
    },
    "forward_90": {
-    "n": 17,
-    "per_c": 1.005,
-    "total": 0.171,
-    "win": 0.353,
-    "lower_c": -18.088,
-    "upper_c": 17.258
-   }
+    "n": 21,
+    "per_c": -4.438,
+    "total": -0.932,
+    "win": 0.286,
+    "lower_c": -19.103,
+    "upper_c": 11.088
+   },
+   "retired": "2026-12-15 04:45:00+00:00",
+   "why": "pool full, weakest"
   },
   "0ec57ff89e": {
    "spec": {
@@ -2866,20 +2872,20 @@
     "upper_c": 27.424
    },
    "forward": {
-    "n": 17,
-    "per_c": 3.502,
-    "total": 0.595,
-    "win": 0.353,
-    "lower_c": -31.819,
-    "upper_c": 41.135
+    "n": 21,
+    "per_c": -2.416,
+    "total": -0.507,
+    "win": 0.286,
+    "lower_c": -31.831,
+    "upper_c": 38.977
    },
    "forward_90": {
-    "n": 17,
-    "per_c": 3.502,
-    "total": 0.595,
-    "win": 0.353,
-    "lower_c": -17.275,
-    "upper_c": 21.122
+    "n": 21,
+    "per_c": -2.416,
+    "total": -0.507,
+    "win": 0.286,
+    "lower_c": -18.234,
+    "upper_c": 14.836
    }
   },
   "60e41eb559": {
@@ -2920,20 +2926,20 @@
     "upper_c": 27.424
    },
    "forward": {
-    "n": 17,
-    "per_c": 3.502,
-    "total": 0.595,
-    "win": 0.353,
-    "lower_c": -31.819,
-    "upper_c": 41.135
+    "n": 21,
+    "per_c": -2.416,
+    "total": -0.507,
+    "win": 0.286,
+    "lower_c": -31.831,
+    "upper_c": 38.977
    },
    "forward_90": {
-    "n": 17,
-    "per_c": 3.502,
-    "total": 0.595,
-    "win": 0.353,
-    "lower_c": -17.275,
-    "upper_c": 21.122
+    "n": 21,
+    "per_c": -2.416,
+    "total": -0.507,
+    "win": 0.286,
+    "lower_c": -18.234,
+    "upper_c": 14.836
    }
   },
   "8ffc90b94d": {
@@ -3085,20 +3091,20 @@
     "upper_c": 15.133
    },
    "forward": {
-    "n": 14,
-    "per_c": 5.191,
-    "total": 0.727,
-    "win": 0.429,
+    "n": 18,
+    "per_c": -2.089,
+    "total": -0.376,
+    "win": 0.333,
     "lower_c": -32.836,
-    "upper_c": 39.979
+    "upper_c": 40.497
    },
    "forward_90": {
-    "n": 14,
-    "per_c": 5.191,
-    "total": 0.727,
-    "win": 0.429,
-    "lower_c": -13.801,
-    "upper_c": 18.579
+    "n": 18,
+    "per_c": -2.089,
+    "total": -0.376,
+    "win": 0.333,
+    "lower_c": -15.509,
+    "upper_c": 14.571
    }
   },
   "cd1832f0d4": {
@@ -3139,20 +3145,20 @@
     "upper_c": 19.898
    },
    "forward": {
-    "n": 14,
-    "per_c": 7.446,
-    "total": 1.042,
-    "win": 0.429,
+    "n": 18,
+    "per_c": -0.335,
+    "total": -0.06,
+    "win": 0.333,
     "lower_c": -32.836,
-    "upper_c": 44.568
+    "upper_c": 45.12
    },
    "forward_90": {
-    "n": 14,
-    "per_c": 7.446,
-    "total": 1.042,
-    "win": 0.429,
-    "lower_c": -12.845,
-    "upper_c": 21.679
+    "n": 18,
+    "per_c": -0.335,
+    "total": -0.06,
+    "win": 0.333,
+    "lower_c": -14.683,
+    "upper_c": 17.441
    }
   },
   "0947070930": {
@@ -3191,20 +3197,20 @@
     "upper_c": 22.845
    },
    "forward": {
-    "n": 14,
-    "per_c": 10.478,
-    "total": 1.467,
-    "win": 0.429,
+    "n": 18,
+    "per_c": 2.024,
+    "total": 0.364,
+    "win": 0.333,
     "lower_c": -32.836,
-    "upper_c": 51.514
+    "upper_c": 52.115
    },
    "forward_90": {
-    "n": 14,
-    "per_c": 10.478,
-    "total": 1.467,
-    "win": 0.429,
-    "lower_c": -11.688,
-    "upper_c": 26.136
+    "n": 18,
+    "per_c": 2.024,
+    "total": 0.364,
+    "win": 0.333,
+    "lower_c": -13.541,
+    "upper_c": 21.542
    }
   },
   "9000e8f74f": {
@@ -3362,20 +3368,20 @@
     "upper_c": 20.722
    },
    "forward": {
-    "n": 14,
-    "per_c": 10.478,
-    "total": 1.467,
-    "win": 0.429,
+    "n": 18,
+    "per_c": 2.024,
+    "total": 0.364,
+    "win": 0.333,
     "lower_c": -32.836,
-    "upper_c": 51.514
+    "upper_c": 52.115
    },
    "forward_90": {
-    "n": 14,
-    "per_c": 10.478,
-    "total": 1.467,
-    "win": 0.429,
-    "lower_c": -11.688,
-    "upper_c": 26.136
+    "n": 18,
+    "per_c": 2.024,
+    "total": 0.364,
+    "win": 0.333,
+    "lower_c": -13.541,
+    "upper_c": 21.542
    }
   },
   "37417b12c3": {
@@ -3415,20 +3421,20 @@
     "upper_c": 15.133
    },
    "forward": {
-    "n": 14,
-    "per_c": 5.191,
-    "total": 0.727,
-    "win": 0.429,
+    "n": 18,
+    "per_c": -2.089,
+    "total": -0.376,
+    "win": 0.333,
     "lower_c": -32.836,
-    "upper_c": 39.979
+    "upper_c": 40.497
    },
    "forward_90": {
-    "n": 14,
-    "per_c": 5.191,
-    "total": 0.727,
-    "win": 0.429,
-    "lower_c": -13.801,
-    "upper_c": 18.579
+    "n": 18,
+    "per_c": -2.089,
+    "total": -0.376,
+    "win": 0.333,
+    "lower_c": -15.509,
+    "upper_c": 14.571
    }
   },
   "4b08e2e334": {
@@ -3468,20 +3474,20 @@
     "upper_c": 19.898
    },
    "forward": {
-    "n": 14,
-    "per_c": 7.446,
-    "total": 1.042,
-    "win": 0.429,
+    "n": 18,
+    "per_c": -0.335,
+    "total": -0.06,
+    "win": 0.333,
     "lower_c": -32.836,
-    "upper_c": 44.568
+    "upper_c": 45.12
    },
    "forward_90": {
-    "n": 14,
-    "per_c": 7.446,
-    "total": 1.042,
-    "win": 0.429,
-    "lower_c": -12.845,
-    "upper_c": 21.679
+    "n": 18,
+    "per_c": -0.335,
+    "total": -0.06,
+    "win": 0.333,
+    "lower_c": -14.683,
+    "upper_c": 17.441
    }
   },
   "0396443e7e": {
@@ -3521,20 +3527,20 @@
     "upper_c": 22.845
    },
    "forward": {
-    "n": 14,
-    "per_c": 10.478,
-    "total": 1.467,
-    "win": 0.429,
+    "n": 18,
+    "per_c": 2.024,
+    "total": 0.364,
+    "win": 0.333,
     "lower_c": -32.836,
-    "upper_c": 51.514
+    "upper_c": 52.115
    },
    "forward_90": {
-    "n": 14,
-    "per_c": 10.478,
-    "total": 1.467,
-    "win": 0.429,
-    "lower_c": -11.688,
-    "upper_c": 26.136
+    "n": 18,
+    "per_c": 2.024,
+    "total": 0.364,
+    "win": 0.333,
+    "lower_c": -13.541,
+    "upper_c": 21.542
    }
   },
   "6107180745": {
@@ -3615,20 +3621,20 @@
     "upper_c": 25.506
    },
    "forward": {
-    "n": 13,
-    "per_c": 3.802,
-    "total": 0.494,
-    "win": 0.385,
+    "n": 17,
+    "per_c": -3.579,
+    "total": -0.608,
+    "win": 0.294,
     "lower_c": -32.836,
-    "upper_c": 37.386
+    "upper_c": 38.167
    },
    "forward_90": {
-    "n": 13,
-    "per_c": 3.802,
-    "total": 0.494,
-    "win": 0.385,
-    "lower_c": -14.552,
-    "upper_c": 16.01
+    "n": 17,
+    "per_c": -3.579,
+    "total": -0.608,
+    "win": 0.294,
+    "lower_c": -16.771,
+    "upper_c": 10.119
    }
   },
   "0bab6458dc": {
@@ -3668,20 +3674,20 @@
     "upper_c": 29.497
    },
    "forward": {
-    "n": 13,
-    "per_c": 6.249,
-    "total": 0.812,
-    "win": 0.385,
+    "n": 17,
+    "per_c": -1.708,
+    "total": -0.29,
+    "win": 0.294,
     "lower_c": -32.836,
-    "upper_c": 41.702
+    "upper_c": 42.5
    },
    "forward_90": {
-    "n": 13,
-    "per_c": 6.249,
-    "total": 0.812,
-    "win": 0.385,
-    "lower_c": -13.583,
-    "upper_c": 19.545
+    "n": 17,
+    "per_c": -1.708,
+    "total": -0.29,
+    "win": 0.294,
+    "lower_c": -16.064,
+    "upper_c": 13.37
    }
   },
   "1edd924237": {
@@ -3700,7 +3706,7 @@
     "sl": null
    },
    "desc": "15-35c side, BTC 1-min move >= 1.5 sigma toward it, no rejection ahead, minutes 2-6; sell at 90c, no stop",
-   "status": "forward",
+   "status": "retired",
    "track": "profit",
    "registered": "2026-12-09 18:30:00+00:00",
    "selection": {
@@ -3720,21 +3726,23 @@
     "upper_c": 23.556
    },
    "forward": {
-    "n": 16,
-    "per_c": -2.552,
-    "total": -0.408,
-    "win": 0.312,
+    "n": 20,
+    "per_c": -7.555,
+    "total": -1.511,
+    "win": 0.25,
     "lower_c": -32.836,
-    "upper_c": 13.613
+    "upper_c": 7.961
    },
    "forward_90": {
-    "n": 16,
-    "per_c": -2.552,
-    "total": -0.408,
-    "win": 0.312,
-    "lower_c": -17.714,
-    "upper_c": 7.589
-   }
+    "n": 20,
+    "per_c": -7.555,
+    "total": -1.511,
+    "win": 0.25,
+    "lower_c": -19.562,
+    "upper_c": 0.902
+   },
+   "retired": "2026-12-15 04:45:00+00:00",
+   "why": "pool full, weakest"
   },
   "cde892fa19": {
    "spec": {
@@ -3773,20 +3781,20 @@
     "upper_c": 27.559
    },
    "forward": {
-    "n": 13,
-    "per_c": 3.802,
-    "total": 0.494,
-    "win": 0.385,
+    "n": 17,
+    "per_c": -3.579,
+    "total": -0.608,
+    "win": 0.294,
     "lower_c": -32.836,
-    "upper_c": 37.386
+    "upper_c": 38.167
    },
    "forward_90": {
-    "n": 13,
-    "per_c": 3.802,
-    "total": 0.494,
-    "win": 0.385,
-    "lower_c": -14.552,
-    "upper_c": 16.01
+    "n": 17,
+    "per_c": -3.579,
+    "total": -0.608,
+    "win": 0.294,
+    "lower_c": -16.771,
+    "upper_c": 10.119
    }
   },
   "735f8b786c": {
@@ -3905,20 +3913,20 @@
     "upper_c": 27.645
    },
    "forward": {
-    "n": 12,
-    "per_c": -0.365,
-    "total": -0.044,
-    "win": 0.333,
+    "n": 16,
+    "per_c": -7.165,
+    "total": -1.146,
+    "win": 0.25,
     "lower_c": -34.204,
-    "upper_c": 14.208
+    "upper_c": 13.742
    },
    "forward_90": {
-    "n": 12,
-    "per_c": -0.365,
-    "total": -0.044,
-    "win": 0.333,
+    "n": 16,
+    "per_c": -7.165,
+    "total": -1.146,
+    "win": 0.25,
     "lower_c": -27.904,
-    "upper_c": 10.975
+    "upper_c": 4.663
    }
   },
   "600a807172": {
@@ -3958,20 +3966,20 @@
     "upper_c": 31.783
    },
    "forward": {
-    "n": 12,
-    "per_c": 1.845,
-    "total": 0.221,
-    "win": 0.333,
+    "n": 16,
+    "per_c": -5.508,
+    "total": -0.881,
+    "win": 0.25,
     "lower_c": -34.204,
-    "upper_c": 18.099
+    "upper_c": 17.657
    },
    "forward_90": {
-    "n": 12,
-    "per_c": 1.845,
-    "total": 0.221,
-    "win": 0.333,
+    "n": 16,
+    "per_c": -5.508,
+    "total": -0.881,
+    "win": 0.25,
     "lower_c": -27.904,
-    "upper_c": 14.095
+    "upper_c": 7.443
    }
   },
   "f29108e32a": {
@@ -4011,20 +4019,20 @@
     "upper_c": 24.24
    },
    "forward": {
-    "n": 12,
-    "per_c": -2.119,
-    "total": -0.254,
-    "win": 0.333,
+    "n": 16,
+    "per_c": -8.481,
+    "total": -1.357,
+    "win": 0.25,
     "lower_c": -34.204,
-    "upper_c": 11.576
+    "upper_c": 11.154
    },
    "forward_90": {
-    "n": 12,
-    "per_c": -2.119,
-    "total": -0.254,
-    "win": 0.333,
+    "n": 16,
+    "per_c": -8.481,
+    "total": -1.357,
+    "win": 0.25,
     "lower_c": -27.904,
-    "upper_c": 8.499
+    "upper_c": 2.659
    }
   },
   "8dc4d5fdab": {
@@ -4063,20 +4071,20 @@
     "upper_c": 29.326
    },
    "forward": {
-    "n": 12,
-    "per_c": -0.365,
-    "total": -0.044,
-    "win": 0.333,
+    "n": 16,
+    "per_c": -7.165,
+    "total": -1.146,
+    "win": 0.25,
     "lower_c": -34.204,
-    "upper_c": 14.208
+    "upper_c": 13.742
    },
    "forward_90": {
-    "n": 12,
-    "per_c": -0.365,
-    "total": -0.044,
-    "win": 0.333,
+    "n": 16,
+    "per_c": -7.165,
+    "total": -1.146,
+    "win": 0.25,
     "lower_c": -27.904,
-    "upper_c": 10.975
+    "upper_c": 4.663
    }
   },
   "eaa6bdd066": {
@@ -4116,20 +4124,20 @@
     "upper_c": 17.908
    },
    "forward": {
-    "n": 11,
-    "per_c": -0.735,
-    "total": -0.081,
-    "win": 0.364,
+    "n": 14,
+    "per_c": -7.244,
+    "total": -1.014,
+    "win": 0.286,
     "lower_c": -37.101,
-    "upper_c": 24.009
+    "upper_c": 14.258
    },
    "forward_90": {
-    "n": 11,
-    "per_c": -0.735,
-    "total": -0.081,
-    "win": 0.364,
+    "n": 14,
+    "per_c": -7.244,
+    "total": -1.014,
+    "win": 0.286,
     "lower_c": -32.877,
-    "upper_c": 16.209
+    "upper_c": 6.921
    }
   },
   "fa509ee9df": {
@@ -5461,6 +5469,22 @@
     "win": 0.353,
     "lower_c": -13.438,
     "upper_c": 16.965
+   },
+   "forward": {
+    "n": 4,
+    "per_c": -27.568,
+    "total": -1.103,
+    "win": 0.0,
+    "lower_c": null,
+    "upper_c": null
+   },
+   "forward_90": {
+    "n": 4,
+    "per_c": -27.568,
+    "total": -1.103,
+    "win": 0.0,
+    "lower_c": null,
+    "upper_c": null
    }
   },
   "64a8c7db75": {
@@ -5615,6 +5639,192 @@
     "upper_c": 5.867
    },
    "retired": "2026-12-14 22:15:00+00:00",
+   "why": "pool full, weakest"
+  },
+  "35c5e6f1fb": {
+   "spec": {
+    "lo": 0.15,
+    "hi": 0.35,
+    "mom_k": 1,
+    "mom": 1.5,
+    "ema": 0,
+    "trend15": 0,
+    "pattern": "no_rej_ahead",
+    "jmin": 2,
+    "jmax": 8,
+    "tp_abs": 0.95,
+    "tp_plus": null,
+    "sl": null,
+    "vol": 0
+   },
+   "desc": "15-35c side, BTC 1-min move >= 1.5 sigma toward it, no rejection ahead, minutes 2-8; sell at 95c, no stop",
+   "status": "forward",
+   "track": "profit",
+   "registered": "2026-12-15 04:45:00+00:00",
+   "selection": {
+    "n": 177,
+    "per_c": 2.873,
+    "total": 5.084,
+    "win": 0.305,
+    "lower_c": -1.074,
+    "upper_c": 7.273
+   },
+   "validation": {
+    "n": 38,
+    "per_c": 1.158,
+    "total": 0.44,
+    "win": 0.316,
+    "lower_c": -4.075,
+    "upper_c": 4.861
+   }
+  },
+  "45f1f67c22": {
+   "spec": {
+    "lo": 0.15,
+    "hi": 0.35,
+    "mom_k": 1,
+    "mom": 1.5,
+    "ema": -1,
+    "trend15": 0,
+    "pattern": "no_rej_ahead",
+    "jmin": 3,
+    "jmax": 8,
+    "tp_abs": 0.9,
+    "tp_plus": null,
+    "sl": null,
+    "vol": 0
+   },
+   "desc": "15-35c side, BTC 1-min move >= 1.5 sigma toward it, EMA trend against, no rejection ahead, minutes 3-8; sell at 90c, no stop",
+   "status": "forward",
+   "track": "profit",
+   "registered": "2026-12-15 04:45:00+00:00",
+   "selection": {
+    "n": 132,
+    "per_c": 2.894,
+    "total": 3.82,
+    "win": 0.318,
+    "lower_c": -1.365,
+    "upper_c": 7.499
+   },
+   "validation": {
+    "n": 29,
+    "per_c": 2.38,
+    "total": 0.69,
+    "win": 0.345,
+    "lower_c": -4.524,
+    "upper_c": 7.585
+   }
+  },
+  "d2066aa0fd": {
+   "spec": {
+    "lo": 0.15,
+    "hi": 0.35,
+    "mom_k": 1,
+    "mom": 1.5,
+    "ema": 0,
+    "trend15": 0,
+    "pattern": "room",
+    "jmin": 1,
+    "jmax": 8,
+    "tp_abs": 0.95,
+    "tp_plus": null,
+    "sl": null,
+    "vol": 0
+   },
+   "desc": "15-35c side, BTC 1-min move >= 1.5 sigma toward it, room to the level ahead, minutes 1-8; sell at 95c, no stop",
+   "status": "forward",
+   "track": "profit",
+   "registered": "2026-12-15 04:45:00+00:00",
+   "selection": {
+    "n": 162,
+    "per_c": 1.702,
+    "total": 2.757,
+    "win": 0.29,
+    "lower_c": -2.278,
+    "upper_c": 6.306
+   },
+   "validation": {
+    "n": 37,
+    "per_c": 2.012,
+    "total": 0.744,
+    "win": 0.324,
+    "lower_c": -3.19,
+    "upper_c": 5.467
+   }
+  },
+  "aec6f922d9": {
+   "spec": {
+    "lo": 0.15,
+    "hi": 0.35,
+    "mom_k": 1,
+    "mom": 1.5,
+    "ema": -1,
+    "trend15": 0,
+    "pattern": "no_rej_ahead",
+    "jmin": 2,
+    "jmax": 8,
+    "tp_abs": 0.9,
+    "tp_plus": null,
+    "sl": null
+   },
+   "desc": "15-35c side, BTC 1-min move >= 1.5 sigma toward it, EMA trend against, no rejection ahead, minutes 2-8; sell at 90c, no stop",
+   "status": "forward",
+   "track": "profit",
+   "registered": "2026-12-15 04:45:00+00:00",
+   "selection": {
+    "n": 136,
+    "per_c": 1.808,
+    "total": 2.458,
+    "win": 0.309,
+    "lower_c": -2.292,
+    "upper_c": 6.266
+   },
+   "validation": {
+    "n": 31,
+    "per_c": 0.164,
+    "total": 0.051,
+    "win": 0.323,
+    "lower_c": -5.657,
+    "upper_c": 4.459
+   }
+  },
+  "677916d240": {
+   "spec": {
+    "lo": 0.15,
+    "hi": 0.35,
+    "mom_k": 1,
+    "mom": 1.5,
+    "ema": 0,
+    "trend15": 0,
+    "pattern": "room",
+    "jmin": 1,
+    "jmax": 10,
+    "tp_abs": 0.95,
+    "tp_plus": null,
+    "sl": null,
+    "kmom": 0
+   },
+   "desc": "15-35c side, BTC 1-min move >= 1.5 sigma toward it, room to the level ahead, minutes 1-10; sell at 95c, no stop",
+   "status": "retired",
+   "track": "profit",
+   "registered": "2026-12-15 04:45:00+00:00",
+   "selection": {
+    "n": 202,
+    "per_c": 0.869,
+    "total": 1.755,
+    "win": 0.282,
+    "lower_c": -2.848,
+    "upper_c": 5.009
+   },
+   "validation": {
+    "n": 51,
+    "per_c": 0.646,
+    "total": 0.329,
+    "win": 0.294,
+    "lower_c": -4.298,
+    "upper_c": 4.355
+   },
+   "retired": "2026-12-15 04:45:00+00:00",
    "why": "pool full, weakest"
   }
  },
@@ -6048,12 +6258,30 @@
    "champion": null,
    "champion_hit": null,
    "seconds": 10
+  },
+  {
+   "at": "2026-12-15 05:06:10+00:00",
+   "windows": 4101,
+   "last_window": "2026-12-15 04:45:00+00:00",
+   "tried": 909,
+   "passed_history": 5,
+   "passed_hit": 0,
+   "registered": [
+    "35c5e6f1fb",
+    "45f1f67c22",
+    "d2066aa0fd",
+    "aec6f922d9",
+    "677916d240"
+   ],
+   "champion": null,
+   "champion_hit": null,
+   "seconds": 10
   }
  ],
  "champion_hit": null,
  "hit_search": {
-  "tried": 3210,
-  "win80": 1121
+  "tried": 3332,
+  "win80": 1163
  },
  "hit_mode": {
   "id": "4bce9d1ae9",
@@ -6082,12 +6310,12 @@
    "upper_c": 0.252
   },
   "forward": {
-   "n": 42,
-   "per_c": -1.878,
-   "total": -0.789,
-   "win": 0.905,
-   "lower_c": -7.131,
-   "upper_c": 2.948
+   "n": 43,
+   "per_c": -1.698,
+   "total": -0.73,
+   "win": 0.907,
+   "lower_c": -6.831,
+   "upper_c": 3.064
   }
  }
 }
