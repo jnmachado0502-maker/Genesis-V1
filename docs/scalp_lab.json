@@ -1,20 +1,20 @@
 {
- "updated": "2026-12-15 05:06:10+00:00",
- "windows": 4101,
+ "updated": "2026-12-16 01:17:02+00:00",
+ "windows": 4181,
  "data_from": "2026-11-01 23:45:00+00:00",
- "data_to": "2026-12-15 04:45:00+00:00",
- "tried_total": 23046,
- "ever_forward": 122,
+ "data_to": "2026-12-16 00:45:00+00:00",
+ "tried_total": 23948,
+ "ever_forward": 126,
  "active": 30,
- "retired": 92,
+ "retired": 96,
  "min_forward": 100,
- "alpha": 0.0004098360655737705,
+ "alpha": 0.0003968253968253968,
  "champion": null,
  "champion_hit": null,
  "hit_target": 0.8,
  "hit_search": {
-  "tried": 3332,
-  "win80": 1163
+  "tried": 3444,
+  "win80": 1215
  },
  "hit_mode": {
   "id": "4bce9d1ae9",
@@ -43,12 +43,12 @@
    "upper_c": 0.252
   },
   "forward": {
-   "n": 43,
-   "per_c": -1.698,
-   "total": -0.73,
-   "win": 0.907,
-   "lower_c": -6.831,
-   "upper_c": 3.064
+   "n": 47,
+   "per_c": -1.043,
+   "total": -0.49,
+   "win": 0.915,
+   "lower_c": -5.939,
+   "upper_c": 3.428
   }
  },
  "active_mode": {
@@ -71,13 +71,13 @@
   "max_trades": 5,
   "desc": "any side at 30-70c while BTC's last minute moves toward it; sell at 70c or after 2 minutes; up to 5 calls a window",
   "history": {
-   "n": 10453,
+   "n": 10649,
    "per_window": 2.55,
    "windows_with_call": 0.954,
    "win": 0.412,
-   "per_c": -4.652,
-   "lower_c": -4.925,
-   "upper_c": -4.363
+   "per_c": -4.659,
+   "lower_c": -4.927,
+   "upper_c": -4.369
   }
  },
  "base": {
@@ -97,53 +97,53 @@
   },
   "desc": "25-40c side, BTC 3-min move >= 0.5 sigma toward it, minutes 1-12; sell at 70c, no stop",
   "history": {
-   "n": 1009,
-   "per_c": -0.962,
-   "total": -9.708,
-   "win": 0.487,
-   "lower_c": -2.972,
-   "upper_c": 1.008
+   "n": 1029,
+   "per_c": -1.427,
+   "total": -14.681,
+   "win": 0.48,
+   "lower_c": -3.627,
+   "upper_c": 0.611
   },
   "since_dec5": {
-   "n": 229,
-   "per_c": -4.936,
-   "total": -11.302,
-   "win": 0.432,
-   "lower_c": -8.474,
-   "upper_c": -1.49
+   "n": 249,
+   "per_c": -6.537,
+   "total": -16.276,
+   "win": 0.41,
+   "lower_c": -10.856,
+   "upper_c": -2.48
   },
   "by_target": {
    "0.65": {
-    "n": 1009,
-    "per_c": -1.744,
-    "total": -17.596,
-    "win": 0.514,
-    "lower_c": -3.613,
-    "upper_c": 0.123
+    "n": 1029,
+    "per_c": -2.147,
+    "total": -22.089,
+    "win": 0.508,
+    "lower_c": -4.216,
+    "upper_c": -0.215
    },
    "0.7": {
-    "n": 1009,
-    "per_c": -0.962,
-    "total": -9.708,
-    "win": 0.487,
-    "lower_c": -2.972,
-    "upper_c": 1.008
+    "n": 1029,
+    "per_c": -1.427,
+    "total": -14.681,
+    "win": 0.48,
+    "lower_c": -3.627,
+    "upper_c": 0.611
    },
    "0.75": {
-    "n": 1009,
-    "per_c": -1.059,
-    "total": -10.682,
-    "win": 0.448,
-    "lower_c": -3.275,
-    "upper_c": 1.066
+    "n": 1029,
+    "per_c": -1.506,
+    "total": -15.501,
+    "win": 0.442,
+    "lower_c": -3.849,
+    "upper_c": 0.708
    },
    "0.8": {
-    "n": 1009,
-    "per_c": -0.631,
-    "total": -6.369,
-    "win": 0.421,
-    "lower_c": -2.943,
-    "upper_c": 1.709
+    "n": 1029,
+    "per_c": -1.072,
+    "total": -11.033,
+    "win": 0.416,
+    "lower_c": -3.511,
+    "upper_c": 1.332
    }
   }
  },
@@ -169,12 +169,12 @@
     "sl": null
    },
    "forward": {
-    "n": 18,
-    "per_c": 2.024,
-    "total": 0.364,
-    "win": 0.333,
-    "lower_c": -32.836,
-    "upper_c": 52.115
+    "n": 20,
+    "per_c": -0.134,
+    "total": -0.027,
+    "win": 0.3,
+    "lower_c": -31.678,
+    "upper_c": 40.374
    },
    "selection": {
     "n": 80,
@@ -216,12 +216,12 @@
     "vol": 0
    },
    "forward": {
-    "n": 18,
-    "per_c": 2.024,
-    "total": 0.364,
-    "win": 0.333,
-    "lower_c": -32.836,
-    "upper_c": 52.115
+    "n": 20,
+    "per_c": -0.134,
+    "total": -0.027,
+    "win": 0.3,
+    "lower_c": -31.678,
+    "upper_c": 40.374
    },
    "selection": {
     "n": 92,
@@ -262,12 +262,12 @@
     "vol": 0
    },
    "forward": {
-    "n": 18,
-    "per_c": 2.024,
-    "total": 0.364,
-    "win": 0.333,
-    "lower_c": -32.836,
-    "upper_c": 52.115
+    "n": 20,
+    "per_c": -0.134,
+    "total": -0.027,
+    "win": 0.3,
+    "lower_c": -31.678,
+    "upper_c": 40.374
    },
    "selection": {
     "n": 80,
@@ -307,12 +307,12 @@
     "sl": null
    },
    "forward": {
-    "n": 23,
-    "per_c": 1.298,
-    "total": 0.299,
-    "win": 0.348,
-    "lower_c": -30.824,
-    "upper_c": 38.926
+    "n": 25,
+    "per_c": -0.37,
+    "total": -0.092,
+    "win": 0.32,
+    "lower_c": -28.1,
+    "upper_c": 37.415
    },
    "selection": {
     "n": 88,
@@ -353,12 +353,12 @@
     "kmom": 0
    },
    "forward": {
-    "n": 23,
-    "per_c": 1.298,
-    "total": 0.299,
-    "win": 0.348,
-    "lower_c": -30.824,
-    "upper_c": 38.926
+    "n": 25,
+    "per_c": -0.37,
+    "total": -0.092,
+    "win": 0.32,
+    "lower_c": -28.1,
+    "upper_c": 37.415
    },
    "selection": {
     "n": 83,
@@ -399,12 +399,12 @@
     "kmom": 0
    },
    "forward": {
-    "n": 22,
-    "per_c": 1.232,
-    "total": 0.271,
-    "win": 0.318,
-    "lower_c": -30.824,
-    "upper_c": 41.462
+    "n": 24,
+    "per_c": -0.5,
+    "total": -0.12,
+    "win": 0.292,
+    "lower_c": -28.1,
+    "upper_c": 39.106
    },
    "selection": {
     "n": 85,
@@ -445,12 +445,12 @@
     "vol": 0
    },
    "forward": {
-    "n": 22,
-    "per_c": 1.232,
-    "total": 0.271,
-    "win": 0.318,
-    "lower_c": -30.824,
-    "upper_c": 41.462
+    "n": 24,
+    "per_c": -0.5,
+    "total": -0.12,
+    "win": 0.292,
+    "lower_c": -28.1,
+    "upper_c": 39.106
    },
    "selection": {
     "n": 85,
@@ -490,12 +490,12 @@
     "sl": null
    },
    "forward": {
-    "n": 26,
-    "per_c": 0.241,
-    "total": 0.063,
-    "win": 0.308,
-    "lower_c": -29.908,
-    "upper_c": 42.103
+    "n": 28,
+    "per_c": -1.173,
+    "total": -0.328,
+    "win": 0.286,
+    "lower_c": -27.914,
+    "upper_c": 39.812
    },
    "selection": {
     "n": 83,
@@ -537,12 +537,12 @@
     "vol": 0
    },
    "forward": {
-    "n": 18,
-    "per_c": -0.335,
-    "total": -0.06,
-    "win": 0.333,
-    "lower_c": -32.836,
-    "upper_c": 45.12
+    "n": 20,
+    "per_c": -2.256,
+    "total": -0.451,
+    "win": 0.3,
+    "lower_c": -31.678,
+    "upper_c": 34.349
    },
    "selection": {
     "n": 80,
@@ -583,12 +583,12 @@
     "kmom": 0
    },
    "forward": {
-    "n": 18,
-    "per_c": -0.335,
-    "total": -0.06,
-    "win": 0.333,
-    "lower_c": -32.836,
-    "upper_c": 45.12
+    "n": 20,
+    "per_c": -2.256,
+    "total": -0.451,
+    "win": 0.3,
+    "lower_c": -31.678,
+    "upper_c": 34.349
    },
    "selection": {
     "n": 80,
@@ -630,12 +630,12 @@
     "vol": 0
    },
    "forward": {
-    "n": 22,
-    "per_c": -1.181,
-    "total": -0.26,
-    "win": 0.318,
-    "lower_c": -30.824,
-    "upper_c": 35.266
+    "n": 24,
+    "per_c": -2.712,
+    "total": -0.651,
+    "win": 0.292,
+    "lower_c": -28.1,
+    "upper_c": 33.002
    },
    "selection": {
     "n": 85,
@@ -655,11 +655,11 @@
    }
   },
   {
-   "id": "0bab6458dc",
-   "desc": "15-35c side, BTC 1-min move >= 1.5 sigma toward it, minutes 3-6; sell at 95c, no stop",
+   "id": "17dc9e99a8",
+   "desc": "15-35c side, BTC 1-min move >= 1.5 sigma toward it, no rejection ahead, minutes 3-6; sell at 90c, no stop",
    "status": "forward",
    "track": "profit",
-   "registered": "2026-12-09 18:30:00+00:00",
+   "registered": "2026-12-06 04:45:00+00:00",
    "spec": {
     "lo": 0.15,
     "hi": 0.35,
@@ -667,60 +667,58 @@
     "mom": 1.5,
     "ema": 0,
     "trend15": 0,
-    "pattern": "",
+    "pattern": "no_rej_ahead",
     "jmin": 3,
     "jmax": 6,
-    "tp_abs": 0.95,
+    "tp_abs": 0.9,
     "tp_plus": null,
-    "sl": null,
-    "kmom": 0
+    "sl": null
    },
    "forward": {
-    "n": 17,
-    "per_c": -1.708,
-    "total": -0.29,
-    "win": 0.294,
-    "lower_c": -32.836,
-    "upper_c": 42.5
+    "n": 28,
+    "per_c": -3.258,
+    "total": -0.912,
+    "win": 0.286,
+    "lower_c": -27.914,
+    "upper_c": 33.991
    },
    "selection": {
-    "n": 94,
-    "per_c": 9.974,
-    "total": 9.375,
-    "win": 0.383,
-    "lower_c": 3.924,
-    "upper_c": 16.68
+    "n": 82,
+    "per_c": 11.017,
+    "total": 9.034,
+    "win": 0.415,
+    "lower_c": 4.487,
+    "upper_c": 18.158
    },
    "validation": {
-    "n": 18,
-    "per_c": 10.199,
-    "total": 1.836,
-    "win": 0.389,
-    "lower_c": -8.074,
-    "upper_c": 29.497
+    "n": 16,
+    "per_c": 13.264,
+    "total": 2.122,
+    "win": 0.438,
+    "lower_c": -3.953,
+    "upper_c": 26.729
    }
   }
  ],
  "last_run": {
-  "at": "2026-12-15 05:06:10+00:00",
-  "windows": 4101,
-  "last_window": "2026-12-15 04:45:00+00:00",
-  "tried": 909,
-  "passed_history": 5,
+  "at": "2026-12-16 01:17:02+00:00",
+  "windows": 4181,
+  "last_window": "2026-12-16 00:45:00+00:00",
+  "tried": 902,
+  "passed_history": 4,
   "passed_hit": 0,
   "registered": [
-   "35c5e6f1fb",
-   "45f1f67c22",
-   "d2066aa0fd",
-   "aec6f922d9",
-   "677916d240"
+   "c4ffcdc0c2",
+   "74966c0be1",
+   "3100b0e765",
+   "d87dc440e1"
   ],
   "champion": null,
   "champion_hit": null,
-  "seconds": 10
+  "seconds": 5
  },
  "seconds": {
-  "windows": 844,
+  "windows": 924,
   "since": "2026-12-05",
   "note": "1-second Kalshi + BTC per window; every-second rules get tested once ~1,000 windows exist"
  }
