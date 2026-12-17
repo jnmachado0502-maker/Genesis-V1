@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17 09:04:52+00:00",
+ "updated": "2026-12-17 09:19:54+00:00",
  "windows": 4304,
  "rows": 14266,
  "first": "2026-11-01 23:45:00+00:00",
@@ -2942,10 +2942,10 @@
  "scalp_calls": {
   "last24": {
    "active": {
-    "n": 228,
-    "win": 0.4473684210526316,
-    "pnl": -9.1392,
-    "tp": 84
+    "n": 227,
+    "win": 0.44933920704845814,
+    "pnl": -9.1195,
+    "tp": 83
    },
    "best": {
     "n": 23,
@@ -3314,7 +3314,7 @@
   ]
  },
  "news": {
-  "ts": "2026-12-17 09:04:39+00:00",
+  "ts": "2026-12-17 09:19:41+00:00",
   "headlines": [
    {
     "title": "Is Bitcoin Safe? Jim Cramer Worries It Is Not Safe Enough",
@@ -3373,13 +3373,6 @@
     "score": -1
    },
    {
-    "title": "Analysts Assessed Bitcoin\u2019s Outlook Ahead of the 2028 Halving",
-    "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPM1FPRF8tNjhRRDNvenBNMXhRWFJiSWVoVC15OXR1bEs2U0t6M1plM212TklKUGVKRmJrX2ZLeHlsMG50X2pNOUpjZlh4a2pKQlp2aGlyelFSdWxVUUd4ZGVlZlFobm5jRlUtZFJ6X3RreHFUVktlNF9YNlBVVWdQX3BTYk1odjVkQkwzM1VfRQ?oc=5",
-    "source": "Incrypted",
-    "t": 1797494389.0,
-    "score": 0
-   },
-   {
     "title": "Bitcoin Climbs Above $45,000 as Equities Rise",
     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQWWRvUHRzXzQ0RVJFMUVySVJjNEozZkZkZ1BpZjV4dU5IaHFHejM3aGl0V2E2MjNvTktQZ0JYLUdmel8zMDc2c2xZMm5hcHBjbXJxbDZoZnRGUm9fNmlSSlRMWTlkRFFvcWhleVlUM3dub01EMHZNUDJocUxONVJIYzhJZGdCWUlPaDlaUGZ1dElFRkc0b0ZwV1ZfNll6dw?oc=5",
     "source": "marketscreener.com",
@@ -3403,7 +3396,7 @@
    {
     "title": "Languishing Ether Finds Rare Edge Over Bitcoin on Quantum Fears",
     "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOZGhzUllfR2UxLW5SWU81TzY2UUM0bHI4YWItUWNUX2dJdnNMelpEbzZlaEpBUTd5Z0FVUDc1QkRhNkdLajBieXFmcnktRXFCN3RjTThTbHZzRWlZZ2xGNXI5eDlQOUptLVZ5bDdtSHNHV3ZTTVlkUFBQb1ZyUkpiRE1ZdWtsT1hMMVZnX3JtYkxNX0ZYYXVkMnNkVm1MN3IzOHpndDg1Zl9TYU4xNURTVDNLWW8?oc=5",
-    "source": "Bloomberg",
+    "source": "Bloomberg.com",
     "t": 1797492780.0,
     "score": -1
    },
@@ -3455,10 +3448,17 @@
     "source": "Bitbo",
     "t": 1797490800.0,
     "score": 1
+   },
+   {
+    "title": "Bitcoin Falls 3.7% to $43,100 as Spot ETFs Log $250 Million in Outflows",
+    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOa0luMGpxQ0JWQmliOEZSSkdBNFAtS0UxSUxuX29LTW9BaWxmWXRFZUZiLThPR0Q4Q0dHcGRsUnBLWHc0X0tLSHhTSmswbERVRU1YM2JSYVJiNUxrQXpURUhXeC0zQVliZHZyRFNhMlYzOENvMnlwNjNUdnJWUGVYaWFSWWZKXzA5bEdZQUpOZjN6Tlc2OFJreDJrOGZFbkRUanNYakY3MEFhNkpnazlVQXA1Mk00QQ?oc=5",
+    "source": "Decrypt",
+    "t": 1797490575.0,
+    "score": -1
    }
   ],
-  "news_n": 39,
-  "news_mood": -0.13422373123330142,
+  "news_n": 37,
+  "news_mood": -0.14653536668974643,
   "news_source": "google_news",
   "news_error": "cryptocompare: empty | gdelt: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
   "fng": 8,
