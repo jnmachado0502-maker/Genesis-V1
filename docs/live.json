@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17 09:19:54+00:00",
+ "updated": "2026-12-17 09:35:03+00:00",
  "windows": 4304,
  "rows": 14266,
  "first": "2026-11-01 23:45:00+00:00",
@@ -2942,10 +2942,10 @@
  "scalp_calls": {
   "last24": {
    "active": {
-    "n": 227,
-    "win": 0.44933920704845814,
-    "pnl": -9.1195,
-    "tp": 83
+    "n": 226,
+    "win": 0.45132743362831856,
+    "pnl": -9.119299999999999,
+    "tp": 82
    },
    "best": {
     "n": 23,
@@ -3314,8 +3314,22 @@
   ]
  },
  "news": {
-  "ts": "2026-12-17 09:19:41+00:00",
+  "ts": "2026-12-17 09:34:50+00:00",
   "headlines": [
+   {
+    "title": "Bitcoin Can Fall Below $20K, Ethereum Under $1K \u2014 Peter Schiff",
+    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNNDF5Umh1M1VsT2dCNjJabGl1bXNScFY5Z08xRDZFMmU1NzlvTEVjQTlEZmFWMThiUFBKRXBtVWd5QUI5LXpBUWg4Vmg2ZHhxT2hLc3RVSmZhSXo0M0Q1SDlNRDZJeFYzaVA4SjFoZERmTTdsOE92LVE4Yzl1S2tlRzNHRlB1NmVyUk9SVUpCN1lkekJPWEQ0?oc=5",
+    "source": "CoinMarketCap",
+    "t": 1797499800.0,
+    "score": -1
+   },
+   {
+    "title": "Bitcoin Core Developer Assessed the Risks of a Quantum Attack on Bitcoin",
+    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQb3FZd29rYkdNN0ZKdmxDRmk4YkN6SnNYUGxib09lMURtYXhNQzhQVTdLcXRXcUNiUnR0Mkh5MUZhV0h1ZWxLTXN6aTc5cU5VOENaWGVleWF1eHRpS25PUGVIeHJ2c1JoVGRCZzdxQlVpWXdkLUZ0c3ZHdXVOUjFLNG1rYzc3eloyRUlfRV80ZGRjUzk1Y0EtT2JZdXphS3c?oc=5",
+    "source": "Incrypted",
+    "t": 1797498108.0,
+    "score": 0
+   },
    {
     "title": "Is Bitcoin Safe? Jim Cramer Worries It Is Not Safe Enough",
     "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOX0xQNVZ2V3NWeERkMnVHS3Zid29VOW1wMEZpaktOd2ZiZ2lTNUw1Z3BHa0o3NWp0eWMtS0hfTl90M1ljMHR3aUN4MEFhNjFlYXhuY0dWQ2pVVlpuZHlfemIweGRmTV9mNF9tSFlBS0xydDVadHhaR2thUFhTNXRTdk1OT2pKQ1ho?oc=5",
@@ -3343,13 +3357,6 @@
     "source": "Cointribune",
     "t": 1797494700.0,
     "score": -1
-   },
-   {
-    "title": "Solana Co-Founder Anatoly Yakovenko Says Bitcoin Is Safe if Espresso\u2019s Post-Quantum Vault System Works",
-    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQa0tjLVE0SWhGM3RKdll1MTAzYjFtaFZMM3kxZ3A4MTRla010dUl6eU9yNG1ZY3NzanNIbDNLSUdjcnZaelhtYW1mWkVmbzZjYkNIZ1RLdEFrLVg4N0M1akkyeFo0TWRfbFFMQkI1MW45bWZKNkpIRFlmXzBUSTc5VmxkYVRsMXByYVZsOXJ6R1MybUJxSUtweHRXV2dvT0hBOUdLWVJXMjZybVBGZFVXS0lXQzFNakFucVlOcm9HZTdNdE5oMmc?oc=5",
-    "source": "FinanceFeeds",
-    "t": 1797494689.0,
-    "score": 0
    },
    {
     "title": "$30 Billion in Bitcoin Moves as Crypto Accelerates Post-Quantum Preparations",
@@ -3448,19 +3455,12 @@
     "source": "Bitbo",
     "t": 1797490800.0,
     "score": 1
-   },
-   {
-    "title": "Bitcoin Falls 3.7% to $43,100 as Spot ETFs Log $250 Million in Outflows",
-    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOa0luMGpxQ0JWQmliOEZSSkdBNFAtS0UxSUxuX29LTW9BaWxmWXRFZUZiLThPR0Q4Q0dHcGRsUnBLWHc0X0tLSHhTSmswbERVRU1YM2JSYVJiNUxrQXpURUhXeC0zQVliZHZyRFNhMlYzOENvMnlwNjNUdnJWUGVYaWFSWWZKXzA5bEdZQUpOZjN6Tlc2OFJreDJrOGZFbkRUanNYakY3MEFhNkpnazlVQXA1Mk00QQ?oc=5",
-    "source": "Decrypt",
-    "t": 1797490575.0,
-    "score": -1
    }
   ],
-  "news_n": 37,
-  "news_mood": -0.14653536668974643,
+  "news_n": 38,
+  "news_mood": -0.1997544688112822,
   "news_source": "google_news",
-  "news_error": "cryptocompare: empty | gdelt: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+  "news_error": "cryptocompare: empty",
   "fng": 8,
   "fng_label": "Extreme Fear"
  },
