@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17 07:50:31+00:00",
+ "updated": "2026-12-17 08:04:53+00:00",
  "windows": 4304,
  "rows": 14266,
  "first": "2026-11-01 23:45:00+00:00",
@@ -2942,9 +2942,9 @@
  "scalp_calls": {
   "last24": {
    "active": {
-    "n": 239,
-    "win": 0.4351464435146444,
-    "pnl": -10.3691,
+    "n": 237,
+    "win": 0.4345991561181435,
+    "pnl": -10.215800000000002,
     "tp": 86
    },
    "best": {
@@ -3314,7 +3314,7 @@
   ]
  },
  "news": {
-  "ts": "2026-12-17 07:50:10+00:00",
+  "ts": "2026-12-17 08:04:41+00:00",
   "headlines": [
    {
     "title": "Crypto Market Struggles to Turn Green as Bitcoin Rebounds From $42.5K: What Changed?",
@@ -3331,11 +3331,25 @@
     "score": -1
    },
    {
+    "title": "Languishing Ether Finds Rare Edge Over Bitcoin on Quantum Fears",
+    "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOZGhzUllfR2UxLW5SWU81TzY2UUM0bHI4YWItUWNUX2dJdnNMelpEbzZlaEpBUTd5Z0FVUDc1QkRhNkdLajBieXFmcnktRXFCN3RjTThTbHZzRWlZZ2xGNXI5eDlQOUptLVZ5bDdtSHNHV3ZTTVlkUFBQb1ZyUkpiRE1ZdWtsT1hMMVZnX3JtYkxNX0ZYYXVkMnNkVm1MN3IzOHpndDg1Zl9TYU4xNURTVDNLWW8?oc=5",
+    "source": "Bloomberg",
+    "t": 1797492780.0,
+    "score": -1
+   },
+   {
     "title": "Vitalik Buterin explains why Satoshi\u2019s Bitcoin may not survive a quantum upgrade",
     "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOX0lkU21hbGtScTk4cXRoZXJuYnRTVVpFdGtmUWhvbHNZazQxS1lXT3NfWEdiX3lRa3FyVU1ZOVpsZkljZnRKSWluU1lHaW0tcHluT09WX0hZX2N4NDhzM1NxM3pfSWtkdTM1MVZUdVhybEFsT3owWFBKamViSnhnT1M3RnA4X0gyM3ZJQ0JEZ1BVWkVmNzFpSERjZFFvWXhmNUE?oc=5",
     "source": "Crypto News",
     "t": 1797492348.0,
     "score": 1
+   },
+   {
+    "title": "BoJ rate hike preview and its impact on Bitcoin",
+    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNV3VDcHM4ZEdOMHVHWHRhTFp4VW5aenhhZXRhM1R3MVFMYmxDRndnaFRadzM4dEJja2ktMHRiZEo4ak1FekV2N1dwNDRqQnRKZlV1TjNnOHJ0R1ppdkVQN2NkTzRKbDNqbjNfWjlZVkI0M01Nb015dDh0SmdYYlUxakhUZWVZYzVTakN5eHRvMjBNbmw0SUxCY1ZR?oc=5",
+    "source": "FXStreet",
+    "t": 1797491893.0,
+    "score": 0
    },
    {
     "title": "BTC price at 3 AM EST on Dec 17, 2026",
@@ -3374,7 +3388,7 @@
    },
    {
     "title": "Bitcoin Capitulation: Benjamin Cowen Tells Why The Bottom May Take Weeks",
-    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNU2Eya18xSmtQNGhXNDVhMXVzMWVWRXB0OEV3amdUVWxPUTllNEdEMnA3QjFPc2JGS2tjdFNOOUYzTnR0ZFpkTjY2UmlwWVl1cmxEVWxkbnR0cE92dTA4a1BXMFdOZzROWllRRHR4TzJmd3lrZ2o2OWFzVnhvaUROdFp2d2w2bWsxNlJ2N0tzc2ZYbEFlMXVfMWtyXzNoMWtRUnE3VTdDMkFqMk9xS1HSAbMBQVVfeXFMT3dVU1Zlb0RNaVRyLW1NNC1WZG5ncW9QQmRxbW9KeUVXaWhrRm9TY0xlV1I5SnI2OVFwaXU0QVVrRG1rZDRRdW9ZUEQ0Uk0zWkNkZmtyanBRZnZCMmc1N21Bc0FoWVZfMW5SaWxuN3hHdng0SjdxVlhUTlBWTHJ6YUl4VkR5OWJpWFctMzN3MGI4YzBWRUlDUkNVd1F0eW5HZW9YNk85OFNkQkktYllPOUYwVnM?oc=5",
+    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNU2Eya18xSmtQNGhXNDVhMXVzMWVWRXB0OEV3amdUVWxPUTllNEdEMnA3QjFPc2JGS2tjdFNOOUYzTnR0ZFpkTjY2UmlwWVl1cmxEVWxkbnR0cE92dTA4a1BXMFdOZzROWllRRHR4TzJmd3lrZ2o2OWFzVnhvaUROdFp2d2w2bWsxNlJ2N0tzc2ZYbEFlMXVfMWtyXzNoMWtRUnE3VTdDMkFqMk9xS1E?oc=5",
     "source": "Coinpedia",
     "t": 1797489220.0,
     "score": 0
@@ -3388,9 +3402,16 @@
    },
    {
     "title": "BTC Rebounds Towards $45K: Strategy CEO Says \u2018No Proof\u2019 Quantum Computing Threatens Bitcoin \u2013 \u2018Buy What Fear Has Put on Sale\u2019",
-    "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxQTmZRODg4anpmUFplZTdjWGd4azU1cTRiWWFRczFhMG5NeE1sa21ReGFfZDZzd0NPNnVVcTJ5N3pzdEY3dE03VXVxQVVvYkJJRzZOd1JTUEhfeU1RbFlXMklmZnliWVlEeTNyeDdSb1R4YVpJamM0MjhBNV9kdHV0NU5UNWZHQ196a1FRbmh4XzZyRnQ1cWlyVnZfN0RaZTQyOUJEbEY5cVdDcDItWmRwZ0FrWVNXYmRZQ3RTZ01QZlQzTDRxOGdDdUtIWFEtcWY5UFZIUklDZU4xYVp0UkJlclVlVW5wRm5ZOFpfc0oweVIzTTh4dElIXzN5VXQwbE5sblZ6blpxSDR6Zw?oc=5",
-    "source": "TradingView",
+    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQT1dhVGJRVWhyM1BOSU5ZVTJYZzV1SVRGWkxNMlNZSjJIMERLS0pYZFQxSTBxc2UybWRVVDctelM4VEFLbUtOeVYyTHlRYmxSZHpzWUlkZ0NLNUZVTWRmLWxUZi04Wng2MDJOWkNseUxraEM4VkRkcGZaZW12TFhLbnhOdnJQLTlhVUZXQjRnSHJOMXgxdE5yTEpHMjJwOGs?oc=5",
+    "source": "Yahoo Finance",
     "t": 1797486180.0,
+    "score": 0
+   },
+   {
+    "title": "Bitcoin (BTC) Price Today | Quotes & News",
+    "url": "https://news.google.com/rss/articles/CBMi5wJBVV95cUxQWU9TSXRlc21oY0t3ZE1NVTI4dGh0OWVIMkN2UWdvOUdsaVlJTzlNMHR5R1FnTW9JMDM4VUM2M2dkdThpbkYzUlltM3Z0c3ZySjBzNFR1ZGxEYkhFUmV4bjNkemktVXQwQXlmQ1dzYnF6Sk51S3RXMVd5OGlrR2hUc3VJQTh2QS1qQXVtOENEUHpVdHRxQXFjUUFuOHFqMDdnNkpCODNIWnByNVhIWi1yT21tU3FSdk53NWo1Rmo5WE1JX2o2ZnpOUldMTjJ0SGFuUTRRQ2RVMHpuczFPbzZVbmhublVld0IyX0RoNWZVOW43ZUVxc21VU0x4VHJkdTdLTExZYTRHV01VaVJpTU9zb2FoN2N1cnh6ZU82NVlvS0p5QWM4bE9iN3BWczllUm5ZaERsUXE4SHdDZ1VnczJIak9LeHNYVm9STmRzR0laTVVIY2xxZzk2cVBVOFR5UXhKRVR4elRSQQ?oc=5",
+    "source": "Moomoo",
+    "t": 1797485820.0,
     "score": 0
    },
    {
@@ -3434,33 +3455,12 @@
     "source": "Benzinga",
     "t": 1797482282.0,
     "score": 0
-   },
-   {
-    "title": "Eric Trump Likens His Approach to Elon Musk\u2019s, Shrugs Off American Bitcoin\u2019s Nearly $1 Billion Wipeout",
-    "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxORGNSRmdHTmRBa2xtYmEyX0pfVGEzNElKNkJZVy03MEVTNllZYWc4Q095REhtajczTEZhWGtmTEVpb2gxWGU5WDFPTS1fRUR2STlIZVdRLVM2UU50WlFhbmxDd3hwUjBGTTZBeXpidmxGUXk4SGdzLTBJcHlnYVAxYWhEMDA2LTh0endOTFRnaUxGU3A4QTFzVURvQWdldVZOejNMTEJWQXA4S2JpT05mcmpBaWNCSTQyZUZCRUVVU1RSOGN4dmJQT3BJaktDNnFQOWRIMlE0dEllRmttcGp4Z0h5ekk0cHNjanN1a0VkbDU?oc=5",
-    "source": "TradingView",
-    "t": 1797482280.0,
-    "score": 0
-   },
-   {
-    "title": "Bitcoin Could Hit $300K or Fall to Zero, Scaramucci Says Network Security Will Decide",
-    "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOQ1NKVGNXdzc5OXRtMzNBVFhpZEVoOGNaLVFlOTByMVNyV0FZcWlwRTFYcWVFSE9vbHhabzBkVDkxWGZMTmo0RG1VR1NFMHB1QWNJZ0lONzhKa0RybF8zSGRlUkpkNEo2V3ZYa29lNmU3VUc0TXZ3ZVZOeUQwZnBlWTFCdVhYZjB2VjR2RGhiN2gxQlRQQk1kOXhxeEkzNlg3dG5oMnZtc1pPNUMyQ3JmekpzYWhJZmVmWHc?oc=5",
-    "source": "Bitcoin News",
-    "t": 1797481800.0,
-    "score": -1
-   },
-   {
-    "title": "Halving Costs to Double in 2028: Is Bitcoin Mining Facing Its Darkest Hour?",
-    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNbEFNZWJBck9UcU9qS25YTFA5RUZkTmhFcWMwY0o3TUlOS1JFQmloX1pWSkd0QS1za0U5Zko3TG1ZS2I0U25tb3paVGN5aFk0T1BKbHowNWd6bEU1NlY0a2hYNFAwVXNzNEFIUjV6UVdDZ3R5TlNibkx1ZERidTVMTWNZMTQ1QnpzRTdXUm5RaGlDZXB2YXAyeGRnNDFqOWx2Vmc?oc=5",
-    "source": "Moomoo",
-    "t": 1797479544.0,
-    "score": 0
    }
   ],
-  "news_n": 38,
-  "news_mood": 0.05093479877223413,
+  "news_n": 39,
+  "news_mood": -0.02114010286978031,
   "news_source": "google_news",
-  "news_error": "cryptocompare: empty",
+  "news_error": "cryptocompare: empty | gdelt: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
   "fng": 8,
   "fng_label": "Extreme Fear"
  },
