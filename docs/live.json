@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17 09:50:03+00:00",
+ "updated": "2026-12-17 10:05:02+00:00",
  "windows": 4304,
  "rows": 14266,
  "first": "2026-11-01 23:45:00+00:00",
@@ -2942,10 +2942,10 @@
  "scalp_calls": {
   "last24": {
    "active": {
-    "n": 222,
-    "win": 0.44144144144144143,
-    "pnl": -9.4373,
-    "tp": 81
+    "n": 219,
+    "win": 0.4383561643835616,
+    "pnl": -9.6789,
+    "tp": 79
    },
    "best": {
     "n": 23,
@@ -3314,8 +3314,15 @@
   ]
  },
  "news": {
-  "ts": "2026-12-17 09:49:49+00:00",
+  "ts": "2026-12-17 10:04:49+00:00",
   "headlines": [
+   {
+    "title": "BTC price range on Dec 17, 2026 at 6am EST Crypto Prediction Market",
+    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQQW1iRVVQNzVtbko0MTVqVEZPalEtU3lmdGh3TThpeTM1NVNmUXNtdEpqTWRwc1FtN3BDN1p4dXp6dFc3cC16MmJQbk9vYmIwaDJpX2pzdGhndlJxYk1UZnFvcXo3cWZtS0hfdkVCTkMycTBvSzRFZTIzNkZlX3Y5LWdwWDc4akhkZ0lqNFdQdUdTbVkyWFg1TWM0OW82V3JPdzExMkdPcUI1MjAxNE1SZmJOdjB3UQ?oc=5",
+    "source": "Robinhood",
+    "t": 1797501761.0,
+    "score": 0
+   },
    {
     "title": "Nobody is leaving bitcoin futures even at bear market depths. Here's why that matters",
     "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPU29ucG0yZ1ZxREgwZFR3VGQweC1BLWgzQWtEZXZ5SXMyc3R5ckc0Z0g4a3BqSW1FdjZZVG9uU3h2eHkxVG9HMmk1cnBoZFhZdUhKR2hwZ3JJSVhzMnlwZHBxUXZPYVdYM212VzJuODVRLUtndXdWTUVBMGhTQUhzTnVhVlI1RDRuM25NcXVLX1R6UGZONU91RmdFOWtJd2NySjVOX3M1RGZBRmNEQUljOFZ5YUVwME9rMnpvLWF4bkdDRXZBRnJj?oc=5",
@@ -3371,6 +3378,13 @@
     "source": "TradingView",
     "t": 1797495455.0,
     "score": 1
+   },
+   {
+    "title": "Bitcoin Sees Its Biggest Weekly Exchange Outflow in a Year",
+    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQWTBoUzR3WHlZWnZ6MFVyMUZCc0RycTF5VmViMWZwVTlsczl0Q3lycS0yblhZMmI4SFZFbWc3cVg3VHFuVHNnVDlndDhCYkx2WDJrVklLUEIzRXN3MmpoMjBVeDJoaUN6aGtkVkhJODQyUFpsR0s3MEFCWVJNUTJfOUFuNzgzMUpybGRmUVBqWUtsckxZ?oc=5",
+    "source": "Cointribune",
+    "t": 1797494700.0,
+    "score": -1
    },
    {
     "title": "Solana Co-Founder Anatoly Yakovenko Says Bitcoin Is Safe if Espresso\u2019s Post-Quantum Vault System Works",
@@ -3441,24 +3455,10 @@
     "source": "FXStreet",
     "t": 1797491893.0,
     "score": 0
-   },
-   {
-    "title": "Is Fresh Bitcoin Demand Real? One Warning Sits Inside the Data",
-    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQYndlZGxTc2dDaE5jdm1KdkZjY3l6aDAtYXJlSklscGtDcUtua2h6ZDFwdEw3WHZ4dHlua25tWF9ZTjZvUkJwWFNleUNGck12WGh2cllnMjgyenJJV3BrTWhQdGZpT2pobzRsS2ozeWEwamxZb2xzYTdpeG5qV1NJMFRtM1F5ZVdjWE52WkFwMkFYRjRHVTEwTldR?oc=5",
-    "source": "Yahoo Finance",
-    "t": 1797491820.0,
-    "score": -1
-   },
-   {
-    "title": "BTC price at 3 AM EST on Dec 17, 2026",
-    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQeUJfSG5CWlluNUE2N1RTT2hBVHNqcnFhZFVzWGJNXzdmbnVwQU5BWnhRdHpmN1RQVmt6d2kwMUQxRy0wN3FMcVFTVmlsc3duWFpRdUFJQmdjYTVsNC1xWlcwYmlBQXF2eUNyLUpORnkwa05scmhfSUZCQVFZZExIVm1hWkNrQmo4VS04dmpTelFxMFRUbjhHdGtPaGt2cFZ0aFdIVG5LYmgyam1Yc3k0?oc=5",
-    "source": "Robinhood",
-    "t": 1797491049.0,
-    "score": 0
    }
   ],
-  "news_n": 37,
-  "news_mood": -0.28995259212828983,
+  "news_n": 38,
+  "news_mood": -0.2887746469860826,
   "news_source": "google_news",
   "news_error": "cryptocompare: empty | gdelt: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
   "fng": 8,
