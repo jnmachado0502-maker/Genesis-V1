@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17 09:35:03+00:00",
+ "updated": "2026-12-17 09:50:03+00:00",
  "windows": 4304,
  "rows": 14266,
  "first": "2026-11-01 23:45:00+00:00",
@@ -2942,10 +2942,10 @@
  "scalp_calls": {
   "last24": {
    "active": {
-    "n": 226,
-    "win": 0.45132743362831856,
-    "pnl": -9.119299999999999,
-    "tp": 82
+    "n": 222,
+    "win": 0.44144144144144143,
+    "pnl": -9.4373,
+    "tp": 81
    },
    "best": {
     "n": 23,
@@ -3314,8 +3314,15 @@
   ]
  },
  "news": {
-  "ts": "2026-12-17 09:34:50+00:00",
+  "ts": "2026-12-17 09:49:49+00:00",
   "headlines": [
+   {
+    "title": "Nobody is leaving bitcoin futures even at bear market depths. Here's why that matters",
+    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPU29ucG0yZ1ZxREgwZFR3VGQweC1BLWgzQWtEZXZ5SXMyc3R5ckc0Z0g4a3BqSW1FdjZZVG9uU3h2eHkxVG9HMmk1cnBoZFhZdUhKR2hwZ3JJSVhzMnlwZHBxUXZPYVdYM212VzJuODVRLUtndXdWTUVBMGhTQUhzTnVhVlI1RDRuM25NcXVLX1R6UGZONU91RmdFOWtJd2NySjVOX3M1RGZBRmNEQUljOFZ5YUVwME9rMnpvLWF4bkdDRXZBRnJj?oc=5",
+    "source": "CoinDesk",
+    "t": 1797500334.0,
+    "score": -1
+   },
    {
     "title": "Bitcoin Can Fall Below $20K, Ethereum Under $1K \u2014 Peter Schiff",
     "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNNDF5Umh1M1VsT2dCNjJabGl1bXNScFY5Z08xRDZFMmU1NzlvTEVjQTlEZmFWMThiUFBKRXBtVWd5QUI5LXpBUWg4Vmg2ZHhxT2hLc3RVSmZhSXo0M0Q1SDlNRDZJeFYzaVA4SjFoZERmTTdsOE92LVE4Yzl1S2tlRzNHRlB1NmVyUk9SVUpCN1lkekJPWEQ0?oc=5",
@@ -3324,10 +3331,24 @@
     "score": -1
    },
    {
+    "title": "Bitcoin and Ethereum ETF Outflows Hit $294 Million: Will Crypto Prices Recover?",
+    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPb0wtZDI1NTV1ZTl2RWdmUkZxSl9ock1CVUwzSE9nQkNwcHFyenZkcFJSUEUyMWlCYVJ4UE84dVdUUFZwclRYcE43Y1pYd0MtVlhrcjU4NGFZdXdpcDVXMmdKcDY0anA5WVFEdjlYaW95WTBHUVlMMklhTUVrNGdlekZHUm9qc3Y1dlJLSTJHMUVrRUd0bXVKZVVwS2RYdGtmYWZaekFfTQ?oc=5",
+    "source": "Coinpaper",
+    "t": 1797498164.0,
+    "score": -1
+   },
+   {
     "title": "Bitcoin Core Developer Assessed the Risks of a Quantum Attack on Bitcoin",
     "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQb3FZd29rYkdNN0ZKdmxDRmk4YkN6SnNYUGxib09lMURtYXhNQzhQVTdLcXRXcUNiUnR0Mkh5MUZhV0h1ZWxLTXN6aTc5cU5VOENaWGVleWF1eHRpS25PUGVIeHJ2c1JoVGRCZzdxQlVpWXdkLUZ0c3ZHdXVOUjFLNG1rYzc3eloyRUlfRV80ZGRjUzk1Y0EtT2JZdXphS3c?oc=5",
     "source": "Incrypted",
     "t": 1797498108.0,
+    "score": 0
+   },
+   {
+    "title": "MicroStrategy Moves $1.18B in Bitcoin as Its Loss Grows Bigger Than the Company. Is It Selling?",
+    "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBfSlZobHhXREdUTzczNHVtczQxZkp6b3BVa180UGZRcG51MmZUeXhEYXVsWGxvZlZuSUIxQTgtYTJMMHNWUVRBeFo5UFRHV2gwVXlLekZhZUJiUGlLMXZqajRVNmhaOW5lZ2pBaktiYw?oc=5",
+    "source": "BeInCrypto",
+    "t": 1797498000.0,
     "score": 0
    },
    {
@@ -3352,11 +3373,11 @@
     "score": 1
    },
    {
-    "title": "Bitcoin Sees Its Biggest Weekly Exchange Outflow in a Year",
-    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQWTBoUzR3WHlZWnZ6MFVyMUZCc0RycTF5VmViMWZwVTlsczl0Q3lycS0yblhZMmI4SFZFbWc3cVg3VHFuVHNnVDlndDhCYkx2WDJrVklLUEIzRXN3MmpoMjBVeDJoaUN6aGtkVkhJODQyUFpsR0s3MEFCWVJNUTJfOUFuNzgzMUpybGRmUVBqWUtsckxZ?oc=5",
-    "source": "Cointribune",
-    "t": 1797494700.0,
-    "score": -1
+    "title": "Solana Co-Founder Anatoly Yakovenko Says Bitcoin Is Safe if Espresso\u2019s Post-Quantum Vault System Works",
+    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQa0tjLVE0SWhGM3RKdll1MTAzYjFtaFZMM3kxZ3A4MTRla010dUl6eU9yNG1ZY3NzanNIbDNLSUdjcnZaelhtYW1mWkVmbzZjYkNIZ1RLdEFrLVg4N0M1akkyeFo0TWRfbFFMQkI1MW45bWZKNkpIRFlmXzBUSTc5VmxkYVRsMXByYVZsOXJ6R1MybUJxSUtweHRXV2dvT0hBOUdLWVJXMjZybVBGZFVXS0lXQzFNakFucVlOcm9HZTdNdE5oMmc?oc=5",
+    "source": "FinanceFeeds",
+    "t": 1797494689.0,
+    "score": 0
    },
    {
     "title": "$30 Billion in Bitcoin Moves as Crypto Accelerates Post-Quantum Preparations",
@@ -3434,33 +3455,12 @@
     "source": "Robinhood",
     "t": 1797491049.0,
     "score": 0
-   },
-   {
-    "title": "China reveals $1M Bitcoin bribery case as official gets 11 years in prison",
-    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9KVXpYcHlCaVlNbDFhOUhCZlFNVlRUV2c3UWVMZUNxbXExSzlSTmlMX1JmaDk1aVJEN3pmX0N0YndhZVRTM2hIRFJ6TWZDd3lIOGpPNEVoQW11WWJGRjdsZ3pRM0NNMms0bVJJd3J0TEZ1NDFKeEhz?oc=5",
-    "source": "Crypto News",
-    "t": 1797490860.0,
-    "score": 0
-   },
-   {
-    "title": "Gemini Flags Bitcoin Sales to Back $50M Yield Note Offering",
-    "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5JU3VZMGl0bUh6QUwybWVrWG03TXhSd3k4RXBfQ0RkR3JOb1ltOEpMV1pNZTBSX2NNU3F1MDE3bHhvQXNTdko3dlAtUGxaSnZMM2RJNWR4bUJWaVZDYV9nN0o3UHN6Zw?oc=5",
-    "source": "Bitbo",
-    "t": 1797490800.0,
-    "score": 0
-   },
-   {
-    "title": "Dutch Senate Taxes Wallet Bitcoin on Paper Gains From 2029",
-    "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9WYXRBNmVwZE9kX1VkRldHRGN5dTl0NE5hYWlXV0VwZzl3X3dwd2ZiS1lXb0VfWGJMQ0RrS0xyWHRmanZMNFVZNWN1MmdYS1F0amZYUmpDQnBybWhJOVktcllTRDdPdw?oc=5",
-    "source": "Bitbo",
-    "t": 1797490800.0,
-    "score": 1
    }
   ],
-  "news_n": 38,
-  "news_mood": -0.1997544688112822,
+  "news_n": 37,
+  "news_mood": -0.28995259212828983,
   "news_source": "google_news",
-  "news_error": "cryptocompare: empty",
+  "news_error": "cryptocompare: empty | gdelt: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
   "fng": 8,
   "fng_label": "Extreme Fear"
  },
