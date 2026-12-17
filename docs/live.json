@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17 08:34:54+00:00",
+ "updated": "2026-12-17 08:49:58+00:00",
  "windows": 4304,
  "rows": 14266,
  "first": "2026-11-01 23:45:00+00:00",
@@ -2942,15 +2942,15 @@
  "scalp_calls": {
   "last24": {
    "active": {
-    "n": 232,
-    "win": 0.44396551724137934,
-    "pnl": -9.371300000000002,
-    "tp": 85
+    "n": 229,
+    "win": 0.44541484716157204,
+    "pnl": -9.233400000000001,
+    "tp": 84
    },
    "best": {
-    "n": 24,
-    "win": 0.5416666666666666,
-    "pnl": 1.1298000000000004,
+    "n": 23,
+    "win": 0.5652173913043478,
+    "pnl": 1.4855,
     "tp": 12
    },
    "hit80": {
@@ -3314,7 +3314,7 @@
   ]
  },
  "news": {
-  "ts": "2026-12-17 08:34:39+00:00",
+  "ts": "2026-12-17 08:49:46+00:00",
   "headlines": [
    {
     "title": "Is Bitcoin Safe? Jim Cramer Worries It Is Not Safe Enough",
@@ -3450,17 +3450,17 @@
     "score": 0
    },
    {
-    "title": "MILESTONE | Bitcoin Supply Exposed to Quantum Risk Falls by Almost 1 Million BTC, Says CryptoQuant",
-    "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBjX3ZFWi01Rms0NDRZQVBKc2lNSkp3TS1JU1hrakJndmoxS1QwYXdsdXh3NVQ3ZXVsQ3RybEdKYWtXWFRnQUJ5cGJkdDFwUFotV1V3RW9kNm80bHMwWkpUS2tmUDVYRHBfXzFHd2xyY0NQODZ3YVVJMlZOMA?oc=5",
-    "source": "BitKE",
-    "t": 1797487222.0,
-    "score": -1
+    "title": "BTC Rebounds Towards $45K: Strategy CEO Says \u2018No Proof\u2019 Quantum Computing Threatens Bitcoin \u2013 \u2018Buy What Fear Has Put on Sale\u2019",
+    "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxQTmZRODg4anpmUFplZTdjWGd4azU1cTRiWWFRczFhMG5NeE1sa21ReGFfZDZzd0NPNnVVcTJ5N3pzdEY3dE03VXVxQVVvYkJJRzZOd1JTUEhfeU1RbFlXMklmZnliWVlEeTNyeDdSb1R4YVpJamM0MjhBNV9kdHV0NU5UNWZHQ196a1FRbmh4XzZyRnQ1cWlyVnZfN0RaZTQyOUJEbEY5cVdDcDItWmRwZ0FrWVNXYmRZQ3RTZ01QZlQzTDRxOGdDdUtIWFEtcWY5UFZIUklDZU4xYVp0UkJlclVlVW5wRm5ZOFpfc0oweVIzTTh4dElIXzN5VXQwbE5sblZ6blpxSDR6Zw?oc=5",
+    "source": "TradingView",
+    "t": 1797486180.0,
+    "score": 0
    }
   ],
-  "news_n": 44,
-  "news_mood": -0.21269465690915634,
+  "news_n": 45,
+  "news_mood": -0.19352877606502933,
   "news_source": "google_news",
-  "news_error": "cryptocompare: empty",
+  "news_error": "cryptocompare: empty | gdelt: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
   "fng": 8,
   "fng_label": "Extreme Fear"
  },
