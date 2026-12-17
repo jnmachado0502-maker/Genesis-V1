@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17 08:19:54+00:00",
+ "updated": "2026-12-17 08:34:54+00:00",
  "windows": 4304,
  "rows": 14266,
  "first": "2026-11-01 23:45:00+00:00",
@@ -2942,10 +2942,10 @@
  "scalp_calls": {
   "last24": {
    "active": {
-    "n": 235,
-    "win": 0.43829787234042555,
-    "pnl": -9.796299999999999,
-    "tp": 86
+    "n": 232,
+    "win": 0.44396551724137934,
+    "pnl": -9.371300000000002,
+    "tp": 85
    },
    "best": {
     "n": 24,
@@ -3314,8 +3314,29 @@
   ]
  },
  "news": {
-  "ts": "2026-12-17 08:19:41+00:00",
+  "ts": "2026-12-17 08:34:39+00:00",
   "headlines": [
+   {
+    "title": "Is Bitcoin Safe? Jim Cramer Worries It Is Not Safe Enough",
+    "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOX0xQNVZ2V3NWeERkMnVHS3Zid29VOW1wMEZpaktOd2ZiZ2lTNUw1Z3BHa0o3NWp0eWMtS0hfTl90M1ljMHR3aUN4MEFhNjFlYXhuY0dWQ2pVVlpuZHlfemIweGRmTV9mNF9tSFlBS0xydDVadHhaR2thUFhTNXRTdk1OT2pKQ1ho?oc=5",
+    "source": "CoinMarketCap",
+    "t": 1797496200.0,
+    "score": 0
+   },
+   {
+    "title": "Bitcoin Price Prediction 2027: Is the Worst of the Selloff Still Ahead?",
+    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOd1lRbDh2ZGNNV3hGQzF0SzJHT2VHaDR3Vjk5dzFZbl9nRElIRmc4Z1ZGNmZYZWpIS1pKRVo3ZVZJR0UwaFBrazN5RDdxLWlhWEhENkNfYkZtaTJydnBBcXZqYV9uTU1HTEE5akk2OXhnOFBoQXJ2bDIzenVZRk5uTW14ZW04M0I4azZVTEJ0b2ZELW1mcmg0T1NDcTIwUENYbjZycUJCQllWNDA?oc=5",
+    "source": "CryptoRank",
+    "t": 1797495567.0,
+    "score": -1
+   },
+   {
+    "title": "Bitcoin Sees Its Biggest Weekly Exchange Outflow in a Year",
+    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQWTBoUzR3WHlZWnZ6MFVyMUZCc0RycTF5VmViMWZwVTlsczl0Q3lycS0yblhZMmI4SFZFbWc3cVg3VHFuVHNnVDlndDhCYkx2WDJrVklLUEIzRXN3MmpoMjBVeDJoaUN6aGtkVkhJODQyUFpsR0s3MEFCWVJNUTJfOUFuNzgzMUpybGRmUVBqWUtsckxZ?oc=5",
+    "source": "Cointribune",
+    "t": 1797494700.0,
+    "score": -1
+   },
    {
     "title": "Analyst: Bitcoin Liquidation Risk Persists Despite Lower Open Interest",
     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOMjYzMG1OT1JERG93aV9uNGJUNUllRzlKbFZLUUZCYWJPTnFSUE0tU3U0NlltNzMzQU54V1dkVmt5TjNNU2xLOHZudU5ieFJLRi1wbXNTTFRtbW95NHZyNGdVM1A1VzFTTkhub3pGX0FsUWJJem9jVG5SSXIxY0s3WkJkanFrRlQ1TnppTDYzNjNjUFV4RjhMaA?oc=5",
@@ -3328,13 +3349,6 @@
     "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQWWRvUHRzXzQ0RVJFMUVySVJjNEozZkZkZ1BpZjV4dU5IaHFHejM3aGl0V2E2MjNvTktQZ0JYLUdmel8zMDc2c2xZMm5hcHBjbXJxbDZoZnRGUm9fNmlSSlRMWTlkRFFvcWhleVlUM3dub01EMHZNUDJocUxONVJIYzhJZGdCWUlPaDlaUGZ1dElFRkc0b0ZwV1ZfNll6dw?oc=5",
     "source": "marketscreener.com",
     "t": 1797493657.0,
-    "score": 1
-   },
-   {
-    "title": "Crypto Market Struggles to Turn Green as Bitcoin Rebounds From $42.5K: What Changed?",
-    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOQ1I2bFlfVlZ5VmF0eE5Fb1dGZ3BOSWZyN0NjZUJZaDJDNWlubjdpUzRKUnJfZlozNVgxOHBOc2QzMUdwU3Vpa19TSVVESlh6RkdFdFI1TWJMaE1zU3ZlaFpQVVhxdzNzV2VoT0J2Njhkb21NZ3ctTFFiYzctNDNZNGdubjZmaldSUkMyVDlNbGZhaGRKZHVjNi1JRElqZ0FfMTJCWDY5ZGlfM3NGVERHdlFZQ19yQmNWeURURnhZYUrSAcABQVVfeXFMTkNSNmxZX1ZWeVZhdHhORW9XRmdwTklmcjdDY2VCWWgyQzVpbm43aVM0SlJyX2ZaMzVYMThwTnNkMzFHcFN1aWtfU0lVREpYekZHRXRSNU1iTGhNc1N2ZWhaUFVYcXczc1dlaE9CdjY4ZG9tTWd3LUxRYmM3LTQzWTRnbm42ZmpXUlJDMlQ5TWxmYWhkSmR1YzYtSURJamdBXzEyQlg2OWRpXzNzRlRER3ZRWUNfckJjVnlEVEZ4WWFK?oc=5",
-    "source": "Coinpedia",
-    "t": 1797492926.0,
     "score": 1
    },
    {
@@ -3422,6 +3436,13 @@
     "score": 0
    },
    {
+    "title": "Crypto Market Struggles to Turn Green as Bitcoin Rebounds From $42.5K: What Changed?",
+    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOWEVJT2NYTEV6bXpuYmhUVzJ3emdTQnJScjVMeHRyYjFNUUdwRTFac290cTZpZWZOX1RSWU1TcWNwcVN1Y2hjWXh0dVlnMDcyLVpMeXR4elFoVmFKT1pra3R0dTFnQ3dPZXhjUHhwS0JSZ3hWVnZmZjJ5RlhQdFBOTm5WN2czazJMTXVnRmtjT1c0N1FxTlAxVTJ4a2xOTkdLT0RqcVRZQmMtdHh2ZXdtQ0VRWnFZX3ZSOXZV0gHAAUFVX3lxTE5DUjZsWV9WVnlWYXR4TkVvV0ZncE5JZnI3Q2NlQlloMkM1aW5uN2lTNEpScl9mWjM1WDE4cE5zZDMxR3BTdWlrX1NJVURKWHpGR0V0UjVNYkxoTXNTdmVoWlBVWHF3M3NXZWhPQnY2OGRvbU1ndy1MUWJjNy00M1k0Z25uNmZqV1JSQzJUOU1sZmFoZEpkdWM2LUlESWpnQV8xMkJYNjlkaV8zc0ZUREd2UVlDX3JCY1Z5RFRGeFlhSg?oc=5",
+    "source": "Coinpedia",
+    "t": 1797489219.0,
+    "score": 1
+   },
+   {
     "title": "LEO Moves -3.43% Against Bitcoin's Daily Direction in CMC Data",
     "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5tUXFpRlNpaXZyUmdoWWR0WHNLenpUeXFzQ256eGtUSU5raHU5TER5TmJpYWhaZjlBeFRYV3YxSGhlRVJwNGtpUjktRndSMjBHTDd1V2pOdW5qUEV3aDBYNllldWJqbWhwZWliZVNxSXo?oc=5",
     "source": "CoinMarketCap",
@@ -3434,33 +3455,12 @@
     "source": "BitKE",
     "t": 1797487222.0,
     "score": -1
-   },
-   {
-    "title": "BTC Rebounds Towards $45K: Strategy CEO Says \u2018No Proof\u2019 Quantum Computing Threatens Bitcoin \u2013 \u2018Buy What Fear Has Put on Sale\u2019",
-    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQT1dhVGJRVWhyM1BOSU5ZVTJYZzV1SVRGWkxNMlNZSjJIMERLS0pYZFQxSTBxc2UybWRVVDctelM4VEFLbUtOeVYyTHlRYmxSZHpzWUlkZ0NLNUZVTWRmLWxUZi04Wng2MDJOWkNseUxraEM4VkRkcGZaZW12TFhLbnhOdnJQLTlhVUZXQjRnSHJOMXgxdE5yTEpHMjJwOGs?oc=5",
-    "source": "Yahoo Finance",
-    "t": 1797486180.0,
-    "score": 0
-   },
-   {
-    "title": "BTC Rebounds Towards $45K: Strategy CEO Says \u2018No Proof\u2019 Quantum Computing Threatens Bitcoin \u2013 \u2018Buy What Fear Has Put on Sale\u2019",
-    "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxQTmZRODg4anpmUFplZTdjWGd4azU1cTRiWWFRczFhMG5NeE1sa21ReGFfZDZzd0NPNnVVcTJ5N3pzdEY3dE03VXVxQVVvYkJJRzZOd1JTUEhfeU1RbFlXMklmZnliWVlEeTNyeDdSb1R4YVpJamM0MjhBNV9kdHV0NU5UNWZHQ196a1FRbmh4XzZyRnQ1cWlyVnZfN0RaZTQyOUJEbEY5cVdDcDItWmRwZ0FrWVNXYmRZQ3RTZ01QZlQzTDRxOGdDdUtIWFEtcWY5UFZIUklDZU4xYVp0UkJlclVlVW5wRm5ZOFpfc0oweVIzTTh4dElIXzN5VXQwbE5sblZ6blpxSDR6Zw?oc=5",
-    "source": "TradingView",
-    "t": 1797486180.0,
-    "score": 0
-   },
-   {
-    "title": "BTC price range on Dec 17, 2026 at 1am EST Prediction Market",
-    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPd19jSGZtaFN3NHFxXzBPeVpxWnJzMElkeThLUmFGcWxhZExvalpKM2JqLXlJbEpPRzEwVTVhZ3hmODY3blpJSUFjWDlSNEw0T3dnWUdaOVMzRUwtOF95TWY5T1ZEM0RuQ295SzNESnptN191SjdTaG1HeUJNSnFoNFl5R3ZFM0llN1FRTkRFWDd3TjlGRm9FckFRT3V0amd4S2NFcjhwQWxLcGtVZFhoWkxlSjJlZw?oc=5",
-    "source": "Robinhood",
-    "t": 1797484071.0,
-    "score": 0
    }
   ],
-  "news_n": 42,
-  "news_mood": -0.08528709245699477,
+  "news_n": 44,
+  "news_mood": -0.21269465690915634,
   "news_source": "google_news",
-  "news_error": "cryptocompare: empty | gdelt: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+  "news_error": "cryptocompare: empty",
   "fng": 8,
   "fng_label": "Extreme Fear"
  },
