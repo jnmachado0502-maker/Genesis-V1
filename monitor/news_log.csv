@@ -1923,3 +1923,4 @@ ts,news_n,news_mood,news_source,news_error,fng,fng_label
 2026-12-23 15:35:13+00:00,70,-0.006126159554875462,google_news,cryptocompare: empty,10,Extreme Fear
 2026-12-23 15:50:16+00:00,70,0.034839318484885216,google_news,cryptocompare: empty,10,Extreme Fear
 2026-12-23 16:05:07+00:00,69,0.03177150704127694,google_news,cryptocompare: empty,10,Extreme Fear
+2026-12-23 16:20:17+00:00,68,0.06329247156347172,google_news,"cryptocompare: empty | gdelt: ReadTimeout(ReadTimeoutError(""HTTPSConnectionPool(host='api.gdeltproject.org', p",10,Extreme Fear
