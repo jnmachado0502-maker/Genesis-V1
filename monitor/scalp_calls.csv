@@ -5042,3 +5042,4 @@ window,rule,spec_id,side,minute,entry,exit,pnl,result
 2026-12-23 15:00:00+00:00,best,b6bff21f6e,DOWN,6,0.32,tp,0.3501,0
 2026-12-23 15:00:00+00:00,active,863178764c,DOWN,6,0.32,time,-0.0109,0
 2026-12-23 15:00:00+00:00,active,863178764c,DOWN,10,0.4,time,-0.112,0
+2026-12-23 15:15:00+00:00,active,863178764c,DOWN,1,0.62,tp,0.0488,0
