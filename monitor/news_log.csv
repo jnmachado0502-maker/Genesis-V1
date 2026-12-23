@@ -1879,3 +1879,4 @@ ts,news_n,news_mood,news_source,news_error,fng,fng_label
 2026-12-23 04:35:14+00:00,49,0.38812747937236075,google_news,"cryptocompare: empty | gdelt: ReadTimeout(ReadTimeoutError(""HTTPSConnectionPool(host='api.gdeltproject.org', p",10,Extreme Fear
 2026-12-23 04:50:22+00:00,46,0.37874504995133695,google_news,cryptocompare: empty | gdelt: JSONDecodeError('Expecting value: line 1 column 1 (char 0)'),10,Extreme Fear
 2026-12-23 05:05:19+00:00,40,0.4235072255411868,google_news,cryptocompare: empty,10,Extreme Fear
+2026-12-23 05:20:14+00:00,40,0.4388825607737819,google_news,cryptocompare: empty | gdelt: JSONDecodeError('Expecting value: line 1 column 1 (char 0)'),10,Extreme Fear
