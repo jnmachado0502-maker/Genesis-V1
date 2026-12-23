@@ -4937,3 +4937,4 @@ window,rule,spec_id,side,minute,entry,exit,pnl,result
 2026-12-23 06:00:00+00:00,active,863178764c,DOWN,7,0.3,time,-0.0682,1
 2026-12-23 06:00:00+00:00,active,863178764c,DOWN,11,0.33,time,-0.2753,1
 2026-12-23 06:15:00+00:00,active,863178764c,DOWN,1,0.65,time,-0.3903,1
+2026-12-23 06:30:00+00:00,hit80,4bce9d1ae9,DOWN,1,0.8,tp,0.0614,0
