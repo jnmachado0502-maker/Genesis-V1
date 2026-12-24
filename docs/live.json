@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24 08:34:52+00:00",
+ "updated": "2026-12-24 08:49:55+00:00",
  "windows": 4968,
  "rows": 16922,
  "first": "2026-11-01 23:45:00+00:00",
@@ -2984,15 +2984,15 @@
  "scalp_calls": {
   "last24": {
    "active": {
-    "n": 240,
-    "win": 0.36666666666666664,
-    "pnl": -13.485299999999999,
-    "tp": 79
+    "n": 237,
+    "win": 0.3670886075949367,
+    "pnl": -13.168299999999999,
+    "tp": 78
    },
    "best": {
-    "n": 27,
-    "win": 0.4074074074074074,
-    "pnl": -1.2656999999999996,
+    "n": 26,
+    "win": 0.4230769230769231,
+    "pnl": -0.8895999999999997,
     "tp": 10
    },
    "hit80": {
@@ -3356,8 +3356,15 @@
   ]
  },
  "news": {
-  "ts": "2026-12-24 08:34:40+00:00",
+  "ts": "2026-12-24 08:49:43+00:00",
   "headlines": [
+   {
+    "title": "UXUY founder targets Bitcoin short sellers as trading volume surges nearly 20-fold",
+    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1NNU42UFl5UUdTVmJfMlk2MzJWODN5NWpuRVdFWkNvZEJlNU1Gd3E0eWExRTI3ZGJfS0R2Wjc3WFZaWk5QRkNwbUxlN0hUUVJiSHY2VjhUcDF5YUlCYzlXV0F6VnBwZUQyYlpBT1A0RXFvXzlYUXJNNA?oc=5",
+    "source": "Crypto News",
+    "t": 1798101502.0,
+    "score": 1
+   },
    {
     "title": "Here\u2019s Why the Bitcoin Price Failed to Break Above $50,000 Despite Improving Quantum Security Metrics",
     "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOR1IzNFdzcnRUcUxoVlRkUFRzYTVHVGVUZ093OWZNaDlPcmYybmFHMWVfNjNxN0h4eGZJY1otWjI2YTRHMDE3Q1ZXWElNT2ZPeFRxZFY3bXJyZzN6d3hvX0RtUmhTQWMtODBERTViRVZ2VFlWd0c0VXVzT0M2VFBZajU1d2VmNVBqZlVXNDFLY3F1SElNWGJkN0tDTG40YTJ1VjBvSXRUNndnZ1NBWU5oVEpzZ3RFUEFzNUNpNjlubDNqU0w0ZnZldVg5MTk5dnVieVHSAdcBQVVfeXFMT2tScExFSEZCRXlNMktNeUdTcGhORkcyODNLUk84WDgzSEprVmFrbGFsWGdXQzFkZk5Ibm82ZGk5M3FIcWhXWUJnOTJ6RzNlNzRGWlJiWVdNejk2MjljQUJDeXhLUTRtbUE3VG1WRFF6UmNhWm1qazFqbGlkY2RUd2htU0ZlXzYxUlJmMXR4VUV6OWktNmRqbUdodVIxRS1lWVZZNlF5LTVpcGZoMXBKOWZqb21LOE9DZzJMcXBIcWJPeDBFUUVpVnFHeDE1STVzU1ZnVkZ1UGc?oc=5",
@@ -3377,6 +3384,13 @@
     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9HanltSEcxSFhOU2M0UnM3SnlxZ0RTOThleEQzX0lmaUI1SllaX0ZaVjdNdWpITTVDekZ5NjBDUXlHLTB0R3lSYzlMd2I3MWxSU25GUjdzVy1BTUpPUldNTmpydVpmeU5Mb1dhb09lOG92LWcxQ2c?oc=5",
     "source": "BigGo Finance",
     "t": 1798099500.0,
+    "score": 0
+   },
+   {
+    "title": "Unknown whale swaps 4,408 BTC for 142,358 ETH over the past month",
+    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQVU50ZGxGSzNKUktfUTk0ZW5fLXEtTHh2cWF4cWdsSVpkd29BZ3Z1MnFTNjBWNnpDLXo0RGllXzhNUWxYMWc0VVdEd2VOT3FIX2t2aVl1VDVEbVhJZWpxelNUY3dlRTFNbjJSdjItZ2I2VWV5QXJTNXNBanRaOGpPbEF4OW1ZUzBLQnNQWWJHallzdEp4?oc=5",
+    "source": "PrimeXBT",
+    "t": 1798099356.0,
     "score": 0
    },
    {
@@ -3483,24 +3497,10 @@
     "source": "Crypto News",
     "t": 1798095360.0,
     "score": 0
-   },
-   {
-    "title": "Bitcoin\u2019s proposed quantum fix could cost 7% to spend a $20 holding",
-    "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5fVDdaSFRpRHBUbHhpMEh5b0lDQnlaeDlhakc4VzA4azZheWxzdnhIMGVMbWdlZ3RLVnlVQVJzN2l1amw5eWNuZk1uYXhTcFJyMnZtY0tMeE45aURpNkJ3TVFTNU5rVFR0eEgxT0h2LWl1eXJIcjdsMGN3?oc=5",
-    "source": "Crypto News",
-    "t": 1798094760.0,
-    "score": 0
-   },
-   {
-    "title": "Bitcoin holds near $47,600 as quantum-security push expands to banks",
-    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNY1l1LUVsZHAwdlExajFwbjYtSng4d2RrMUVrUHRkaU1JekhCaXkxVXBVWTFPVnRSSlJiTHRpdmY3Q3YtamJKUFg0bV9IMVR0RjVoZ3FfOXRLOUlLZjAtMHVvNmJFS1RBYTBuS1N4TXVaMVRpOWxEQXZ4UUVDUXc2QXI0dk50MS1OdUtkOEpjSVdIdHpk?oc=5",
-    "source": "Yahoo Finance",
-    "t": 1798094460.0,
-    "score": -1
    }
   ],
-  "news_n": 41,
-  "news_mood": -0.06319261475139382,
+  "news_n": 42,
+  "news_mood": -0.010353821527208488,
   "news_source": "google_news",
   "news_error": "cryptocompare: empty | gdelt: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
   "fng": 13,
