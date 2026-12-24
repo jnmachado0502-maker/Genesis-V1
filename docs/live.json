@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24 09:49:48+00:00",
+ "updated": "2026-12-24 10:05:02+00:00",
  "windows": 4968,
  "rows": 16922,
  "first": "2026-11-01 23:45:00+00:00",
@@ -2984,10 +2984,10 @@
  "scalp_calls": {
   "last24": {
    "active": {
-    "n": 228,
-    "win": 0.37719298245614036,
-    "pnl": -12.0344,
-    "tp": 75
+    "n": 226,
+    "win": 0.37610619469026546,
+    "pnl": -12.2196,
+    "tp": 74
    },
    "best": {
     "n": 25,
@@ -3356,8 +3356,15 @@
   ]
  },
  "news": {
-  "ts": "2026-12-24 09:49:35+00:00",
+  "ts": "2026-12-24 10:04:49+00:00",
   "headlines": [
+   {
+    "title": "BTC price range on Dec 24, 2026 at 6am EST Prediction Market",
+    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQSEZvSlVnUzQ4LTZQaW03RXI5UTVpaHp5bXRJR0ZEOVkwaFVvWUduWDZsX3hSeXFEdl9rdExldWcyQnZnOFNfXzN6VXRDLTNoQVV4WC0ybjNYSzNLYTVyWGVpNXlQclp2ZDBvUUd0VTFPcllTcWQ0SjJMMVZtd09pMXhNOGpYWXViTmZXZnhCV3hCVVYtZHhZNnlXTnlieDYyYlJIZWhUdEYzb0E5b3hvMF85RGNoQQ?oc=5",
+    "source": "Robinhood",
+    "t": 1798106645.0,
+    "score": 0
+   },
    {
     "title": "BitGo Sets Q1 2027 Target for 100% Unexposed Bitcoin Keys",
     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQZ2phNThpd0pBRS1kUkhmVk1vaGo3V2FLQ2doVF9waGk5SGhKYVdkdHY5TmtrUkEtM0JieTM1YkVhUEFjT1gwSnFGRUJyeFRKQ09JTFBfODZsM2xFRjNXUTM2Z1UwZ1AyTVZxUXdBbDdfV1lubzROZll0bE5xMzBNNHFUZ0h6T0Z2MVV2TVNreEhiOWp1QXhhRA?oc=5",
@@ -3443,13 +3450,6 @@
     "score": 0
    },
    {
-    "title": "OranjeBTC shareholders approve Bitcoin-backed preferred stock classes",
-    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1tc3lQMkpZaVdXUjFIcUxXdjZLZ09ibGZqSzJPUGs5aElqTjhXZE5KSDZ2MGNyYmR3dnlKamhxMFpRRHB1R0lNYWVRNFNaVE5mZTk5NUl5bVc?oc=5",
-    "source": "Cryptonews.net",
-    "t": 1798099151.0,
-    "score": 1
-   },
-   {
     "title": "Smarter Web Company dips into the bitcoin market",
     "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNcFFOc0o5UWpSenBnYjM5SVlUWnhnMG9Gdkt0XzdqbnBydlRaNXZwSWgwWkhfdlRHM2tURVJOX29FOHJUSWlIRnl5aXFjR1pwaTNnLVA3RzZpMlZDc3NNUnNXeFUzU3lGd2QxRURSYnJTendhYWRMaFFOOUl2OWh4a3dxU1JJM3FFUU1ydg?oc=5",
     "source": "Yahoo Finance UK",
@@ -3462,6 +3462,13 @@
     "source": "BigGo Finance",
     "t": 1798098900.0,
     "score": -1
+   },
+   {
+    "title": "Bitcoin Faces Volatility Risk Ahead of Nearly $10B Christmas Expiry",
+    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNOGNybVBIRWcyX0JGbkhPQ2xSQ0tUQTNvaUFWTWRkLWY2QUlZZFI5ZlR6bV9WRldFaG1sVndXRENLZ09sWDlPMDg2UzNkZ1YtNzhhQ0xaOXpzTUV1NDVRWWtaSGx6TllxYmNnNjBkNGhSVXVYenA3YVlTM0tfNVF5eG1xOUZaRmxHYVBHcUhkWUQ3R3gzU1N1Nk5Nb1pNcGFOZDZGbEQ4QQ?oc=5",
+    "source": "CryptoRank",
+    "t": 1798098875.0,
+    "score": 0
    },
    {
     "title": "Russia\u2019s Biggest Bank Sberbank Launches Crypto Trading Service for Bitcoin, Ether",
@@ -3490,17 +3497,10 @@
     "source": "FXEmpire",
     "t": 1798098407.0,
     "score": 1
-   },
-   {
-    "title": "BTC price analysis: Focus on triangular pattern",
-    "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQR29qc3JjRlNnNHpBeHdLcHFOcTZVMjB6Rk9kVUlUOExKWHhUOHBuY0hHT2tXamJ4Q2dPd3RyVDY5aE5idUJmWjQtc1NMaUhOYkdnOE03RV91U3N4TUd1VXJLYVVkTEtrMG5oTE9vS2c2X044R3ZxTkhaYUZueS02bG1BMmVIU254UDRLUzV1cjhPbGZXQ2w4WGVJWDJCbW8zd2VMWG92b3dQSWtkcGd3MkQ2TTZMVENwMF9BYU00NENHU0RnUFgyS0lrTlk4UHM?oc=5",
-    "source": "CoinDesk",
-    "t": 1798098072.0,
-    "score": 0
    }
   ],
-  "news_n": 48,
-  "news_mood": 0.0035355817085457333,
+  "news_n": 46,
+  "news_mood": -0.014396798896711931,
   "news_source": "google_news",
   "news_error": "cryptocompare: empty | gdelt: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
   "fng": 13,
