@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24 09:20:01+00:00",
+ "updated": "2026-12-24 09:34:56+00:00",
  "windows": 4968,
  "rows": 16922,
  "first": "2026-11-01 23:45:00+00:00",
@@ -2984,15 +2984,15 @@
  "scalp_calls": {
   "last24": {
    "active": {
-    "n": 233,
-    "win": 0.36909871244635195,
-    "pnl": -12.7319,
+    "n": 231,
+    "win": 0.3722943722943723,
+    "pnl": -12.3411,
     "tp": 76
    },
    "best": {
-    "n": 26,
-    "win": 0.4230769230769231,
-    "pnl": -0.8895999999999997,
+    "n": 25,
+    "win": 0.44,
+    "pnl": -0.6057999999999997,
     "tp": 10
    },
    "hit80": {
@@ -3356,13 +3356,27 @@
   ]
  },
  "news": {
-  "ts": "2026-12-24 09:19:41+00:00",
+  "ts": "2026-12-24 09:34:43+00:00",
   "headlines": [
+   {
+    "title": "Crypto ETFs Record $27.5 Million in Inflows as Zcash and Bitcoin Lead Recovery",
+    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNcmFJbTR4MVp2ZHdjVDBEZHFSZzJsOFVFRHV2cVR0VElMYmFNV3EtVlc3ejdGWm8zTFE5bGNrdlJLNy10a0MwNE43ZzFjajV1V1YzSGxxZy1tN0gwZFhUcENjb2MwNk9sNlhYMzREZm5ZR1FNV0lvVXJIeEdFaEZYM2ltQ1NtV0tOVEpyY2wtRl9IVkRqYmZrM1FtSmUxZGlFN0RFUjln?oc=5",
+    "source": "FinanceFeeds",
+    "t": 1798103906.0,
+    "score": 1
+   },
    {
     "title": "Bitcoin Price Prediction: BTC Faces Potential $10,000 Move as $45K\u2013$48K Range Tightens",
     "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNNmYzWjloVmU2bHRGT1VueXY1UUZ0dVZyNENrTEJ2ZGpUNjNFR3BPRWhudUpzdWNoWlNFeGV3LXBwSGpSdklQS2I3aVBMcWlWdk9oMW1DczMyWEZNU3BWUVJQaVV5UWdDM28wV0RyQ3JEbDNTMlFIeUpPZ3dUSFJmVG5Ga1JSN0xyUWpTakEyS0VIeVFiRUNadm5pZkxmVVB0OEhSWGV4b3JTRV9DLXfSAbMBQVVfeXFMTUF0cnF0ZVdfRC1mb0MzWEhSTUsycjh0OFF0Q0NFZzJoOWRtNzF1cmd2RVpQX0tVNG54eG9kVFhtMVpwUmxKSmR4Y0NaQW5tR3o2eVFlSDV5M2UteF9ZRmVOeUdGYUp5LXhacjNEMkd0aE9meU5NdkotVEZkbjVGSVluRUU0dXV3LVV5VTZCMWpyVG5uWVRONmJYRklJNjVzdFQ3WjhFRHlqYU5xRVpndWlwYXc?oc=5",
     "source": "Coinpedia",
     "t": 1798103348.0,
+    "score": 0
+   },
+   {
+    "title": "Bitcoin, Asian stocks find Christmas cheer in US-China trade truce",
+    "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPa0l3czdkUFlaUnVuUm5DUWp5ZVlzRmRmUUIzLUtNLUF2ek16NUZfSDhqb2ZuQi1HeWRrMmRNOVMxY2M2aExLdENES3ptd0NmSWdtUERFMGRXVkQ0M3FYa1ZGbXJFQVVuNzNmRHlHU3JzMGZ4UEkxbkNMbHh1VjROc2JYTVh3Y2pacG5XMnlILXk4M2dsYUthYkZ0QjdMUnVxMXRfRHhRclUzTGJ2U2xCeUJHaWJXNzZxZnJXQlZranRYcVdYMzQtcA?oc=5",
+    "source": "TradingView",
+    "t": 1798103288.0,
     "score": 0
    },
    {
@@ -3478,31 +3492,17 @@
     "score": 0
    },
    {
-    "title": "Here\u2019s Why the Bitcoin Price Failed to Break Above $50,000 Despite Improving Quantum Security Metrics",
-    "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOR1IzNFdzcnRUcUxoVlRkUFRzYTVHVGVUZ093OWZNaDlPcmYybmFHMWVfNjNxN0h4eGZJY1otWjI2YTRHMDE3Q1ZXWElNT2ZPeFRxZFY3bXJyZzN6d3hvX0RtUmhTQWMtODBERTViRVZ2VFlWd0c0VXVzT0M2VFBZajU1d2VmNVBqZlVXNDFLY3F1SElNWGJkN0tDTG40YTJ1VjBvSXRUNndnZ1NBWU5oVEpzZ3RFUEFzNUNpNjlubDNqU0w0ZnZldVg5MTk5dnVieVHSAdcBQVVfeXFMT2tScExFSEZCRXlNMktNeUdTcGhORkcyODNLUk84WDgzSEprVmFrbGFsWGdXQzFkZk5Ibm82ZGk5M3FIcWhXWUJnOTJ6RzNlNzRGWlJiWVdNejk2MjljQUJDeXhLUTRtbUE3VG1WRFF6UmNhWm1qazFqbGlkY2RUd2htU0ZlXzYxUlJmMXR4VUV6OWktNmRqbUdodVIxRS1lWVZZNlF5LTVpcGZoMXBKOWZqb21LOE9DZzJMcXBIcWJPeDBFUUVpVnFHeDE1STVzU1ZnVkZ1UGc?oc=5",
-    "source": "Coinpedia",
-    "t": 1798097091.0,
+    "title": "Bitcoin's Quantum-Resistant Signature Plan Could Cost Small Holders Up to 7% in Fees",
+    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE56RWtwRHNGSGtpQWpFVVpUSl9jOWJHVHpuOE5zSmxYZmNDSTJKSzV6ZWs0WWtvWjNscllLR18zUUE3SGtQdEJRMjVKcDBXSHdJb1pmZ0NnT3FFTkU4VUZydy1kSm1fcWVVdGlkWk1IYjdvNFNrQXc?oc=5",
+    "source": "BigGo Finance",
+    "t": 1798097100.0,
     "score": 0
-   },
-   {
-    "title": "Worldcoin Rallies, Outpaces Bitcoin \u2014 Sam Altman\u2019s 5 Principles For A New US AI Safety Agency And Eightco\u2019s Massive WLD Bet Draw Attention",
-    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQY2ZIbWdUWmNlczBock45RnVQV0hCUVRhN196WGNIbVpoSHU4VzN6U3R1dWNuczZpWk9IYml0d3NMcjBla05UMXZCeHVyaEdkT2RoaGtTOUxYVDgyNGZkeXhDMFB6ZExfOGVWd3NMM0ozV3ZCNmVlVGRpTDB1LW9Hb0ZteDMtdHNqVks3X09UemtmV1NOOWk2d1ZMWXRfNzlyLWRGWQ?oc=5",
-    "source": "Yahoo Finance",
-    "t": 1798096800.0,
-    "score": 1
-   },
-   {
-    "title": "Worldcoin Rallies, Outpaces Bitcoin \u2014 Sam Altman\u2019s 5 Principles For A New US AI Safety Agency And Eightco\u2019s Massive WLD Bet Draw Attention",
-    "url": "https://news.google.com/rss/articles/CBMiogJBVV95cUxPR2ZZZ2NCVElETmhEZ1ptVDgzSTNqVDdORWJlaFp5Nl9tWXY1X0JLZnpuVXotOXlzVWt3VGxzNHJXZ0FfbW4wLWJsaWxQQXVJRllTRVZwZEwtRDV3YmR1RWtKRW9BdGFjcjdIV3I4cjdxUnBKWE41b3JvMXlRSklkYjktX05qdVpRRUNVVWV0QklaOS1lZF9ubEx0OU8wVXJxLWRyRHNhMmRId29ndFllSnlxeW9maFVDeUhXM3BvOEgyQ3ZUMms5WFFRbWR6UXRWMjBUQ2txdEJrMkRDckJldTJqSHQ4d0pJcWtRVnVEY3ZTa0lQMHF5N1VPT0g1UjBINzJ2eU5NV2RIdTR0Q0pydHFkLU9kVTdDYkhDLUZ2dHA3QQ?oc=5",
-    "source": "TradingView",
-    "t": 1798096800.0,
-    "score": 1
    }
   ],
-  "news_n": 46,
-  "news_mood": -0.056681883708295674,
+  "news_n": 48,
+  "news_mood": 0.0037932040273935073,
   "news_source": "google_news",
-  "news_error": "cryptocompare: empty",
+  "news_error": "cryptocompare: empty | gdelt: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
   "fng": 13,
   "fng_label": "Extreme Fear"
  },
