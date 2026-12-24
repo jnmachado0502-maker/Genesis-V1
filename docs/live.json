@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24 09:34:56+00:00",
+ "updated": "2026-12-24 09:49:48+00:00",
  "windows": 4968,
  "rows": 16922,
  "first": "2026-11-01 23:45:00+00:00",
@@ -2984,10 +2984,10 @@
  "scalp_calls": {
   "last24": {
    "active": {
-    "n": 231,
-    "win": 0.3722943722943723,
-    "pnl": -12.3411,
-    "tp": 76
+    "n": 228,
+    "win": 0.37719298245614036,
+    "pnl": -12.0344,
+    "tp": 75
    },
    "best": {
     "n": 25,
@@ -3356,8 +3356,15 @@
   ]
  },
  "news": {
-  "ts": "2026-12-24 09:34:43+00:00",
+  "ts": "2026-12-24 09:49:35+00:00",
   "headlines": [
+   {
+    "title": "BitGo Sets Q1 2027 Target for 100% Unexposed Bitcoin Keys",
+    "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQZ2phNThpd0pBRS1kUkhmVk1vaGo3V2FLQ2doVF9waGk5SGhKYVdkdHY5TmtrUkEtM0JieTM1YkVhUEFjT1gwSnFGRUJyeFRKQ09JTFBfODZsM2xFRjNXUTM2Z1UwZ1AyTVZxUXdBbDdfV1lubzROZll0bE5xMzBNNHFUZ0h6T0Z2MVV2TVNreEhiOWp1QXhhRA?oc=5",
+    "source": "Blockhead",
+    "t": 1798105700.0,
+    "score": 0
+   },
    {
     "title": "Crypto ETFs Record $27.5 Million in Inflows as Zcash and Bitcoin Lead Recovery",
     "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNcmFJbTR4MVp2ZHdjVDBEZHFSZzJsOFVFRHV2cVR0VElMYmFNV3EtVlc3ejdGWm8zTFE5bGNrdlJLNy10a0MwNE43ZzFjajV1V1YzSGxxZy1tN0gwZFhUcENjb2MwNk9sNlhYMzREZm5ZR1FNV0lvVXJIeEdFaEZYM2ltQ1NtV0tOVEpyY2wtRl9IVkRqYmZrM1FtSmUxZGlFN0RFUjln?oc=5",
@@ -3464,6 +3471,13 @@
     "score": -1
    },
    {
+    "title": "This Bitcoin Prediction From Citi Targets $143,000 in a Year \u2014 Here\u2019s What Has to Go Right",
+    "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQQmhCbU9vYWRnYWZsWlo4dDI0Z0I5cnB6Z21DdVBoaGVPR01ydmk0dzQwUmNGZjZOdXkwZ0ZXc09ZdWFRcHJ4NlFWR0h0RkQtNnQ2Y0VLSm02NlcwWXNUTndyeDFzSmVWSlhGUWlKVWk4UXBfbEh4QWszQ2hXckp0ZklCS2ZxWUdKRlpvWTkwR18xTDl2V0xWZmRXX00tcEhKZlg0SEhVQmN6ZzUwN1g5YUt3dHA0WWJ4d2t3SE5zV0ljMXFWc0ZERUlndXlzTW4xUEl1bHpxTF9wTzJ2NnBmQ3U1Qm84Tm8?oc=5",
+    "source": "Finance Magnates",
+    "t": 1798098757.0,
+    "score": 0
+   },
+   {
     "title": "Bitcoin Coils in a 'Tight Triangle' After Its Plunge From $60,000. Here's What Happens Next",
     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQdDF4b0VuY2FYOVJVUEoxVTc3NjRKTWZmVmJBblB2QWEzMVNFYUx6TUVGd3VzcXNuSjdJNUU0d0h6R3ZPZUZHdjdqN2RvcWNIaUlCZGNOQnpRekI0SE9WbmstVHhHX0E0c2hyaFkza09vaG5uV0dvcWR4LTRIN3d0YkxYWFFSZmFtcFVzbEVMMEh2MGVIMTRLNHRqX0JHbV96?oc=5",
     "source": "Moomoo",
@@ -3483,24 +3497,10 @@
     "source": "CoinDesk",
     "t": 1798098072.0,
     "score": 0
-   },
-   {
-    "title": "Utexo Launches USDT-Backed Token on Bitcoin Mainnet",
-    "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOd3JSTUJLX3dGaFZDR0RVOHJ6UFg0N01lYURJTUZqblZWdVJaUUYtbnkwdGp4UkNveHRSZU1wTnBoQXpnTU9yenlvNGlZeUdtdGptaHZMN1pJR1pkN1dsNDZucHVrOXZxUUhNbzNUMm9XMlJsMDdLczllV3gxa1BIeA?oc=5",
-    "source": "ForkLog",
-    "t": 1798097400.0,
-    "score": 0
-   },
-   {
-    "title": "Bitcoin's Quantum-Resistant Signature Plan Could Cost Small Holders Up to 7% in Fees",
-    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE56RWtwRHNGSGtpQWpFVVpUSl9jOWJHVHpuOE5zSmxYZmNDSTJKSzV6ZWs0WWtvWjNscllLR18zUUE3SGtQdEJRMjVKcDBXSHdJb1pmZ0NnT3FFTkU4VUZydy1kSm1fcWVVdGlkWk1IYjdvNFNrQXc?oc=5",
-    "source": "BigGo Finance",
-    "t": 1798097100.0,
-    "score": 0
    }
   ],
   "news_n": 48,
-  "news_mood": 0.0037932040273935073,
+  "news_mood": 0.0035355817085457333,
   "news_source": "google_news",
   "news_error": "cryptocompare: empty | gdelt: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
   "fng": 13,
