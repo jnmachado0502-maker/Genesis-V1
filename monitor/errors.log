@@ -9,3 +9,20 @@ Traceback (most recent call last):
     raise RuntimeError("no candle source available")
 RuntimeError: no candle source available
 
+--- 2026-12-24 13:49:59.566832+00:00
+Traceback (most recent call last):
+  File "/home/runner/work/Genesis-V1/Genesis-V1/scripts/monitor.py", line 444, in <module>
+    main()
+    ~~~~^^
+  File "/home/runner/work/Genesis-V1/Genesis-V1/scripts/monitor.py", line 413, in main
+    markets += kalshi.markets_closing(max(start, cutoff) if cutoff is not None and start < cutoff else start, end)
+               ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/runner/work/Genesis-V1/Genesis-V1/btc15m/live.py", line 98, in markets_closing
+    js = self._get(path, params)
+  File "/home/runner/work/Genesis-V1/Genesis-V1/btc15m/live.py", line 60, in _get
+    r.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~^^
+  File "/opt/hostedtoolcache/Python/3.13.18/x64/lib/python3.13/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 429 Client Error: Too Many Requests for url: https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTC15M&min_close_ts=1798119000&max_close_ts=1798120067&limit=1000
+
