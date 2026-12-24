@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24 08:20:08+00:00",
+ "updated": "2026-12-24 08:34:52+00:00",
  "windows": 4968,
  "rows": 16922,
  "first": "2026-11-01 23:45:00+00:00",
@@ -2984,10 +2984,10 @@
  "scalp_calls": {
   "last24": {
    "active": {
-    "n": 244,
-    "win": 0.36885245901639346,
-    "pnl": -14.126599999999996,
-    "tp": 80
+    "n": 240,
+    "win": 0.36666666666666664,
+    "pnl": -13.485299999999999,
+    "tp": 79
    },
    "best": {
     "n": 27,
@@ -3356,13 +3356,20 @@
   ]
  },
  "news": {
-  "ts": "2026-12-24 08:19:44+00:00",
+  "ts": "2026-12-24 08:34:40+00:00",
   "headlines": [
    {
     "title": "Here\u2019s Why the Bitcoin Price Failed to Break Above $50,000 Despite Improving Quantum Security Metrics",
     "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOR1IzNFdzcnRUcUxoVlRkUFRzYTVHVGVUZ093OWZNaDlPcmYybmFHMWVfNjNxN0h4eGZJY1otWjI2YTRHMDE3Q1ZXWElNT2ZPeFRxZFY3bXJyZzN6d3hvX0RtUmhTQWMtODBERTViRVZ2VFlWd0c0VXVzT0M2VFBZajU1d2VmNVBqZlVXNDFLY3F1SElNWGJkN0tDTG40YTJ1VjBvSXRUNndnZ1NBWU5oVEpzZ3RFUEFzNUNpNjlubDNqU0w0ZnZldVg5MTk5dnVieVHSAdcBQVVfeXFMT2tScExFSEZCRXlNMktNeUdTcGhORkcyODNLUk84WDgzSEprVmFrbGFsWGdXQzFkZk5Ibm82ZGk5M3FIcWhXWUJnOTJ6RzNlNzRGWlJiWVdNejk2MjljQUJDeXhLUTRtbUE3VG1WRFF6UmNhWm1qazFqbGlkY2RUd2htU0ZlXzYxUlJmMXR4VUV6OWktNmRqbUdodVIxRS1lWVZZNlF5LTVpcGZoMXBKOWZqb21LOE9DZzJMcXBIcWJPeDBFUUVpVnFHeDE1STVzU1ZnVkZ1UGc?oc=5",
     "source": "Coinpedia",
     "t": 1798099911.0,
+    "score": 0
+   },
+   {
+    "title": "Researcher Estimates Cost of Quantum-Protected Bitcoin Transactions",
+    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQSUpZeVZLX0tsbVN0S0NBX3hienh5YnNUMXVsVm0tbGZXLVRTRUMtTEhSZGJ4Q1VBZEFhbDNPSnVHYTlnVFlFYzBvTTFEdG5MRl9LLVllMWp3SGV0TFR6N3EzY3VOWW1TdEpMakM4RTNYUkMzMWp2eGtvSDNGWV9UR1hPWlZMSDNESjd0VzFLTHJ6SHV0cFE?oc=5",
+    "source": "ForkLog",
+    "t": 1798099586.0,
     "score": 0
    },
    {
@@ -3383,7 +3390,7 @@
     "title": "OranjeBTC shareholders approve Bitcoin-backed preferred stock classes",
     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1tc3lQMkpZaVdXUjFIcUxXdjZLZ09ibGZqSzJPUGs5aElqTjhXZE5KSDZ2MGNyYmR3dnlKamhxMFpRRHB1R0lNYWVRNFNaVE5mZTk5NUl5bVc?oc=5",
     "source": "Cryptonews.net",
-    "t": 1798099178.0,
+    "t": 1798099151.0,
     "score": 1
    },
    {
@@ -3490,19 +3497,12 @@
     "source": "Yahoo Finance",
     "t": 1798094460.0,
     "score": -1
-   },
-   {
-    "title": "Bitcoin ETFs snap two-day outflow streak as BlackRock draws $58.7m",
-    "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPMWxiazhlRm95c016cEhxV1haNWtPYXlfOVRib2RBajRRTnNWNm55Q3VrMlhwUWxFYnlwZUFtWGtxdDFWVU1zU09SNTdXaFB2TGdBTmJIeHdRbmFkSnVCRkM5R1ZsaFV0RDhlNGloMHd0UlRLbERLd3c1aUJmUFFwRjI4SlRCRzYxMUdMZnowZw?oc=5",
-    "source": "Crypto News",
-    "t": 1798094280.0,
-    "score": -1
    }
   ],
-  "news_n": 43,
-  "news_mood": -0.06561504707353001,
+  "news_n": 41,
+  "news_mood": -0.06319261475139382,
   "news_source": "google_news",
-  "news_error": "cryptocompare: empty | gdelt: ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='api.gdeltproject.org', p",
+  "news_error": "cryptocompare: empty | gdelt: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
   "fng": 13,
   "fng_label": "Extreme Fear"
  },
