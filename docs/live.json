@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24 08:05:05+00:00",
+ "updated": "2026-12-24 08:20:08+00:00",
  "windows": 4968,
  "rows": 16922,
  "first": "2026-11-01 23:45:00+00:00",
@@ -2984,16 +2984,16 @@
  "scalp_calls": {
   "last24": {
    "active": {
-    "n": 249,
-    "win": 0.3654618473895582,
-    "pnl": -14.876599999999998,
-    "tp": 81
+    "n": 244,
+    "win": 0.36885245901639346,
+    "pnl": -14.126599999999996,
+    "tp": 80
    },
    "best": {
-    "n": 28,
-    "win": 0.42857142857142855,
-    "pnl": -0.9564999999999999,
-    "tp": 11
+    "n": 27,
+    "win": 0.4074074074074074,
+    "pnl": -1.2656999999999996,
+    "tp": 10
    },
    "hit80": {
     "n": 5,
@@ -3356,8 +3356,29 @@
   ]
  },
  "news": {
-  "ts": "2026-12-24 08:04:51+00:00",
+  "ts": "2026-12-24 08:19:44+00:00",
   "headlines": [
+   {
+    "title": "Here\u2019s Why the Bitcoin Price Failed to Break Above $50,000 Despite Improving Quantum Security Metrics",
+    "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOR1IzNFdzcnRUcUxoVlRkUFRzYTVHVGVUZ093OWZNaDlPcmYybmFHMWVfNjNxN0h4eGZJY1otWjI2YTRHMDE3Q1ZXWElNT2ZPeFRxZFY3bXJyZzN6d3hvX0RtUmhTQWMtODBERTViRVZ2VFlWd0c0VXVzT0M2VFBZajU1d2VmNVBqZlVXNDFLY3F1SElNWGJkN0tDTG40YTJ1VjBvSXRUNndnZ1NBWU5oVEpzZ3RFUEFzNUNpNjlubDNqU0w0ZnZldVg5MTk5dnVieVHSAdcBQVVfeXFMT2tScExFSEZCRXlNMktNeUdTcGhORkcyODNLUk84WDgzSEprVmFrbGFsWGdXQzFkZk5Ibm82ZGk5M3FIcWhXWUJnOTJ6RzNlNzRGWlJiWVdNejk2MjljQUJDeXhLUTRtbUE3VG1WRFF6UmNhWm1qazFqbGlkY2RUd2htU0ZlXzYxUlJmMXR4VUV6OWktNmRqbUdodVIxRS1lWVZZNlF5LTVpcGZoMXBKOWZqb21LOE9DZzJMcXBIcWJPeDBFUUVpVnFHeDE1STVzU1ZnVkZ1UGc?oc=5",
+    "source": "Coinpedia",
+    "t": 1798099911.0,
+    "score": 0
+   },
+   {
+    "title": "Russia's Sberbank Launches Ruble Trading of Bitcoin, Ethereum in App",
+    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9HanltSEcxSFhOU2M0UnM3SnlxZ0RTOThleEQzX0lmaUI1SllaX0ZaVjdNdWpITTVDekZ5NjBDUXlHLTB0R3lSYzlMd2I3MWxSU25GUjdzVy1BTUpPUldNTmpydVpmeU5Mb1dhb09lOG92LWcxQ2c?oc=5",
+    "source": "BigGo Finance",
+    "t": 1798099500.0,
+    "score": 0
+   },
+   {
+    "title": "Key facts: Strategy adds 1,500 Bitcoin, reaches 855,000; its eighth weekly buy was $68.3M",
+    "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPck82Rm9iOTZMTmwzQ216ZGttNnRLcWZVQkhUZU1GTXZVbXZWUE45NHFMdmxhSjJhVUZOZmdZcmhESldyelRDYmRQdXEwU1dPZmh3OXFWNnRabElXSlJvX0dhX0laOVY1SW01eENWNi1wbVBEYnhEZDY1ZTlSZXVrbGtGamlMU1k5STlRdVVrc1JJS2hPOGFuTVdidXFUZ2E2c21aYzk1X21NZ3kyb2JrQjhKNVRqbWprV043aTFPc1lFcEpmRzAtQ3VEQ0dNNWZBYWhXdTI4Nlh2SVlqWXNKRw?oc=5",
+    "source": "TradingView",
+    "t": 1798099200.0,
+    "score": 0
+   },
    {
     "title": "OranjeBTC shareholders approve Bitcoin-backed preferred stock classes",
     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1tc3lQMkpZaVdXUjFIcUxXdjZLZ09ibGZqSzJPUGs5aElqTjhXZE5KSDZ2MGNyYmR3dnlKamhxMFpRRHB1R0lNYWVRNFNaVE5mZTk5NUl5bVc?oc=5",
@@ -3367,8 +3388,15 @@
    },
    {
     "title": "Smarter Web Company dips into the bitcoin market",
-    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOcmtSaWIwbmJfd0RfMHZJTW5oWmNCcHh2UXNvdjVWTVdkTFY2bmNFdkhWQXFJczNWYzdmQWw2MEczcF9jckY5eTJ2TERENWo3VjUxNXFjYWh4Z1RiM0YxcFc4dEQxdjlJai0zbzBRZERub29BYlg1OVN3bDVfZWt2YWJKa1pmLV9ENmdpOFRFU1RvWk80UVdka0owVGh5cTdjbWtwV0VKWkpCV1VUMXhBc25wWDdMcGpoR21Z?oc=5",
-    "source": "Proactive financial news",
+    "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNcFFOc0o5UWpSenBnYjM5SVlUWnhnMG9Gdkt0XzdqbnBydlRaNXZwSWgwWkhfdlRHM2tURVJOX29FOHJUSWlIRnl5aXFjR1pwaTNnLVA3RzZpMlZDc3NNUnNXeFUzU3lGd2QxRURSYnJTendhYWRMaFFOOUl2OWh4a3dxU1JJM3FFUU1ydg?oc=5",
+    "source": "Yahoo Finance UK",
+    "t": 1798098900.0,
+    "score": -1
+   },
+   {
+    "title": "Bitcoin Plunges Nearly 50% in 2026, With Three of Its Five Worst Single-Day Drops Falling in December",
+    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1aU1VNSWpYV3JrX3IwYnpVNDFoWlJNcFliNVY2RzNJcXVtazkwXzlFeWw2Z2ZsVFBRbk96OFNqZjRjTHhVWDFnaVZXNTZVNjFWZXpHZEJCX3VnNHhTSThLclI4SGExVXEwQ1Vkd1JtbFJRWmxpdGc?oc=5",
+    "source": "BigGo Finance",
     "t": 1798098900.0,
     "score": -1
    },
@@ -3406,6 +3434,13 @@
     "source": "ForkLog",
     "t": 1798097400.0,
     "score": 0
+   },
+   {
+    "title": "Worldcoin Rallies, Outpaces Bitcoin \u2014 Sam Altman\u2019s 5 Principles For A New US AI Safety Agency And Eightco\u2019s Massive WLD Bet Draw Attention",
+    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQY2ZIbWdUWmNlczBock45RnVQV0hCUVRhN196WGNIbVpoSHU4VzN6U3R1dWNuczZpWk9IYml0d3NMcjBla05UMXZCeHVyaEdkT2RoaGtTOUxYVDgyNGZkeXhDMFB6ZExfOGVWd3NMM0ozV3ZCNmVlVGRpTDB1LW9Hb0ZteDMtdHNqVks3X09UemtmV1NOOWk2d1ZMWXRfNzlyLWRGWQ?oc=5",
+    "source": "Yahoo Finance",
+    "t": 1798096800.0,
+    "score": 1
    },
    {
     "title": "Worldcoin Rallies, Outpaces Bitcoin \u2014 Sam Altman\u2019s 5 Principles For A New US AI Safety Agency And Eightco\u2019s Massive WLD Bet Draw Attention",
@@ -3450,11 +3485,11 @@
     "score": 0
    },
    {
-    "title": "Anthropic (ANT) Jumps 11%: How It Sparked Bitcoin Fears and Fueled a 25% Zcash Rally",
-    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNTzQ1Wm5UVEtpYXpKZlZTMXcycXVLLUhfNHZXNzZSdGMzdHlMN3dhdWlFV0J3eno5TUhGM0RiTl80X0U3cGdNeE1mVzBIOW52anJQWHpROUswNS1mZ1AwREJWX2RhTFJZSkRGWjRlOEMxY1pLSUNiMHR1YkpfRGtvQ2JmenRnQ2dZWXNfQTZ4SG1HRU0wOHVQM1BORUx3X0V5U3puaWRSaHV3Rkk0Q1E?oc=5",
-    "source": "Moomoo",
-    "t": 1798094601.0,
-    "score": 0
+    "title": "Bitcoin holds near $47,600 as quantum-security push expands to banks",
+    "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNY1l1LUVsZHAwdlExajFwbjYtSng4d2RrMUVrUHRkaU1JekhCaXkxVXBVWTFPVnRSSlJiTHRpdmY3Q3YtamJKUFg0bV9IMVR0RjVoZ3FfOXRLOUlLZjAtMHVvNmJFS1RBYTBuS1N4TXVaMVRpOWxEQXZ4UUVDUXc2QXI0dk50MS1OdUtkOEpjSVdIdHpk?oc=5",
+    "source": "Yahoo Finance",
+    "t": 1798094460.0,
+    "score": -1
    },
    {
     "title": "Bitcoin ETFs snap two-day outflow streak as BlackRock draws $58.7m",
@@ -3462,47 +3497,12 @@
     "source": "Crypto News",
     "t": 1798094280.0,
     "score": -1
-   },
-   {
-    "title": "Bitcoin Rises Above $47,000 Ahead of Holiday Trading",
-    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQc1V2a2tlY1F3VXdVTjRFNG9UUWNGU1lhQlVhZ2FYTWtiUzBGdEloNWxxbVVTS3RvcUxOblg3OWpyV3RtZkFyWDlLY3dRMHdsaGVRSUhWSlhpQW1ZQkU2NXcxYVZXcVlOYmxSal9rRGlhai00SVNScHp6Y25SaWZfbWtjXzdUa2hlb2p6TEt3YjNlNDNCZ0VQbHBib2xwMlpiWG84N3ZVRQ?oc=5",
-    "source": "marketscreener.com",
-    "t": 1798094114.0,
-    "score": 1
-   },
-   {
-    "title": "Bitcoin holds near $47,600 as quantum-security push expands to banks",
-    "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOcGZqVGZYMnZlbVdNLVRnN1N3endZRmJFQTZPSmwzeXVQQjFDMEplOXpNcWRsUlczU1MwdjdDalRfeTRURlFQTHFQVTBRblZ5M3RiS0JvTWtZWFA2M25rWUV3TjlJVTMtUnZsdlZxSnJ0NzhCcHprbjRtSGFNLTAzSEdqbnh5QndYLWR4YnF0T25qQmRTaWljX0pTSWpaUzFydkVRRUxZSGNZRnNGQWJHXzJIUE53cS1pM1oyNjVmT1JFUQ?oc=5",
-    "source": "Investing.com",
-    "t": 1798093114.0,
-    "score": -1
-   },
-   {
-    "title": "BTC news: Bitcoin\u2019s quantum security plans face a $1 fee for small balances",
-    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQQmpVdFVodWpNeXUxa1lHeFpURktBLVpoV1djMEFadXo4QWtUT3o3Z2VWMUc4UFdTRExkOFd1UGVrRU1NblRsbVppTFNGdEduMXdaMEFJSzc1S1ZWaTJpc0pxajNoZkx6UmVLOFpPS2Y1M2tpaVVHWmVzRW5DVFM3YXhqVmxKVHRMV2RjZjRaMGRoMndmZ0duTTdDczJkci0xUU5ha3BfQTFlTE5ZNHppa2NaeTdiNU1LdGZIMw?oc=5",
-    "source": "CoinDesk",
-    "t": 1798092212.0,
-    "score": 0
-   },
-   {
-    "title": "Bitcoin miners earn 2,600x more than quantum safety funding \u2013 What\u2019s missing?",
-    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNVnBCNW51TWFzcllaRXF0cW1PZl93UXVVWFZUcWdNSjlGZHg3S09JYTljUzVZOUVMNGMycS15N1RGYXFTTlJlUVhYcWlYd3RrQ3RPdTlEZ0R3TFhVY2hxMzBjMmNXUFYyMHRBNU9UdVdRa1ZlMjc2LTV5dzF1ZmdlOU1yOEhaN1FYY0ltR3hhQWpIQmtPTGpONWxKUQ?oc=5",
-    "source": "AMBCrypto",
-    "t": 1798092040.0,
-    "score": 0
-   },
-   {
-    "title": "Could Bitcoin price rally to $56K or crash to $37K as Christmas nears?",
-    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE8zVGMxa3NXYzVycnl4V1Q2YURkQUZFd2JVc3lWdjhyakJNQ1IyejJ5VTNoNTJRZ2h1ZkVWRTZYYUw2TkktWnZCenBLQldmQ0hDZEVXYWNaWV9oNzhBemU3dXhaS0hnT0IxaTVuQkJZclB6amlUTjNJcQ?oc=5",
-    "source": "Crypto News",
-    "t": 1798091340.0,
-    "score": 0
    }
   ],
-  "news_n": 36,
-  "news_mood": -0.020565795500620914,
+  "news_n": 43,
+  "news_mood": -0.06561504707353001,
   "news_source": "google_news",
-  "news_error": "cryptocompare: empty | gdelt: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+  "news_error": "cryptocompare: empty | gdelt: ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='api.gdeltproject.org', p",
   "fng": 13,
   "fng_label": "Extreme Fear"
  },
