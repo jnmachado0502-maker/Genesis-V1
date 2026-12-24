@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24 09:05:03+00:00",
+ "updated": "2026-12-24 09:20:01+00:00",
  "windows": 4968,
  "rows": 16922,
  "first": "2026-11-01 23:45:00+00:00",
@@ -2984,10 +2984,10 @@
  "scalp_calls": {
   "last24": {
    "active": {
-    "n": 234,
-    "win": 0.36752136752136755,
-    "pnl": -12.761299999999999,
-    "tp": 77
+    "n": 233,
+    "win": 0.36909871244635195,
+    "pnl": -12.7319,
+    "tp": 76
    },
    "best": {
     "n": 26,
@@ -3356,8 +3356,29 @@
   ]
  },
  "news": {
-  "ts": "2026-12-24 09:04:48+00:00",
+  "ts": "2026-12-24 09:19:41+00:00",
   "headlines": [
+   {
+    "title": "Bitcoin Price Prediction: BTC Faces Potential $10,000 Move as $45K\u2013$48K Range Tightens",
+    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNNmYzWjloVmU2bHRGT1VueXY1UUZ0dVZyNENrTEJ2ZGpUNjNFR3BPRWhudUpzdWNoWlNFeGV3LXBwSGpSdklQS2I3aVBMcWlWdk9oMW1DczMyWEZNU3BWUVJQaVV5UWdDM28wV0RyQ3JEbDNTMlFIeUpPZ3dUSFJmVG5Ga1JSN0xyUWpTakEyS0VIeVFiRUNadm5pZkxmVVB0OEhSWGV4b3JTRV9DLXfSAbMBQVVfeXFMTUF0cnF0ZVdfRC1mb0MzWEhSTUsycjh0OFF0Q0NFZzJoOWRtNzF1cmd2RVpQX0tVNG54eG9kVFhtMVpwUmxKSmR4Y0NaQW5tR3o2eVFlSDV5M2UteF9ZRmVOeUdGYUp5LXhacjNEMkd0aE9meU5NdkotVEZkbjVGSVluRUU0dXV3LVV5VTZCMWpyVG5uWVRONmJYRklJNjVzdFQ3WjhFRHlqYU5xRVpndWlwYXc?oc=5",
+    "source": "Coinpedia",
+    "t": 1798103348.0,
+    "score": 0
+   },
+   {
+    "title": "Bitcoin : Christmas Rally Buzz Jumps 140%, But Will Prices Follow ?",
+    "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNSEpxczljSUpHSS1ndEItdW4ydEZ2b2xOMXNmRHdmVF9FTWVzWHNRWHFyY3pCa1c4aGY2WjlXZWtyWjhnNXVuVjUwUExXaGd4WGk2aVd2RGQyQWdLcV9keDhfWUEzejRyRHRGeUMzU3o0NzRUQ3Z4NXdIMGJhemYtNnAyVFJBZlU3b1RRRFlSQ2tzajZySFlPVw?oc=5",
+    "source": "Cointribune",
+    "t": 1798103100.0,
+    "score": 1
+   },
+   {
+    "title": "Sberbank opens Bitcoin and Ethereum trading through its online banking service",
+    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPdUllOGJla29pemd2VlptYzFTZklLeXBHajR0YUQ4S3BTVG9vSndtbVQ4bXQ5MmhhSjdDSWNibmtmV0ZuSXFzWGVtc1hYbjUxckc5T2dHMmpzOVJKQUNPelVzZ1dSNjJ3WHRkZ1dOcXlhbTQyZDdvcmdhMGJVM0cxaENmdHJBZG5NaGlyUlFtSm9MV2xZYlh5YlZUd19UamF3QmE3MkFwc24?oc=5",
+    "source": "PrimeXBT",
+    "t": 1798102928.0,
+    "score": -1
+   },
    {
     "title": "Russia\u2019s largest bank Sberbank launches Bitcoin, Ethereum trading",
     "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9LOFJ2TFJocHNxbG5hVk9Jc2dOUXE1T1VIa1hfemxkQUFKWVdET2dVd3VIRHRfQUxDR0d5N0gyd1c5eThpWTBSQml4X25lMjBrZU1ZRjg5RUVoOHY3eFEyQmU5YVVkRjFJaGQ0RllR?oc=5",
@@ -3373,13 +3394,6 @@
     "score": 1
    },
    {
-    "title": "Here\u2019s Why the Bitcoin Price Failed to Break Above $50,000 Despite Improving Quantum Security Metrics",
-    "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOR1IzNFdzcnRUcUxoVlRkUFRzYTVHVGVUZ093OWZNaDlPcmYybmFHMWVfNjNxN0h4eGZJY1otWjI2YTRHMDE3Q1ZXWElNT2ZPeFRxZFY3bXJyZzN6d3hvX0RtUmhTQWMtODBERTViRVZ2VFlWd0c0VXVzT0M2VFBZajU1d2VmNVBqZlVXNDFLY3F1SElNWGJkN0tDTG40YTJ1VjBvSXRUNndnZ1NBWU5oVEpzZ3RFUEFzNUNpNjlubDNqU0w0ZnZldVg5MTk5dnVieVHSAdcBQVVfeXFMT2tScExFSEZCRXlNMktNeUdTcGhORkcyODNLUk84WDgzSEprVmFrbGFsWGdXQzFkZk5Ibm82ZGk5M3FIcWhXWUJnOTJ6RzNlNzRGWlJiWVdNejk2MjljQUJDeXhLUTRtbUE3VG1WRFF6UmNhWm1qazFqbGlkY2RUd2htU0ZlXzYxUlJmMXR4VUV6OWktNmRqbUdodVIxRS1lWVZZNlF5LTVpcGZoMXBKOWZqb21LOE9DZzJMcXBIcWJPeDBFUUVpVnFHeDE1STVzU1ZnVkZ1UGc?oc=5",
-    "source": "Coinpedia",
-    "t": 1798099911.0,
-    "score": 0
-   },
-   {
     "title": "Researcher Estimates Cost of Quantum-Protected Bitcoin Transactions",
     "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQSUpZeVZLX0tsbVN0S0NBX3hienh5YnNUMXVsVm0tbGZXLVRTRUMtTEhSZGJ4Q1VBZEFhbDNPSnVHYTlnVFlFYzBvTTFEdG5MRl9LLVllMWp3SGV0TFR6N3EzY3VOWW1TdEpMakM4RTNYUkMzMWp2eGtvSDNGWV9UR1hPWlZMSDNESjd0VzFLTHJ6SHV0cFE?oc=5",
     "source": "ForkLog",
@@ -3389,13 +3403,6 @@
    {
     "title": "Russia's Sberbank Launches Ruble Trading of Bitcoin, Ethereum in App",
     "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9HanltSEcxSFhOU2M0UnM3SnlxZ0RTOThleEQzX0lmaUI1SllaX0ZaVjdNdWpITTVDekZ5NjBDUXlHLTB0R3lSYzlMd2I3MWxSU25GUjdzVy1BTUpPUldNTmpydVpmeU5Mb1dhb09lOG92LWcxQ2c?oc=5",
-    "source": "BigGo Finance",
-    "t": 1798099500.0,
-    "score": 0
-   },
-   {
-    "title": "Zcash Co-Founder Warns Bitcoin Must Adapt to Quantum Threat or Face Extinction",
-    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE42OWpUMUhLYlcwdWM0T29BTzIwVnpuUzgxdXNKaU9FWXNjTm81UFpvY0R0SnNBT2pubXB6bjJtMFFNU08yNFZxT3Z4bWZQUWJJeFREcjA0TWFJRmg0Z0puNHNKaHVCMkNrLTBkUTB1LXBFWGxneHc?oc=5",
     "source": "BigGo Finance",
     "t": 1798099500.0,
     "score": 0
@@ -3443,13 +3450,6 @@
     "score": -1
    },
    {
-    "title": "This Bitcoin Prediction From Citi Targets $143,000 in a Year \u2014 Here\u2019s What Has to Go Right",
-    "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQQmhCbU9vYWRnYWZsWlo4dDI0Z0I5cnB6Z21DdVBoaGVPR01ydmk0dzQwUmNGZjZOdXkwZ0ZXc09ZdWFRcHJ4NlFWR0h0RkQtNnQ2Y0VLSm02NlcwWXNUTndyeDFzSmVWSlhGUWlKVWk4UXBfbEh4QWszQ2hXckp0ZklCS2ZxWUdKRlpvWTkwR18xTDl2V0xWZmRXX00tcEhKZlg0SEhVQmN6ZzUwN1g5YUt3dHA0WWJ4d2t3SE5zV0ljMXFWc0ZERUlndXlzTW4xUEl1bHpxTF9wTzJ2NnBmQ3U1Qm84Tm8?oc=5",
-    "source": "Finance Magnates",
-    "t": 1798098757.0,
-    "score": 0
-   },
-   {
     "title": "Bitcoin Coils in a 'Tight Triangle' After Its Plunge From $60,000. Here's What Happens Next",
     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQdDF4b0VuY2FYOVJVUEoxVTc3NjRKTWZmVmJBblB2QWEzMVNFYUx6TUVGd3VzcXNuSjdJNUU0d0h6R3ZPZUZHdjdqN2RvcWNIaUlCZGNOQnpRekI0SE9WbmstVHhHX0E0c2hyaFkza09vaG5uV0dvcWR4LTRIN3d0YkxYWFFSZmFtcFVzbEVMMEh2MGVIMTRLNHRqX0JHbV96?oc=5",
     "source": "Moomoo",
@@ -3478,6 +3478,13 @@
     "score": 0
    },
    {
+    "title": "Here\u2019s Why the Bitcoin Price Failed to Break Above $50,000 Despite Improving Quantum Security Metrics",
+    "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOR1IzNFdzcnRUcUxoVlRkUFRzYTVHVGVUZ093OWZNaDlPcmYybmFHMWVfNjNxN0h4eGZJY1otWjI2YTRHMDE3Q1ZXWElNT2ZPeFRxZFY3bXJyZzN6d3hvX0RtUmhTQWMtODBERTViRVZ2VFlWd0c0VXVzT0M2VFBZajU1d2VmNVBqZlVXNDFLY3F1SElNWGJkN0tDTG40YTJ1VjBvSXRUNndnZ1NBWU5oVEpzZ3RFUEFzNUNpNjlubDNqU0w0ZnZldVg5MTk5dnVieVHSAdcBQVVfeXFMT2tScExFSEZCRXlNMktNeUdTcGhORkcyODNLUk84WDgzSEprVmFrbGFsWGdXQzFkZk5Ibm82ZGk5M3FIcWhXWUJnOTJ6RzNlNzRGWlJiWVdNejk2MjljQUJDeXhLUTRtbUE3VG1WRFF6UmNhWm1qazFqbGlkY2RUd2htU0ZlXzYxUlJmMXR4VUV6OWktNmRqbUdodVIxRS1lWVZZNlF5LTVpcGZoMXBKOWZqb21LOE9DZzJMcXBIcWJPeDBFUUVpVnFHeDE1STVzU1ZnVkZ1UGc?oc=5",
+    "source": "Coinpedia",
+    "t": 1798097091.0,
+    "score": 0
+   },
+   {
     "title": "Worldcoin Rallies, Outpaces Bitcoin \u2014 Sam Altman\u2019s 5 Principles For A New US AI Safety Agency And Eightco\u2019s Massive WLD Bet Draw Attention",
     "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQY2ZIbWdUWmNlczBock45RnVQV0hCUVRhN196WGNIbVpoSHU4VzN6U3R1dWNuczZpWk9IYml0d3NMcjBla05UMXZCeHVyaEdkT2RoaGtTOUxYVDgyNGZkeXhDMFB6ZExfOGVWd3NMM0ozV3ZCNmVlVGRpTDB1LW9Hb0ZteDMtdHNqVks3X09UemtmV1NOOWk2d1ZMWXRfNzlyLWRGWQ?oc=5",
     "source": "Yahoo Finance",
@@ -3490,19 +3497,12 @@
     "source": "TradingView",
     "t": 1798096800.0,
     "score": 1
-   },
-   {
-    "title": "Bitcoin Coils in Symmetrical Triangle as Analyst Flags $48,000 and $45,000 as Breakout Triggers",
-    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFA2Y2k5QjlRVW01WHBzYU5qV0M0QkQ4djE5bGx2bnFoVjQyZnFucEFZMkNMd2NFQXNteWR6c2kzdXl1SzdYYmMzaDZEcFhTd3ZGNmRWTmZWWWhsdzZQVjh0U2lDazdzTXZqVDN1dG45N3NmN29wMmc?oc=5",
-    "source": "BigGo Finance",
-    "t": 1798095900.0,
-    "score": 1
    }
   ],
   "news_n": 46,
-  "news_mood": -0.05509669539209183,
+  "news_mood": -0.056681883708295674,
   "news_source": "google_news",
-  "news_error": "cryptocompare: empty | gdelt: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
+  "news_error": "cryptocompare: empty",
   "fng": 13,
   "fng_label": "Extreme Fear"
  },
