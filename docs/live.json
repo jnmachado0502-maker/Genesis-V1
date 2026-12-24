@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24 07:50:30+00:00",
+ "updated": "2026-12-24 08:05:05+00:00",
  "windows": 4968,
  "rows": 16922,
  "first": "2026-11-01 23:45:00+00:00",
@@ -2984,9 +2984,9 @@
  "scalp_calls": {
   "last24": {
    "active": {
-    "n": 251,
-    "win": 0.36254980079681276,
-    "pnl": -15.1944,
+    "n": 249,
+    "win": 0.3654618473895582,
+    "pnl": -14.876599999999998,
     "tp": 81
    },
    "best": {
@@ -3356,8 +3356,29 @@
   ]
  },
  "news": {
-  "ts": "2026-12-24 07:50:16+00:00",
+  "ts": "2026-12-24 08:04:51+00:00",
   "headlines": [
+   {
+    "title": "OranjeBTC shareholders approve Bitcoin-backed preferred stock classes",
+    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1tc3lQMkpZaVdXUjFIcUxXdjZLZ09ibGZqSzJPUGs5aElqTjhXZE5KSDZ2MGNyYmR3dnlKamhxMFpRRHB1R0lNYWVRNFNaVE5mZTk5NUl5bVc?oc=5",
+    "source": "Cryptonews.net",
+    "t": 1798099178.0,
+    "score": 1
+   },
+   {
+    "title": "Smarter Web Company dips into the bitcoin market",
+    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOcmtSaWIwbmJfd0RfMHZJTW5oWmNCcHh2UXNvdjVWTVdkTFY2bmNFdkhWQXFJczNWYzdmQWw2MEczcF9jckY5eTJ2TERENWo3VjUxNXFjYWh4Z1RiM0YxcFc4dEQxdjlJai0zbzBRZERub29BYlg1OVN3bDVfZWt2YWJKa1pmLV9ENmdpOFRFU1RvWk80UVdka0owVGh5cTdjbWtwV0VKWkpCV1VUMXhBc25wWDdMcGpoR21Z?oc=5",
+    "source": "Proactive financial news",
+    "t": 1798098900.0,
+    "score": -1
+   },
+   {
+    "title": "Russia\u2019s Biggest Bank Sberbank Launches Crypto Trading Service for Bitcoin, Ether",
+    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE4zT2g2YkxvbXNDUEJPSml5elhJT2kzbkpLbHYzaVRoLU1ucTVDTDBFWFc5RUs0UWFrZ2tWdVBLaEdrSlduYkpqTTNOcEV6TDU2RTU3bw?oc=5",
+    "source": "bloomingbit",
+    "t": 1798098800.0,
+    "score": -1
+   },
    {
     "title": "Bitcoin Coils in a 'Tight Triangle' After Its Plunge From $60,000. Here's What Happens Next",
     "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQdDF4b0VuY2FYOVJVUEoxVTc3NjRKTWZmVmJBblB2QWEzMVNFYUx6TUVGd3VzcXNuSjdJNUU0d0h6R3ZPZUZHdjdqN2RvcWNIaUlCZGNOQnpRekI0SE9WbmstVHhHX0E0c2hyaFkza09vaG5uV0dvcWR4LTRIN3d0YkxYWFFSZmFtcFVzbEVMMEh2MGVIMTRLNHRqX0JHbV96?oc=5",
@@ -3366,10 +3387,10 @@
     "score": -1
    },
    {
-    "title": "BlackRock\u2019s IBIT leads spot Bitcoin ETFs back to $19.8 million in net inflows",
-    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFAzNmRJMkxFQ3B2eWYyTU81bVVueFlCd3NkeUNxc1FPQ2ltdWFXSnY2Y1ZyUTBCcUZsRUprcDdhWnY0RmZhNjNpUVRDYThQN3haaDlSSGZXai0?oc=5",
-    "source": "Cryptonews.net",
-    "t": 1798098231.0,
+    "title": "Gold vs Bitcoin: Ratio Breakout Favours Gold Over Bitcoin",
+    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNLWRvRFVuOGtENUdUSnVldWphM092Q0RyN0hyNVlFNFZRYTNYQW9ESzhaWjhydVlhV3haN1F3bWRxSDZRSHJybWVNN1Q0cWNPdjZuUlBmbFdjT29EaTMyU2x0SlpLLXRDS3VuU0tvT2dPWUFuWWI3QjI5SFFoYmEtYTlTaE45dzZ3b09vdVNPR3R5UHo4d1RXWkRsRnVfQy1ack1IdXUyWWxPczQ?oc=5",
+    "source": "FXEmpire",
+    "t": 1798098407.0,
     "score": 1
    },
    {
@@ -3380,11 +3401,11 @@
     "score": 0
    },
    {
-    "title": "Worldcoin Rallies, Outpaces Bitcoin \u2014 Sam Altman\u2019s 5 Principles For A New US AI Safety Agency And Eightco\u2019s Massive WLD Bet Draw Attention",
-    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQY2ZIbWdUWmNlczBock45RnVQV0hCUVRhN196WGNIbVpoSHU4VzN6U3R1dWNuczZpWk9IYml0d3NMcjBla05UMXZCeHVyaEdkT2RoaGtTOUxYVDgyNGZkeXhDMFB6ZExfOGVWd3NMM0ozV3ZCNmVlVGRpTDB1LW9Hb0ZteDMtdHNqVks3X09UemtmV1NOOWk2d1ZMWXRfNzlyLWRGWQ?oc=5",
-    "source": "Yahoo Finance",
-    "t": 1798096800.0,
-    "score": 1
+    "title": "Utexo Launches USDT-Backed Token on Bitcoin Mainnet",
+    "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOd3JSTUJLX3dGaFZDR0RVOHJ6UFg0N01lYURJTUZqblZWdVJaUUYtbnkwdGp4UkNveHRSZU1wTnBoQXpnTU9yenlvNGlZeUdtdGptaHZMN1pJR1pkN1dsNDZucHVrOXZxUUhNbzNUMm9XMlJsMDdLczllV3gxa1BIeA?oc=5",
+    "source": "ForkLog",
+    "t": 1798097400.0,
+    "score": 0
    },
    {
     "title": "Worldcoin Rallies, Outpaces Bitcoin \u2014 Sam Altman\u2019s 5 Principles For A New US AI Safety Agency And Eightco\u2019s Massive WLD Bet Draw Attention",
@@ -3429,6 +3450,13 @@
     "score": 0
    },
    {
+    "title": "Anthropic (ANT) Jumps 11%: How It Sparked Bitcoin Fears and Fueled a 25% Zcash Rally",
+    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNTzQ1Wm5UVEtpYXpKZlZTMXcycXVLLUhfNHZXNzZSdGMzdHlMN3dhdWlFV0J3eno5TUhGM0RiTl80X0U3cGdNeE1mVzBIOW52anJQWHpROUswNS1mZ1AwREJWX2RhTFJZSkRGWjRlOEMxY1pLSUNiMHR1YkpfRGtvQ2JmenRnQ2dZWXNfQTZ4SG1HRU0wOHVQM1BORUx3X0V5U3puaWRSaHV3Rkk0Q1E?oc=5",
+    "source": "Moomoo",
+    "t": 1798094601.0,
+    "score": 0
+   },
+   {
     "title": "Bitcoin ETFs snap two-day outflow streak as BlackRock draws $58.7m",
     "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPMWxiazhlRm95c016cEhxV1haNWtPYXlfOVRib2RBajRRTnNWNm55Q3VrMlhwUWxFYnlwZUFtWGtxdDFWVU1zU09SNTdXaFB2TGdBTmJIeHdRbmFkSnVCRkM5R1ZsaFV0RDhlNGloMHd0UlRLbERLd3c1aUJmUFFwRjI4SlRCRzYxMUdMZnowZw?oc=5",
     "source": "Crypto News",
@@ -3469,38 +3497,10 @@
     "source": "Crypto News",
     "t": 1798091340.0,
     "score": 0
-   },
-   {
-    "title": "Companies That Spent Two Years Buying Bitcoin Became Sellers -- Market Talk",
-    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQRG1EbTIxNjFZMmtnOXBTY2hfUWZXWDlRTDhXRUlVVFZMQmloSUdydUQ3bkFhYWQ4WFFUMTJ5a3NPbGpzaW4ycE5PNmpPWGdEcUxfbUFlSTRma3VfU0c5ZDhQLXpnNERfN3M3T3JNYTFGYVNoNFktekViNmpIWUVVQTFNcVY1QXFfNFpyTHV0M3c1QWZDZGhIblJldGxzMzV1YnBhanREa3Y1M2gtbFoyNA?oc=5",
-    "source": "Moomoo",
-    "t": 1798090862.0,
-    "score": 0
-   },
-   {
-    "title": "Will Bitcoin's Decline Spread to Stocks in 2027? Two Wall Street Views",
-    "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1XeU5oQ2k1M3FpZDVXSjJTcnRVZFFxbmFNTlRzVEp2akk3ckJ5NVhiTXJtOHhsbm1vZjVnbk5mbWdTTHNMSERoc3JaRGRhcERqRVpYRFhvcUowWXpFRmtjNVcxaE5FTGVhaUlmeUFZVl9CWVU?oc=5",
-    "source": "BeInCrypto",
-    "t": 1798090638.0,
-    "score": -1
-   },
-   {
-    "title": "He wanted to pay millions in bitcoin taxes. Israel blocked him, then fined him",
-    "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE83bFZtcmFhXzBJQjR5QjRxNHNXN1hXeWhob1V2ZERISkx6b0lvU2hIaHZwekMyRkpVa0g2RVM4a2x0QW5vdEhoeVgwY19qdmR4U2hJdUZzOGRFUlVSTDRidnFR?oc=5",
-    "source": "Ynetnews",
-    "t": 1798090597.0,
-    "score": 0
-   },
-   {
-    "title": "Bitcoin Reclaims $47,000 as ETF Outflows Slow; Zhao Calls Weakness a Cycle Low",
-    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBjckxqS2Zzcl9PUy1oU2VzMG5OclZHUWpLSktIc2MzbXo2VWRlalh5YXhyZVYwaFZaekdWNkNRaUx0VmtVcWhzZGFYTEtXRDNHWEVIaXRrUzhWWnlNajAzcUdPelp0UU5zQl9lczFSejYxNVRsTlE?oc=5",
-    "source": "BigGo Finance",
-    "t": 1798090500.0,
-    "score": -1
    }
   ],
   "news_n": 36,
-  "news_mood": 0.07223385284231879,
+  "news_mood": -0.020565795500620914,
   "news_source": "google_news",
   "news_error": "cryptocompare: empty | gdelt: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
   "fng": 13,
