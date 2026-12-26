@@ -1,91 +1,82 @@
 {
- "updated": "2026-12-26 16:05:20+00:00",
- "windows": 5185,
- "rows": 17790,
+ "updated": "2026-12-26 16:20:22+00:00",
+ "windows": 5186,
+ "rows": 17794,
  "first": "2026-11-01 23:45:00+00:00",
- "last": "2026-12-26 15:45:00+00:00",
+ "last": "2026-12-26 16:00:00+00:00",
  "scores": {
   "model": {
-   "n": 17790,
-   "log_loss": 0.5422889849543714,
-   "brier": 0.18591494734704975,
-   "accuracy": 0.6897133220910624,
-   "ece": 0.01651063693086003
+   "n": 17794,
+   "log_loss": 0.5424183391998437,
+   "brier": 0.18596579433300592,
+   "accuracy": 0.6896144767899292,
+   "ece": 0.01660884337417105
   },
   "kalshi": {
-   "n": 17790,
-   "log_loss": 0.5302237706623846,
-   "brier": 0.18050581436200114,
-   "accuracy": 0.7144463181562676,
-   "ece": 0.01133220910623947
+   "n": 17794,
+   "log_loss": 0.5303242460608055,
+   "brier": 0.18054562984713945,
+   "accuracy": 0.7143981117230527,
+   "ece": 0.011458918736652817
   },
   "baseline": {
-   "n": 17790,
-   "log_loss": 0.5424079601882832,
-   "brier": 0.18598225057668827,
-   "accuracy": 0.6913434513771782,
-   "ece": 0.011347338729623388
+   "n": 17794,
+   "log_loss": 0.54253042485139,
+   "brier": 0.1860311127051282,
+   "accuracy": 0.6912442396313364,
+   "ece": 0.011483486399910075
   },
   "k0": {
-   "model": 0.6905063088058967,
-   "kalshi": 0.6580651119118481,
-   "baseline": 0.6900224357763177
+   "model": 0.6905066989066753,
+   "kalshi": 0.6580483098362453,
+   "baseline": 0.6900215596141888
   },
   "k5": {
-   "model": 0.5654373273896283,
-   "kalshi": 0.5639781386800022,
-   "baseline": 0.5671869544059772
+   "model": 0.5654767734250485,
+   "kalshi": 0.5640089192911407,
+   "baseline": 0.5672216779787935
   },
   "k8": {
-   "model": 0.46665848570556495,
-   "kalshi": 0.46157594732860274,
-   "baseline": 0.4658817927078223
+   "model": 0.467414717765412,
+   "kalshi": 0.46223312335240996,
+   "baseline": 0.4665979938105187
   },
   "k10": {
-   "model": 0.4035239292406042,
-   "kalshi": 0.398218781771582,
-   "baseline": 0.40300117974009136
+   "model": 0.4036101680073732,
+   "kalshi": 0.3982737331923177,
+   "baseline": 0.4030871260100481
   },
   "model_minus_kalshi_logloss": {
-   "mean": 0.012065214291986722,
-   "lo": 0.009313130130245687,
-   "hi": 0.014875022972569213,
-   "se": 0.0013925314235418472,
+   "mean": 0.012094093139038205,
+   "lo": 0.009367035508277027,
+   "hi": 0.01490334184768809,
+   "se": 0.0013916525442675843,
    "p_better": 0.0
   }
  },
  "trades": {
   "edge2": {
-   "n": 2494,
-   "pnl": -9.771,
-   "per_trade": -0.003917802726543705,
-   "win_rate": 0.446271050521251,
+   "n": 2495,
+   "pnl": -10.291,
+   "per_trade": -0.004124649298597195,
+   "win_rate": 0.4460921843687375,
    "early_exits": 217
   },
   "edge0": {
-   "n": 4326,
-   "pnl": -67.987,
-   "per_trade": -0.01571590383726306,
-   "win_rate": 0.4345815996301433,
+   "n": 4327,
+   "pnl": -68.857,
+   "per_trade": -0.015913334874046683,
+   "win_rate": 0.4344811647792928,
    "early_exits": 538
   },
   "scalp": {
-   "n": 516,
-   "pnl": -19.0356,
-   "per_trade": -0.036890697674418604,
-   "win_rate": 0.4437984496124031,
-   "tp_rate": 0.42248062015503873,
+   "n": 517,
+   "pnl": -18.706,
+   "per_trade": -0.03618181818181818,
+   "win_rate": 0.4448742746615087,
+   "tp_rate": 0.42359767891682787,
    "since": "2026-12-05 16:15:00+00:00",
    "recent": [
-    {
-     "window": "2026-12-25 23:30:00+00:00",
-     "scalp_side": "DOWN",
-     "scalp_k": 7.0,
-     "scalp_entry": 0.37,
-     "scalp_exit": "settle",
-     "scalp_exit_k": 15.0,
-     "scalp_pnl": -0.3863
-    },
     {
      "window": "2026-12-26 00:45:00+00:00",
      "scalp_side": "DOWN",
@@ -184,6 +175,15 @@
      "scalp_exit": "settle",
      "scalp_exit_k": 15.0,
      "scalp_pnl": 0.6443
+    },
+    {
+     "window": "2026-12-26 16:00:00+00:00",
+     "scalp_side": "DOWN",
+     "scalp_k": 11.0,
+     "scalp_entry": 0.34,
+     "scalp_exit": "tp",
+     "scalp_exit_k": 13.0,
+     "scalp_pnl": 0.3296
     }
    ]
   }
@@ -521,17 +521,181 @@
   },
   {
    "date": "2026-12-26",
-   "windows": 64,
-   "edge2": -1.2440000000000002,
-   "edge0": -1.5639999999999996
+   "windows": 65,
+   "edge2": -1.764,
+   "edge0": -2.4339999999999997
   }
  ],
- "proxy_label_agreement": 0.983080382237212,
+ "proxy_label_agreement": 0.9830841856805664,
  "models": [
   "models/backfill_2026-11.joblib",
   "models/champion.joblib"
  ],
  "recent": [
+  {
+   "window": "2026-12-26 16:00:00+00:00",
+   "k": 0,
+   "ticker": "KXBTC15M-26DEC261115-15",
+   "model": "hgb_all_h1_exp",
+   "model_file": "models/champion.joblib",
+   "strike_kalshi": 49336.27,
+   "final_kalshi": 49293.68,
+   "result": 0,
+   "proxy_label": 0,
+   "p_model": 0.499691,
+   "p_live": 0.499691,
+   "p_baseline": 0.496151,
+   "yes_bid": 0.43,
+   "yes_ask": 0.44,
+   "kalshi_mid": 0.435,
+   "side": null,
+   "price": null,
+   "fee": null,
+   "exit_k": null,
+   "exit_px": null,
+   "pnl": null,
+   "side0": null,
+   "price0": null,
+   "fee0": null,
+   "exit_k0": null,
+   "exit_px0": null,
+   "pnl0": null,
+   "imb_60s": 0.0,
+   "imb_180s": 0.0,
+   "imb_all": 0.0,
+   "vol_60s": 0.0,
+   "vol_all": 0.0,
+   "last_trade": null,
+   "scalp_side": "DOWN",
+   "scalp_k": 11.0,
+   "scalp_entry": 0.34,
+   "scalp_exit": "tp",
+   "scalp_exit_k": 13.0,
+   "scalp_pnl": 0.3296
+  },
+  {
+   "window": "2026-12-26 16:00:00+00:00",
+   "k": 5,
+   "ticker": "KXBTC15M-26DEC261115-15",
+   "model": "hgb_all_h1_exp",
+   "model_file": "models/champion.joblib",
+   "strike_kalshi": 49336.27,
+   "final_kalshi": 49293.68,
+   "result": 0,
+   "proxy_label": 0,
+   "p_model": 0.536989,
+   "p_live": 0.536989,
+   "p_baseline": 0.526339,
+   "yes_bid": 0.51,
+   "yes_ask": 0.52,
+   "kalshi_mid": 0.515,
+   "side": null,
+   "price": null,
+   "fee": null,
+   "exit_k": null,
+   "exit_px": null,
+   "pnl": null,
+   "side0": null,
+   "price0": null,
+   "fee0": null,
+   "exit_k0": null,
+   "exit_px0": null,
+   "pnl0": null,
+   "imb_60s": -0.1671,
+   "imb_180s": 0.0049,
+   "imb_all": 0.137,
+   "vol_60s": 114345.41,
+   "vol_all": 723102.43,
+   "last_trade": 0.51,
+   "scalp_side": null,
+   "scalp_k": null,
+   "scalp_entry": null,
+   "scalp_exit": null,
+   "scalp_exit_k": null,
+   "scalp_pnl": null
+  },
+  {
+   "window": "2026-12-26 16:00:00+00:00",
+   "k": 8,
+   "ticker": "KXBTC15M-26DEC261115-15",
+   "model": "hgb_all_h1_exp",
+   "model_file": "models/champion.joblib",
+   "strike_kalshi": 49336.27,
+   "final_kalshi": 49293.68,
+   "result": 0,
+   "proxy_label": 0,
+   "p_model": 0.884397,
+   "p_live": 0.884397,
+   "p_baseline": 0.873474,
+   "yes_bid": 0.85,
+   "yes_ask": 0.86,
+   "kalshi_mid": 0.855,
+   "side": null,
+   "price": null,
+   "fee": null,
+   "exit_k": null,
+   "exit_px": null,
+   "pnl": null,
+   "side0": "UP",
+   "price0": 0.86,
+   "fee0": 0.01,
+   "exit_k0": null,
+   "exit_px0": null,
+   "pnl0": -0.87,
+   "imb_60s": 0.0028,
+   "imb_180s": -0.146,
+   "imb_all": 0.0131,
+   "vol_60s": 173186.27,
+   "vol_all": 1286369.18,
+   "last_trade": 0.85,
+   "scalp_side": null,
+   "scalp_k": null,
+   "scalp_entry": null,
+   "scalp_exit": null,
+   "scalp_exit_k": null,
+   "scalp_pnl": null
+  },
+  {
+   "window": "2026-12-26 16:00:00+00:00",
+   "k": 10,
+   "ticker": "KXBTC15M-26DEC261115-15",
+   "model": "hgb_all_h1_exp",
+   "model_file": "models/champion.joblib",
+   "strike_kalshi": 49336.27,
+   "final_kalshi": 49293.68,
+   "result": 0,
+   "proxy_label": 0,
+   "p_model": 0.572909,
+   "p_live": 0.572909,
+   "p_baseline": 0.572037,
+   "yes_bid": 0.49,
+   "yes_ask": 0.5,
+   "kalshi_mid": 0.495,
+   "side": "UP",
+   "price": 0.5,
+   "fee": 0.02,
+   "exit_k": null,
+   "exit_px": null,
+   "pnl": -0.52,
+   "side0": null,
+   "price0": null,
+   "fee0": null,
+   "exit_k0": null,
+   "exit_px0": null,
+   "pnl0": null,
+   "imb_60s": -0.0481,
+   "imb_180s": -0.0105,
+   "imb_all": 0.007,
+   "vol_60s": 123230.9,
+   "vol_all": 1607226.49,
+   "last_trade": 0.49,
+   "scalp_side": null,
+   "scalp_k": null,
+   "scalp_entry": null,
+   "scalp_exit": null,
+   "scalp_exit_k": null,
+   "scalp_pnl": null
+  },
   {
    "window": "2026-12-26 15:45:00+00:00",
    "k": 0,
@@ -2827,185 +2991,21 @@
    "scalp_exit": null,
    "scalp_exit_k": null,
    "scalp_pnl": null
-  },
-  {
-   "window": "2026-12-26 12:15:00+00:00",
-   "k": 0,
-   "ticker": "KXBTC15M-26DEC260730-30",
-   "model": "hgb_all_h1_exp",
-   "model_file": "models/champion.joblib",
-   "strike_kalshi": 49193.74,
-   "final_kalshi": 49217.08,
-   "result": 1,
-   "proxy_label": 1,
-   "p_model": 0.420871,
-   "p_live": 0.420871,
-   "p_baseline": 0.428224,
-   "yes_bid": 0.44,
-   "yes_ask": 0.45,
-   "kalshi_mid": 0.445,
-   "side": null,
-   "price": null,
-   "fee": null,
-   "exit_k": null,
-   "exit_px": null,
-   "pnl": null,
-   "side0": null,
-   "price0": null,
-   "fee0": null,
-   "exit_k0": null,
-   "exit_px0": null,
-   "pnl0": null,
-   "imb_60s": 0.0,
-   "imb_180s": 0.0,
-   "imb_all": 0.0,
-   "vol_60s": 0.0,
-   "vol_all": 0.0,
-   "last_trade": null,
-   "scalp_side": null,
-   "scalp_k": null,
-   "scalp_entry": null,
-   "scalp_exit": null,
-   "scalp_exit_k": null,
-   "scalp_pnl": null
-  },
-  {
-   "window": "2026-12-26 12:15:00+00:00",
-   "k": 5,
-   "ticker": "KXBTC15M-26DEC260730-30",
-   "model": "hgb_all_h1_exp",
-   "model_file": "models/champion.joblib",
-   "strike_kalshi": 49193.74,
-   "final_kalshi": 49217.08,
-   "result": 1,
-   "proxy_label": 1,
-   "p_model": 0.495797,
-   "p_live": 0.495797,
-   "p_baseline": 0.480983,
-   "yes_bid": 0.5,
-   "yes_ask": 0.51,
-   "kalshi_mid": 0.505,
-   "side": null,
-   "price": null,
-   "fee": null,
-   "exit_k": null,
-   "exit_px": null,
-   "pnl": null,
-   "side0": null,
-   "price0": null,
-   "fee0": null,
-   "exit_k0": null,
-   "exit_px0": null,
-   "pnl0": null,
-   "imb_60s": 0.2322,
-   "imb_180s": 0.0383,
-   "imb_all": 0.1248,
-   "vol_60s": 57071.88,
-   "vol_all": 443683.71,
-   "last_trade": 0.5,
-   "scalp_side": null,
-   "scalp_k": null,
-   "scalp_entry": null,
-   "scalp_exit": null,
-   "scalp_exit_k": null,
-   "scalp_pnl": null
-  },
-  {
-   "window": "2026-12-26 12:15:00+00:00",
-   "k": 8,
-   "ticker": "KXBTC15M-26DEC260730-30",
-   "model": "hgb_all_h1_exp",
-   "model_file": "models/champion.joblib",
-   "strike_kalshi": 49193.74,
-   "final_kalshi": 49217.08,
-   "result": 1,
-   "proxy_label": 1,
-   "p_model": 0.606322,
-   "p_live": 0.606322,
-   "p_baseline": 0.597162,
-   "yes_bid": 0.64,
-   "yes_ask": 0.65,
-   "kalshi_mid": 0.645,
-   "side": null,
-   "price": null,
-   "fee": null,
-   "exit_k": null,
-   "exit_px": null,
-   "pnl": null,
-   "side0": "DOWN",
-   "price0": 0.36,
-   "fee0": 0.02,
-   "exit_k0": null,
-   "exit_px0": null,
-   "pnl0": -0.38,
-   "imb_60s": -0.1759,
-   "imb_180s": -0.1969,
-   "imb_all": 0.0198,
-   "vol_60s": 81342.89,
-   "vol_all": 658849.31,
-   "last_trade": 0.64,
-   "scalp_side": null,
-   "scalp_k": null,
-   "scalp_entry": null,
-   "scalp_exit": null,
-   "scalp_exit_k": null,
-   "scalp_pnl": null
-  },
-  {
-   "window": "2026-12-26 12:15:00+00:00",
-   "k": 10,
-   "ticker": "KXBTC15M-26DEC260730-30",
-   "model": "hgb_all_h1_exp",
-   "model_file": "models/champion.joblib",
-   "strike_kalshi": 49193.74,
-   "final_kalshi": 49217.08,
-   "result": 1,
-   "proxy_label": 1,
-   "p_model": 0.607383,
-   "p_live": 0.607383,
-   "p_baseline": 0.601152,
-   "yes_bid": 0.61,
-   "yes_ask": 0.62,
-   "kalshi_mid": 0.615,
-   "side": null,
-   "price": null,
-   "fee": null,
-   "exit_k": null,
-   "exit_px": null,
-   "pnl": null,
-   "side0": null,
-   "price0": null,
-   "fee0": null,
-   "exit_k0": null,
-   "exit_px0": null,
-   "pnl0": null,
-   "imb_60s": -0.0637,
-   "imb_180s": -0.1257,
-   "imb_all": -0.0159,
-   "vol_60s": 169150.84,
-   "vol_all": 909918.66,
-   "last_trade": 0.61,
-   "scalp_side": null,
-   "scalp_k": null,
-   "scalp_entry": null,
-   "scalp_exit": null,
-   "scalp_exit_k": null,
-   "scalp_pnl": null
   }
  ],
  "scalp_calls": {
   "last24": {
    "active": {
-    "n": 271,
-    "win": 0.4132841328413284,
-    "pnl": -9.366100000000001,
-    "tp": 108
+    "n": 269,
+    "win": 0.4052044609665427,
+    "pnl": -9.5778,
+    "tp": 105
    },
    "best": {
-    "n": 17,
-    "win": 0.47058823529411764,
-    "pnl": -0.4007999999999997,
-    "tp": 7
+    "n": 18,
+    "win": 0.5,
+    "pnl": -0.07119999999999971,
+    "tp": 8
    },
    "hit80": {
     "n": 3,
@@ -3016,16 +3016,16 @@
   },
   "all": {
    "active": {
-    "n": 5204,
-    "win": 0.40295926210607225,
-    "pnl": -245.52249999999998,
+    "n": 5207,
+    "win": 0.4027270981371231,
+    "pnl": -245.64640000000003,
     "tp": 1780
    },
    "best": {
-    "n": 550,
-    "win": 0.44545454545454544,
-    "pnl": -20.297600000000003,
-    "tp": 233
+    "n": 551,
+    "win": 0.44646098003629764,
+    "pnl": -19.968,
+    "tp": 234
    },
    "hit80": {
     "n": 118,
@@ -3036,50 +3036,6 @@
   },
   "recent": [
    {
-    "window": "2026-12-26 13:15:00+00:00",
-    "rule": "active",
-    "spec_id": "863178764c",
-    "side": "DOWN",
-    "minute": 8,
-    "entry": 0.45,
-    "exit": "tp",
-    "pnl": 0.218,
-    "result": 0
-   },
-   {
-    "window": "2026-12-26 13:30:00+00:00",
-    "rule": "active",
-    "spec_id": "863178764c",
-    "side": "DOWN",
-    "minute": 1,
-    "entry": 0.58,
-    "exit": "time",
-    "pnl": -0.4844,
-    "result": 0
-   },
-   {
-    "window": "2026-12-26 13:30:00+00:00",
-    "rule": "active",
-    "spec_id": "863178764c",
-    "side": "DOWN",
-    "minute": 12,
-    "entry": 0.41,
-    "exit": "tp",
-    "pnl": 0.2584,
-    "result": 0
-   },
-   {
-    "window": "2026-12-26 13:45:00+00:00",
-    "rule": "active",
-    "spec_id": "863178764c",
-    "side": "UP",
-    "minute": 1,
-    "entry": 0.66,
-    "exit": "tp",
-    "pnl": 0.0096,
-    "result": 1
-   },
-   {
     "window": "2026-12-26 13:45:00+00:00",
     "rule": "active",
     "spec_id": "863178764c",
@@ -3089,6 +3045,39 @@
     "exit": "time",
     "pnl": -0.1934,
     "result": 1
+   },
+   {
+    "window": "2026-12-26 14:00:00+00:00",
+    "rule": "active",
+    "spec_id": "863178764c",
+    "side": "DOWN",
+    "minute": 7,
+    "entry": 0.35,
+    "exit": "time",
+    "pnl": -0.0024,
+    "result": 0
+   },
+   {
+    "window": "2026-12-26 14:00:00+00:00",
+    "rule": "active",
+    "spec_id": "863178764c",
+    "side": "DOWN",
+    "minute": 3,
+    "entry": 0.33,
+    "exit": "time",
+    "pnl": -0.031,
+    "result": 0
+   },
+   {
+    "window": "2026-12-26 14:00:00+00:00",
+    "rule": "active",
+    "spec_id": "863178764c",
+    "side": "DOWN",
+    "minute": 10,
+    "entry": 0.52,
+    "exit": "time",
+    "pnl": -0.1543,
+    "result": 0
    },
    {
     "window": "2026-12-26 14:00:00+00:00",
@@ -3110,39 +3099,6 @@
     "entry": 0.59,
     "exit": "tp",
     "pnl": 0.0784,
-    "result": 0
-   },
-   {
-    "window": "2026-12-26 14:00:00+00:00",
-    "rule": "active",
-    "spec_id": "863178764c",
-    "side": "DOWN",
-    "minute": 3,
-    "entry": 0.33,
-    "exit": "time",
-    "pnl": -0.031,
-    "result": 0
-   },
-   {
-    "window": "2026-12-26 14:00:00+00:00",
-    "rule": "active",
-    "spec_id": "863178764c",
-    "side": "DOWN",
-    "minute": 7,
-    "entry": 0.35,
-    "exit": "time",
-    "pnl": -0.0024,
-    "result": 0
-   },
-   {
-    "window": "2026-12-26 14:00:00+00:00",
-    "rule": "active",
-    "spec_id": "863178764c",
-    "side": "DOWN",
-    "minute": 10,
-    "entry": 0.52,
-    "exit": "time",
-    "pnl": -0.1543,
     "result": 0
    },
    {
@@ -3171,6 +3127,17 @@
     "window": "2026-12-26 14:30:00+00:00",
     "rule": "active",
     "spec_id": "863178764c",
+    "side": "UP",
+    "minute": 1,
+    "entry": 0.65,
+    "exit": "time",
+    "pnl": -0.0624,
+    "result": 1
+   },
+   {
+    "window": "2026-12-26 14:30:00+00:00",
+    "rule": "active",
+    "spec_id": "863178764c",
     "side": "DOWN",
     "minute": 5,
     "entry": 0.34,
@@ -3179,15 +3146,15 @@
     "result": 1
    },
    {
-    "window": "2026-12-26 14:30:00+00:00",
+    "window": "2026-12-26 14:45:00+00:00",
     "rule": "active",
     "spec_id": "863178764c",
-    "side": "UP",
+    "side": "DOWN",
     "minute": 1,
-    "entry": 0.65,
+    "entry": 0.64,
     "exit": "time",
-    "pnl": -0.0624,
-    "result": 1
+    "pnl": -0.1836,
+    "result": 0
    },
    {
     "window": "2026-12-26 14:45:00+00:00",
@@ -3212,25 +3179,14 @@
     "result": 0
    },
    {
-    "window": "2026-12-26 14:45:00+00:00",
-    "rule": "active",
-    "spec_id": "863178764c",
-    "side": "DOWN",
-    "minute": 1,
-    "entry": 0.64,
-    "exit": "time",
-    "pnl": -0.1836,
-    "result": 0
-   },
-   {
     "window": "2026-12-26 15:00:00+00:00",
     "rule": "active",
     "spec_id": "863178764c",
     "side": "DOWN",
-    "minute": 4,
-    "entry": 0.53,
+    "minute": 10,
+    "entry": 0.49,
     "exit": "time",
-    "pnl": -0.1346,
+    "pnl": 0.147,
     "result": 1
    },
    {
@@ -3260,10 +3216,21 @@
     "rule": "active",
     "spec_id": "863178764c",
     "side": "DOWN",
-    "minute": 10,
-    "entry": 0.49,
+    "minute": 4,
+    "entry": 0.53,
     "exit": "time",
-    "pnl": 0.147,
+    "pnl": -0.1346,
+    "result": 1
+   },
+   {
+    "window": "2026-12-26 15:15:00+00:00",
+    "rule": "active",
+    "spec_id": "863178764c",
+    "side": "UP",
+    "minute": 1,
+    "entry": 0.56,
+    "exit": "time",
+    "pnl": -0.2137,
     "result": 1
    },
    {
@@ -3278,15 +3245,15 @@
     "result": 1
    },
    {
-    "window": "2026-12-26 15:15:00+00:00",
+    "window": "2026-12-26 15:30:00+00:00",
     "rule": "active",
     "spec_id": "863178764c",
     "side": "UP",
     "minute": 1,
-    "entry": 0.56,
+    "entry": 0.51,
     "exit": "time",
-    "pnl": -0.2137,
-    "result": 1
+    "pnl": -0.065,
+    "result": 0
    },
    {
     "window": "2026-12-26 15:30:00+00:00",
@@ -3311,15 +3278,26 @@
     "result": 0
    },
    {
-    "window": "2026-12-26 15:30:00+00:00",
+    "window": "2026-12-26 15:45:00+00:00",
     "rule": "active",
     "spec_id": "863178764c",
-    "side": "UP",
-    "minute": 1,
-    "entry": 0.51,
+    "side": "DOWN",
+    "minute": 10,
+    "entry": 0.56,
     "exit": "time",
-    "pnl": -0.065,
-    "result": 0
+    "pnl": -0.253,
+    "result": 1
+   },
+   {
+    "window": "2026-12-26 15:45:00+00:00",
+    "rule": "active",
+    "spec_id": "863178764c",
+    "side": "DOWN",
+    "minute": 1,
+    "entry": 0.55,
+    "exit": "time",
+    "pnl": -0.0848,
+    "result": 1
    },
    {
     "window": "2026-12-26 15:45:00+00:00",
@@ -3344,32 +3322,82 @@
     "result": 1
    },
    {
-    "window": "2026-12-26 15:45:00+00:00",
+    "window": "2026-12-26 16:00:00+00:00",
     "rule": "active",
     "spec_id": "863178764c",
     "side": "DOWN",
     "minute": 1,
-    "entry": 0.55,
+    "entry": 0.57,
     "exit": "time",
-    "pnl": -0.0848,
-    "result": 1
+    "pnl": -0.0141,
+    "result": 0
    },
    {
-    "window": "2026-12-26 15:45:00+00:00",
+    "window": "2026-12-26 16:00:00+00:00",
+    "rule": "active",
+    "spec_id": "863178764c",
+    "side": "UP",
+    "minute": 4,
+    "entry": 0.5,
+    "exit": "time",
+    "pnl": -0.0848,
+    "result": 0
+   },
+   {
+    "window": "2026-12-26 16:00:00+00:00",
+    "rule": "best",
+    "spec_id": "b6bff21f6e",
+    "side": "DOWN",
+    "minute": 11,
+    "entry": 0.34,
+    "exit": "tp",
+    "pnl": 0.3296,
+    "result": 0
+   },
+   {
+    "window": "2026-12-26 16:00:00+00:00",
     "rule": "active",
     "spec_id": "863178764c",
     "side": "DOWN",
     "minute": 10,
-    "entry": 0.56,
+    "entry": 0.51,
     "exit": "time",
-    "pnl": -0.253,
-    "result": 1
+    "pnl": -0.025,
+    "result": 0
    }
   ]
  },
  "news": {
-  "ts": "2026-12-26 16:05:06+00:00",
+  "ts": "2026-12-26 16:20:07+00:00",
   "headlines": [
+   {
+    "title": "BTC price at 12 PM EST on Dec 26, 2026",
+    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNcWhBc2ZYUURLdnRZWlk3TTVNSTJyT2oyRm85bk01Rm1ycFNmYzBFYjNVMnRPUGczdWJsMzk1VTBmbmJHcnlBYVBQdE96MWlJeldwZnM2NTY0NUhScjZkT1A4UXNUQ3NWZXhvUWo5YzRodS1mMFdjd3U4QXFWbnJISlBJeFVCdVVET1JrMFdVbTlVYkN1Y19BVlF5WjVXcW5hc2hxc2JfRjNON1FvX000Tg?oc=5",
+    "source": "Robinhood",
+    "t": 1798301064.0,
+    "score": 0
+   },
+   {
+    "title": "BTC price range on Dec 26, 2026 at 12pm EST Crypto Prediction Market",
+    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQV2dDVzByNmZDOTVQNll1LUV6bkV3X2wwU0N5cU1RMFYwQkhhdUFBY20zanJlSXRNX1o4UTIwWk94NlJDeGdJbEVMMTFPemlBbW0tM3RhZFpMNFEzU29xOHNxbzhmTU0wdW4xNWNKeVV2RTRLTnc5WEloTVhTYkhaTms5SDFZU19KQ1EtcU1lNmFxeWhLdXpLcHdfT1czUDdXbDNBN0QyMGllSmp3WFRJOXgwd2RMdFk?oc=5",
+    "source": "Robinhood",
+    "t": 1798301061.0,
+    "score": 0
+   },
+   {
+    "title": "How Reliable Is Bitcoin Options Max Pain for Predicting BTC\u2019s Price?",
+    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQeGhVa0xxaV81b0RrelBIWDVhNjhHbmt3TVI3aFE2eVh0MlZuYVd1c3NieTZHQnhqVDFBek9RUUFtVHViRTFwaEZrNlFwbnEwVnhmVnd6bU50d2R2a2ZhQ29qM2laaVNncnRKWWJlcE5Ed0lnbURYTkxIaXllRGc4RTcwcVM2N3JRMGloZWpma3hZWmp0VmNHdk1KVF9fWVhzajM2MndZaVVmWlJnUFdwODJQRFdKeUxkRUJwakxfNzM2YkE?oc=5",
+    "source": "24/7 Wall St.",
+    "t": 1798300980.0,
+    "score": 0
+   },
+   {
+    "title": "Six of crypto\u2019s 10 biggest buyback tokens fell in 2026, though all beat Bitcoin",
+    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOemg5NnppZE5ZLWhiN3FzX2ptOE5VcnVGNGJjUy1BNkkxSjRoRXlseW5TV3gzOVhOTUVrTElBaUQ5bzM0MG5GOXFzY2d5R3hQbHJuRUdoNDFEZ2EzX2xSS1FBY2FzdU4xOHdaVUpqWEUzZHo4YjJ5N0JpOUN1VHROT3hnYzNkZFdfZDY0eGxac0RLS3JMVDdnTlRIQ2tENS1TVW91dzM5UQ?oc=5",
+    "source": "PrimeXBT",
+    "t": 1798300926.0,
+    "score": 0
+   },
    {
     "title": "Bitcoin quantum threat explained: Why Satoshi's coins could move and what it means for price",
     "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOcEpjaHJNUGJjMXFqbURVR2RzY2dZLUM0N19udmxCMGJ1MFhzYkxCblJmemJYUHhRZTdrRGFmSVZCdk5aWXhNOWpUOWFSaDB0aEk0SmRZYm5oLVdnQzBUSHZQdU9WRkZraE5ERk43V3ZSdDJoT2RSbDRibTd4ZkhpalZiQkdnQ2hDT2xkbEgwQWM4YjV2S2x0SUZpREZjdi1HNmIzYTE1N1hSV2s4RE15Mi03TXJ2d2NHRHBvbGg2a0o?oc=5",
@@ -3413,6 +3441,13 @@
     "score": 0
    },
    {
+    "title": "Crypto Hacks and Quantum Computing Fears Are Growing. Will Your Crypto Holdings Be Safe in 2027?",
+    "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxOR19ZcUFpbkVKb3FvUC1EY2ctMDBZNDFtUDZmQzhaYnNmeDZqZHZzWmtqRHp4OVhNOHZOMXQxanU4ZlBsZlhOZmIwckJ0MjctdjZqUDZfRWk5Z1FYYTY4TVlkYXliX284V0RRYXV0SzRIcVFMU05jVEJxbzJKQk5MTjFEMTg2Ul91cllkZnhWZ29WeWVYVmdzVUJ3MlA2TEF2MjVKdzlxMHU0NkVQajQ4QTFMMUdST3NYVWpNXzRqVi1MbDJrVHFfMkJ6V0NCZUFURGQ0TXRlRW42MFpWTldWOGppRDRoY2Ru?oc=5",
+    "source": "24/7 Wall St.",
+    "t": 1798298160.0,
+    "score": -1
+   },
+   {
     "title": "China plans another drastic Bitcoin move after 5 years",
     "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOcWNNOGJuemxTX0h1VnJ0LXlXNTI2ZnRobkcyM21fOHJlQmc0Ujd5TVVNb1JMZHY4VXJvT1lVR1pQclR5SWJtX25uWC1HSHFaN1hwNVYteVdVVEwtRHhHU3JSSkNxcnVNa0hUajR3WTdoNXdZT2hlNVo3VXRjSDQ4R05aZkRSNjVDSXdnQ2xDZllBR1d6djFOMFBybw?oc=5",
     "source": "TheStreet",
@@ -3434,20 +3469,6 @@
     "score": 0
    },
    {
-    "title": "BTC price at 11 AM EST on Dec 26, 2026",
-    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOQ3VxazM0NzZmRWJpODhUeEZuZV9oUVQyS2xEQXg2VXFSakg5a2NQUWxDX2dJMk5FS0RQaTlDQmctaElkZThDOVlvbXZXUnk0N0ZXa2QzTmJHRENCdWtXZGtPQ2RuVk5fdWlNLUdBVXBlUDV5WnZIM3h4b2V0QmhfUzVldElyWWFEQnd1NVNYTGZ0dk1hc3JTT2hJcjI0TzBjbFBFSUNtUlpIa0c3QjNnSg?oc=5",
-    "source": "Robinhood",
-    "t": 1798297438.0,
-    "score": 0
-   },
-   {
-    "title": "BTC price range on Dec 26, 2026 at 11am EST Crypto Prediction Market",
-    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQd2tWR2tndlpTdERiTTQ0dklDdldLTjNqX2xNOUR1OW5uSnVobzh3NEU5QnItNjZqZm81ZWdyQmM3NmdyZ2NWNlNxa1pBRVk4a010a1JfcEVDQjBVLVJPYXJNRFBIdlRVbEtBeC1Scl9pN1p0bFNpdGFUY0YyM21OUWdNaTJ3U0VRWVdyTGRTQzBxZFdQYjdreUxyMkY4NXZMVVFGZHVNSTBVUElMVVU0OGNJVmV4dU0?oc=5",
-    "source": "Robinhood",
-    "t": 1798297438.0,
-    "score": 0
-   },
-   {
     "title": "Mystery Whale Stakes 121,892 ETH as BTC-to-ETH Swaps Reach 5,105 BTC",
     "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPZm1mMUV5YWVHZF9Rb2dqS3h3UEJ4TkFDUEJSNXhfNnFFcnJMUFpaWUNxR1lFMUR1ZVk2Vk9WQU1GbG50c3RnTFFidFJkN1N4aHl4NzJzbzd1VWQ1SnU5RWxkQ0FvQzhXWDFGcE1nNjRqcnNsZVhwenRSLWxBbEtNbktabGVHelAtejJ2MHJramtaNy1YZnZNSw?oc=5",
     "source": "PrimeXBT",
@@ -3459,6 +3480,13 @@
     "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOUGQtNDFnNWVEQjA4cG9jTVkzcTkxczFBOWs5cFMxcVFkOU9LLXZwcVlwem5jS0ZMbEx2ZVRZbWJBWWl3d1pRSUdlMlpjMTZqMnhScVVRWjRqbUhiNGxoVW5YOThQQ1ltWks2eUNPUEplRFp6dXVwdkR6aTdaZmktZ1NXWk1rZlcwc0JZcFp1Q3huOWk0Z3AzR1k2bS0?oc=5",
     "source": "PrimeXBT",
     "t": 1798297306.0,
+    "score": 0
+   },
+   {
+    "title": "What If Satoshi Moves His Bitcoin?",
+    "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5GdVphaklyckVFc25VZXQ5OFlyNHdBclYtWjdpcWdvSEpfaGQyUmZ2dzFhRnpQanFYbVUyOTV4X0c1LWkzUjdJTzZ2UjNJWkU1aTI5T2VlUUpZZTNNM0NGQXpxeTJmZHFzM3BZRTNOZHNtbmZBVTFMZmQ4OWU4RlU?oc=5",
+    "source": "CryptoRank",
+    "t": 1798296747.0,
     "score": 0
    },
    {
@@ -3481,38 +3509,10 @@
     "source": "CryptoSlate",
     "t": 1798294011.0,
     "score": 0
-   },
-   {
-    "title": "Bitcoin Crime-Detection AI Scores Collapse Under Fair Testing, Study Finds",
-    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE01QlFCU1dMZkFYTlM4Uk1FLWREWXZsUU5GZ0dmSEw0cjNMejVyazI0OHpjRnA5cmFlZ2pLTDVyS2tITlllaXg2NTdtcl93RjFKeUxmeEdCaHU3b1ZvWks5TE1BblRNQzVUcU9WWW94b1Q2bHEyeFE?oc=5",
-    "source": "BigGo Finance",
-    "t": 1798293900.0,
-    "score": 0
-   },
-   {
-    "title": "Bitcoin long-term holders booked $212 million in net losses as price rose toward $50,000",
-    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPWVFBQXZ1ZXJaS3F4VzZhSmYtOGMxQ0JxNGNya3hZQk9UZERoZmY5cXFjU0ZwUjN4dzQwaDF6eDNRbEVlNzlFSkxUVjNlNlJsaG9TRG1LR2FsVHVUTGJsNGExYUU4ZTgxQ2VIQk9MQ3IwQ0FKMUJSUEZ0VUNuMElaWWxaY0loY01veUVjMWhJM1JqZlhrRlc0a3NuUlZlTkhSWkRzelBJSVlDdw?oc=5",
-    "source": "PrimeXBT",
-    "t": 1798293719.0,
-    "score": 0
-   },
-   {
-    "title": "Premium Spread in Bitcoin Options, Which Reached $55 Million, Narrowed by 70 Percent",
-    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBvWU5EQ29qM2pwcGdKQ3VjT1dqMWxwdFRlam1EQnVrR2NJZ0FJOGhsTDNZVDdrSzlSbk9QUW1fR1cwRFJGX3Y3STB0Ml96bWRlMXA1Ym1GNms?oc=5",
-    "source": "Cryptonews.net",
-    "t": 1798292138.0,
-    "score": 0
-   },
-   {
-    "title": "Bitcoin Is on Track to Break a Historical Pattern in 2026",
-    "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQVk5YRWs1THJvTXM5clBHRDlzU3dQSkp4bmxGMDN0VDAxTFgza3Z2cy04WkQ4UUpmZUtzSlp6YXlWQnBXXzktWEt3a1ZvZnhNZnhVVjNBeFo1V2dTdjNlOGxjNUdyRE44QVd4YU1zWXJkNkpLX0txMDRCdWNBSEtUZnNUMUFfVVBRY1RFdG13?oc=5",
-    "source": "Coinpaper",
-    "t": 1798292039.0,
-    "score": 0
    }
   ],
-  "news_n": 60,
-  "news_mood": -0.08130456767826363,
+  "news_n": 61,
+  "news_mood": -0.09375555876641829,
   "news_source": "google_news",
   "news_error": "cryptocompare: empty | gdelt: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
   "fng": 15,
