@@ -6219,3 +6219,4 @@ window,rule,spec_id,side,minute,entry,exit,pnl,result
 2026-12-27 19:45:00+00:00,active,863178764c,DOWN,3,0.32,time,-0.0402,1
 2026-12-27 19:45:00+00:00,active,863178764c,DOWN,6,0.31,time,-0.2124,1
 2026-12-27 20:00:00+00:00,hit80,4bce9d1ae9,DOWN,1,0.85,tp,0.0665,0
+2026-12-27 20:15:00+00:00,active,863178764c,DOWN,1,0.52,time,-0.3295,1
