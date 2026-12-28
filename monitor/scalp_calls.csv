@@ -6378,3 +6378,4 @@ window,rule,spec_id,side,minute,entry,exit,pnl,result
 2026-12-28 10:45:00+00:00,best,b6bff21f6e,DOWN,7,0.3,settle,-0.3147,1
 2026-12-28 10:45:00+00:00,active,863178764c,UP,1,0.66,tp,0.0096,1
 2026-12-28 10:45:00+00:00,active,863178764c,DOWN,7,0.3,time,-0.0875,1
+2026-12-28 11:00:00+00:00,active,863178764c,DOWN,1,0.61,time,-0.184,1
