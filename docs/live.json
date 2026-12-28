@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28 14:05:16+00:00",
+ "updated": "2026-12-28 14:19:49+00:00",
  "windows": 5369,
  "rows": 18526,
  "first": "2026-11-01 23:45:00+00:00",
@@ -3008,9 +3008,9 @@
  "scalp_calls": {
   "last24": {
    "active": {
-    "n": 243,
-    "win": 0.35802469135802467,
-    "pnl": -12.7619,
+    "n": 241,
+    "win": 0.35684647302904565,
+    "pnl": -12.7586,
     "tp": 77
    },
    "best": {
@@ -3380,11 +3380,153 @@
   ]
  },
  "news": {
-  "ts": "2026-12-28 14:05:02+00:00",
-  "news_n": 23,
-  "news_mood": -0.13237858112592554,
-  "news_source": "gdelt",
-  "news_error": "cryptocompare: empty",
+  "ts": "2026-12-28 14:19:37+00:00",
+  "headlines": [
+   {
+    "title": "Mt. Gox transfer moves $1.66B in Bitcoin, but repayments aren\u2019t confirmed",
+    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBrSi1lSERvQ2luUndqazZGcXdVQXhQdTJmczgwSTBGY3Y4NE5oenNkei1mT3pYVDVObno4cWF5YmlYNnNTaDJEUm5zaExOV3JiaGxsYkdBTlU?oc=5",
+    "source": "Cryptonews.net",
+    "t": 1798467419.0,
+    "score": 0
+   },
+   {
+    "title": "Mt. Gox Moved 34,358 BTC Through Twelve Transactions Into Eight Fresh Addresses",
+    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBkMDRrNWtNYWZhZFBaaGxIRURSaHczaTQzNk1tQWIta1lObTZEUjkxUEw2b0xpc0VlSUNxWHRtVnlxY09uV2NqU0RHVkZWUVZfVmo1c3ktM2w?oc=5",
+    "source": "Cryptonews.net",
+    "t": 1798467418.0,
+    "score": 0
+   },
+   {
+    "title": "Was 2026 the year that bitcoin ran out of hype?",
+    "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQRzlkTndaT2RoLUhJNWk5cUZhTGVRR2FhNnVGREpiYWo3eUlSMTFXc2NUVklIeXNKVVMzMkJpQVNPTk0tOFl0NkpaTDUwdEE0MHB2RjUxdGN2c3BpcllCTDBRb1hWWE9DekFMUkxmNGhVUU1jQjdjcnVzaHo3RTZ3U2FaUnNuZFVIQi1VVDEtR1F6TjRVVEl2aG5ZSmxaNFBRZUFuWHpyMHI1TzdxZHpGX2JlWElxamV2LUlFa1ZR?oc=5",
+    "source": "The Guardian",
+    "t": 1798467300.0,
+    "score": 0
+   },
+   {
+    "title": "Strategy buys $243M of Stretch preferred, adds no bitcoin in past week (MSTR)",
+    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQOWswSG5DZXpOVHNQZzZBTEFLRzU3LUJQZ0FpVG05V1YybUI3ckFqMXV6NHJRcDZJUVFlREJUQXBhSzBSVVhROTNOZDdvV09kVEUwRW5lZ0ZDblBsOWNZUnFsUHVNS3pWZXdNTlVTZnViLVU2S21IcHBueTRjaktXamh2RDNuMWJrbTY0ZEUzQ0hmTl9LV1B1QjlnTVFWaGxZS1hsMTdiZGsyRHNpajdGZQ?oc=5",
+    "source": "Seeking Alpha",
+    "t": 1798467027.0,
+    "score": 0
+   },
+   {
+    "title": "BTC price at 10 AM EST on Dec 28, 2026",
+    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNRmVrMFI5ZlVPWWpxSUpWY0NLWHJhdG5HTWdXU0RCeE1UWVRZMlJKdGZwVE5LUkZ1ZDhscGF4ZElSb2Y0bTkzNkhVcUdDM09aalZQYVZ1NEFGcjVUaHIxUW0tbDJGSGdFbUZ1N2toUFNMWmlKX2FBMmthcTF0bnRoMDVJVkdUZFNXYUtWZzl0RFdiOFhmaXZNQi1hNmducUZNa1ZFTGVxUUFfd0hJY0JqYg?oc=5",
+    "source": "Robinhood",
+    "t": 1798466861.0,
+    "score": 0
+   },
+   {
+    "title": "BTC price range on Dec 28, 2026 at 10am EST Crypto Prediction Market",
+    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPaTFac3pDMzVDb1dhcXZIOE44ckZLYThhWlA2WDVMRm91alo2R1ZUYlZmQ3c1UDdUdURGcjBSdjNEYnhBMWFsa084c21Qb0ExYVpIWERoUkdaWDhxdjVEMDJDUGxZcFVZV3hoRUdhbEQxZDVCMzl3NVFld25GSzRHMjd0aVRpRnF2TGhPOVJQY2ZyY3pXZVI1NERkeUhVSHIxRS0yWFRVRzEzTzVsNWIxekxiYVJ4cWM?oc=5",
+    "source": "Robinhood",
+    "t": 1798466742.0,
+    "score": 0
+   },
+   {
+    "title": "Strategy (MSTR) Pauses Bitcoin Purchases, Spends $242.6 Million Buying Back STRC Preferred Stock",
+    "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE52NUNBTEtNOHdLNkdtUzFxSjQxdkVxODRaVFBkbzlxc091a2pWM0JvbFNaWDhxeGlIdDFza0F2bi0ydjRFb2liTjFheFdLalVGeGItRDB4bUxEMk9pX1hnSUhTWEpTQjdWT3pKbnV0WklXX3RWWk42aXFjVQ?oc=5",
+    "source": "Bitcoin Magazine",
+    "t": 1798466654.0,
+    "score": 0
+   },
+   {
+    "title": "He Dumps $400,000 of Bitcoin at 69 as It Crashes to a Yearly Low Near $43,000. Booking the Loss Shrinks the Tax on His Social Security",
+    "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPc3F2N25xQlVTLTlZU0tBd3ZSZWY1Nm9DdkV0SXRXVTVST3lHQW93OHVnMWc4MlVXMWFJRjhOTHQ2aWVGR3QzN3FpeWw3ZWUzTWM4NVhndHFrVUVNY3h2anNQaGJtekVoYTJ3eHI5S012SHNHSkE4NkdZS1QzVy11Z2cwYkZMOFo4eVdiOUFaME0xd28?oc=5",
+    "source": "Yahoo Finance",
+    "t": 1798466607.0,
+    "score": -1
+   },
+   {
+    "title": "He Dumps $400,000 of Bitcoin at 69 as It Crashes to a Yearly Low Near $43,000. Booking the Loss Shrinks the Tax on His Social Security",
+    "url": "https://news.google.com/rss/articles/CBMiogJBVV95cUxOUU5rTnY5RFdEODRLNS0yVFdBd1JDYVVoR0ZneHMySVdJaFdMZ2d5R0pPV3VQWl9MbG9hbmtXaDFxaXFabFdMSVdyWmpNdlN4aEU4X0pBS3FiaDMydll2YUdmVUlRLTVsRi1rTVRhTzd2d3prZ3F6VW1KUUtndEZhWDN1VDFZeGpoeXBIMDQwQ1Fieno5RVBaVkxCVUxlamNkQjVqeWNuNTdkMy00LVRfMWN3SmtzOVNTQ3IyTlJlUGxzVjBDOWE2Rmtrelg5QmxqQUxFaWJCVFY0cEJKNUhCUF80RXVNaG9KdFlRcnhoLURNTGNsY054dFBMMlRkSzJjU3ZNZ1lDYlphbDNDSF9sekhYbTU5c3ExbFRyTFp3a090Zw?oc=5",
+    "source": "24/7 Wall St.",
+    "t": 1798466580.0,
+    "score": -1
+   },
+   {
+    "title": "Strategy Holds 855,000 BTC and Spends $242.6 Million Buying Back STRC",
+    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNRlFPaEhrWWMwV3J4TVhoNTRSNUtpYS1nTmhtZ2MyWWlKTk4tX0FwUmJFUlJNU3VZX0NXbEFnbmU1Um5iR05uTElkVmdRZlNTUDFxcU80dHdyX2NTaXJnVDJ3LThsOGhWZ2NyMU5kOExlSG9uNFpXQ2NET1MwTktCdFZWVlZsZWN2R1lmdHVnNXlhMFNKYlJSYVZB?oc=5",
+    "source": "PrimeXBT",
+    "t": 1798466560.0,
+    "score": 0
+   },
+   {
+    "title": "Bitcoin Slides Below $48K After US Military Strikes Cuba",
+    "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOYThBMHhaVy1vdzJ5d1pPNVdncDVMc1FOMzBCUWVfc29UQ0NEN0pPN000UHdwMUJWMVJVOHRvUWk3LXRMbElrNWxIcGNEa1dObHpKa1ltRnVhS2trem1tLXBRWkRfYl9NZWIzc3g1MWpneGxDTlJNZ3pYUno3dmRGS1BtaldpQ01jQ2xTdHNLSGZKUUlYWFI1ZA?oc=5",
+    "source": "Bitcoin News",
+    "t": 1798466400.0,
+    "score": -1
+   },
+   {
+    "title": "Strive Lifts Bitcoin Treasury to 44,444 BTC as Stock Sales Raise $26.7 Million",
+    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQd3lPNWlfaXZPR1NwekJSblNhVFctSjNLQUVva0U4SllyZEg2ZWRWcmw0bUtDNjhzcUxXc2M0ZFV0aXJCUzA1bkZ4RU8wME8tZEZaVWtQX3QwMDJaNm5GWXFOWldSQ0RMdGF6TFZnVUNpY2lqdnpSNlBOT3VMa2ZTUVlHdnEtYkZ6ZUtOV0xlS2lGU0JtRkdOSlBzOHQwVkxXNWFHN20wVFM?oc=5",
+    "source": "unchainedcrypto.com",
+    "t": 1798466400.0,
+    "score": 0
+   },
+   {
+    "title": "Bitcoin Price Prediction: BTC Could Resume Its Downtrend to $40K as Mt. Gox Transfers Billions",
+    "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOSkxvaUwtU3REbEVMUzk0bnp4Q3RjaWdPY0IxRi0xOGk1RWxBWklIZzRPaXR6OHozSkhsQ1FVRjB6UzB1MnBJMlN2bENoTWVIVjd3S01UQURUZmNzaEgyQkM1enN4YlRpREpoUkFMRTlZSUgzbEV4QktSTzB0Q29KMzUwZkZzbFhldGxzWHVUTll4YVBSQjgyRF92Y3lYM3lSTDdxWWxwR2ZMcjFUVHUtNzgyaGxvOVYyZWd1T2UySzBESFhkTkFJTi1tQW1aeVAyb0xiUGl0U2VYUQ?oc=5",
+    "source": "FXEmpire",
+    "t": 1798466281.0,
+    "score": 0
+   },
+   {
+    "title": "Why is American Bitcoin stock sliding today?",
+    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQMmVJa0szN0Z0UUp2eHQtUzM5azdpTFlRLXVsTG53T2h3UlN0VWNWTTdzcjBOeG05OERaV0I2Zm52MklCcm9TV0V4UWw1UTN2M014b2ctM29XdFVpYkdMeXRZSldnU3l2THNSSlBmYkI5RmpYTGRacVhvUUd2UWhnQk1vckNSVW13V1BLbXI4RjNmM2hsVUVHR3pJOUY3WXlCRUVUeHdVb2Y?oc=5",
+    "source": "Investing.com",
+    "t": 1798466173.0,
+    "score": 0
+   },
+   {
+    "title": "Bitcoin Price Faces First Back-to-Back Annual Losses in Its History as 2026 Dashes Hopes",
+    "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOTWM3UXRuV0Z3OWEtUmg0OHhJTDh1WUZkc3FNZ1JOdEpITk15ZHFiRE9GdjJRb3gwZHA3dVlHRlg5NTJNUWhaQjhLWVdzNlJfSmdQb2hoTW1fZmExUWRkWm9aWVZpU19iOFN4UTExTi1KZ0FIMFpDc2ktQl90VXUyeDg3WDhlRXM3X1dDY2ZuWTFrelJZUUlLZ1BES2xZOTVLUmZtWkJQM3h6N2pna3ExMjl3MUJoY25lQWVzdVE5ajM4UjA?oc=5",
+    "source": "CoinCodex",
+    "t": 1798466160.0,
+    "score": 0
+   },
+   {
+    "title": "Bitcoin\u2019s \u2018Low Risk\u2019 Signal Is Back. Last Time, BTC Hit $87K Then Crashed to $41K",
+    "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQY1YyX3dCc2RiUWVUeDNMaGlxeDFTQVZmaHZ6NGw0aFhuUGVUMVNrT2VCWERBWkx3YjZzSTN6RzBsRDhIVkVMOTc0MWZCVENzUlBFdWxpUlE2Q1NreXRxUnJORlRnWkNsN0NDdUZUN1dyMVJIMHNUeWxieVluQjFwbmI1anZpLXVtOUpLcDJKRFFNV0VlOG1aRVZTdklaeGQ0S19wZGk5eV9fRlk0dUdmSFlDcHhfNlB5QXBQbWc4VFItTk1nUVJmV1JaWk00QQ?oc=5",
+    "source": "TradingView",
+    "t": 1798465774.0,
+    "score": -1
+   },
+   {
+    "title": "Strategy Bitcoin holdings stay at 855,000 BTC after $242.6m STRC buyback",
+    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNNVp5TDZUX3lUNktaY1BlQXlDRV9qeXZrMEtETWNHZUdnMnFaS3ZDODEwQUtrcUUtY1VYczl4dFhWeHVsTVFNM2YtekYwYkE0eVhFRUVNbDZpTzlOWmRTbm1jeWZGa3ZjaGxxWF9HOGJNaWFWckd0bEVfdW1LMGszY29NbFhKY1Vrdng1S1hERjVpM1VaWGc?oc=5",
+    "source": "Crypto News",
+    "t": 1798465200.0,
+    "score": 0
+   },
+   {
+    "title": "Bitcoin pullback reflects capitulation, not a bottom signal: VanEck's Sigel",
+    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNUHgzUWpwd0dKS3JwZjVmSTU2bUVSekhzaENIUUdhczU2U2JqaVpmTHU3Q2p1LXR3WDlicHhBX0xZeHphWTFvWXZCTC1ucWRyT1A5OU1SblJlSkpkLTdNNEhMalRFdnlUcTgzWmktWGhxRjYwM3I0bHFsZ09iQjNYUG5SZC1aVU1NNkJkTERMZHpNUUFVZ1lJVWZaWDh6ZFc1ME16a2pCRzRTcGMzWHNWU3pLR0tCUQ?oc=5",
+    "source": "CNBC",
+    "t": 1798465078.0,
+    "score": 0
+   },
+   {
+    "title": "Strategy Stock Falls as Its Bitcoin Paper Loss Tops $23 Billion",
+    "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQc0pRSnpVR294Slkxbm01ZHRlT3pPNmVNeDBBdEJnRkprWDN5Q0xRaWVGeDIxX1BwdnhiNnZKNE96enJSMzNMTnJzOHhyS2JMNkpweXJ2Z1lLQW9wVlphUWlZakpuVk9NSEc3anFPMEtvUFZ4UXd6TWpkN0dQUjFkY2JKWVdyckJ3ald3SGh5dXhFT1hBVFpRV3FfYlBITm93RXJpMmJXYmQwMmRmYkFseGxod3VjWkNXTnFIbV9MYlQ?oc=5",
+    "source": "Benzinga",
+    "t": 1798464696.0,
+    "score": -1
+   },
+   {
+    "title": "Strategy Inc reports ATM sales, bitcoin holdings, and repurchase activity",
+    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOaDhzcEJzbVpES2tGaFRTaFpFTExROC1OS09JWWwyUlpQdGQ5MEwxSDNTakFPd0F1aVIxTmdSRk00WU43bllwaHNVdUFfMlQ4d3lfbk1pekR4YTVQcGpXTldxMy1sek1jM2s2YXRsbGVXSE1qSTRtcFNYSlRDTVUzX1BhVjhma2pNQTg3bmJqYnhENVg4TS0xUUZoNk5kQUVfWXBRcU0zNWR5dE85RlluX1kxX3JFbzhXdWppdXlPY2V0RlJoalE?oc=5",
+    "source": "Investing.com",
+    "t": 1798464492.0,
+    "score": 0
+   }
+  ],
+  "news_n": 80,
+  "news_mood": -0.2875058733956599,
+  "news_source": "google_news",
+  "news_error": "cryptocompare: empty | gdelt: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
   "fng": 13,
   "fng_label": "Extreme Fear"
  },
