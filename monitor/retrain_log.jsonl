@@ -4,3 +4,5 @@
 {"live_calibration": {"adopted": false, "reason": "new champion: needs fresh live history", "fitted": "2026-12-14 23:19:49+00:00"}}
 {"now": "2026-12-21 13:29:00+00:00", "eval_rows": 2532, "config": "hgb_all_h1_exp", "ll_champion": 0.5341215954545462, "ll_challenger": 0.5342479050653658, "ll_baseline_cal2": 0.5349321620993643, "kill_switch": false, "decision": "promote_refit_through_now", "data_end": "2026-12-21 13:29:00+00:00"}
 {"live_calibration": {"adopted": false, "reason": "new champion: needs fresh live history", "fitted": "2026-12-21 13:30:19+00:00"}}
+{"now": "2026-12-28 14:47:00+00:00", "eval_rows": 2716, "config": "hgb_all_h1_exp", "ll_champion": 0.5270751729361023, "ll_challenger": 0.5268128078001586, "ll_baseline_cal2": 0.530512530897277, "kill_switch": false, "decision": "promote_refit_through_now", "data_end": "2026-12-28 14:47:00+00:00"}
+{"live_calibration": {"adopted": false, "reason": "new champion: needs fresh live history", "fitted": "2026-12-28 14:48:36+00:00"}}
