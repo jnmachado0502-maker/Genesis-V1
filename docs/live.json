@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31 08:19:58+00:00",
+ "updated": "2026-12-31 08:35:02+00:00",
  "windows": 5632,
  "rows": 19578,
  "first": "2026-11-01 23:45:00+00:00",
@@ -3026,16 +3026,16 @@
  "scalp_calls": {
   "last24": {
    "active": {
-    "n": 221,
-    "win": 0.4479638009049774,
-    "pnl": -9.3974,
-    "tp": 79
+    "n": 219,
+    "win": 0.4474885844748858,
+    "pnl": -9.476099999999999,
+    "tp": 78
    },
    "best": {
-    "n": 20,
-    "win": 0.55,
-    "pnl": 0.5798000000000001,
-    "tp": 11
+    "n": 19,
+    "win": 0.5263157894736842,
+    "pnl": 0.2706000000000001,
+    "tp": 10
    },
    "hit80": {
     "n": 3,
@@ -3398,14 +3398,28 @@
   ]
  },
  "news": {
-  "ts": "2026-12-31 08:19:45+00:00",
+  "ts": "2026-12-31 08:34:49+00:00",
   "headlines": [
    {
     "title": "Most Major Altcoins Fell Less Than Bitcoin in Selloff",
     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPU0JNWDROWXlNU3dad2g1UWFveS0wSVFrdnZRVVlBQ2hlWWFTMEdZSUlCOGxNTnE2TzMzVVdqSWloc2FDNE1hVUxUd1BHMWp0enlJUHM2dW85bnJ6bGVsWjJ2bkcwUlM5LXBmOTVFQm11R0VwMk5STjExNWNIUmllZlZjRWNUY0Q4YkY5QWhWbFY0dw?oc=5",
     "source": "The Defiant",
-    "t": 1798704697.0,
+    "t": 1798705901.0,
     "score": -1
+   },
+   {
+    "title": "Zinc Precursor Anions Shape Zn-BTC Catalysts for Ammonium Perchlorate",
+    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNYktwVnZPOVpnU3dHeTc1N3AwWUhrdTBwaWpOUVdOV3d5cTNQMVB1R0RXV0dMS1hqRnJNMzJ6cExkdHRoWmVSMFN4MjJHRi10Y01XRTFMNm5kcG54S3ZyTkZPRG9TM1cwbEZORVoteG1oWVJqVG1lQXhNenhjVFNnV211bi1MMUdFcVJlQWR3ZFZIeEhsWlJqX3Z3?oc=5",
+    "source": "Bioengineer.org",
+    "t": 1798705734.0,
+    "score": 0
+   },
+   {
+    "title": "Bitcoin developers move closer to consensus on quantum security upgrade | The Moon Show",
+    "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE82TjBURGROMktFOWxFSjAxQ2dmTll3QlZNVlZ3Z1llYkc4OHJqclVBUEllNTJMSUxJbHhF?oc=5",
+    "source": "Howl.Link",
+    "t": 1798705437.0,
+    "score": 1
    },
    {
     "title": "\u2018People Said Bitcoin Couldn\u2019t Adapt\u2019: Anthony Scaramucci Celebrates Major Breakthrough in Quantum Securit",
@@ -3415,11 +3429,11 @@
     "score": 0
    },
    {
-    "title": "Bitcoin Was The \u2018Biggest Loser\u2019 Of 2026, Says Early Uber Investor Jason Calacanis \u2014 Doesn't See Another Record High Ever Again",
-    "url": "https://news.google.com/rss/articles/CBMijwJBVV95cUxNUnBudmJuZTlJRGhfbDdWclY5T1hyWTRITXdQTjc2dXhpcTFpbWEyZmIxVk1EMXZid2pvQ0Q4WFU4c2lzUDhfb2NuYUd5MjFTc2ZReEhiU0FNdHF2M09sR2gtUFdPaXNBWGxsQzBUZzFfcXBKRGhEaDN0Ykp2UjdTcHJKVGtzbTV4c0QzTmZIY2d0blloSjlBZHh4bzNUajItalZ5OWVsWG8wQzl5MEd0WGFURWhfVUNYdTgxX2RmVHJKNjdOdHc3MHU4dV9mMjZDNXJwWWYwQnRjenRLMi1ZZndSREVqUlNnSjlmVnYzcWdzOTNlcDVxQkVkejd4VUJjcU9rd1BlbVNXZ1MyTmZV?oc=5",
-    "source": "TradingView",
-    "t": 1798704259.0,
-    "score": 1
+    "title": "Bitcoin wallet Bither to shut down on January 1, 2027, after network changes and rising security costs",
+    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOV21zNWszY2l3cWMwZXJVSmk5SUVqNmFjUUhuZURPZ2dBbDR4X0JJLTZhSllFQ0JYbENHNkJhazh5ZFVzLXEtREFzSG5TVTR5ellSYVZHYXhvdDQyeENVRHFzUEtpRWhVblhjTFhaZ1FjZE0wVXRFYll6TWRSZFRLdXVmX2RDSm5GWEVVa29kajNnTUIyYTZvWXpuNFFobTdGZWU4R0FpYXJWNGpRcUx4VGV2NENIUXZCd3FrMDdYMkpSRTRD?oc=5",
+    "source": "PrimeXBT",
+    "t": 1798704116.0,
+    "score": 0
    },
    {
     "title": "Key facts: Strategy bought 2,500 bitcoin; set STRC rate at 12%; held reserves of $3.64B",
@@ -3471,10 +3485,24 @@
     "score": 0
    },
    {
+    "title": "Bitcoin jumps above $51,000, and ZEC and DASH steal the show",
+    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPYjczMkxDZnNkVUlfdGVsMF8zUFpqb3hyMGN6UFJHTjA4X0ZVMW91QXhhSl9sZnB4LXh4NFRCRFdGOHY4YVluZzV2RkRWMlQxNllQVVFuRk1Rd2lRYW15dHl4cjdqeEVEV052bEs0RVQtcFhqaHhudHpNdmpvYUtWWi1VUjJzUXBRZnhYc1gxQWV2VnRjTWFsdl9PeGxEcDB3TDV3R3JyLWI?oc=5",
+    "source": "CoinDesk",
+    "t": 1798702156.0,
+    "score": 1
+   },
+   {
     "title": "Bitcoin Stages Year-End Rally on Quantum Consensus Hopes",
     "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQeUtERE1yV3ZvWE42Q2tHeml6NWNfbVFxSjJOWXBQb1RkU21QVTdKcnMycE9UeThTMm9SVHBPeG9ULVNDVkNuVWVWbThoMDV1Nk53S2V5cGk3OG9NbjZvNGR0eEE1WmMyeGZ2amxwTnAzTUR2MWJmbEtvU3dGY04yVjhwUDhFQlFDeGdhWHNrcktBRkdBY3dVbXNJVkZOLTJYM0xSRW16bw?oc=5",
     "source": "WSJ",
     "t": 1798701420.0,
+    "score": 1
+   },
+   {
+    "title": "Bitcoin Stages Year-End Rally on Quantum Consensus Hopes",
+    "url": "https://news.google.com/rss/articles/CBMirwJBVV95cUxPSnNNVlo4TnhCQnk1RjFWN0xwUFg2dmFqY1h1SEZON2szNWFSSFp2SG9fbEdsSUNFX3QtaEtNaHR6Y19CVDRvdVZsb2J2T1JaT3NNQ1Nka01BZ1ZhaEp0UE1jNGtHa3RGSVhyX2dreVdZUU5ueTNjbU1Mdm1VelRoc21hdVdtZC1CQ0FNU3dZXy1VVFRMbVh5U09xQlk2OFlnTjVPZUVSUVl3MDYzMExmdDlZWV9PelNCZjlKMEtLYTlkOUlHbWlESG9qckhlTkkyTWkxZ3gyV25FRm84azlpQ0xMcC1kOGhWV2IxVkt5dV9wZFNkN0pNMVVhN3NlMHN0S3d6YV9VNmE5OWdkemo4T0lFWjlwSlVUWWJqdEI3TzFxQUt3YmZLbWNDOWpSeTA?oc=5",
+    "source": "www.marketscreener.com",
+    "t": 1798701251.0,
     "score": 1
    },
    {
@@ -3511,38 +3539,10 @@
     "source": "FinanceFeeds",
     "t": 1798700094.0,
     "score": 0
-   },
-   {
-    "title": "Crypto market surges as Bitcoin price reclaims $51K, Zcash jumps 19% and Dash gains 25%",
-    "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFAwb1ZXWUZkODlyd3dndUVGWElUQ21OUVYyNGhFcEJjWFQ0UG1tdmI4SHJQTEY5ZjY4V1JnaGtNOFAtaThWNkVvdF9tQUY0LXUxejVZWDlfOVFPQjdlTjhfYnVza0tNWk9Jems5UW9RYVRfdjY5aG5HQU1lUQ?oc=5",
-    "source": "Crypto News",
-    "t": 1798699020.0,
-    "score": 1
-   },
-   {
-    "title": "\u6570\u636e\uff1aBTC \u7a81\u7834 49000 \u7f8e\u5143",
-    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9iYzFhTHRxMzJHWjZQOERTSkJjSHNSeXRGdEUzV01EU2Y4bTNVQnRKY0gyN2RqZmc2aWp2b1ZmQk9RTUhGd2E2U2hDcVFTQ0JlWXlZSlhNUUU?oc=5",
-    "source": "CryptoRank",
-    "t": 1798698940.0,
-    "score": 0
-   },
-   {
-    "title": "Bitcoin Just Recovered Above $50,000. Here\u2019s Why",
-    "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFB1aldRMlAxOVlnNld1SldzdTBIX0duMnlLODlBWXMwelU2LVI4T2ZiVUlMdUZpUFBJSjRkLXRuTTJ5MXkydGtFX3FvbE9ZSG5CZGJncXZMSDFxTExWS3BmYWdiQ0Z6eXJndVkweE9hdFZNdw?oc=5",
-    "source": "BeInCrypto",
-    "t": 1798698587.0,
-    "score": 0
-   },
-   {
-    "title": "Bitcoin reclaims $51,000 as cryptocurrency market stages year-end rebound",
-    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPbndlX0xFUklQZTlSVnM2dERXd2lPbGRjVDRMWVMycjZsTFp4WjRxLXY3VTUwTHF0cnR5Y3BVMnBBOGVRU21CcVFqOUhzVFpwbDJrcGgyZm1BRlVFUHVlWWJTdV9yWkVDVkRpdjB5ODRiMnBmRzdnWU1rN2w4bUtSd2dSMUVvUk1ZQ2FXYnJYdjYxZkQzcnplYU1LN3c5Q19tR0ZlVUtrd1JBaUJZZFU0M1IxQQ?oc=5",
-    "source": "Anadolu Ajans\u0131",
-    "t": 1798698472.0,
-    "score": 1
    }
   ],
-  "news_n": 47,
-  "news_mood": 0.1558293864244088,
+  "news_n": 50,
+  "news_mood": 0.2014369675770892,
   "news_source": "google_news",
   "news_error": "cryptocompare: empty | gdelt: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
   "fng": 19,
