@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31 09:04:56+00:00",
+ "updated": "2026-12-31 09:20:04+00:00",
  "windows": 5632,
  "rows": 19578,
  "first": "2026-11-01 23:45:00+00:00",
@@ -3026,10 +3026,10 @@
  "scalp_calls": {
   "last24": {
    "active": {
-    "n": 213,
-    "win": 0.4507042253521127,
-    "pnl": -9.0707,
-    "tp": 76
+    "n": 212,
+    "win": 0.4481132075471698,
+    "pnl": -9.139199999999999,
+    "tp": 75
    },
    "best": {
     "n": 18,
@@ -3398,14 +3398,49 @@
   ]
  },
  "news": {
-  "ts": "2026-12-31 09:04:43+00:00",
+  "ts": "2026-12-31 09:19:49+00:00",
   "headlines": [
+   {
+    "title": "Cambodia detains North Korean man over fraud, money laundering charges linked to $1.2 billion in bitcoin transfers: report",
+    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPaFZvalEtWW5CUng3WWJtLUc3cTR4MFpYMDdDdTJUZ3dTSjIzTXZfR1JiWHAzd1hVV19FLWJVSGN5aW1xZTRiRE5HTDhZUHE2a1JSUXN2QWY3NkppdDFXWXpCaU1pcnZWQ2pqa01xQTVmUUVHU3FzYVhyVnd6MW4zYnlGR1V5MmcxTlYzZW92dF9tYWFqcDlXTFB1Vmcza2J6?oc=5",
+    "source": "The Block",
+    "t": 1798708415.0,
+    "score": -1
+   },
+   {
+    "title": "Bitcoin ETFs draw $53M in inflows on penultimate trading day of 2026",
+    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1Pb2ZfbXJLWUlHYzQwa3pXNjZMd20zQ0NHQlhpMWJQMEdLZ3EtYmw2WGtzZ1JFM2FLTV9KcUdrelNEWmdBQ3RmSWxyZlFabDFCOWN4YXpMSU0?oc=5",
+    "source": "Cryptonews.net",
+    "t": 1798707877.0,
+    "score": 1
+   },
+   {
+    "title": "US spot Bitcoin ETFs draw $53 million as funds head for first yearly net outflows",
+    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQZ2V5dzd3LTE5ckM1dUNvVUNkci1ySFozd202bXZZaDA4SW9QWXAwRDVnYTNLcFFpWXV3VzFWdEc2UFNDbEJuZFpwbDA1c1Z5Vzd3VVFRTUlmcEYtLXh2bV9uVkpSajhYTWJsOUpHVXdRRU5PWFZVS2RVRXh2YnBnTllQbHZXcXFBS3Z1RHBCTDItSzJvRV9XaGNwMXlRRHdLd3dQYVN6VlZHQQ?oc=5",
+    "source": "PrimeXBT",
+    "t": 1798707720.0,
+    "score": -1
+   },
+   {
+    "title": "Smarter Web sold Bitcoin at \u00a334,184, then bought more days later at \u00a338,906",
+    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQOUJzcDNldHQxel96OHVzb2dvampqaEFiMVp3R20zdzhmT0MxVGNfeUduR1lQTUhUcTJSX2xUVEc2ekxtRndleHF2ZHIwaDBLTk51ZGlLR2V2bF9HTEVSMGZzaDE0RWk4Y2lPcmo5R2tMdlN4bXJZdWI1ZEpnQzEwbkRIMGhqbEhGNWNmcUJsSXVwcWpNUHBzUzhqbEhTRTQ?oc=5",
+    "source": "Stockopedia",
+    "t": 1798707279.0,
+    "score": 0
+   },
    {
     "title": "Bitcoin briefly tops $51K as $350M in BTC shorts liquidated",
     "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5Ob3IyZFJESDVHMHdwMGxJRFB0ekN0ZkY5eXRWR3RNb0lMUndZS3A0V21wQ3JOQmxZZEdReUkzMWhzOUR2RWxwckxWQ2ZTQmpOQThVQUxUNEw?oc=5",
     "source": "Cryptonews.net",
     "t": 1798707251.0,
     "score": -1
+   },
+   {
+    "title": "Coinbase CEO Sees Bitcoin At $400,000 By 2030 \u2014 Now His Own Strategist Warns The Rally Could Take Years",
+    "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNSVMtVV9PU0Y5MUtfaWRIdkVJNjRSV0s3eHFZR2R3WldrdnpYYVNxVzdyZDQtQzA3THlURnNfYnF5SmUxaFdaQkFLQ0pLMUQ5Y3dCa3hmM0xSR2JTV2dMR2VZZzdzTTJCczhkdEVqVk1JbW1xYzB2YmN1SXlDcmFLcW1BXzA1dl9zVmEtYWhuTDMyS2IyaC03ZjY1THhxVGQ2eWdPbDVveXlVdkt4anJSVFZmLW4ybUFudzlJWG9TcnpCUFN4LWNnek1ZQmVQYzk5MHZDdkQtT3lwM2ZvMVhMa1B3eW5tQWgwMkE5NXNBb1FUWk12bXdZ?oc=5",
+    "source": "Stocktwits",
+    "t": 1798706966.0,
+    "score": 1
    },
    {
     "title": "Year-Ender 2026: Bitcoin Was Certain About Everything Excep\u2026",
@@ -3420,13 +3455,6 @@
     "source": "Moomoo",
     "t": 1798706466.0,
     "score": 0
-   },
-   {
-    "title": "Bitcoin ETFs draw $53M in inflows on penultimate trading day of 2026",
-    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPSFBBUVU0d2EtRERQM3dyTm9ZZlk0cUJpd2h1QjZ4T01PcUVJNWdQNTNFVUhIQWgwbUNJZlM3RE91Z3hRZE1sbVgxLXZzcUlsQmVZcUNTNEtIZHRHY1JVLVFrZFZZNzVmN0VBeXZhUTJvS3RnTUo1Um13aWVKMVhiT0JMOTYyZUFCek5FWFQ0V2FFWUthMHBsQ1U5NndMeHBjU3JDdzZoNEVSNUgzdkR5dFFsYXZ2Yk1JMV9xWnZULTEwanA5NVNaM2FZZw?oc=5",
-    "source": "TradingView",
-    "t": 1798706309.0,
-    "score": 1
    },
    {
     "title": "Zinc Precursor Anions Shape Zn-BTC Catalysts for Ammonium Perchlorate",
@@ -3448,6 +3476,13 @@
     "source": "Howl.Link",
     "t": 1798705437.0,
     "score": 1
+   },
+   {
+    "title": "\u2018People Said Bitcoin Couldn\u2019t Adapt\u2019: Anthony Scaramucci Celebrates Major Breakthrough in Quantum Security, Calls It a Big Day for BTC",
+    "url": "https://news.google.com/rss/articles/CBMimAJBVV95cUxORjdhYXNZd0huVXBSV1llSkhHNzNieklRUTQweVNxcmNlTWNTMVhOVHFQSmhlc3RqM3ZlcVk3OVhiNUswTVpSeklsMF92LUFudXhaUWcxbjBJSVc1UVVLVHhmWnBJcTBJeUswX0JPSDdTRFI1cGRrNlREWjlRd3ZiaUFTOEk4ZFhnYl9vLU9wU0ktRVJnTWgwOUtjWmpHVy1sdExzYjlQMXBsUnJNdVcxVVJVOXpRX2JidEFMRkJmYkg1a01KaGczS05TZXdwLVp3UkV4Tzd1dExNYzRqT1hjNF82MXd1dW9tUDhVeFREU1ZKVEJHcFpLd1pLSDA0Ni1GV1Y4ZGpNaTlsOHJVMlVUUU9VbDc1UWgw?oc=5",
+    "source": "TradingView",
+    "t": 1798704477.0,
+    "score": 0
    },
    {
     "title": "\u2018People Said Bitcoin Couldn\u2019t Adapt\u2019: Anthony Scaramucci Celebrates Major Breakthrough in Quantum Securit",
@@ -3504,45 +3539,10 @@
     "source": "Crypto News",
     "t": 1798703400.0,
     "score": 0
-   },
-   {
-    "title": "Bitcoin surges above $51,000 as crypto market rebounds",
-    "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE81TFBncXBrNVFoNVdiRnJWUzJ2S0tyVzRQenpweTRxZVpYNUJ1dnliRFB2dEdqcXo3bU8yX2pyRVJrOGJjQWp1WlYxZUFFVWRnMEc2UzNRMVExLVJBTk95dUc0WlBvUkFVSEZCQjJFY2ZsOTVEOGxtLXZGX2s1TUU?oc=5",
-    "source": "Latest news from Azerbaijan",
-    "t": 1798703085.0,
-    "score": 1
-   },
-   {
-    "title": "Bitcoin price prediction: can BTC break $53,500 before the rally runs out of steam?",
-    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPMDZKc196S2RWWHh2Vy1yRHpPd3ozOVFmRDVGS25mT0VkdmR1cjdPWHpJVmpLVjJORmlycHpQNkJiOWt6SDJUNnc0NkdQWG81R2t6THhkWXpqX2pGUVJHLXBlMHdaUnpmalRzdUJmTFJzRkcya0JlUDlYSnNwQjNOT2E0T2lSZTY0MG9LYzl4MXN1X2t5WEVwb0hUbFlUczlQUWZvWmI4WTJERE1vTU9wZm1TOE8wUQ?oc=5",
-    "source": "Invezz",
-    "t": 1798702875.0,
-    "score": 1
-   },
-   {
-    "title": "Bitcoin Wallet Bither to End Support on Jan. 1",
-    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOeHc0cXZVWlV4ZU5kZ2VYQlNGSGVBVVRzT0E4UXd3cGRfeGw4T3NXa1p5cEhBYUFHNHdQZDlJWHQ3RnBkZm5OdEtCYmRJOVNrdDJjNzlYVzdtR29vMV93NFE0ZlJSVU1sZW5HYmMxanI2UVhPMkZXY2NnOThLSHNjNEtuWEwyOUQ1QkFuM2FiWDg?oc=5",
-    "source": "The Defiant",
-    "t": 1798702774.0,
-    "score": 0
-   },
-   {
-    "title": "Cambodia arrests North Korean man for allegedly laundering $1.2B in bitcoin",
-    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPUHg4WXZpWTRoVVhodk81dGdkZm8xU2xUeVNTeTRjVm1LUTkxa1J3MEVXVUQ4RXVVRC1DbjdzOXoyLU0zVmlSd09PeTNPOVowdGVqWUpoOEhBRjU5T2d1S0Jaa1dMT2t3ZklCcDJFcUVra0FfMjZJWmhhUmF5VkthQ2NtNGpmSksyOEVRZG9paGFjOTBBUlA1UlZBWVZjUnFFYndHOHFjdHo3QQ?oc=5",
-    "source": "NK News",
-    "t": 1798702301.0,
-    "score": 0
-   },
-   {
-    "title": "Bitcoin jumps above $51,000, and ZEC and DASH steal the show",
-    "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPYjczMkxDZnNkVUlfdGVsMF8zUFpqb3hyMGN6UFJHTjA4X0ZVMW91QXhhSl9sZnB4LXh4NFRCRFdGOHY4YVluZzV2RkRWMlQxNllQVVFuRk1Rd2lRYW15dHl4cjdqeEVEV052bEs0RVQtcFhqaHhudHpNdmpvYUtWWi1VUjJzUXBRZnhYc1gxQWV2VnRjTWFsdl9PeGxEcDB3TDV3R3JyLWI?oc=5",
-    "source": "CoinDesk",
-    "t": 1798702156.0,
-    "score": 1
    }
   ],
-  "news_n": 55,
-  "news_mood": 0.1634332773997247,
+  "news_n": 57,
+  "news_mood": 0.07208290946051639,
   "news_source": "google_news",
   "news_error": "cryptocompare: empty | gdelt: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
   "fng": 19,
