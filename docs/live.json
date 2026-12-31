@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31 08:05:14+00:00",
+ "updated": "2026-12-31 08:19:58+00:00",
  "windows": 5632,
  "rows": 19578,
  "first": "2026-11-01 23:45:00+00:00",
@@ -3026,10 +3026,10 @@
  "scalp_calls": {
   "last24": {
    "active": {
-    "n": 223,
-    "win": 0.4484304932735426,
-    "pnl": -9.3606,
-    "tp": 80
+    "n": 221,
+    "win": 0.4479638009049774,
+    "pnl": -9.3974,
+    "tp": 79
    },
    "best": {
     "n": 20,
@@ -3398,14 +3398,49 @@
   ]
  },
  "news": {
-  "ts": "2026-12-31 08:04:45+00:00",
+  "ts": "2026-12-31 08:19:45+00:00",
   "headlines": [
+   {
+    "title": "Most Major Altcoins Fell Less Than Bitcoin in Selloff",
+    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPU0JNWDROWXlNU3dad2g1UWFveS0wSVFrdnZRVVlBQ2hlWWFTMEdZSUlCOGxNTnE2TzMzVVdqSWloc2FDNE1hVUxUd1BHMWp0enlJUHM2dW85bnJ6bGVsWjJ2bkcwUlM5LXBmOTVFQm11R0VwMk5STjExNWNIUmllZlZjRWNUY0Q4YkY5QWhWbFY0dw?oc=5",
+    "source": "The Defiant",
+    "t": 1798704697.0,
+    "score": -1
+   },
+   {
+    "title": "\u2018People Said Bitcoin Couldn\u2019t Adapt\u2019: Anthony Scaramucci Celebrates Major Breakthrough in Quantum Securit",
+    "url": "https://news.google.com/rss/articles/CBMimwJBVV95cUxPQUR6ZlM2dVVLejA4cG1iRm5Rb1UxMzFwVk1MbVU0TlpuYWc2dUtfUjZ4REtVWUpEWGNRSGhwTERRZUxfUkdGUkRDTFJZRTZTeXpJc1pJaDVaSmx5Q1hueW5TTE5zRm05Z2xSZHBnVmN3NzR1d2lZa0s1T0oxN3FUekVGUHp2Yk11aFl6aDFmLWprVGlrZk9faWltdE5LRHRPOTNrcGU3dG42QXBkSEExZW9LaHVrWTRQY1ZUbFp6akxSankxcGZseVhrbUJnbG5aeUswdXZ6R0syMDdnWmhGZUt4Y3NhY1ZSSnpPT0hvZnF1NlpJaTFwa1JwejNPaGdERXpSSjZ0YjRCOEdMSzE3S0l4OVF0V1drTU5B?oc=5",
+    "source": "Benzinga",
+    "t": 1798704477.0,
+    "score": 0
+   },
+   {
+    "title": "Bitcoin Was The \u2018Biggest Loser\u2019 Of 2026, Says Early Uber Investor Jason Calacanis \u2014 Doesn't See Another Record High Ever Again",
+    "url": "https://news.google.com/rss/articles/CBMijwJBVV95cUxNUnBudmJuZTlJRGhfbDdWclY5T1hyWTRITXdQTjc2dXhpcTFpbWEyZmIxVk1EMXZid2pvQ0Q4WFU4c2lzUDhfb2NuYUd5MjFTc2ZReEhiU0FNdHF2M09sR2gtUFdPaXNBWGxsQzBUZzFfcXBKRGhEaDN0Ykp2UjdTcHJKVGtzbTV4c0QzTmZIY2d0blloSjlBZHh4bzNUajItalZ5OWVsWG8wQzl5MEd0WGFURWhfVUNYdTgxX2RmVHJKNjdOdHc3MHU4dV9mMjZDNXJwWWYwQnRjenRLMi1ZZndSREVqUlNnSjlmVnYzcWdzOTNlcDVxQkVkejd4VUJjcU9rd1BlbVNXZ1MyTmZV?oc=5",
+    "source": "TradingView",
+    "t": 1798704259.0,
+    "score": 1
+   },
+   {
+    "title": "Key facts: Strategy bought 2,500 bitcoin; set STRC rate at 12%; held reserves of $3.64B",
+    "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNcjVGaGVOYkJ1dnVDSHVSU3Z6SFlvVWxhRnl3dHF6eFFzWXJxT1lobWNON1VxS2JEbHhfc29RVks5dzNfYVMxVXFlb2g3ZEdTN1NWeVVoZFZFT1g5Sk9CYnRQT3BTZ2E0OEFiTnVaTWlkSnNMTERTa3dCcWdRdnVpSlN6QV9GZDg5c2Zab1F6dk4xTTBzYXJ6RzBFY3JqOWl2VE53a3d5S0xsNmN2b1NsbEpha0k5OWNEZDcxUXMzRG1hYTRNd2ZSMXdrUTBZSWZFbkdBazJrVERFdnJE?oc=5",
+    "source": "TradingView",
+    "t": 1798704000.0,
+    "score": 0
+   },
    {
     "title": "Bitcoin's wild ride, ETF outflows to stablecoin boom: Big crypto trends that shaped 2026 - CNBC TV18",
     "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQYWJhZ01PRTNOU0ZLd0hlQWh2S19QYjI2SmNXR1RrU2lRTDBNSjliTEFCclhLTlFGWmI3NmRMS3oyYTdHTzBCblFjMEZqRW44YjF3NWhWVUlNeEs3R3lfamk4emc3XzEtWFI4dUJKTllqUFlsa1dWUlg3bzN1Yldob1FwWlVhT2xMTWplSEROZ241Nk9JUkxYd24wZnhNV0xfd1lmR09KVUZ3cDVOT1diSUhpWjFqRTVBbExTcA?oc=5",
     "source": "LinkedIn",
     "t": 1798703684.0,
     "score": -1
+   },
+   {
+    "title": "BTCUSD: Bitcoin Surges Past $51,000 in Last-Minute Year-End Push. Is 2027 Looking Brighter?",
+    "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQbDFDRGVxM1AtU256amdMeGZFYU5PV2dPQ3RGQVNYTlNZeDNPcWFYdXI0S1RSZzUyZVFfdXYyeGlQeV94bTZnT2I5QmphZmVvcFVMaF9ieFZXTVlNRVZfaFBVUmt1aDdtWDZnWGkxb0JtSmstWHhYUTFfNlRxaXdpZVFfZzF3MTVhaWdoR0NVVTh1ZWwxVVBsWGJXWXFmUjM3aHVZOVZOejZQa1ZCTGVNY08zdEVqMVYxYXVBeGo0UzJXVE01M0N4NlRTTmJydTVXZmFwMlFuWmZmT2ZhcGlWSUppZw?oc=5",
+    "source": "TradingView",
+    "t": 1798703520.0,
+    "score": 1
    },
    {
     "title": "Bitcoin wallet Bither to shut down after 12 years, citing network changes and AI security risks",
@@ -3457,6 +3492,13 @@
     "score": -1
    },
    {
+    "title": "Bitcoin tops $51,000 as quantum-security compromise fuels year-end rally",
+    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPT0k0RHZuYndLWldEdjZ6WTdITkxWXzZvMUhURkFPM0djZGVGRm5ZeTBKVktFdmh1UktWNTFmY05KekYxdWlScGZuRkpuRGtDY2puX0piV01YcXpiY2VMNWh2YnRWNm1BVGtudHFERHNFQW8tOWRHZXRjWFJ2VzNIRkNmV1lpV21OOTVWMGxacU9LSk9QcFlj?oc=5",
+    "source": "Yahoo Finance",
+    "t": 1798700520.0,
+    "score": 1
+   },
+   {
     "title": "Bitcoin Devs Publish 3 Waystone BIPs, Urge Stronger Signatures",
     "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5HR3QtWXgtQklEODRFTUhLRlp5b05VTTlHNVZ2Snk5ZVEtRzRwVERCbGVIWW5na1poT2xZUGhLb2V5S1JNVTRNMVJDTmZJNWJfNWZ3R09LS1lac29sRUkwcU9JTF9FUkU?oc=5",
     "source": "Bitbo",
@@ -3471,18 +3513,18 @@
     "score": 0
    },
    {
-    "title": "Bitcoin tops $51,000 as quantum-security compromise fuels year-end rally",
-    "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNUlRpc0Z1bS1uamEtenFSRFBia1dxakpncVdnM251SUlSNk1KYlRBbmRRWlhmeWFhVy1OLTVwVEZYanVXaDFUd2NBejBLbVhLeGNFMjhlRXZ3eEtyRUVGc0tWOGc0VXBsWGVLTm9hLTFtSVhPSEpnV0hyQW8xSGYzcVdULTBMeE1kVFBwc3ViQ211bjlCZk1jb1JOZ0xYdkNlSGlLQ3VNcU1fV2JybU9hbXhwRTd5SGoxU0NjdWdCZnJJSHFjVUE?oc=5",
-    "source": "Investing.com",
-    "t": 1798699085.0,
-    "score": 1
-   },
-   {
     "title": "Crypto market surges as Bitcoin price reclaims $51K, Zcash jumps 19% and Dash gains 25%",
     "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFAwb1ZXWUZkODlyd3dndUVGWElUQ21OUVYyNGhFcEJjWFQ0UG1tdmI4SHJQTEY5ZjY4V1JnaGtNOFAtaThWNkVvdF9tQUY0LXUxejVZWDlfOVFPQjdlTjhfYnVza0tNWk9Jems5UW9RYVRfdjY5aG5HQU1lUQ?oc=5",
     "source": "Crypto News",
     "t": 1798699020.0,
     "score": 1
+   },
+   {
+    "title": "\u6570\u636e\uff1aBTC \u7a81\u7834 49000 \u7f8e\u5143",
+    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9iYzFhTHRxMzJHWjZQOERTSkJjSHNSeXRGdEUzV01EU2Y4bTNVQnRKY0gyN2RqZmc2aWp2b1ZmQk9RTUhGd2E2U2hDcVFTQ0JlWXlZSlhNUUU?oc=5",
+    "source": "CryptoRank",
+    "t": 1798698940.0,
+    "score": 0
    },
    {
     "title": "Bitcoin Just Recovered Above $50,000. Here\u2019s Why",
@@ -3497,54 +3539,12 @@
     "source": "Anadolu Ajans\u0131",
     "t": 1798698472.0,
     "score": 1
-   },
-   {
-    "title": "Bitcoin reclaims US$50,000 on signs of consensus on new security",
-    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOSktVTkE0UUtPcEVHMHVjMnhBaldnclZrRjBvd1ppdl80UHY5TlM3RUptVWpRNkM5MmdHVWtRRmUyUzNYWGFfYndZRVllaDZSZ09MMzJkaWtYNmtxaGpvQTlMLTM1YjNYaFFKdUpGbkV4QXdFb0VtZWt1TERnLW9QamtwTEJOQldCaW9YYlU4dU1UVzA5NFdobGlac3VBanpGcWNIQ3Z1ckZVdmhzMVdGRG8wb1hiMFF4SW9NWQ?oc=5",
-    "source": "The Business Times",
-    "t": 1798698300.0,
-    "score": 0
-   },
-   {
-    "title": "$1.2B in Bitcoin transactions uncovered as Cambodia charges North Korean",
-    "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE03cjF1SFB2RGtkSDM5WnZZVERMaTJoem1OczFuUVkzRW54ZWpVYjdRZmtEYVZVTUdzUlcwZVBWUzhOWDlYWEl2cjFNMms4LXRhTnp1Uk1DdDlpTU92MkhqOVFaS05PcTRrUnpJZGpiY19jb01ySmVSUw?oc=5",
-    "source": "Crypto News",
-    "t": 1798697100.0,
-    "score": 0
-   },
-   {
-    "title": "Investors warned battered bitcoin could hit $20,000 after crypto suffers worst year since 2022",
-    "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNOEZIa01tV0xEeW9Qb1U4YWwzMURuXzJ0MVlQdk83YnpjdV9ibVpyaXR6cEk4bGNBTHgtVlRYaDlCMEVVdXlIRExsS19SNmswNG1pTWdaaTFpem1mN1JQM0ZUSUVUZEJ2UXdUTk9OdmRxYUZScFN2RGtfelpHRHJDYkxHRFoyaVRSbVB2U3BSNmZFdGJ4aXVTMG8zSzJKQ1ppSUNYSE9CYWZjRnd3Q2I3ek9VVThlZkFLMngtWEc5YmZyUVF3UFVKOURBbGFrX0NBY1gzNnJra2s?oc=5",
-    "source": "This is Money",
-    "t": 1798696849.0,
-    "score": 0
-   },
-   {
-    "title": "REGULATION | Ghana Created a Bitcoin Mining Licence in 2025. No One Has Been Licensed by End of 2026",
-    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9WczNYYXh2RG1RNmZUMW1jRGRISG5JVjNEU21RUFh4LWxkSWlPNTA5SmREQVJHb0hYRGFiamJQZXk4dXRFS1R1anFiQS1uZUV4MUdlcG1QNE9nNjgtOV9OSEtHLW0wRVdHbXhhNmJBeGEtSFVJaW9n?oc=5",
-    "source": "BitKE",
-    "t": 1798696800.0,
-    "score": 0
-   },
-   {
-    "title": "Buyback Tokens Rally Despite Bitcoin Slump, Return 117% This Year",
-    "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE0yVzN3dU1uODhrTWNNYVJDc0xCb1plUWlSWUtscC04TDljQmdoeXAwRF9aNkI3UkU4Mi1zNmozUEp5SFdOdEJyWUg0SnlaT0E1RHNpUA?oc=5",
-    "source": "bloomingbit",
-    "t": 1798696750.0,
-    "score": 0
-   },
-   {
-    "title": "IREN Co-CEO Touts Microsoft, Nvidia Wins As Bitcoin Mining Era Winds Down \u2014 So Why Are Investors Still Worried?",
-    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxObkc4QThqbEdLbktWVVhtcVJINUxIdmhJRjNQSzNaR282ZUJlZFFZaUwxRkxEaGZxREJJYU9pQi1aZk9scXc1LUQ2eGg3NjJCSnVkaVhjUUZka3NPNFhXMHg0NnBsb3pLaURTa0NPalZJcGNfeWpmRFJXbFdZSk5MeU9DX3FENWVBa1ZBbFFtcVZpNXIzY3VB?oc=5",
-    "source": "Yahoo Finance",
-    "t": 1798695880.0,
-    "score": 0
    }
   ],
-  "news_n": 46,
-  "news_mood": 0.16691644154158125,
+  "news_n": 47,
+  "news_mood": 0.1558293864244088,
   "news_source": "google_news",
-  "news_error": "cryptocompare: empty | gdelt: ReadTimeout(ReadTimeoutError(\"HTTPSConnectionPool(host='api.gdeltproject.org', p",
+  "news_error": "cryptocompare: empty | gdelt: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
   "fng": 19,
   "fng_label": "Extreme Fear"
  },
