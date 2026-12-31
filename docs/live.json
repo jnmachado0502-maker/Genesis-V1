@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31 09:49:52+00:00",
+ "updated": "2026-12-31 10:05:04+00:00",
  "windows": 5632,
  "rows": 19578,
  "first": "2026-11-01 23:45:00+00:00",
@@ -3026,15 +3026,15 @@
  "scalp_calls": {
   "last24": {
    "active": {
-    "n": 206,
-    "win": 0.4368932038834951,
-    "pnl": -9.464699999999999,
+    "n": 203,
+    "win": 0.43842364532019706,
+    "pnl": -9.1868,
     "tp": 74
    },
    "best": {
-    "n": 16,
-    "win": 0.5,
-    "pnl": -0.17669999999999986,
+    "n": 15,
+    "win": 0.5333333333333333,
+    "pnl": 0.24010000000000004,
     "tp": 8
    },
    "hit80": {
@@ -3398,14 +3398,42 @@
   ]
  },
  "news": {
-  "ts": "2026-12-31 09:49:39+00:00",
+  "ts": "2026-12-31 10:04:48+00:00",
   "headlines": [
+   {
+    "title": "BTC price at 6 AM EST on Dec 31, 2026",
+    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQOTlsSXZpYlpaMjBRSzhJZ1FxRG5KT1E1WmpDU2dia29vYmlSVEVzMjMxTzQ0NVROSHRTN3ZYUjFQcnhCbHV0c2htYXpNdEFGa3NETVVlQ2llVTdFUWRZZWM5WmljYW5RMHJqbEFISm1JUzJIT3NReXZJTlBlMWJ6SXY1RWtlR2ZWWERleHhJNDBpczFMQlIwWHBvQkQ4d3hWdzA2bTFIUF9MSDhWMFFR?oc=5",
+    "source": "Robinhood",
+    "t": 1798711353.0,
+    "score": 0
+   },
+   {
+    "title": "Smarter Web Company lifts Bitcoin holdings to 2,130 BTC with $451K purchase",
+    "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE02OVpFMmJOaDZncmNfUE1ZVEpEWWt2alltQUdCRHlBYlpLSmRvVTZueUtLVzBkQ3Zad2dIcGdXUFpMZFdmY3BfbmxXX1Y2VFd3MXl1cXV3cDdveUFoTmdXZzlqV2Fjd3g0RUZNWTBfLWxwZDlJU3pBZTR5eG8?oc=5",
+    "source": "Crypto News",
+    "t": 1798711106.0,
+    "score": 0
+   },
+   {
+    "title": "Spot Bitcoin ETFs see $53.15 million inflows, spot Ether ETFs add $22 million",
+    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE55N3NIZnF6VW00eGgxOWJ4dmMxMXYwTkJrVjFVU0NfdndMZnhLbkFHTTlNWkZWTENhTWlXNmhZWWRfVGJZLWRYeFhnay1KTlZsdjZDU0hNLXVmUQ?oc=5",
+    "source": "Cryptonews.net",
+    "t": 1798710230.0,
+    "score": 1
+   },
    {
     "title": "Bitcoin Quantum Computing: Waystone Proposal Adds Existing Signature Option",
     "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPYlpCZE1ETmJHb00zcnlCNTRING1DZW84aExGT3N1UC1JQnd3eWtIMmgxcDdDZTJERm8yOUJqZm84eUU0dXo4cWFFSm1ZQXhOU2pfQzVKVFdRVUhiMVZDVnllV1dhS21YWnZGUHRvaHpkQWpqampMcnF2dEY4N3dtVFBITWdiYm1Nb3h2ZVJ4Wjh6ajBnT1haZWZMejZ3UlVXR0FnNVlSQmRUcTRTVHo1UG1R?oc=5",
     "source": "CryptoRank",
     "t": 1798709727.0,
     "score": 0
+   },
+   {
+    "title": "Bitcoin\u2019s hashrate declines annually for the first time ever. Here\u2019s what that means",
+    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNZXdINmkwNFF1QWN6UU5IbTBEQ1pBUXlmZzhNOXBCVW9yMFMxTFdCWlRkTzMtNDNTbEw1amZ5TDBJT3JRRGJrOEJ4UnZ6SjlYZXozUnhzZzlFMXQzbE9CR0dZdmlXaXhnemxNUDdoaEd6SW50ajJvb3JleGwydlhseE5mbU9ZLXlPMUV5bXEwd0pNZWNualdkM2FGWElBemxodWRKTnZ0ZmJTdS1IeXJUbDROSQ?oc=5",
+    "source": "Blockspace Media",
+    "t": 1798709400.0,
+    "score": -1
    },
    {
     "title": "How High Can Bitcoin Price Go After Its 6% New Year\u2019s Eve Rally?",
@@ -3471,11 +3499,11 @@
     "score": -1
    },
    {
-    "title": "Bitcoin Hashrate Slides as Top Miners Lease Power to AI: Is Network Security at Risk?",
-    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBkdm5PbW43Z2ZwcEs3eFlhUmYyak9LcHUyY0lTWHpCVG5JdFVhZU9VRzljaVJSd1FraVR6UDhZX2JDZmhaTHBNdmU3cGNXMHd6OWRoMzNySnJ3QXd3YTJHb2VDdlFUS2ZqdUcxMERBOGR2ZTJHRXc?oc=5",
-    "source": "BigGo Finance",
-    "t": 1798706100.0,
-    "score": -1
+    "title": "Year-Ender 2026: Bitcoin Was Certain About Everything Excep\u2026",
+    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNQjdNbmJhMUlVeFZLSDl5WFFIVldnYnFHT0RuUlItZ3p5Y2FjYkNVdXdrNEMzTkJBQXBlcElmbUhGWlpjV3doWnlBWExEa0JtY0dCaW1mY3NOOHJuZmVZMC1taG5qZEdqd2VfOWsxNVpUc29nczB5Q1VoVFVvZUg3Y25OTmQ0cW9tMndmbzN5azZGcFhESGtveDdpdTBTX09LcXVadlc4Y0xDcEUzRlV0MzE0ZUx2UGxzSU1hWWNpY09LY2tfVXFvcUtyOA?oc=5",
+    "source": "Gujarat Samachar",
+    "t": 1798706671.0,
+    "score": 0
    },
    {
     "title": "Zinc Precursor Anions Shape Zn-BTC Catalysts for Ammonium Perchlorate",
@@ -3492,6 +3520,13 @@
     "score": -1
    },
    {
+    "title": "Bitcoin rises 7% to lead year-end market performance; Ethereum posts largest weekly gain since May 2024",
+    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPSThPWDdSdEZUcGpGTmtTck9hQ2dOdFNyR3RiYVdxV1V1b01HX1VaVHJDTFNjNzFXSmdCZkVudVhrRVRrdUh0OGc2ZFJqOHJIZ25lcVdkRDJHOThOdFdiRGUzcWRDcGNaUml5bTZNM2hVMTg3Uk5oQ1AzWkVuR0dhMGJTUnRBMVM5Y0JyWUlaN0dUaGdrbUM5NVlUMGFWN3ZDblhrSG03Zw?oc=5",
+    "source": "Moomoo",
+    "t": 1798705572.0,
+    "score": 1
+   },
+   {
     "title": "\u2018People Said Bitcoin Couldn\u2019t Adapt\u2019: Anthony Scaramucci Celebrates Major Breakthrough in Quantum Security, Calls It a Big Day for BTC",
     "url": "https://news.google.com/rss/articles/CBMimAJBVV95cUxORjdhYXNZd0huVXBSV1llSkhHNzNieklRUTQweVNxcmNlTWNTMVhOVHFQSmhlc3RqM3ZlcVk3OVhiNUswTVpSeklsMF92LUFudXhaUWcxbjBJSVc1UVVLVHhmWnBJcTBJeUswX0JPSDdTRFI1cGRrNlREWjlRd3ZiaUFTOEk4ZFhnYl9vLU9wU0ktRVJnTWgwOUtjWmpHVy1sdExzYjlQMXBsUnJNdVcxVVJVOXpRX2JidEFMRkJmYkg1a01KaGczS05TZXdwLVp3UkV4Tzd1dExNYzRqT1hjNF82MXd1dW9tUDhVeFREU1ZKVEJHcFpLd1pLSDA0Ni1GV1Y4ZGpNaTlsOHJVMlVUUU9VbDc1UWgw?oc=5",
     "source": "TradingView",
@@ -3504,45 +3539,10 @@
     "source": "Benzinga",
     "t": 1798704477.0,
     "score": 0
-   },
-   {
-    "title": "Bitcoin just hit a 26-day high",
-    "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1LVTBwUHN3NVhlcmNlQzBTT21qWVExdlptd3U5cmtaa3NZaHV2WTg1Q1V3THBuc0NrcUFWWlU1S1Z3eklad3ZKRWRzVVktYlZ6MDRsQVNJdkQtNzJvcllOMUZzemE1Y2hZSEVQTDRwb0UyN3lHNHJvRUEyMA?oc=5",
-    "source": "TheStreet",
-    "t": 1798704165.0,
-    "score": 0
-   },
-   {
-    "title": "Bitcoin wallet Bither to shut down on January 1, 2027, after network changes and rising security costs",
-    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOV21zNWszY2l3cWMwZXJVSmk5SUVqNmFjUUhuZURPZ2dBbDR4X0JJLTZhSllFQ0JYbENHNkJhazh5ZFVzLXEtREFzSG5TVTR5ellSYVZHYXhvdDQyeENVRHFzUEtpRWhVblhjTFhaZ1FjZE0wVXRFYll6TWRSZFRLdXVmX2RDSm5GWEVVa29kajNnTUIyYTZvWXpuNFFobTdGZWU4R0FpYXJWNGpRcUx4VGV2NENIUXZCd3FrMDdYMkpSRTRD?oc=5",
-    "source": "PrimeXBT",
-    "t": 1798704116.0,
-    "score": 0
-   },
-   {
-    "title": "Key facts: Strategy bought 2,500 bitcoin; set STRC rate at 12%; held reserves of $3.64B",
-    "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNcjVGaGVOYkJ1dnVDSHVSU3Z6SFlvVWxhRnl3dHF6eFFzWXJxT1lobWNON1VxS2JEbHhfc29RVks5dzNfYVMxVXFlb2g3ZEdTN1NWeVVoZFZFT1g5Sk9CYnRQT3BTZ2E0OEFiTnVaTWlkSnNMTERTa3dCcWdRdnVpSlN6QV9GZDg5c2Zab1F6dk4xTTBzYXJ6RzBFY3JqOWl2VE53a3d5S0xsNmN2b1NsbEpha0k5OWNEZDcxUXMzRG1hYTRNd2ZSMXdrUTBZSWZFbkdBazJrVERFdnJE?oc=5",
-    "source": "TradingView",
-    "t": 1798704000.0,
-    "score": 0
-   },
-   {
-    "title": "Bitcoin Price Forecast: CryptoQuant sees BTC reaching $84K in 2027 as bottoming continues",
-    "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPNXNwY1lMSEZuQ2JaS3VlWFdCSFc1TEJpenhES0pDcE9WREdNazF4ZUpYekhkR2NSSWx4U0pEVWFfOHEtalpkRGJBdzdsc2FRQWl1WXBVWWdPVjZva0wwdzQwdjRjRFpsVkpjczAtcEtGQWlyTFNFdGtuSUtTcU9aaHhUdS1KdHBTb1hzNkpiTTYwdjJkTGt5RHFhYnhnWk9RcldpYkVNQVdWVERmclhDa1R6eVJTX05nY0p3MUJybTVvT1Izc2JMdGUyZWQ0Ql91dGdmd2Y5Q05XR2xOZXhYdQ?oc=5",
-    "source": "FXStreet",
-    "t": 1798703630.0,
-    "score": 0
-   },
-   {
-    "title": "BTCUSD: Bitcoin Surges Past $51,000 in Last-Minute Year-End Push. Is 2027 Looking Brighter?",
-    "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQbDFDRGVxM1AtU256amdMeGZFYU5PV2dPQ3RGQVNYTlNZeDNPcWFYdXI0S1RSZzUyZVFfdXYyeGlQeV94bTZnT2I5QmphZmVvcFVMaF9ieFZXTVlNRVZfaFBVUmt1aDdtWDZnWGkxb0JtSmstWHhYUTFfNlRxaXdpZVFfZzF3MTVhaWdoR0NVVTh1ZWwxVVBsWGJXWXFmUjM3aHVZOVZOejZQa1ZCTGVNY08zdEVqMVYxYXVBeGo0UzJXVE01M0N4NlRTTmJydTVXZmFwMlFuWmZmT2ZhcGlWSUppZw?oc=5",
-    "source": "TradingView",
-    "t": 1798703520.0,
-    "score": 1
    }
   ],
-  "news_n": 59,
-  "news_mood": 0.12478565758738602,
+  "news_n": 61,
+  "news_mood": 0.1470619975316214,
   "news_source": "google_news",
   "news_error": "cryptocompare: empty | gdelt: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
   "fng": 19,
