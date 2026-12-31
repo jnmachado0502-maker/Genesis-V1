@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31 08:35:02+00:00",
+ "updated": "2026-12-31 08:50:05+00:00",
  "windows": 5632,
  "rows": 19578,
  "first": "2026-11-01 23:45:00+00:00",
@@ -3026,10 +3026,10 @@
  "scalp_calls": {
   "last24": {
    "active": {
-    "n": 219,
-    "win": 0.4474885844748858,
-    "pnl": -9.476099999999999,
-    "tp": 78
+    "n": 216,
+    "win": 0.4444444444444444,
+    "pnl": -9.4373,
+    "tp": 77
    },
    "best": {
     "n": 19,
@@ -3398,21 +3398,35 @@
   ]
  },
  "news": {
-  "ts": "2026-12-31 08:34:49+00:00",
+  "ts": "2026-12-31 08:49:52+00:00",
   "headlines": [
+   {
+    "title": "Year-Ender 2026: Bitcoin Was Certain About Everything Excep\u2026",
+    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNQjdNbmJhMUlVeFZLSDl5WFFIVldnYnFHT0RuUlItZ3p5Y2FjYkNVdXdrNEMzTkJBQXBlcElmbUhGWlpjV3doWnlBWExEa0JtY0dCaW1mY3NOOHJuZmVZMC1taG5qZEdqd2VfOWsxNVpUc29nczB5Q1VoVFVvZUg3Y25OTmQ0cW9tMndmbzN5azZGcFhESGtveDdpdTBTX09LcXVadlc4Y0xDcEUzRlV0MzE0ZUx2UGxzSU1hWWNpY09LY2tfVXFvcUtyOA?oc=5",
+    "source": "Gujarat Samachar",
+    "t": 1798706671.0,
+    "score": 0
+   },
+   {
+    "title": "Bitcoin ETFs draw $53M in inflows on penultimate trading day of 2026",
+    "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPSFBBUVU0d2EtRERQM3dyTm9ZZlk0cUJpd2h1QjZ4T01PcUVJNWdQNTNFVUhIQWgwbUNJZlM3RE91Z3hRZE1sbVgxLXZzcUlsQmVZcUNTNEtIZHRHY1JVLVFrZFZZNzVmN0VBeXZhUTJvS3RnTUo1Um13aWVKMVhiT0JMOTYyZUFCek5FWFQ0V2FFWUthMHBsQ1U5NndMeHBjU3JDdzZoNEVSNUgzdkR5dFFsYXZ2Yk1JMV9xWnZULTEwanA5NVNaM2FZZw?oc=5",
+    "source": "TradingView",
+    "t": 1798706309.0,
+    "score": 1
+   },
+   {
+    "title": "Zinc Precursor Anions Shape Zn-BTC Catalysts for Ammonium Perchlorate",
+    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNYktwVnZPOVpnU3dHeTc1N3AwWUhrdTBwaWpOUVdOV3d5cTNQMVB1R0RXV0dMS1hqRnJNMzJ6cExkdHRoWmVSMFN4MjJHRi10Y01XRTFMNm5kcG54S3ZyTkZPRG9TM1cwbEZORVoteG1oWVJqVG1lQXhNenhjVFNnV211bi1MMUdFcVJlQWR3ZFZIeEhsWlJqX3Z3?oc=5",
+    "source": "Bioengineer.org",
+    "t": 1798706010.0,
+    "score": 0
+   },
    {
     "title": "Most Major Altcoins Fell Less Than Bitcoin in Selloff",
     "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPU0JNWDROWXlNU3dad2g1UWFveS0wSVFrdnZRVVlBQ2hlWWFTMEdZSUlCOGxNTnE2TzMzVVdqSWloc2FDNE1hVUxUd1BHMWp0enlJUHM2dW85bnJ6bGVsWjJ2bkcwUlM5LXBmOTVFQm11R0VwMk5STjExNWNIUmllZlZjRWNUY0Q4YkY5QWhWbFY0dw?oc=5",
     "source": "The Defiant",
     "t": 1798705901.0,
     "score": -1
-   },
-   {
-    "title": "Zinc Precursor Anions Shape Zn-BTC Catalysts for Ammonium Perchlorate",
-    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNYktwVnZPOVpnU3dHeTc1N3AwWUhrdTBwaWpOUVdOV3d5cTNQMVB1R0RXV0dMS1hqRnJNMzJ6cExkdHRoWmVSMFN4MjJHRi10Y01XRTFMNm5kcG54S3ZyTkZPRG9TM1cwbEZORVoteG1oWVJqVG1lQXhNenhjVFNnV211bi1MMUdFcVJlQWR3ZFZIeEhsWlJqX3Z3?oc=5",
-    "source": "Bioengineer.org",
-    "t": 1798705734.0,
-    "score": 0
    },
    {
     "title": "Bitcoin developers move closer to consensus on quantum security upgrade | The Moon Show",
@@ -3450,6 +3464,13 @@
     "score": -1
    },
    {
+    "title": "Bitcoin Price Forecast: CryptoQuant sees BTC reaching $84K in 2027 as bottoming continues",
+    "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPNXNwY1lMSEZuQ2JaS3VlWFdCSFc1TEJpenhES0pDcE9WREdNazF4ZUpYekhkR2NSSWx4U0pEVWFfOHEtalpkRGJBdzdsc2FRQWl1WXBVWWdPVjZva0wwdzQwdjRjRFpsVkpjczAtcEtGQWlyTFNFdGtuSUtTcU9aaHhUdS1KdHBTb1hzNkpiTTYwdjJkTGt5RHFhYnhnWk9RcldpYkVNQVdWVERmclhDa1R6eVJTX05nY0p3MUJybTVvT1Izc2JMdGUyZWQ0Ql91dGdmd2Y5Q05XR2xOZXhYdQ?oc=5",
+    "source": "FXStreet",
+    "t": 1798703630.0,
+    "score": 0
+   },
+   {
     "title": "BTCUSD: Bitcoin Surges Past $51,000 in Last-Minute Year-End Push. Is 2027 Looking Brighter?",
     "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQbDFDRGVxM1AtU256amdMeGZFYU5PV2dPQ3RGQVNYTlNZeDNPcWFYdXI0S1RSZzUyZVFfdXYyeGlQeV94bTZnT2I5QmphZmVvcFVMaF9ieFZXTVlNRVZfaFBVUmt1aDdtWDZnWGkxb0JtSmstWHhYUTFfNlRxaXdpZVFfZzF3MTVhaWdoR0NVVTh1ZWwxVVBsWGJXWXFmUjM3aHVZOVZOejZQa1ZCTGVNY08zdEVqMVYxYXVBeGo0UzJXVE01M0N4NlRTTmJydTVXZmFwMlFuWmZmT2ZhcGlWSUppZw?oc=5",
     "source": "TradingView",
@@ -3462,6 +3483,13 @@
     "source": "Crypto News",
     "t": 1798703400.0,
     "score": 0
+   },
+   {
+    "title": "Bitcoin surges above $51,000 as crypto market rebounds",
+    "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE81TFBncXBrNVFoNVdiRnJWUzJ2S0tyVzRQenpweTRxZVpYNUJ1dnliRFB2dEdqcXo3bU8yX2pyRVJrOGJjQWp1WlYxZUFFVWRnMEc2UzNRMVExLVJBTk95dUc0WlBvUkFVSEZCQjJFY2ZsOTVEOGxtLXZGX2s1TUU?oc=5",
+    "source": "Latest news from Azerbaijan",
+    "t": 1798703085.0,
+    "score": 1
    },
    {
     "title": "Bitcoin price prediction: can BTC break $53,500 before the rally runs out of steam?",
@@ -3499,13 +3527,6 @@
     "score": 1
    },
    {
-    "title": "Bitcoin Stages Year-End Rally on Quantum Consensus Hopes",
-    "url": "https://news.google.com/rss/articles/CBMirwJBVV95cUxPSnNNVlo4TnhCQnk1RjFWN0xwUFg2dmFqY1h1SEZON2szNWFSSFp2SG9fbEdsSUNFX3QtaEtNaHR6Y19CVDRvdVZsb2J2T1JaT3NNQ1Nka01BZ1ZhaEp0UE1jNGtHa3RGSVhyX2dreVdZUU5ueTNjbU1Mdm1VelRoc21hdVdtZC1CQ0FNU3dZXy1VVFRMbVh5U09xQlk2OFlnTjVPZUVSUVl3MDYzMExmdDlZWV9PelNCZjlKMEtLYTlkOUlHbWlESG9qckhlTkkyTWkxZ3gyV25FRm84azlpQ0xMcC1kOGhWV2IxVkt5dV9wZFNkN0pNMVVhN3NlMHN0S3d6YV9VNmE5OWdkemo4T0lFWjlwSlVUWWJqdEI3TzFxQUt3YmZLbWNDOWpSeTA?oc=5",
-    "source": "www.marketscreener.com",
-    "t": 1798701251.0,
-    "score": 1
-   },
-   {
     "title": "BTC price at 3 AM EST on Dec 31, 2026",
     "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQX0hhUVhNOVpfb3l2VVdLX05rWWtwV3Fpc0paNktadHREbUswM2FhQ0RQcjdLU0RGcWxBNGpQaVh0QlpKajdYdUh1RjVPLUY1VE5xQVFQOTRzY3dJWE81ZFozcjhTSU1xbEJaeU9KWG1KemtybjVNSE12QmNFQXJYdW5PdFQ5b2xvZzJxZmRzUExlekRPVHQ4SXhuNVlnR1FFMlVjZ0RXRzRiaEtwS2l3?oc=5",
     "source": "Robinhood",
@@ -3518,31 +3539,10 @@
     "source": "Cointribune",
     "t": 1798700700.0,
     "score": -1
-   },
-   {
-    "title": "Bitcoin tops $51,000 as quantum-security compromise fuels year-end rally",
-    "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPT0k0RHZuYndLWldEdjZ6WTdITkxWXzZvMUhURkFPM0djZGVGRm5ZeTBKVktFdmh1UktWNTFmY05KekYxdWlScGZuRkpuRGtDY2puX0piV01YcXpiY2VMNWh2YnRWNm1BVGtudHFERHNFQW8tOWRHZXRjWFJ2VzNIRkNmV1lpV21OOTVWMGxacU9LSk9QcFlj?oc=5",
-    "source": "Yahoo Finance",
-    "t": 1798700520.0,
-    "score": 1
-   },
-   {
-    "title": "Bitcoin Devs Publish 3 Waystone BIPs, Urge Stronger Signatures",
-    "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5HR3QtWXgtQklEODRFTUhLRlp5b05VTTlHNVZ2Snk5ZVEtRzRwVERCbGVIWW5na1poT2xZUGhLb2V5S1JNVTRNMVJDTmZJNWJfNWZ3R09LS1lac29sRUkwcU9JTF9FUkU?oc=5",
-    "source": "Bitbo",
-    "t": 1798700400.0,
-    "score": 0
-   },
-   {
-    "title": "Why Is Bitcoin Up Today? Quantum Compromise and a Squeeze",
-    "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9NMGROcTFlT0ROR0RsOHRzb2t6X3dkVGJvcVkyV0RneFhoT1VfbUwxajRsY0s1MHBLdmZwZEVycGQ4bDdxZndCbmgwLUNma1M1WHRRVS1JaUZ0Z21UeFpXQi16TnpNZXdnTmhpSDVIUmxhVWw1T1JF?oc=5",
-    "source": "FinanceFeeds",
-    "t": 1798700094.0,
-    "score": 0
    }
   ],
-  "news_n": 50,
-  "news_mood": 0.2014369675770892,
+  "news_n": 52,
+  "news_mood": 0.20842390045488382,
   "news_source": "google_news",
   "news_error": "cryptocompare: empty | gdelt: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
   "fng": 19,
