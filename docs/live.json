@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31 09:34:48+00:00",
+ "updated": "2026-12-31 09:49:52+00:00",
  "windows": 5632,
  "rows": 19578,
  "first": "2026-11-01 23:45:00+00:00",
@@ -3026,16 +3026,16 @@
  "scalp_calls": {
   "last24": {
    "active": {
-    "n": 209,
-    "win": 0.4449760765550239,
-    "pnl": -9.213999999999999,
-    "tp": 75
+    "n": 206,
+    "win": 0.4368932038834951,
+    "pnl": -9.464699999999999,
+    "tp": 74
    },
    "best": {
-    "n": 17,
-    "win": 0.5294117647058824,
-    "pnl": 0.16310000000000008,
-    "tp": 9
+    "n": 16,
+    "win": 0.5,
+    "pnl": -0.17669999999999986,
+    "tp": 8
    },
    "hit80": {
     "n": 3,
@@ -3398,11 +3398,153 @@
   ]
  },
  "news": {
-  "ts": "2026-12-31 09:34:34+00:00",
-  "news_n": 19,
-  "news_mood": -0.288580516621042,
-  "news_source": "gdelt",
-  "news_error": "cryptocompare: empty",
+  "ts": "2026-12-31 09:49:39+00:00",
+  "headlines": [
+   {
+    "title": "Bitcoin Quantum Computing: Waystone Proposal Adds Existing Signature Option",
+    "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPYlpCZE1ETmJHb00zcnlCNTRING1DZW84aExGT3N1UC1JQnd3eWtIMmgxcDdDZTJERm8yOUJqZm84eUU0dXo4cWFFSm1ZQXhOU2pfQzVKVFdRVUhiMVZDVnllV1dhS21YWnZGUHRvaHpkQWpqampMcnF2dEY4N3dtVFBITWdiYm1Nb3h2ZVJ4Wjh6ajBnT1haZWZMejZ3UlVXR0FnNVlSQmRUcTRTVHo1UG1R?oc=5",
+    "source": "CryptoRank",
+    "t": 1798709727.0,
+    "score": 0
+   },
+   {
+    "title": "How High Can Bitcoin Price Go After Its 6% New Year\u2019s Eve Rally?",
+    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE91czk5cEhLZS13VDBDQW9RSDMzRTR5cTNRdUhQNjFYbl90bXNtOFYxTnd0QWUzQkxqUmM0Vm0wdGExcXA1ajR3ZzVsSTFIeEJNMFRpOGdHcUs?oc=5",
+    "source": "Cryptonews.net",
+    "t": 1798709233.0,
+    "score": 1
+   },
+   {
+    "title": "Is Wall Street Done With Bitcoin? $7.4 Billion Left ETFs in 2026, With One Catch",
+    "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOb3pTS2hVVGlweFY2aVE4WVVBYkR2OTNLWU15bGRvaWtrQTJERkNQMlVWeGNBVzZNUHF1WEpxYXJVTXc3Zmg0VFhMVlJJb0R6cnpndkdmYkR4cmxRZ3FGWHF6NnczaVlyUE5laTJRYVNzcDEwdFEyLWE1OEJmWG1zRy1jNGhNdHhTWEhXLVI1aUFOY2ZqN2c?oc=5",
+    "source": "Yahoo Finance",
+    "t": 1798708944.0,
+    "score": 0
+   },
+   {
+    "title": "Cambodia detains North Korean man over fraud, money laundering charges linked to $1.2 billion in bitcoin transfers: report",
+    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPaFZvalEtWW5CUng3WWJtLUc3cTR4MFpYMDdDdTJUZ3dTSjIzTXZfR1JiWHAzd1hVV19FLWJVSGN5aW1xZTRiRE5HTDhZUHE2a1JSUXN2QWY3NkppdDFXWXpCaU1pcnZWQ2pqa01xQTVmUUVHU3FzYVhyVnd6MW4zYnlGR1V5MmcxTlYzZW92dF9tYWFqcDlXTFB1Vmcza2J6?oc=5",
+    "source": "The Block",
+    "t": 1798708415.0,
+    "score": -1
+   },
+   {
+    "title": "Coinbase CEO Sees Bitcoin At $400,000 By 2030 \u2014 Now His Own Strategist Warns The Rally Could Take Years",
+    "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxOTHVMczVNZXdjN0UyUnpydlJURm1nU1dnTzZUdmtJYVVuQ0NPZUtjTnlEWE5wME10bEhxczRvNWVsTS1YNXM0eEJZVWh4TDhLejJXNjRQNkM4b1pMY0FlU0NTVDZkRmI1M2FqRnZ5V3NSWTZHNjdVcDhjUjcyYjlLY1FHUEtTZ1FJZ095RmdlTEtmamR2VjRqWXBabkFEWlVueW1SaVZScGVyYXNxQ3BUMlV2N18yUU5vVGJRX0thdzV4SURWYWxjU1RRZTNWeEpQQUg5X3pWTEp0S1ROb0txeEZYUWdIN19WNmhiMVcxUGUxdmc?oc=5",
+    "source": "TradingView",
+    "t": 1798708392.0,
+    "score": 1
+   },
+   {
+    "title": "Bitcoin ETFs Return to Inflows, Fidelity Leads $53 Million Rebound",
+    "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxORlp5akF5Z0pKbUlsemhTOTY5eUlpRDRqUTItakJ3U2k2cVJMYllxRml4MVdoTDRySDRGTGdKV3BDLWZqM0FFOHB2UHRVTTFZWVI1dHNaZGltVmZocVdTNGtoNHBfVGluOWJ5akNveHlldHBWUk00RUtGTDEyTmM1bVRsZ2FDTW15TXYxcWpjQU9iNXhiM1pVNw?oc=5",
+    "source": "Coinpaper",
+    "t": 1798708273.0,
+    "score": 1
+   },
+   {
+    "title": "Bitcoin ETFs draw $53M in inflows on penultimate trading day of 2026",
+    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1Pb2ZfbXJLWUlHYzQwa3pXNjZMd20zQ0NHQlhpMWJQMEdLZ3EtYmw2WGtzZ1JFM2FLTV9KcUdrelNEWmdBQ3RmSWxyZlFabDFCOWN4YXpMSU0?oc=5",
+    "source": "Cryptonews.net",
+    "t": 1798707830.0,
+    "score": 1
+   },
+   {
+    "title": "US spot Bitcoin ETFs draw $53 million as funds head for first yearly net outflows",
+    "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQZ2V5dzd3LTE5ckM1dUNvVUNkci1ySFozd202bXZZaDA4SW9QWXAwRDVnYTNLcFFpWXV3VzFWdEc2UFNDbEJuZFpwbDA1c1Z5Vzd3VVFRTUlmcEYtLXh2bV9uVkpSajhYTWJsOUpHVXdRRU5PWFZVS2RVRXh2YnBnTllQbHZXcXFBS3Z1RHBCTDItSzJvRV9XaGNwMXlRRHdLd3dQYVN6VlZHQQ?oc=5",
+    "source": "PrimeXBT",
+    "t": 1798707720.0,
+    "score": -1
+   },
+   {
+    "title": "Smarter Web sold Bitcoin at \u00a334,184, then bought more days later at \u00a338,906",
+    "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQOUJzcDNldHQxel96OHVzb2dvampqaEFiMVp3R20zdzhmT0MxVGNfeUduR1lQTUhUcTJSX2xUVEc2ekxtRndleHF2ZHIwaDBLTk51ZGlLR2V2bF9HTEVSMGZzaDE0RWk4Y2lPcmo5R2tMdlN4bXJZdWI1ZEpnQzEwbkRIMGhqbEhGNWNmcUJsSXVwcWpNUHBzUzhqbEhTRTQ?oc=5",
+    "source": "Stockopedia",
+    "t": 1798707279.0,
+    "score": 0
+   },
+   {
+    "title": "Bitcoin briefly tops $51K as $350M in BTC shorts liquidated",
+    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5Ob3IyZFJESDVHMHdwMGxJRFB0ekN0ZkY5eXRWR3RNb0lMUndZS3A0V21wQ3JOQmxZZEdReUkzMWhzOUR2RWxwckxWQ2ZTQmpOQThVQUxUNEw?oc=5",
+    "source": "Cryptonews.net",
+    "t": 1798707230.0,
+    "score": -1
+   },
+   {
+    "title": "Bitcoin Hashrate Slides as Top Miners Lease Power to AI: Is Network Security at Risk?",
+    "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBkdm5PbW43Z2ZwcEs3eFlhUmYyak9LcHUyY0lTWHpCVG5JdFVhZU9VRzljaVJSd1FraVR6UDhZX2JDZmhaTHBNdmU3cGNXMHd6OWRoMzNySnJ3QXd3YTJHb2VDdlFUS2ZqdUcxMERBOGR2ZTJHRXc?oc=5",
+    "source": "BigGo Finance",
+    "t": 1798706100.0,
+    "score": -1
+   },
+   {
+    "title": "Zinc Precursor Anions Shape Zn-BTC Catalysts for Ammonium Perchlorate",
+    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNYktwVnZPOVpnU3dHeTc1N3AwWUhrdTBwaWpOUVdOV3d5cTNQMVB1R0RXV0dMS1hqRnJNMzJ6cExkdHRoWmVSMFN4MjJHRi10Y01XRTFMNm5kcG54S3ZyTkZPRG9TM1cwbEZORVoteG1oWVJqVG1lQXhNenhjVFNnV211bi1MMUdFcVJlQWR3ZFZIeEhsWlJqX3Z3?oc=5",
+    "source": "Bioengineer.org",
+    "t": 1798706010.0,
+    "score": 0
+   },
+   {
+    "title": "Most Major Altcoins Fell Less Than Bitcoin in Selloff",
+    "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPU0JNWDROWXlNU3dad2g1UWFveS0wSVFrdnZRVVlBQ2hlWWFTMEdZSUlCOGxNTnE2TzMzVVdqSWloc2FDNE1hVUxUd1BHMWp0enlJUHM2dW85bnJ6bGVsWjJ2bkcwUlM5LXBmOTVFQm11R0VwMk5STjExNWNIUmllZlZjRWNUY0Q4YkY5QWhWbFY0dw?oc=5",
+    "source": "The Defiant",
+    "t": 1798705901.0,
+    "score": -1
+   },
+   {
+    "title": "\u2018People Said Bitcoin Couldn\u2019t Adapt\u2019: Anthony Scaramucci Celebrates Major Breakthrough in Quantum Security, Calls It a Big Day for BTC",
+    "url": "https://news.google.com/rss/articles/CBMimAJBVV95cUxORjdhYXNZd0huVXBSV1llSkhHNzNieklRUTQweVNxcmNlTWNTMVhOVHFQSmhlc3RqM3ZlcVk3OVhiNUswTVpSeklsMF92LUFudXhaUWcxbjBJSVc1UVVLVHhmWnBJcTBJeUswX0JPSDdTRFI1cGRrNlREWjlRd3ZiaUFTOEk4ZFhnYl9vLU9wU0ktRVJnTWgwOUtjWmpHVy1sdExzYjlQMXBsUnJNdVcxVVJVOXpRX2JidEFMRkJmYkg1a01KaGczS05TZXdwLVp3UkV4Tzd1dExNYzRqT1hjNF82MXd1dW9tUDhVeFREU1ZKVEJHcFpLd1pLSDA0Ni1GV1Y4ZGpNaTlsOHJVMlVUUU9VbDc1UWgw?oc=5",
+    "source": "TradingView",
+    "t": 1798704477.0,
+    "score": 0
+   },
+   {
+    "title": "\u2018People Said Bitcoin Couldn\u2019t Adapt\u2019: Anthony Scaramucci Celebrates Major Breakthrough in Quantum Securit",
+    "url": "https://news.google.com/rss/articles/CBMimwJBVV95cUxPQUR6ZlM2dVVLejA4cG1iRm5Rb1UxMzFwVk1MbVU0TlpuYWc2dUtfUjZ4REtVWUpEWGNRSGhwTERRZUxfUkdGUkRDTFJZRTZTeXpJc1pJaDVaSmx5Q1hueW5TTE5zRm05Z2xSZHBnVmN3NzR1d2lZa0s1T0oxN3FUekVGUHp2Yk11aFl6aDFmLWprVGlrZk9faWltdE5LRHRPOTNrcGU3dG42QXBkSEExZW9LaHVrWTRQY1ZUbFp6akxSankxcGZseVhrbUJnbG5aeUswdXZ6R0syMDdnWmhGZUt4Y3NhY1ZSSnpPT0hvZnF1NlpJaTFwa1JwejNPaGdERXpSSjZ0YjRCOEdMSzE3S0l4OVF0V1drTU5B?oc=5",
+    "source": "Benzinga",
+    "t": 1798704477.0,
+    "score": 0
+   },
+   {
+    "title": "Bitcoin just hit a 26-day high",
+    "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1LVTBwUHN3NVhlcmNlQzBTT21qWVExdlptd3U5cmtaa3NZaHV2WTg1Q1V3THBuc0NrcUFWWlU1S1Z3eklad3ZKRWRzVVktYlZ6MDRsQVNJdkQtNzJvcllOMUZzemE1Y2hZSEVQTDRwb0UyN3lHNHJvRUEyMA?oc=5",
+    "source": "TheStreet",
+    "t": 1798704165.0,
+    "score": 0
+   },
+   {
+    "title": "Bitcoin wallet Bither to shut down on January 1, 2027, after network changes and rising security costs",
+    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOV21zNWszY2l3cWMwZXJVSmk5SUVqNmFjUUhuZURPZ2dBbDR4X0JJLTZhSllFQ0JYbENHNkJhazh5ZFVzLXEtREFzSG5TVTR5ellSYVZHYXhvdDQyeENVRHFzUEtpRWhVblhjTFhaZ1FjZE0wVXRFYll6TWRSZFRLdXVmX2RDSm5GWEVVa29kajNnTUIyYTZvWXpuNFFobTdGZWU4R0FpYXJWNGpRcUx4VGV2NENIUXZCd3FrMDdYMkpSRTRD?oc=5",
+    "source": "PrimeXBT",
+    "t": 1798704116.0,
+    "score": 0
+   },
+   {
+    "title": "Key facts: Strategy bought 2,500 bitcoin; set STRC rate at 12%; held reserves of $3.64B",
+    "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNcjVGaGVOYkJ1dnVDSHVSU3Z6SFlvVWxhRnl3dHF6eFFzWXJxT1lobWNON1VxS2JEbHhfc29RVks5dzNfYVMxVXFlb2g3ZEdTN1NWeVVoZFZFT1g5Sk9CYnRQT3BTZ2E0OEFiTnVaTWlkSnNMTERTa3dCcWdRdnVpSlN6QV9GZDg5c2Zab1F6dk4xTTBzYXJ6RzBFY3JqOWl2VE53a3d5S0xsNmN2b1NsbEpha0k5OWNEZDcxUXMzRG1hYTRNd2ZSMXdrUTBZSWZFbkdBazJrVERFdnJE?oc=5",
+    "source": "TradingView",
+    "t": 1798704000.0,
+    "score": 0
+   },
+   {
+    "title": "Bitcoin Price Forecast: CryptoQuant sees BTC reaching $84K in 2027 as bottoming continues",
+    "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPNXNwY1lMSEZuQ2JaS3VlWFdCSFc1TEJpenhES0pDcE9WREdNazF4ZUpYekhkR2NSSWx4U0pEVWFfOHEtalpkRGJBdzdsc2FRQWl1WXBVWWdPVjZva0wwdzQwdjRjRFpsVkpjczAtcEtGQWlyTFNFdGtuSUtTcU9aaHhUdS1KdHBTb1hzNkpiTTYwdjJkTGt5RHFhYnhnWk9RcldpYkVNQVdWVERmclhDa1R6eVJTX05nY0p3MUJybTVvT1Izc2JMdGUyZWQ0Ql91dGdmd2Y5Q05XR2xOZXhYdQ?oc=5",
+    "source": "FXStreet",
+    "t": 1798703630.0,
+    "score": 0
+   },
+   {
+    "title": "BTCUSD: Bitcoin Surges Past $51,000 in Last-Minute Year-End Push. Is 2027 Looking Brighter?",
+    "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQbDFDRGVxM1AtU256amdMeGZFYU5PV2dPQ3RGQVNYTlNZeDNPcWFYdXI0S1RSZzUyZVFfdXYyeGlQeV94bTZnT2I5QmphZmVvcFVMaF9ieFZXTVlNRVZfaFBVUmt1aDdtWDZnWGkxb0JtSmstWHhYUTFfNlRxaXdpZVFfZzF3MTVhaWdoR0NVVTh1ZWwxVVBsWGJXWXFmUjM3aHVZOVZOejZQa1ZCTGVNY08zdEVqMVYxYXVBeGo0UzJXVE01M0N4NlRTTmJydTVXZmFwMlFuWmZmT2ZhcGlWSUppZw?oc=5",
+    "source": "TradingView",
+    "t": 1798703520.0,
+    "score": 1
+   }
+  ],
+  "news_n": 59,
+  "news_mood": 0.12478565758738602,
+  "news_source": "google_news",
+  "news_error": "cryptocompare: empty | gdelt: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
   "fng": 19,
   "fng_label": "Extreme Fear"
  },
