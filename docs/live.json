@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31 08:50:05+00:00",
+ "updated": "2026-12-31 09:04:56+00:00",
  "windows": 5632,
  "rows": 19578,
  "first": "2026-11-01 23:45:00+00:00",
@@ -3026,16 +3026,16 @@
  "scalp_calls": {
   "last24": {
    "active": {
-    "n": 216,
-    "win": 0.4444444444444444,
-    "pnl": -9.4373,
-    "tp": 77
+    "n": 213,
+    "win": 0.4507042253521127,
+    "pnl": -9.0707,
+    "tp": 76
    },
    "best": {
-    "n": 19,
-    "win": 0.5263157894736842,
-    "pnl": 0.2706000000000001,
-    "tp": 10
+    "n": 18,
+    "win": 0.5,
+    "pnl": -0.1515999999999999,
+    "tp": 9
    },
    "hit80": {
     "n": 3,
@@ -3398,13 +3398,27 @@
   ]
  },
  "news": {
-  "ts": "2026-12-31 08:49:52+00:00",
+  "ts": "2026-12-31 09:04:43+00:00",
   "headlines": [
+   {
+    "title": "Bitcoin briefly tops $51K as $350M in BTC shorts liquidated",
+    "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5Ob3IyZFJESDVHMHdwMGxJRFB0ekN0ZkY5eXRWR3RNb0lMUndZS3A0V21wQ3JOQmxZZEdReUkzMWhzOUR2RWxwckxWQ2ZTQmpOQThVQUxUNEw?oc=5",
+    "source": "Cryptonews.net",
+    "t": 1798707251.0,
+    "score": -1
+   },
    {
     "title": "Year-Ender 2026: Bitcoin Was Certain About Everything Excep\u2026",
     "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNQjdNbmJhMUlVeFZLSDl5WFFIVldnYnFHT0RuUlItZ3p5Y2FjYkNVdXdrNEMzTkJBQXBlcElmbUhGWlpjV3doWnlBWExEa0JtY0dCaW1mY3NOOHJuZmVZMC1taG5qZEdqd2VfOWsxNVpUc29nczB5Q1VoVFVvZUg3Y25OTmQ0cW9tMndmbzN5azZGcFhESGtveDdpdTBTX09LcXVadlc4Y0xDcEUzRlV0MzE0ZUx2UGxzSU1hWWNpY09LY2tfVXFvcUtyOA?oc=5",
     "source": "Gujarat Samachar",
     "t": 1798706671.0,
+    "score": 0
+   },
+   {
+    "title": "From Bitcoin mining to leasing AI computing power, when will IREN (IREN.US) \u201cmine\u201d free cash flow for its shareholders?",
+    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOT0IyX0VvaWVrR0NSTEFEbmt6bFlSNEMzRkkwbTlHREVFQndUTWRCOXR3YnZHQjVkNE96TzFwaWhtY1BwRFF5S0RLXzltMjJCeTNMMUtpSmY1UUFHTHA3cVFtWXMtdnZ1MUxCdDhCRmZOSWh6SC1CS19ybjlwTkRoTmFjVnBzb0p0RVk0MngxN240LVIxZm9ZOHRFRHpsNGhnMlNxUUFn?oc=5",
+    "source": "Moomoo",
+    "t": 1798706466.0,
     "score": 0
    },
    {
@@ -3440,6 +3454,13 @@
     "url": "https://news.google.com/rss/articles/CBMimwJBVV95cUxPQUR6ZlM2dVVLejA4cG1iRm5Rb1UxMzFwVk1MbVU0TlpuYWc2dUtfUjZ4REtVWUpEWGNRSGhwTERRZUxfUkdGUkRDTFJZRTZTeXpJc1pJaDVaSmx5Q1hueW5TTE5zRm05Z2xSZHBnVmN3NzR1d2lZa0s1T0oxN3FUekVGUHp2Yk11aFl6aDFmLWprVGlrZk9faWltdE5LRHRPOTNrcGU3dG42QXBkSEExZW9LaHVrWTRQY1ZUbFp6akxSankxcGZseVhrbUJnbG5aeUswdXZ6R0syMDdnWmhGZUt4Y3NhY1ZSSnpPT0hvZnF1NlpJaTFwa1JwejNPaGdERXpSSjZ0YjRCOEdMSzE3S0l4OVF0V1drTU5B?oc=5",
     "source": "Benzinga",
     "t": 1798704477.0,
+    "score": 0
+   },
+   {
+    "title": "Bitcoin just hit a 26-day high",
+    "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1LVTBwUHN3NVhlcmNlQzBTT21qWVExdlptd3U5cmtaa3NZaHV2WTg1Q1V3THBuc0NrcUFWWlU1S1Z3eklad3ZKRWRzVVktYlZ6MDRsQVNJdkQtNzJvcllOMUZzemE1Y2hZSEVQTDRwb0UyN3lHNHJvRUEyMA?oc=5",
+    "source": "TheStreet",
+    "t": 1798704165.0,
     "score": 0
    },
    {
@@ -3518,31 +3539,10 @@
     "source": "CoinDesk",
     "t": 1798702156.0,
     "score": 1
-   },
-   {
-    "title": "Bitcoin Stages Year-End Rally on Quantum Consensus Hopes",
-    "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQeUtERE1yV3ZvWE42Q2tHeml6NWNfbVFxSjJOWXBQb1RkU21QVTdKcnMycE9UeThTMm9SVHBPeG9ULVNDVkNuVWVWbThoMDV1Nk53S2V5cGk3OG9NbjZvNGR0eEE1WmMyeGZ2amxwTnAzTUR2MWJmbEtvU3dGY04yVjhwUDhFQlFDeGdhWHNrcktBRkdBY3dVbXNJVkZOLTJYM0xSRW16bw?oc=5",
-    "source": "WSJ",
-    "t": 1798701420.0,
-    "score": 1
-   },
-   {
-    "title": "BTC price at 3 AM EST on Dec 31, 2026",
-    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQX0hhUVhNOVpfb3l2VVdLX05rWWtwV3Fpc0paNktadHREbUswM2FhQ0RQcjdLU0RGcWxBNGpQaVh0QlpKajdYdUh1RjVPLUY1VE5xQVFQOTRzY3dJWE81ZFozcjhTSU1xbEJaeU9KWG1KemtybjVNSE12QmNFQXJYdW5PdFQ5b2xvZzJxZmRzUExlekRPVHQ4SXhuNVlnR1FFMlVjZ0RXRzRiaEtwS2l3?oc=5",
-    "source": "Robinhood",
-    "t": 1798701126.0,
-    "score": 0
-   },
-   {
-    "title": "Can Bitcoin Fall to Zero? James Thorne Has an Answer",
-    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOUUtBb1NBUFJ3LUJhSEN2NmFEcEtzY3U3M241NFpjaGhGZ0hPYWlYTnlQNDQyVEdrcE5OUGx1bFFtUVMzaXBGTnRXeVRxNUxpVUYyLUVUUFdhSFBaampuc2c0aWFLQWVtLThobWl1Q3AtWkZfX0hTZmxNZTF4MlhrZUlrclhxbHVZZzJMaERVRVAxUWN6d1RkVjB0UE1WMmxtT2c?oc=5",
-    "source": "Cointribune",
-    "t": 1798700700.0,
-    "score": -1
    }
   ],
-  "news_n": 52,
-  "news_mood": 0.20842390045488382,
+  "news_n": 55,
+  "news_mood": 0.1634332773997247,
   "news_source": "google_news",
   "news_error": "cryptocompare: empty | gdelt: JSONDecodeError('Expecting value: line 1 column 1 (char 0)')",
   "fng": 19,
